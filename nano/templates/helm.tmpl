@@ -1,0 +1,250 @@
+{{if data.viewing_silicon}}
+	<div class="block">
+		<div class="item">
+			<div class="itemContent bad">
+				Remote AI systems detected. Firewall protections forbid remote AI control.
+			</div>
+		</div>
+	</div>
+{{/if}}
+
+<div class="item">
+	{{:helper.link(data.running_dark ? 'Restore transmissions' : 'Go dark', null, {'signature': data.running_dark ? 'visible' : 'dark'}, data.can_set_dark ? null : 'disabled')}}
+	{{if data.running_dark}}<strong class="average">Running dark</strong>{{else}}Detectable{{/if}}
+</div>
+
+{{if data.demeter}}
+	<div class="block">
+		{{if data.manoeuvring}}
+			{{:helper.link('Abort', 'cancel', {'demeter': 'abort'})}}
+			{{if data.flight_seconds}}
+				{{:data.space_berth ? (data.on_ground ? 'Departure' : 'Docking') : (data.on_ground ? 'Takeoff' : 'Landing')}} in {{:data.flight_seconds}} s
+			{{else}}
+				Surveying the landing ground
+			{{/if}}
+		{{else data.space_berth}}
+			{{:helper.link('Depart', null, {'demeter': 'depart'})}}
+		{{else}}
+			{{if data.can_scan_berths}}
+				{{:helper.link('Find space berth', null, {'demeter': 'dock'})}}
+			{{/if}}
+			{{if data.flight_target || !data.can_scan_berths}}
+				{{:helper.link(data.on_ground ? 'Take off' : 'Land', null, {'demeter': data.on_ground ? 'takeoff' : 'land'}, data.flight_target ? null : 'disabled')}}
+				{{:data.flight_target || 'Stop at a planet, an away site or the Dauntless with autopilot off.'}}
+			{{/if}}
+		{{/if}}
+	</div>
+{{/if}}
+
+{{if data.landing_controls}}
+	<div class="block">
+		{{if data.landing_mode}}
+			<strong class="bad">{{:data.landing_mode}}</strong>
+			{{if data.landing_seconds}}
+				in {{:data.landing_seconds}} s
+				{{:helper.link('Abort landing', 'cancel', {'abort_landing': 1})}}
+			{{else}}
+				Descent under way. Abort unavailable.
+			{{/if}}
+		{{else}}
+			{{:helper.link('Land', null, {'land': 'controlled'}, data.landing_target ? null : 'disabled')}}
+			{{:helper.link('Crash land', null, {'land': 'crash'}, data.landing_target ? null : 'disabled')}}
+			{{if data.landing_target}}
+				{{:data.landing_target}} &mdash; Rogue Trader's ID required.
+			{{else}}
+				Stop over a planet with autopilot off.
+			{{/if}}
+		{{/if}}
+	</div>
+{{/if}}
+
+{{if data.restart_seconds}}
+	<div class="block bad">Engines interdicted. Restart in {{:data.restart_seconds}} s.</div>
+{{/if}}
+{{if data.dock_seconds}}
+	<div class="block bad">Docking locked for {{:data.dock_seconds}} s.</div>
+{{/if}}
+{{if data.lock_seconds}}
+	<div class="block bad">Helm controls locked. Reset in {{:data.lock_seconds}} s.</div>
+{{/if}}
+
+<div style="float:left;width:45%;">
+	<fieldset style="min-height:180px;background-color: #202020;">
+		<legend style="text-align:center">Flight data</legend>
+		<div class='item'>
+			<div class="itemLabelWider">
+				ETA to next grid:
+			</div>
+			<div style="float:right">
+				{{:data.ETAnext}}
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabelWider">
+				Speed:
+			</div>
+			<div style="float:right">
+				{{:data.speed}} Gm/h
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabelWider">
+				Acceleration:
+			</div>
+			<div style="float:right">
+				{{:data.accel}} Gm/h
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabelWider">
+				Heading:
+			</div>
+			<div style="float:right">
+				{{:data.heading}}&deg;
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabelWider">
+				Acceleration limiter:
+			</div>
+			<div style="float:right">
+				{{:helper.link(data.accellimit, null, { 'accellimit' : 1}, null, null)}} Gm/h
+			</div>
+		</div>
+	</fieldset>
+</div>
+
+<div style="float:left;width:25%">
+<fieldset style="min-height:180px;background-color: #202020;">
+	<legend style="text-align:center">Manual control</legend>
+	<div class='item'>
+		<div class='item'>
+			{{:helper.link('', 'triangle-1-nw', { 'move' : 9 }, data.canburn ? null : 'disabled', null)}}
+			{{:helper.link('', 'triangle-1-n', { 'move' : 1 }, data.canburn ? null : 'disabled', null)}}
+			{{:helper.link('', 'triangle-1-ne', { 'move' : 5 }, data.canburn ? null : 'disabled', null)}}
+		</div>
+		<div class='item'>
+			{{:helper.link('', 'triangle-1-w', { 'move' : 8 }, data.canburn ? null : 'disabled', null)}}
+			{{:helper.link('', 'circle-close', { 'brake' : 1 }, data.canburn ? null : 'disabled', null)}}
+			{{:helper.link('', 'triangle-1-e', { 'move' : 4 }, data.canburn ? null : 'disabled', null)}}
+		</div>
+		<div class='item'>
+			{{:helper.link('', 'triangle-1-sw', { 'move' : 10 }, data.canburn ? null : 'disabled', null)}}
+			{{:helper.link('', 'triangle-1-s', { 'move' : 2 }, data.canburn ? null : 'disabled', null)}}
+			{{:helper.link('', 'triangle-1-se', { 'move' : 6 }, data.canburn ? null : 'disabled', null)}}
+		</div>
+
+		<div class='item'>
+			<span class='white'>Direct control</span>
+			<br>
+			{{:helper.link(data.manual_control ? 'Engaged' : 'Disengaged', 'shuffle', { 'manual' : 1 }, data.flight_locked ? 'disabled' : null, data.manual_control ? 'selected' : null)}}
+		</div>
+	</div>
+</fieldset>
+</div>
+
+<div style="float:left;width:30%">
+<fieldset style="min-height:180px;background-color: #202020;">
+	<legend style="text-align:center">Autopilot</legend>
+	<div class='item'>
+		<div class="itemLabelWide">
+			Target:
+		</div>
+		<div class="itemContent">
+			{{if data.dest}}
+				{{:helper.link(data.d_x, null, { 'setx' : 1 }, null, null)}} {{:helper.link(data.d_y, null, { 'sety' : 1 }, null, null)}}
+			{{else}}
+				{{:helper.link('None', null, { 'sety' : 1, 'setx' : 1 }, null, null)}}
+			{{/if}}
+		</div>
+	</div>
+	<div class='item'>
+		<div class="itemLabelWide">
+			Speed limit:
+		</div>
+		<div class="itemContent">
+			{{:helper.link(data.speedlimit, null, { 'speedlimit' : 1 }, null, null)}} Gm/h
+		</div>
+	</div>
+	<div class="item">
+		{{:helper.link(data.autopilot ? 'Engaged' : 'Disengaged', 'gear', { 'apilot' : 1 }, data.dest && !data.flight_locked ? null : 'disabled', data.autopilot ? 'selected' : null)}}
+	</div>
+</fieldset>
+</div>
+
+	{{if data.contacts.length}}
+	<div class="block" style="clear:both">
+		<h3>Interdiction</h3>
+		{{if data.interdict_wait}}<div class="average">Ready in {{:data.interdict_wait}} s.</div>{{/if}}
+		<div class="average">Range 0-1. A miss or a failed roll cuts your engines.</div>
+		{{for data.contacts}}
+			<div class="item">
+				{{:helper.link('Interdict', null, {'interdict': value.reference}, !data.can_interdict || value.disabled ? 'disabled' : null)}}
+				{{:value.name}} ({{:value.distance}}) {{if value.disabled}}Interdicted{{/if}}
+			</div>
+		{{/for}}
+	</div>
+	{{/if}}
+
+	{{if data.vox_control_available}}
+	<div class='block' style='clear: both;'>
+		<div class='item'>
+			<div class="itemLabelWide">External vox:</div>
+			<div class="itemContent">
+				{{:data.vox_restricted ? 'Restricted' : 'Open'}}
+				{{:helper.link(data.vox_restricted ? 'Restore external vox' : 'Restrict vox', null, { 'vox_restriction' : data.vox_restricted ? 'restore' : 'restrict' }, data.can_control_vox ? null : 'disabled')}}
+			</div>
+		</div>
+	</div>
+	{{/if}}
+
+	<div class='block' style='clear: both;'>
+		<h3>Navigation data</h3>
+		<div class='item'>
+			<div class="itemLabel">
+				Location:
+			</div>
+			<div class="itemContent">
+					{{:data.sector}}
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabel">
+				Coordinates:
+			</div>
+			<div class="itemContent">
+				{{:data.s_x}} : {{:data.s_y}}
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabel">
+				Scan data:
+			</div>
+			<div class="itemContent">
+				{{:data.sector_info}}
+			</div>
+		</div>
+		<div class='item'>
+			<div class="itemLabel">
+				Status:
+			</div>
+			<div class="itemContent">
+				{{:data.landed}}
+			</div>
+		</div>
+		<div class='item'>
+			{{:helper.link('Save current position', 'disk', { 'add' : 'current' }, null)}}
+			{{:helper.link('Add new entry', 'document', { 'add' : 'new' }, null)}}
+		</div>
+		<div class='statusDisplay'>
+		<table style="width:100%">
+		<tr><th style="width:40%">Name<th>Coordinates<th>Actions
+		{{for data.locations}}
+			<tr class="candystripe"><td>{{:value.name}}
+			<td>{{:value.x}} : {{:value.y}}
+			<td>{{:helper.link('Plot course', 'arrowreturnthick-1-e', { 'x' : value.x, 'y' : value.y }, null, null)}}
+			{{:helper.link('Remove', 'close', { 'remove' : value.reference }, null, null)}}
+		{{/for}}
+		</table>
+	</div>
+	</div>

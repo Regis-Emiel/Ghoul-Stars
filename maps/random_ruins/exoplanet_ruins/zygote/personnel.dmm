@@ -1,0 +1,1107 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/turf/simulated/wall/warhammer/zygote/personnel,
+/area/template_noop)
+"ac" = (
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ad" = (
+/obj/structure/bed/warhammer/zygote,
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"ae" = (
+/obj/structure/bed/warhammer/zygote{
+	icon_state = "bunk_r"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"af" = (
+/obj/structure/closet/crate/warhammer/zygote{
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/obj/item/towel,
+/obj/item/soap,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ag" = (
+/obj/structure/closet/crate/warhammer/zygote{
+	pixel_x = 4;
+	pixel_y = -2
+	},
+/obj/item/clothing/under/color/grey,
+/obj/item/clothing/accessory/scarf,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ah" = (
+/obj/structure/closet/crate/warhammer/zygote{
+	pixel_x = -3;
+	pixel_y = -3
+	},
+/obj/item/bedsheet,
+/obj/item/reagent_containers/food/snacks/chocolatebar,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ai" = (
+/obj/structure/closet/crate/warhammer/zygote{
+	pixel_x = 3;
+	pixel_y = 2
+	},
+/obj/item/flame/lighter/random,
+/obj/item/device/flashlight,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aj" = (
+/obj/structure/bedsheetbin{
+	amount = 2
+	},
+/obj/structure/zygote_fixture{
+	icon_state = "linen";
+	name = "linen cupboard";
+	pixel_y = 32
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ak" = (
+/obj/structure/zygote_fixture{
+	icon_state = "vent";
+	name = "vent grille";
+	pixel_y = 32
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"al" = (
+/obj/structure/zygote_fixture/mess/board,
+/obj/structure/table/steel,
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 1
+	},
+/obj/item/pen{
+	pixel_x = 6;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"am" = (
+/obj/structure/zygote_fixture/lamp/personnel,
+/obj/structure/table/steel,
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/clothing/head/beanie{
+	pixel_x = 5;
+	pixel_y = -1
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"an" = (
+/obj/structure/bed/chair{
+	dir = 1;
+	pixel_x = 4;
+	pixel_y = 2
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 5;
+	pixel_y = 6;
+	alpha = 180;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ao" = (
+/obj/item/clothing/shoes/brown{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/obj/structure/sign{
+	pixel_x = -32;
+	pixel_y = 32;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "beach";
+	name = "travel poster";
+	desc = "A sunlit beach with clear blue water."
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -4;
+	pixel_y = -4;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/trash/warfare_can/sardine{
+	pixel_x = -10;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ap" = (
+/obj/item/storage/wallet{
+	pixel_x = 6;
+	pixel_y = 3
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -4;
+	pixel_y = -6;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = -4
+	},
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aq" = (
+/obj/structure/table/steel,
+/obj/item/deck/cards{
+	pixel_x = 6;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = -5;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ar" = (
+/obj/structure/zygote_fixture/lamp/emergency{
+	pixel_y = -41
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"as" = (
+/obj/structure/zygote_fixture/mess/board,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"at" = (
+/obj/structure/zygote_fixture/mess{
+	icon_state = "p1";
+	pixel_y = 32;
+	name = "hab marking"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"au" = (
+/obj/structure/zygote_fixture/lamp/personnel,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"av" = (
+/obj/item/paper/crumpled{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/obj/item/trash/proteinbar{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aw" = (
+/obj/structure/table/rack,
+/obj/item/towel{
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/obj/item/clothing/accessory/scarf{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/trash/candy{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ax" = (
+/obj/structure/flora/pottedplant/fern,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"ay" = (
+/obj/machinery/door/unpowered/shuttle/zygote{
+	name = "bunk room hatch"
+	},
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = 3;
+	dir = 2;
+	alpha = 145
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -5;
+	pixel_y = -3;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"az" = (
+/obj/structure/table/rack,
+/obj/structure/zygote_fixture/mess/shelf,
+/obj/item/tray{
+	pixel_x = -1;
+	pixel_y = 3
+	},
+/obj/item/trash/warfare_can{
+	pixel_x = 7;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aA" = (
+/obj/structure/table/steel,
+/obj/structure/zygote_fixture/mess,
+/obj/structure/zygote_fixture/mess/shelf,
+/obj/item/reagent_containers/food/drinks/teapot{
+	pixel_x = 5;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aB" = (
+/obj/structure/hygiene/sink/kitchen,
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aC" = (
+/obj/structure/closet/crate/warhammer/is12/metal,
+/obj/item/reagent_containers/food/snacks/liquidfood,
+/obj/item/reagent_containers/food/snacks/liquidfood,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aD" = (
+/obj/structure/closet/crate/warhammer/is12/field,
+/obj/item/ducttape,
+/obj/item/device/flashlight/flare,
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aE" = (
+/obj/structure/table/steel,
+/obj/structure/zygote_fixture/mess,
+/obj/structure/zygote_fixture/lamp/personnel,
+/obj/item/reagent_containers/food/snacks/chips{
+	pixel_x = -7;
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = 6;
+	pixel_y = 3
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aF" = (
+/obj/structure/table/steel,
+/obj/structure/zygote_fixture/mess,
+/obj/structure/zygote_fixture/mess/shelf,
+/obj/item/trash/snack_bowl{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/material/kitchen/utensil/spoon{
+	pixel_x = 7;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aG" = (
+/obj/structure/table/steel,
+/obj/item/trash/plate{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aH" = (
+/obj/structure/table/steel,
+/obj/item/material/ashtray/glass{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aI" = (
+/obj/structure/bed/warhammer/zygote{
+	icon_state = "bunk_fold"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aJ" = (
+/obj/structure/bed/warhammer/zygote{
+	icon_state = "bunk_r_fold"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aK" = (
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aL" = (
+/obj/structure/table/steel,
+/obj/item/trash/snack_bowl{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = 7;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aM" = (
+/obj/structure/bed/chair{
+	dir = 4;
+	pixel_x = 3;
+	pixel_y = 0
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aN" = (
+/obj/structure/bed/chair{
+	dir = 8;
+	pixel_x = -3;
+	pixel_y = 1
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aO" = (
+/obj/structure/bed/chair{
+	dir = 4;
+	pixel_x = -3;
+	pixel_y = -2
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 5;
+	pixel_y = 3;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/trash/tastybread{
+	pixel_x = 9;
+	pixel_y = 5
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aP" = (
+/obj/structure/bed/chair{
+	dir = 8;
+	pixel_x = -2;
+	pixel_y = -1
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aQ" = (
+/obj/structure/bed/chair{
+	dir = 4;
+	pixel_x = -4;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"aR" = (
+/obj/structure/curtain/zygote,
+/obj/structure/zygote_fixture{
+	icon_state = "jamb"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aS" = (
+/obj/structure/curtain/zygote,
+/obj/structure/zygote_fixture{
+	icon_state = "jamb_r"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aT" = (
+/obj/structure/curtain/zygote,
+/obj/decal/cleanable/dirt{
+	pixel_x = -4;
+	pixel_y = -5;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aU" = (
+/obj/machinery/door/unpowered/shuttle/zygote{
+	name = "inner hatch"
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/template_noop)
+"aV" = (
+/obj/machinery/door/unpowered/shuttle/zygote{
+	name = "outer hatch"
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/template_noop)
+"aW" = (
+/obj/structure/closet{
+	name = "coat locker"
+	},
+/obj/item/clothing/suit/armor/grim/storage/hooded/wintercoat,
+/obj/item/clothing/gloves/thick/duty,
+/obj/structure/zygote_fixture/lamp/emergency{
+	pixel_y = 21
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aX" = (
+/obj/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 5;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = -6;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aY" = (
+/obj/structure/zygote_strip,
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"aZ" = (
+/obj/structure/zygote_strip{
+	icon_state = "right"
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -5;
+	pixel_y = -1;
+	alpha = 255;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"ba" = (
+/obj/structure/hivedecor/floodlight{
+	light_range = 4;
+	light_power = 0.8;
+	light_color = "#FFE2B3";
+	desc = "A sealed lamp with a small power cell bolted to its base."
+	},
+/turf/template_noop,
+/area/template_noop)
+"bb" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = 2;
+	pixel_y = 6;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/clothing/under/color/grey{
+	pixel_x = 2;
+	pixel_y = -6
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bc" = (
+/obj/structure/bed/warhammer/zygote,
+/obj/item/clothing/head/bandana{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"bd" = (
+/obj/structure/bed/warhammer/zygote{
+	icon_state = "bunk_fold"
+	},
+/obj/item/clothing/glasses/prescription{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/paper{
+	pixel_x = -2;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"be" = (
+/obj/structure/bed/warhammer/zygote{
+	icon_state = "bunk_r"
+	},
+/obj/item/towel{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"bf" = (
+/obj/decal/cleanable/blood{
+	pixel_x = -3;
+	pixel_y = 1;
+	random_icon_states = list("mfloor6")
+	},
+/obj/item/organ/external/hand{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/item/card/id/dog_tag/expedition{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bg" = (
+/obj/structure/bed/warhammer/zygote{
+	icon_state = "bunk_r_fold"
+	},
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = 3;
+	pixel_y = 6;
+	alpha = 210
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"bh" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_y = 2;
+	dir = 8;
+	alpha = 205
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bi" = (
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 4;
+	pixel_y = 6
+	},
+/obj/item/clothing/accessory/scarf{
+	pixel_x = -6;
+	pixel_y = 7;
+	color = "#974849"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bj" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = 7;
+	pixel_y = 1;
+	dir = 2;
+	alpha = 172
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bk" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = -2;
+	dir = 2;
+	alpha = 129
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bl" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = -6;
+	dir = 2;
+	alpha = 73
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bm" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = 2;
+	pixel_y = 6;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/trash/warfare_can/rat{
+	pixel_x = -7;
+	pixel_y = 7
+	},
+/obj/item/trash/warfare_can{
+	pixel_x = 3;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"bn" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -4;
+	pixel_y = 7;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/reagent_containers/glass/rag{
+	pixel_x = -8;
+	pixel_y = 8
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"bo" = (
+/obj/decal/cleanable/tomato_smudge{
+	pixel_y = -2;
+	alpha = 167
+	},
+/obj/item/trash/warfare_can{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote/tread,
+/area/template_noop)
+"bp" = (
+/obj/structure/bed/chair{
+	dir = 8;
+	pixel_x = -3;
+	pixel_y = 1
+	},
+/obj/item/trash/chips{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -6;
+	pixel_y = 1;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bq" = (
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = -6;
+	pixel_y = 8
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -2;
+	pixel_y = 9;
+	alpha = 190;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"br" = (
+/obj/item/trash/tray{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = 6;
+	pixel_y = 8
+	},
+/obj/item/trash/warfare_can/sardine{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bs" = (
+/obj/structure/bed/chair{
+	pixel_x = 7;
+	pixel_y = -5;
+	dir = 1
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 7;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bt" = (
+/obj/decal/cleanable/generic{
+	pixel_x = 2;
+	pixel_y = -4
+	},
+/obj/item/trash/warfare_can{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bu" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -5;
+	pixel_y = 8;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/decal/cleanable/generic{
+	pixel_x = -4;
+	pixel_y = 6;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "trash_pile2"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bv" = (
+/obj/structure/sign{
+	pixel_y = 32;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "poster_shield";
+	name = "recruitment poster";
+	desc = "A faded recruitment poster for the Imperial Guard."
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bw" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -4;
+	pixel_y = 2;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bx" = (
+/obj/decal/cleanable/generic{
+	pixel_x = -1;
+	pixel_y = 2;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "junk_pile3"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"by" = (
+/obj/decal/cleanable/generic{
+	pixel_x = -1;
+	pixel_y = 5;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "junk_pile4"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bz" = (
+/obj/item/trash/warfare_can/sardine{
+	pixel_x = -7;
+	pixel_y = 8
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -7;
+	pixel_y = 5;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bA" = (
+/obj/decal/cleanable/blood/drip{
+	pixel_x = -5;
+	pixel_y = 9
+	},
+/obj/item/paper/crumpled/bloody{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bB" = (
+/obj/item/trash/warfare_can/rat{
+	pixel_x = -4;
+	pixel_y = 8
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+"bC" = (
+/obj/structure/bed/chair{
+	dir = 4;
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote,
+/area/template_noop)
+
+(1,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+ab
+ac
+bx
+ab
+az
+aK
+by
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+ab
+ab
+bb
+ah
+ab
+aA
+bm
+bz
+ab
+ab
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+ab
+ab
+af
+ao
+aI
+ab
+aB
+bn
+bC
+aO
+ab
+ab
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+ab
+aj
+bc
+ac
+ad
+ab
+aF
+bo
+aG
+aL
+aD
+ab
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+ab
+am
+bd
+ac
+ac
+ab
+aE
+aK
+bp
+aP
+bq
+ab
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+ab
+al
+an
+ac
+bj
+ay
+bk
+bl
+ac
+ac
+ac
+ab
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+ab
+ak
+ac
+av
+bi
+ab
+at
+ac
+aM
+aQ
+ar
+ab
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+ab
+aw
+aJ
+bh
+ae
+ab
+bv
+ac
+aq
+aH
+br
+ab
+ba
+aa
+aa
+"}
+(10,1,1) = {"
+ab
+ab
+be
+bf
+bg
+ab
+au
+ac
+aN
+bs
+aR
+ab
+ab
+ab
+ab
+"}
+(11,1,1) = {"
+aa
+ab
+ag
+ap
+ai
+ab
+as
+ac
+bt
+bB
+aT
+aU
+bw
+aY
+ab
+"}
+(12,1,1) = {"
+aa
+aa
+ab
+ac
+bA
+ab
+aC
+ax
+bu
+ab
+aS
+ab
+ac
+aX
+ab
+"}
+(13,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aW
+ac
+ab
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+aZ
+ab
+"}
+(15,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ba
+aa
+ab
+aV
+ab
+"}

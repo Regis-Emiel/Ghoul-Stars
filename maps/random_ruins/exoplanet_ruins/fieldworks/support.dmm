@@ -1,0 +1,214 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/obj/structure/barricade/sandbag/earth,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"c" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"d" = (
+/obj/structure/trench,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"e" = (
+/obj/structure/trench/boarded,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"f" = (
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"g" = (
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"h" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"i" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"j" = (
+/obj/floor_decal/field/timber,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"k" = (
+/obj/floor_decal/field/crater,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"l" = (
+/obj/floor_decal/field/radio,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"m" = (
+/obj/structure/barricade/barrels/three,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"n" = (
+/obj/random/loot/field_supplies,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"o" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+d
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+b
+d
+d
+a
+i
+a
+a
+d
+d
+"}
+(3,1,1) = {"
+b
+e
+a
+d
+e
+d
+a
+d
+h
+"}
+(4,1,1) = {"
+a
+d
+a
+d
+a
+e
+g
+e
+a
+"}
+(5,1,1) = {"
+a
+d
+d
+d
+j
+d
+d
+d
+a
+"}
+(6,1,1) = {"
+a
+a
+e
+o
+a
+a
+a
+d
+m
+"}
+(7,1,1) = {"
+a
+a
+d
+a
+k
+a
+a
+d
+a
+"}
+(8,1,1) = {"
+a
+f
+d
+a
+a
+a
+d
+d
+d
+"}
+(9,1,1) = {"
+a
+a
+d
+d
+e
+l
+d
+a
+d
+"}
+(10,1,1) = {"
+c
+d
+d
+a
+d
+a
+e
+a
+d
+"}
+(11,1,1) = {"
+b
+e
+a
+h
+d
+d
+d
+d
+d
+"}
+(12,1,1) = {"
+b
+d
+a
+a
+a
+o
+a
+e
+a
+"}
+(13,1,1) = {"
+a
+d
+d
+c
+a
+a
+a
+d
+n
+"}
+(14,1,1) = {"
+a
+a
+d
+a
+a
+a
+a
+a
+a
+"}

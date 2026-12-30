@@ -1,0 +1,224 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/simulated/wall/r_wall/hull,
+/area/template_noop)
+"c" = (
+/obj/structure/pod_wreck,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"d" = (
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"e" = (
+/obj/floor_decal/field/rust,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"f" = (
+/obj/structure/bed/chair/warhammer/padded/brown{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"g" = (
+/obj/structure/hivedecor/industrial/port,
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"h" = (
+/obj/decal/cleanable/blood/oil/streak,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"i" = (
+/obj/random/loot/pod_gear,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"j" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"k" = (
+/obj/floor_decal/field/scrap,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"l" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"m" = (
+/obj/floor_decal/field/crater,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"n" = (
+/obj/random/loot/pod_ore,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"o" = (
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"p" = (
+/obj/floor_decal/field/rust/edge,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"q" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"r" = (
+/obj/structure/pod_wreck/thruster,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"s" = (
+/obj/floor_decal/field/scrap,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"t" = (
+/obj/landmark/needlewort,
+/obj/floor_decal/field/crater,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"u" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+b
+b
+b
+a
+a
+q
+a
+"}
+(3,1,1) = {"
+a
+a
+b
+b
+b
+d
+d
+b
+b
+m
+a
+"}
+(4,1,1) = {"
+a
+b
+d
+f
+g
+k
+n
+e
+r
+l
+l
+"}
+(5,1,1) = {"
+b
+c
+e
+d
+h
+e
+d
+p
+r
+m
+u
+"}
+(6,1,1) = {"
+b
+c
+d
+f
+i
+d
+d
+b
+b
+m
+a
+"}
+(7,1,1) = {"
+a
+b
+d
+d
+d
+d
+b
+a
+s
+a
+a
+"}
+(8,1,1) = {"
+a
+a
+b
+b
+b
+l
+o
+q
+a
+a
+a
+"}
+(9,1,1) = {"
+a
+a
+a
+a
+j
+t
+l
+a
+a
+a
+a
+"}

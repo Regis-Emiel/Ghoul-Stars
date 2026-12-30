@@ -1,0 +1,79 @@
+/obj/item/material/sword
+	draw_sound = "draw_longsword"
+	swing_sound = "bladed_large_swing"
+	name = "claymore"
+	quality_profile = QUALITY_MELEE
+	default_quality = QUALITY_AVERAGE
+	desc = "What are you standing around staring at this for? Get to killing!"
+	icon = 'icons/obj/weapons/melee_physical.dmi'
+	icon_state = "claymore"
+	item_state = "claymore"
+	slot_flags = SLOT_BELT
+	w_class = ITEM_SIZE_LARGE
+	force_multiplier = 0.35
+	armor_penetration = 5
+	thrown_force_multiplier = 0.5 // 10 when thrown with weight 20 (steel)
+	sharp = TRUE
+	edge = TRUE
+	attack_verb = list("attacked", "slashed", "stabbed", "sliced", "torn", "ripped", "diced", "cut")
+	hitsound = 'sound/weapons/bladeslice.ogg'
+	base_parry_chance = 30
+	melee_accuracy_bonus = 10
+	worth_multiplier = 30
+
+/obj/item/material/sword/plaguebearer
+	name = "rusty sword"
+	default_quality = QUALITY_AVERAGE
+	desc = "Flakes of rust cling to the pitted blade."
+	icon = 'icons/map_project/port/plaguebearers.dmi'
+	icon_state = "rusty sword"
+	applies_material_colour = FALSE
+	applies_material_name = FALSE
+
+/obj/item/material/sword/replica
+	max_force = 20
+	edge = FALSE
+	sharp = FALSE
+	force_multiplier = 0.2
+	thrown_force_multiplier = 0.2
+	worth_multiplier = 15
+
+/obj/item/material/sword/makeshift
+	desc = "A large, unwieldy blade haphazardly tied together with rod and wire. The weapon of the modern caveman."
+	icon_state = "makeshift_sword"
+	force_multiplier = 0.3
+	attack_cooldown = 8
+	thrown_force_multiplier = 0.2
+	base_parry_chance = 15
+	worth_multiplier = 5
+	slot_flags = SLOT_BELT | SLOT_BACK
+
+/obj/item/material/sword/katana
+	draw_sound = "draw_sword"
+	swing_sound = "bladed_med_swing"
+	name = "grim blade"
+	default_quality = QUALITY_AVERAGE
+	desc = "Woefully underpowered in D20. This one looks pretty sharp."
+	icon = 'icons/obj/weapons/melee_physical.dmi'
+	icon_state = "katana"
+	item_state = "katana"
+	furniture_icon = "katana_handle"
+	slot_flags = SLOT_BELT | SLOT_BACK
+
+/obj/item/material/sword/katana/replica
+	max_force = 20
+	edge = FALSE
+	sharp = FALSE
+	force_multiplier = 0.2
+	thrown_force_multiplier = 0.2
+
+/obj/item/material/sword/katana/vibro
+	name = "vibrokatana"
+	default_quality = QUALITY_AVERAGE
+	desc = "A high-tech take on a woefully underpowered weapon. Can't mistake its sound for anything."
+	default_material = MATERIAL_TITANIUM
+	hitsound = 'sound/weapons/anime_sword.wav'
+
+/obj/item/material/sword/katana/vibro/equipped(mob/user, slot)
+	if(slot == slot_l_hand || slot == slot_r_hand)
+		playsound(src, 'sound/weapons/katana_out.wav', 50, 1, -5)

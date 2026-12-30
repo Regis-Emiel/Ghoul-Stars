@@ -1,0 +1,19 @@
+<h3>Breech</h3>
+<div class="statusDisplay">
+	{{if data.loaded}}One Heavy Cannon round loaded.{{else}}Empty. Load a Heavy Cannon round.{{/if}}
+	{{if data.wait}}<div class="item">Cooling &nbsp; {{:data.wait}} s</div>{{/if}}
+</div>
+<h3>Orbital target</h3>
+<div class="statusDisplay">
+	{{if !data.online}}
+		No signal from gunnery.
+	{{else data.ping}}
+		<b>{{:data.ping.grid}}</b> &nbsp; {{:data.ping.seconds}} s left
+		{{if !data.ping.in_range}}<div class="bad">Out of range.</div>{{/if}}
+	{{else}}
+		Awaiting a laser ping. Tap a targeting device against the gun to link it.
+	{{/if}}
+</div>
+{{if data.ping}}
+	{{:helper.link('Fire', null, {'fire': data.ping.serial}, data.loaded && !data.wait && data.ping.in_range ? null : 'disabled')}}
+{{/if}}

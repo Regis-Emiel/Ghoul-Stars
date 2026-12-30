@@ -1,0 +1,199 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/simulated/mineral,
+/area/template_noop)
+"c" = (
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"d" = (
+/turf/simulated/floor/warhammer/stone/old{
+	dirty = 0
+	},
+/area/template_noop)
+"e" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"f" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"g" = (
+/obj/spawner/simple/field_statue,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"h" = (
+/obj/landmark/wayside_shrine,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"i" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"j" = (
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"k" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"l" = (
+/obj/structure/bed/chair/warhammer/pew,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"m" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"n" = (
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"o" = (
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"p" = (
+/obj/landmark/needlewort,
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"q" = (
+/obj/landmark/needlewort,
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+f
+b
+a
+a
+p
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+c
+c
+c
+i
+c
+c
+c
+a
+a
+"}
+(4,1,1) = {"
+b
+c
+d
+d
+j
+l
+m
+c
+n
+a
+"}
+(5,1,1) = {"
+b
+c
+d
+d
+d
+l
+d
+c
+a
+i
+"}
+(6,1,1) = {"
+b
+d
+g
+h
+k
+k
+k
+o
+o
+j
+"}
+(7,1,1) = {"
+b
+d
+d
+d
+d
+l
+d
+c
+a
+a
+"}
+(8,1,1) = {"
+b
+c
+d
+d
+j
+l
+m
+c
+i
+a
+"}
+(9,1,1) = {"
+a
+c
+c
+c
+e
+c
+c
+c
+a
+a
+"}
+(10,1,1) = {"
+a
+e
+b
+f
+a
+i
+q
+e
+a
+a
+"}

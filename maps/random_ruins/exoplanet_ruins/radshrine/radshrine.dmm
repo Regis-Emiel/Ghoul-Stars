@@ -1,0 +1,123 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"b" = (
+/obj/machinery/artifact,
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"d" = (
+/turf/simulated/wall/uranium,
+/area/template_noop)
+"y" = (
+/turf/simulated/floor/exoplanet/water/shallow,
+/area/template_noop)
+"E" = (
+/obj/item/remains/xeno,
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"G" = (
+/obj/machinery/door/unpowered/simple/uranium,
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"U" = (
+/turf/simulated/wall/alium,
+/area/template_noop)
+"V" = (
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"a" = (
+/obj/decal/cleanable/cobweb,
+/obj/item/remains/xeno,
+/obj/effect/floor_decal/newcorner/grass{
+	icon_state = "rock4";
+	anchored = 1
+	},
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"c" = (
+/obj/effect/floor_decal/newcorner/grass{
+	icon_state = "rock4";
+	anchored = 1
+	},
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"e" = (
+/obj/effect/floor_decal/newcorner/grass{
+	icon_state = "rock8";
+	anchored = 1
+	},
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"f" = (
+/obj/effect/floor_decal/newcorner/grass{
+	icon_state = "grass5";
+	anchored = 1
+	},
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+"g" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/fixed/alium,
+/area/template_noop)
+
+(1,1,1) = {"
+d
+U
+U
+G
+U
+U
+d
+"}
+(2,1,1) = {"
+U
+a
+V
+V
+g
+e
+U
+"}
+(3,1,1) = {"
+U
+V
+y
+y
+y
+f
+U
+"}
+(4,1,1) = {"
+G
+g
+y
+b
+y
+V
+G
+"}
+(5,1,1) = {"
+U
+f
+y
+y
+y
+V
+U
+"}
+(6,1,1) = {"
+U
+e
+V
+V
+E
+c
+U
+"}
+(7,1,1) = {"
+d
+U
+U
+G
+U
+U
+d
+"}

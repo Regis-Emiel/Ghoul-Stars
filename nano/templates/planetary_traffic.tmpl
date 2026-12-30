@@ -1,0 +1,21 @@
+{{if data.online}}
+	<h3>Inbound ships</h3>
+	<div style="position:relative;width:300px;height:300px;margin:10px auto;background-color:#07141c;background-image:linear-gradient(#203641 1px,transparent 1px),linear-gradient(90deg,#203641 1px,transparent 1px);background-size:20px 20px;border:1px solid #385667;text-align:center;line-height:20px">
+		<div style="position:absolute;top:140px;left:140px;width:20px;color:#78dfff">&#9679;</div>
+		{{for data.contacts}}
+			<div style="position:absolute;top:{{:140 - value.dy * 20}}px;left:{{:140 + value.dx * 20}}px;width:20px;color:#ffce70" title="{{>value.name}}">&#9670;</div>
+		{{/for}}
+	</div>
+	<div style="text-align:center"><span style="color:#78dfff">&#9679; Planet</span> &nbsp; <span style="color:#ffce70">&#9670; Inbound</span> &nbsp; North is up</div>
+	<div class="statusDisplay">
+		{{if data.contacts.length}}
+			{{for data.contacts}}
+				<div>{{>value.name}} &mdash; {{:Math.abs(value.dx)}} {{:value.dx < 0 ? 'W' : 'E'}}, {{:Math.abs(value.dy)}} {{:value.dy < 0 ? 'S' : 'N'}}</div>
+			{{/for}}
+		{{else}}
+			No inbound ships detected.
+		{{/if}}
+	</div>
+{{else}}
+	<div class="statusDisplay bad">No local planet detected.</div>
+{{/if}}

@@ -1,0 +1,56 @@
+<style type="text/css">
+.sentry { background:#101b1a; border:1px solid #506b62; color:#cadad0; padding:10px; }
+.sentry .band { background:#21352f; color:#bbd9b6; padding:6px; letter-spacing:1px; margin-bottom:6px; }
+.sentry .datum { color:#efcb84; font-weight:bold; }
+.sentry .box { border:1px solid #415951; padding:7px; margin-top:8px; }
+.sentry .compass { width:100%; text-align:center; }
+.sentry .compass td { width:33%; text-align:center; padding:2px; }
+.sentry .compass .link { width:35px; text-align:center; }
+.sentry .displayBar { width:110px; }
+.sentry .link.selected { background:#466449; border-color:#93ac82; color:#f1ffdd; }
+</style>
+<div class="sentry">
+<div class="band"><span style="float:right" class="datum">{{:data.status}}</span>{{:data.model}} &nbsp; / &nbsp; FIELD SENTRY</div>
+<div style="float:right">{{:helper.link('Safe',null,{'safe':1},data.armed ? null : 'selected')}} {{:helper.link('Arm',null,{'arm':1},data.armed || !data.ready ? 'disabled' : 'redButton')}}</div>
+<b class="datum">{{:data.shots}}</b> shots available &nbsp; / &nbsp; {{if data.burst == 1}}Single shot{{else}}{{:data.burst}} per burst{{/if}}
+<div style="clear:both"></div>
+<div class="box">
+<table style="width:100%"><tr>
+<td style="width:48%;vertical-align:top">
+<div class="band">TRAVERSE</div>
+<table class="compass">
+<tr><td>{{:helper.link('NW', null, {'face':9}, data.armed ? 'disabled' : (data.facing == 9 ? 'selected' : null))}}</td>
+<td>{{:helper.link('N', null, {'face':1}, data.armed ? 'disabled' : (data.facing == 1 ? 'selected' : null))}}</td>
+<td>{{:helper.link('NE', null, {'face':5}, data.armed ? 'disabled' : (data.facing == 5 ? 'selected' : null))}}</td></tr>
+<tr><td>{{:helper.link('W', null, {'face':8}, data.armed ? 'disabled' : (data.facing == 8 ? 'selected' : null))}}</td>
+<td><b>+</b></td>
+<td>{{:helper.link('E', null, {'face':4}, data.armed ? 'disabled' : (data.facing == 4 ? 'selected' : null))}}</td></tr>
+<tr><td>{{:helper.link('SW', null, {'face':10}, data.armed ? 'disabled' : (data.facing == 10 ? 'selected' : null))}}</td>
+<td>{{:helper.link('S', null, {'face':2}, data.armed ? 'disabled' : (data.facing == 2 ? 'selected' : null))}}</td>
+<td>{{:helper.link('SE', null, {'face':6}, data.armed ? 'disabled' : (data.facing == 6 ? 'selected' : null))}}</td></tr>
+</table>
+<div style="text-align:center">{{:helper.link('Free aim',null,{'free':1},data.armed || data.mode != 'Imperial' ? 'disabled' : (data.free ? 'selected' : null))}}</div>
+<div style="text-align:center;margin-top:5px" class="datum">{{if data.free}}360&deg;{{else}}135&deg;{{/if}} &nbsp; {{:data.bearing}}<br>{{:data.traverse}} s per 45&deg;</div>
+</td>
+<td style="vertical-align:top;padding-left:8px">
+<div class="band">IDENTIFICATION</div>
+<div style="margin-bottom:4px">{{:helper.link('Imperial',null,{'mode':'Imperial'},data.armed ? 'disabled' : (data.mode == 'Imperial' ? 'selected' : null))}}</div>
+<div style="margin-bottom:4px">{{:helper.link('All Movement',null,{'mode':'All Movement'},data.armed ? 'disabled' : (data.mode == 'All Movement' ? 'selected' : null))}}</div>
+<div style="margin-bottom:4px">{{:helper.link('Pheromone Detection',null,{'mode':'Pheromone Detection'},data.armed ? 'disabled' : (data.mode == 'Pheromone Detection' ? 'selected' : null))}}</div>
+<b class="datum">{{:data.mode}}</b><br>
+{{if data.mode == 'Imperial'}}Spares carriers of Imperial data-slates.
+{{else data.mode == 'All Movement'}}Fires on everyone in the arc, including the operator.
+{{else}}Spares recorded scents only.<br>
+{{:helper.link('Imprint',null,{'sample':1},data.armed ? 'disabled' : null)}} {{:data.friends}} on file<br>
+Adds everyone within seven tiles, even behind walls.
+{{/if}}
+</td></tr></table>
+</div>
+<div class="box">
+<div class="band">FEED &nbsp; / &nbsp; POWER</div>
+Laspack &nbsp; {{:helper.displayBar(data.charge,0,100,'good')}} {{:data.charge}}% &nbsp;
+{{:helper.link('Eject pack',null,{'eject_pack':1},data.armed || !data.pack ? 'disabled' : null)}}
+{{if data.ballistic}}<br>Hopper &nbsp; {{:data.rounds}} / {{:data.capacity}} rounds &nbsp; &middot; &nbsp; Handfuls or magazines (+10%, consumed){{else}}<br>Automatic recharge &nbsp; &middot; &nbsp; 5 charge per second{{/if}}
+</div>
+<div style="margin-top:6px">{{if data.armed}}Safe the sentry to change orders or reload.{{else}}Check the firing arc before arming. Range {{:data.range}} tiles.{{/if}}</div>
+</div>

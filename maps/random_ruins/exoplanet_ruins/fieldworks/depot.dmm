@@ -1,0 +1,414 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/simulated/mineral,
+/area/template_noop)
+"c" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"d" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"e" = (
+/turf/simulated/wall/r_wall,
+/area/template_noop)
+"f" = (
+/obj/structure/closet/crate/warhammer/is12/field/pdf,
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"g" = (
+/obj/structure/hivedecor/gun_rack,
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"h" = (
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"i" = (
+/obj/structure/barricade/barrels/three,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"j" = (
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"k" = (
+/obj/structure/table/rack,
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"l" = (
+/obj/structure/hivedecor/floodlight,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"m" = (
+/obj/floor_decal/industrial/warning/dust{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"n" = (
+/obj/floor_decal/industrial/warning/dust{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"o" = (
+/obj/floor_decal/field/scrap,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"p" = (
+/obj/decal/cleanable/blood/oil/streak,
+/turf/simulated/floor/warhammer/mudsteel{
+	dirty = 0
+	},
+/area/template_noop)
+"q" = (
+/obj/floor_decal/field/rust,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"r" = (
+/obj/floor_decal/industrial/loading,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"s" = (
+/obj/floor_decal/field/rust/edge,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"t" = (
+/obj/machinery/door/blast/regular/depot/wing,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"u" = (
+/obj/machinery/door/blast/regular/depot,
+/turf/simulated/floor/warhammer/splate{
+	dirty = 0
+	},
+/area/template_noop)
+"v" = (
+/obj/structure/hivedecor/floodlight,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"w" = (
+/obj/floor_decal/industrial/warning,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"x" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"y" = (
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"z" = (
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"A" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+b
+b
+a
+a
+b
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+d
+b
+b
+b
+b
+b
+b
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+b
+b
+b
+b
+b
+b
+b
+b
+b
+d
+a
+a
+"}
+(4,1,1) = {"
+a
+b
+e
+e
+e
+e
+e
+e
+e
+e
+b
+a
+a
+"}
+(5,1,1) = {"
+a
+b
+e
+f
+f
+j
+f
+i
+l
+e
+b
+a
+a
+"}
+(6,1,1) = {"
+b
+b
+e
+f
+j
+j
+h
+q
+j
+e
+b
+c
+a
+"}
+(7,1,1) = {"
+b
+b
+e
+g
+j
+o
+A
+j
+j
+e
+v
+x
+a
+"}
+(8,1,1) = {"
+b
+b
+e
+h
+m
+m
+m
+m
+m
+e
+p
+y
+y
+"}
+(9,1,1) = {"
+b
+b
+e
+i
+j
+j
+p
+j
+j
+t
+w
+p
+y
+"}
+(10,1,1) = {"
+b
+b
+e
+j
+j
+p
+r
+j
+j
+u
+w
+p
+y
+"}
+(11,1,1) = {"
+b
+b
+e
+k
+n
+n
+n
+n
+n
+t
+p
+y
+z
+"}
+(12,1,1) = {"
+b
+b
+e
+h
+j
+A
+j
+j
+j
+e
+v
+y
+a
+"}
+(13,1,1) = {"
+b
+b
+e
+f
+j
+j
+s
+h
+j
+e
+b
+c
+a
+"}
+(14,1,1) = {"
+a
+b
+e
+f
+f
+q
+f
+h
+i
+e
+b
+a
+a
+"}
+(15,1,1) = {"
+a
+b
+e
+l
+j
+j
+j
+j
+j
+e
+b
+a
+a
+"}
+(16,1,1) = {"
+a
+a
+e
+e
+e
+e
+e
+e
+e
+e
+c
+a
+a
+"}
+(17,1,1) = {"
+a
+c
+b
+b
+b
+b
+b
+b
+b
+b
+a
+a
+a
+"}
+(18,1,1) = {"
+a
+a
+a
+b
+b
+a
+b
+b
+a
+a
+a
+a
+a
+"}

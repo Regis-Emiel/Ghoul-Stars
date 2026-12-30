@@ -1,0 +1,639 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"c" = (
+/obj/structure/closet/warhammer/iron_c,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"d" = (
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"e" = (
+/obj/structure/bed,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"f" = (
+/obj/structure/hivedecor/xenos/barrel/green,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"g" = (
+/obj/structure/table/steel,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"h" = (
+/obj/structure/closet/warhammer/iron_c,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"i" = (
+/obj/structure/rubble/house,
+/turf/simulated/floor/warhammer/lfloorscorched1{
+	dirty = 0
+	},
+/area/template_noop)
+"j" = (
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"k" = (
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"l" = (
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"m" = (
+/obj/structure/curtain/open/bed,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"n" = (
+/obj/decal/cleanable/blood/drip,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"o" = (
+/obj/random/loot/archeotech/specialist/medicae,
+/obj/structure/table/steel{
+	desc = "Two sample numbers are scratched into the steel. The glass beside them is stained green."
+	},
+/obj/item/rnd/biospace5,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"p" = (
+/obj/machinery/door/unpowered/simple/iron,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"q" = (
+/obj/machinery/door/unpowered/simple/wood,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"r" = (
+/obj/machinery/optable,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"s" = (
+/obj/decal/cleanable/blood/drip,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"t" = (
+/obj/structure/table/steel,
+/obj/item/storage/firstaid/regular,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"u" = (
+/obj/structure/closet/warhammer/metal,
+/obj/random/loot/frontier_cache/civilian,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"v" = (
+/obj/structure/hivedecor/floodlight{
+	light_range = 4;
+	light_power = 0.85;
+	light_color = "#DAF4FF";
+	desc = "A sealed lamp with a small power cell bolted to its base."
+	},
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"w" = (
+/turf/simulated/floor/warhammer/aesculapius{
+	dirty = 0
+	},
+/area/template_noop)
+"x" = (
+/obj/structure/table/steel,
+/obj/item/paper{
+	name = "ward transfer slip";
+	info = "Ward transfer. Cots five and six to isolation. Bag the linen before opening the inner door."
+	},
+/obj/item/pen{
+	pixel_x = 8
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"y" = (
+/obj/structure/bed/chair/warhammer/stoolw,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"z" = (
+/obj/machinery/door/unpowered/simple/iron,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"A" = (
+/obj/structure/closet/warhammer/metal,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"B" = (
+/obj/structure/table/rack,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"C" = (
+/obj/structure/bed,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"D" = (
+/obj/structure/sign/warning/biohazard,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"E" = (
+/obj/structure/table/steel,
+/obj/item/paper{
+	name = "stores chit";
+	info = "Stores chit. Last field kit left beside the operating table. The seal on the isolation bin has failed."
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"F" = (
+/obj/landmark/exoplanet_spawn/predatory/spore,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"G" = (
+/obj/structure/closet/crate/warhammer/biohazard{
+	desc = "The quarantine seal has split. Pale threads cling to the inside of the lid."
+	},
+/obj/item/exploration_loot/chem_package,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"H" = (
+/obj/structure/table/steel,
+/obj/item/stack/medical/bruise_pack,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"I" = (
+/obj/random/loot/archeotech/medicae,
+/obj/structure/table/rack,
+/obj/random/loot/frontier_cache/medical,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"J" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"K" = (
+/obj/floor_decal/field/rust,
+/turf/simulated/floor/warhammer/ceramic/surgery2{
+	dirty = 0
+	},
+/area/template_noop)
+"L" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"M" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"N" = (
+/obj/floor_decal/industrial/warning/dust,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"O" = (
+/obj/floor_decal/field/rust/edge,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"P" = (
+/obj/floor_decal/industrial/firstaid,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"Q" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"R" = (
+/obj/floor_decal{
+	dir = 8;
+	icon_state = "borderfloor_black"
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"S" = (
+/obj/floor_decal{
+	dir = 4;
+	icon_state = "borderfloor_black"
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"T" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+b
+b
+b
+b
+b
+b
+a
+a
+"}
+(3,1,1) = {"
+a
+b
+b
+b
+b
+b
+a
+b
+c
+d
+e
+d
+b
+a
+a
+"}
+(4,1,1) = {"
+b
+b
+f
+g
+h
+b
+a
+b
+e
+d
+d
+L
+i
+j
+a
+"}
+(5,1,1) = {"
+b
+h
+k
+l
+K
+b
+b
+b
+d
+d
+m
+n
+b
+j
+a
+"}
+(6,1,1) = {"
+b
+o
+k
+l
+k
+p
+R
+l
+m
+M
+d
+d
+q
+j
+j
+"}
+(7,1,1) = {"
+b
+g
+k
+r
+s
+b
+l
+b
+d
+d
+e
+d
+b
+j
+T
+"}
+(8,1,1) = {"
+b
+k
+k
+k
+k
+b
+l
+b
+e
+d
+d
+d
+b
+a
+j
+"}
+(9,1,1) = {"
+b
+t
+k
+k
+k
+b
+l
+b
+u
+d
+d
+b
+b
+a
+j
+"}
+(10,1,1) = {"
+b
+b
+b
+b
+p
+b
+N
+b
+b
+b
+q
+d
+v
+j
+Q
+"}
+(11,1,1) = {"
+a
+a
+b
+g
+k
+k
+N
+R
+R
+R
+O
+w
+R
+P
+j
+"}
+(12,1,1) = {"
+a
+a
+b
+x
+y
+k
+l
+S
+S
+O
+S
+d
+S
+P
+j
+"}
+(13,1,1) = {"
+a
+b
+b
+b
+p
+b
+l
+b
+b
+b
+z
+d
+v
+j
+a
+"}
+(14,1,1) = {"
+b
+b
+A
+k
+k
+b
+l
+b
+B
+A
+k
+b
+b
+a
+a
+"}
+(15,1,1) = {"
+b
+i
+C
+k
+k
+D
+l
+l
+k
+k
+E
+b
+a
+a
+a
+"}
+(16,1,1) = {"
+b
+b
+k
+F
+s
+p
+l
+b
+k
+y
+g
+b
+j
+a
+a
+"}
+(17,1,1) = {"
+b
+b
+C
+k
+k
+b
+b
+b
+g
+k
+J
+i
+j
+T
+a
+"}
+(18,1,1) = {"
+b
+i
+h
+k
+G
+b
+a
+b
+H
+k
+k
+b
+j
+a
+a
+"}
+(19,1,1) = {"
+b
+b
+b
+b
+b
+b
+a
+b
+I
+k
+B
+b
+a
+a
+a
+"}
+(20,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+b
+b
+b
+b
+b
+a
+a
+a
+"}

@@ -1,0 +1,642 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"c" = (
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"d" = (
+/obj/structure/hivedecor/bookcase,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"e" = (
+/obj/random/loot/archeotech/archive,
+/obj/structure/closet/warhammer/darkwood,
+/obj/random/loot/frontier_cache/valuables,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"f" = (
+/obj/machinery/door/unpowered/simple/wood,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"g" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/flame/candle,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"h" = (
+/obj/structure/bed/chair/warhammer/stoolw,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"i" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/exploration_loot/imperial_book,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"j" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"k" = (
+/obj/machinery/door/unpowered/simple/wood,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"l" = (
+/obj/structure/torchwall,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"m" = (
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"n" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/paper{
+	name = "burial register";
+	info = "Burial register. The twins lie together beneath the Aquila. Their confessor kept the last volume in the west vestry."
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"o" = (
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"p" = (
+/obj/structure/hivedecor/sarcofagus,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"q" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/flame/candle,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"r" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"s" = (
+/obj/structure/bed/chair/warhammer/pew{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"t" = (
+/obj/structure/sign/banner_count/warhammer/red/small,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"u" = (
+/turf/simulated/floor/warhammer/stone/crafted_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"v" = (
+/obj/structure/hivedecor/sarcofagus2{
+	desc = "Both lids bear the same date and the same small handprint in wax."
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"w" = (
+/obj/spawner/simple/frontier_aquila,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"x" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"y" = (
+/obj/structure/rubble/house,
+/turf/simulated/floor/warhammer/lfloorscorched1{
+	dirty = 0
+	},
+/area/template_noop)
+"z" = (
+/obj/machinery/door/unpowered/simple/iron,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"A" = (
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"B" = (
+/obj/structure/statue/prayer,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"C" = (
+/obj/structure/hivedecor/sarcofagus,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"D" = (
+/obj/machinery/door/unpowered/simple/wood,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"E" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"F" = (
+/obj/spider/stickyweb,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"G" = (
+/mob/living/simple_animal/hostile/giant_spider/hunter,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"H" = (
+/obj/structure/table/rack{
+	desc = "Silk runs through the binding of the book and around the bars of the rack."
+	},
+/obj/item/exploration_loot/odd_book,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"I" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"J" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"K" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"L" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"M" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"N" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/stone/crafted_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"O" = (
+/obj/floor_decal{
+	dir = 8;
+	icon_state = "bordercolor";
+	color = "#a38150";
+	alpha = 180
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"P" = (
+/obj/floor_decal{
+	dir = 4;
+	icon_state = "bordercolor";
+	color = "#a38150";
+	alpha = 180
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"Q" = (
+/obj/landmark/needlewort,
+/obj/floor_decal{
+	dir = 4;
+	icon_state = "bordercolor";
+	color = "#a38150";
+	alpha = 180
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"R" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+a
+a
+b
+b
+b
+b
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(4,1,1) = {"
+a
+a
+b
+b
+c
+d
+b
+b
+b
+a
+a
+a
+a
+a
+a
+a
+"}
+(5,1,1) = {"
+a
+a
+b
+e
+c
+c
+f
+c
+b
+b
+a
+a
+a
+a
+a
+a
+"}
+(6,1,1) = {"
+a
+a
+b
+g
+h
+c
+b
+c
+c
+b
+b
+b
+a
+a
+a
+a
+"}
+(7,1,1) = {"
+a
+a
+b
+i
+c
+c
+b
+b
+f
+b
+j
+b
+b
+b
+a
+a
+"}
+(8,1,1) = {"
+a
+b
+b
+b
+k
+b
+l
+m
+m
+m
+m
+m
+n
+b
+a
+L
+"}
+(9,1,1) = {"
+b
+b
+p
+m
+m
+q
+r
+m
+s
+m
+s
+m
+m
+t
+u
+u
+"}
+(10,1,1) = {"
+b
+m
+m
+m
+m
+m
+m
+m
+s
+m
+s
+m
+r
+b
+N
+o
+"}
+(11,1,1) = {"
+b
+v
+I
+w
+O
+O
+O
+O
+O
+O
+O
+O
+O
+k
+x
+u
+"}
+(12,1,1) = {"
+b
+v
+m
+m
+P
+Q
+P
+P
+P
+P
+P
+P
+P
+k
+x
+u
+"}
+(13,1,1) = {"
+b
+m
+m
+m
+m
+m
+m
+m
+s
+m
+s
+m
+r
+b
+u
+M
+"}
+(14,1,1) = {"
+b
+b
+p
+m
+m
+q
+r
+m
+s
+J
+y
+m
+m
+t
+u
+u
+"}
+(15,1,1) = {"
+a
+b
+b
+b
+z
+b
+l
+A
+A
+A
+A
+A
+B
+b
+a
+R
+"}
+(16,1,1) = {"
+a
+a
+b
+C
+A
+A
+b
+b
+D
+b
+E
+b
+b
+b
+a
+a
+"}
+(17,1,1) = {"
+a
+a
+b
+A
+F
+G
+F
+K
+A
+b
+b
+b
+y
+a
+a
+a
+"}
+(18,1,1) = {"
+a
+a
+b
+C
+A
+F
+b
+A
+K
+A
+A
+A
+o
+o
+a
+a
+"}
+(19,1,1) = {"
+a
+a
+b
+b
+H
+A
+y
+o
+b
+b
+b
+b
+o
+a
+a
+a
+"}
+(20,1,1) = {"
+a
+a
+a
+b
+b
+b
+b
+o
+a
+a
+a
+a
+a
+a
+a
+a
+"}

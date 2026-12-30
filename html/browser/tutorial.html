@@ -1,0 +1,204 @@
+<title>The Dauntless Handbook</title>
+<style>
+html {
+	min-height: 100%;
+	background: #271714;
+	scroll-padding-top: 48px;
+	scrollbar-color: #936f43 #30201a;
+}
+body {
+	margin: 12px 12px 12px 19px;
+	border: 1px solid #a68045;
+	background: #d6c3a6 url("parchment.png") repeat;
+	background-image: linear-gradient(90deg, rgba(61,29,12,.38), transparent 6%, transparent 96%, rgba(61,29,12,.18)), url("parchment.png");
+	color: #291c13;
+	box-shadow: 0 0 0 3px #48201b, 0 0 0 4px #956d3f, inset 0 0 35px #8d623b;
+	font-size: 16px;
+	line-height: 1.42;
+}
+.book {
+	margin: 12px 12px 12px 20px;
+	min-height: calc(100vh - 52px);
+	box-sizing: border-box;
+	padding: 16px 7% 20px;
+	border: 3px double #896135;
+}
+h1 {
+	margin: 12px 0 16px;
+	font-size: 30px;
+	line-height: 1.15;
+	text-align: center;
+	color: #541e16;
+}
+h2 {
+	margin: 18px 0 5px;
+	border-bottom: 1px solid #a17b50;
+	color: #642418;
+	font-size: 18px;
+}
+p { margin: 0 0 9px; }
+a, strong, code { color: #642116; }
+a:hover, a:focus { color: #33100b; background: rgba(116,55,24,.12); }
+code { font-weight: bold; }
+.folio {
+	text-align: center;
+	color: #74472a;
+	font-size: 14px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+}
+.contents { padding: 12px 5% 0; }
+.contents h1 { margin: 6px 0 16px; }
+.contents .folio:before, .contents .folio:after {
+	content: "";
+	display: inline-block;
+	width: 13%;
+	border-top: 1px solid #906338;
+	margin: 0 12px 4px;
+}
+.contents a {
+	display: block;
+	padding: 8px 0;
+	border-bottom: 1px solid #aa8457;
+	text-decoration: none;
+	font-size: 18px;
+}
+.contents a:first-of-type { border-top: 1px solid #aa8457; }
+.contents span { display: inline-block; width: 14%; text-align: center; color: #784b28; }
+.chapter { display: none; }
+.chapter:target { display: block; }
+.chapter:target ~ .contents { display: none; }
+.chapter .folio {
+	position: sticky;
+	top: 0;
+	margin-top: -5px;
+	padding: 5px 0;
+	text-align: right;
+	background: #d6c3a6 url("parchment.png") repeat;
+	border-bottom: 1px solid #92683f;
+}
+.folio a { float: left; letter-spacing: normal; text-transform: none; font-size: 15px; }
+.example { border-left: 3px solid #91643a; padding: 4px 12px; background: rgba(255,239,201,.3); }
+@media (max-width: 480px) {
+	.book { padding: 15px 4%; }
+	.contents { padding: 16px 0; }
+	.contents a { font-size: 16px; }
+}
+</style>
+<div class="book" id="contents">
+	<div class="chapter" id="hacking">
+		<div class="folio"><a href="#contents">Contents</a>Chapter I</div>
+		<h1>Hacking</h1>
+		<p>With a data-slate and at least <strong>Experienced Machine Lore</strong>, you can try to override airlocks, secure lockers and some consoles.</p>
+		<h2>Using a data-slate</h2>
+		<p>Hold a working data-slate in either hand with its screen on. Stand next to the machine, right-click it and select <strong>Hack</strong>.</p>
+		<p>Keep the slate in hand and stay beside the machine while you use its controls. Select <strong>Hack</strong> again to disconnect.</p>
+		<h2>Remote access</h2>
+		<p>If you have a <a href="#cids">CID</a>, open the Mechanicus Interface and use <strong>Hack Tool</strong> instead. Keep the machine in sight.</p>
+		<p>More secure systems require higher Machine Lore.</p>
+	</div>
+	<div class="chapter" id="cids">
+		<div class="folio"><a href="#contents">Contents</a>Chapter II</div>
+		<h1>CIDs</h1>
+		<p>A <strong>Central Interfacing Dice</strong> (CID) links your augmetics to a single control panel. Click <strong>Mechanicus Interface</strong> to see what's fitted.</p>
+		<h2>Using your augmetics</h2>
+		<p>The panel replaces the usual buttons for any <a href="#augmetics">polytools or arm weapons</a> you have fitted.</p>
+		<p>Click your <strong>mechadendrite array</strong> to put it on standby or bring it back into use.</p>
+		<p>If you're wearing a Tech-Priest's satchel, you can draw and put away your auto-chisel and holy oils from the panel. You'll need a free hand to draw them.</p>
+		<h2>Hack Tool</h2>
+		<p>Select <strong>Hack Tool</strong>, then click a machine you can see. Leave the panel open while you're connected. Select the tool again to cancel.</p>
+		<p>You can also try <a href="#hacking">hacking</a> another CID by targeting its wearer.</p>
+	</div>
+	<div class="chapter" id="research">
+		<div class="folio"><a href="#contents">Contents</a>Chapter III</div>
+		<h1>Research and Development</h1>
+		<p>Research unlocks new designs on the fabricator console. Open <strong>View Available Designs</strong> to see what you can already make.</p>
+		<h2>Analysing an item</h2>
+		<p>Leave <strong>Automatic Deconstruction</strong> off if you want to inspect items first. Put an item in the destructive analyzer and open the <strong>Destructive Analyzer Menu</strong> on the console.</p>
+		<p>Under <strong>Origin Tech</strong>, the arrow shows what a successful analysis would give you. Each item has a research cap. Once you reach it, another copy won't raise that level.</p>
+		<p>Select <strong>Deconstruct Item</strong> to scrap the item or <strong>Eject Item</strong> to keep it.</p>
+		<p>Try analysing salvaged components and STC fragments.</p>
+		<h2>Fabrication</h2>
+		<p>Load materials into the protolathe for equipment or the circuit imprinter for boards. Pick a design from the corresponding construction menu.</p>
+		<p>If a machine is missing from the console, open <strong>Settings</strong>, then <strong>Device Linkage Menu</strong> and re-sync nearby devices.</p>
+		<h2>Finishing a blank</h2>
+		<p>Some items come out of the protolathe unfinished. Examine the blank to see what work it needs.</p>
+		<p>To finish it, a Tech-Priest sets it on a table, holds holy oils in their off hand and uses an auto-chisel on the blank.</p>
+		<h2>Moving research</h2>
+		<p>Insert a fabricator data disk. Open <strong>Disk Operations</strong>, choose <strong>Load Tech to Disk</strong> and select a discipline. Once it's recorded, take the disk to the other console and select <strong>Upload to Database</strong>.</p>
+	</div>
+	<div class="chapter" id="vox">
+		<div class="folio"><a href="#contents">Contents</a>Chapter IV</div>
+		<h1>Vox Communications</h1>
+		<p>Examine your headset to see its channels and the prefix for each one. Every headset has <strong>Hailing</strong>. Anyone listening in range can hear it.</p>
+		<p class="example">In Say, start with <strong>:j</strong> for Hailing.<br><code>:j Dauntless, do you read?</code></p>
+		<h2>Sharing a channel</h2>
+		<p>If your headset came with an ID, swipe that same ID on the headset once. Hold your headset in your active hand, use it on the other headset and choose the channels. Select <strong>Upload selected channels</strong> to finish.</p>
+		<p>Sharing leaves your own channels intact. You can only pass on channels supplied by a key installed in your headset.</p>
+		<h2>Talking off the ship</h2>
+		<p>Most channels are local. <strong>Hailing, Explorator, Ordos and Vermillion</strong> can reach nearby ships. To reach a crew on the surface, the ship needs to be close to the planet.</p>
+		<p>The bridge can restrict external vox. Shuttles lose contact with other vessels and planets in transit.</p>
+		<h2>Long-range calls</h2>
+		<p>Vox casters call each other by address with no distance limit. Bridge restrictions and shuttle transit still apply. The Dauntless bridge is already in the address library. Answering a call saves the caller's address on that caster.</p>
+		<p>Right-click a worn vox caster backpack and select <strong>Remove Phone</strong>. Press <strong>Z</strong> with the handset in your active hand to open the library. Stand still during the call. Drop the handset to return it.</p>
+	</div>
+	<div class="chapter" id="psykers">
+		<div class="folio"><a href="#contents">Contents</a>Chapter V</div>
+		<h1>Psykers</h1>
+		<p>You may discover a psychic affinity during a round. It can develop on its own. If it stays dormant, another psyker may be able to teach you.</p>
+		<h2>Using your powers</h2>
+		<p>Click <strong>Psychic powers</strong> to open the bar. Click the discipline name to switch. Shift-click the Psychic powers icon to open your spellbook.</p>
+		<p>Hover over a spell for its controls. For aimed spells, click the spell and then your target. Click the spell again to cancel before you cast.</p>
+		<p>Some powers change your intent. Check the spell description for the gesture you need to make, such as touching or grabbing your target.</p>
+		<h2>Training</h2>
+		<p>Practise a discipline to learn more of its spells. A sufficiently experienced psyker can also stand beside a student and select <strong>Take Disciple</strong> under Psyker. Stay near each other during the lesson.</p>
+		<h2>Controlling your powers</h2>
+		<p>Ctrl-click <strong>Psychic powers</strong> to suppress or release your powers. If you have <strong>Casting intensity</strong>, click it to cycle through Fettered, Unfettered and Push.</p>
+		<p>Your spellbook contains information on Perils of the Warp.</p>
+	</div>
+	<div class="chapter" id="augmetics">
+		<div class="folio"><a href="#contents">Contents</a>Chapter VI</div>
+		<h1>Augmetics</h1>
+		<p>Look for the action button for your implant. If you have a <a href="#cids">CID</a>, open <strong>Mechanicus Interface</strong> for your arm weapons and tools.</p>
+		<h2>Polytools</h2>
+		<p>Free the hand the polytool is fitted to. Click <strong>Deploy Tool</strong> or the module on your panel and pick a tool. Click the same button to retract it before choosing another.</p>
+		<h2>Arm weapons</h2>
+		<p>Keep the hand on that arm free. Click the weapon button to extend it and click again to retract it.</p>
+		<p>Check your ammunition or fuel. A freshly printed bolter or flamer comes empty.</p>
+	</div>
+	<div class="chapter" id="travel">
+		<div class="folio"><a href="#contents">Contents</a>Chapter VII</div>
+		<h1>Planetary Travel</h1>
+		<p>Use the shuttle control console. If it shows <strong>Manoeuvres remaining</strong>, allow for the trip back.</p>
+		<h2>Landing a shuttle</h2>
+		<p>Click <strong>Choose Destination</strong> and look for the planet's name. Pick a landing site, check the destination and press <strong>Launch Shuttle</strong>.</p>
+		<p>Out of range? If your craft has its own helm, launch into <strong>Open Space</strong> and fly closer. Check the destination list again.</p>
+		<h2>Returning to the Dauntless</h2>
+		<p>Choose <strong>Dauntless - Docks and approach points</strong> and pick a free berth. Launch again to return.</p>
+		<p>If the Dauntless has moved on, ask for her position over <a href="#vox">Hailing</a>. Choosing open space alongside the hull leaves you outside the ship.</p>
+	</div>
+	<div class="chapter" id="orbital">
+		<div class="folio"><a href="#contents">Contents</a>Chapter VIII</div>
+		<h1>Orbital Support</h1>
+		<p>Agree on the drop or strike over <a href="#vox">vox</a> before marking a target. The crew aboard ship decides what to send.</p>
+		<h2>Marking a target</h2>
+		<p>Before you leave, tap a targeting device against the gunnery console or the Super Heavy Cannonade to link it.</p>
+		<p>On the planet, aim at open ground and hold the beam steady until you get confirmation. <strong>Clear the area.</strong></p>
+		<h2>Aboard ship</h2>
+		<p>Keep the ship close to the planet. The gun and the pods share the same laser ping. Using either clears it.</p>
+		<p>For a pod, select <strong>Drop</strong> beside the payload on the gunnery console. Insert a pod chip to load another.</p>
+		<p>For a strike, load a Heavy Cannon round at the cannonade. Click the gun with an empty hand and select <strong>Fire</strong>.</p>
+	</div>
+	<div class="contents">
+		<div class="folio">The Dauntless</div>
+		<h1>Handbook</h1>
+		<a href="#hacking"><span>I</span>Hacking</a>
+		<a href="#cids"><span>II</span>CIDs</a>
+		<a href="#research"><span>III</span>Research and Development</a>
+		<a href="#vox"><span>IV</span>Vox Communications</a>
+		<a href="#psykers"><span>V</span>Psykers</a>
+		<a href="#augmetics"><span>VI</span>Augmetics</a>
+		<a href="#travel"><span>VII</span>Planetary Travel</a>
+		<a href="#orbital"><span>VIII</span>Orbital Support</a>
+	</div>
+</div>

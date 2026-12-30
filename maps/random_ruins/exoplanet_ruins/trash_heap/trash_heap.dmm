@@ -1,0 +1,353 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/obj/item/trash/cigbutt/jerichos,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"c" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"j" = (
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"n" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"o" = (
+/obj/random/loot/planet_parts,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"u" = (
+/obj/random/loot/planet_parts,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"x" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"y" = (
+/obj/item/clothing/shoes/jackboots,
+/obj/random/loot/planet_scrap,
+/obj/random/mre,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"B" = (
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"E" = (
+/obj/random/tool,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"G" = (
+/obj/random/drinkbottle,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"H" = (
+/obj/structure/closet/crate/trashcart,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"J" = (
+/obj/item/trash/cigbutt/jerichos,
+/obj/item/trash/cigbutt/jerichos,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"Q" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"d" = (
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/radio,
+/turf/template_noop,
+/area/template_noop)
+"e" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/radio,
+/turf/template_noop,
+/area/template_noop)
+"f" = (
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/scrap,
+/turf/template_noop,
+/area/template_noop)
+"g" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/scrap,
+/turf/template_noop,
+/area/template_noop)
+"h" = (
+/obj/floor_decal/field/scrap,
+/turf/template_noop,
+/area/template_noop)
+"i" = (
+/obj/floor_decal/field/timber,
+/turf/template_noop,
+/area/template_noop)
+"k" = (
+/obj/random/loot/planet_scrap,
+/obj/random/mre,
+/obj/landmark/clear,
+/obj/floor_decal/field/timber,
+/turf/template_noop,
+/area/template_noop)
+"l" = (
+/obj/random/loot/planet_scrap,
+/obj/item/clothing/head/hardhat/bondsman,
+/obj/landmark/clear,
+/obj/floor_decal/field/crater,
+/turf/template_noop,
+/area/template_noop)
+"m" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/crater,
+/turf/template_noop,
+/area/template_noop)
+"p" = (
+/obj/random/smokes,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/crater,
+/turf/template_noop,
+/area/template_noop)
+"q" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/spoil,
+/turf/template_noop,
+/area/template_noop)
+"r" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/spoil,
+/turf/template_noop,
+/area/template_noop)
+"s" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/spoil,
+/turf/template_noop,
+/area/template_noop)
+"t" = (
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/floor_decal/field/spoil,
+/turf/template_noop,
+/area/template_noop)
+"v" = (
+/obj/landmark/clear,
+/obj/floor_decal/field/spoil,
+/turf/template_noop,
+/area/template_noop)
+"w" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/random/medical/lite,
+/obj/landmark/clear,
+/obj/decal/cleanable/blood/oil/streak,
+/turf/template_noop,
+/area/template_noop)
+"z" = (
+/obj/random/loot/planet_scrap,
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/decal/cleanable/blood/oil/streak,
+/turf/template_noop,
+/area/template_noop)
+"C" = (
+/obj/random/loot/planet_scrap,
+/obj/landmark/clear,
+/obj/decal/cleanable/blood/oil/streak,
+/turf/template_noop,
+/area/template_noop)
+"F" = (
+/obj/landmark/clear,
+/obj/floor_decal/field/tuft,
+/turf/template_noop,
+/area/template_noop)
+"I" = (
+/obj/item/clothing/gloves/thick/duty,
+/obj/landmark/clear,
+/obj/floor_decal/field/tuft,
+/turf/template_noop,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+j
+B
+B
+a
+a
+"}
+(2,1,1) = {"
+j
+B
+j
+i
+a
+B
+j
+I
+j
+a
+"}
+(3,1,1) = {"
+a
+j
+l
+C
+j
+j
+d
+t
+v
+a
+"}
+(4,1,1) = {"
+a
+u
+d
+G
+q
+x
+n
+k
+B
+j
+"}
+(5,1,1) = {"
+a
+B
+f
+Q
+o
+w
+n
+z
+a
+a
+"}
+(6,1,1) = {"
+a
+B
+j
+r
+m
+e
+g
+c
+j
+a
+"}
+(7,1,1) = {"
+a
+B
+j
+c
+n
+c
+Q
+p
+j
+F
+"}
+(8,1,1) = {"
+B
+B
+y
+j
+a
+s
+j
+j
+B
+b
+"}
+(9,1,1) = {"
+B
+h
+a
+B
+j
+B
+E
+B
+b
+J
+"}
+(10,1,1) = {"
+j
+a
+B
+j
+a
+a
+a
+a
+b
+H
+"}

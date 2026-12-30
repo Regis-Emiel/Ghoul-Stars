@@ -1,0 +1,2277 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/landmark/clear,
+/obj/submap_landmark/joinable_submap/colony2,
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"aK" = (
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/floor_decal/corner_steel_grid/diagonal,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"aL" = (
+/obj/paint/merc,
+/obj/wallframe_spawn/reinforced,
+/obj/machinery/door/blast/regular{
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/ship)
+"aN" = (
+/obj/floor_decal/corner/black,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	dir = 8;
+	pixel_x = 21
+	},
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"aZ" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/civilian,
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"bh" = (
+/obj/paint/merc,
+/obj/wallframe_spawn/reinforced,
+/obj/machinery/door/blast/regular{
+	dir = 4;
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/ship)
+"bE" = (
+/obj/paint/merc,
+/obj/wallframe_spawn/reinforced,
+/obj/machinery/door/blast/regular{
+	dir = 4;
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/storage)
+"bV" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"ci" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/firealarm{
+	dir = 4;
+	pixel_x = 25
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"cq" = (
+/obj/floor_decal/corner/black/mono,
+/obj/random/snack,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"cr" = (
+/obj/paint/merc,
+/turf/simulated/wall/r_wall,
+/area/map_template/colony2/commons)
+"cz" = (
+/obj/floor_decal/corner/black/mono,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"cD" = (
+/obj/wallframe_spawn/reinforced,
+/obj/paint/merc,
+/obj/machinery/door/blast/regular{
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"cQ" = (
+/obj/catwalk_plated/dark,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/storage)
+"cX" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/table/steel_reinforced,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"de" = (
+/obj/floor_decal/corner_steel_grid/diagonal,
+/obj/machinery/button/blast_door{
+	id_tag = "colony2";
+	name = "Window Lockdown Blast Door Control";
+	pixel_y = 31
+	},
+/obj/structure/virology/console_broken,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"dh" = (
+/obj/structure/bed/chair/shuttle/white{
+	dir = 4
+	},
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"dj" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"dn" = (
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"dD" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/portable_atmospherics/canister/air/airlock,
+/obj/machinery/atmospherics/portables_connector{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"dM" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"dY" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/catwalk_plated/dark,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"eg" = (
+/obj/structure/bed/padded,
+/obj/structure/curtain/open/bed,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"er" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/catwalk_plated/dark,
+/obj/floor_decal/industrial/warning,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"eA" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/power/apc{
+	dir = 1;
+	locked = 0;
+	name = "north bump";
+	pixel_y = 24;
+	req_access = newlist()
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"eJ" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/structure/hygiene/sink{
+	dir = 1;
+	pixel_y = 16
+	},
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/commons)
+"eR" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/structure/closet/cabinet,
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/random/loot/frontier_cache/civilian,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"eY" = (
+/obj/floor_decal/corner/black,
+/obj/machinery/alarm/server{
+	dir = 4;
+	locked = 0;
+	pixel_x = -21;
+	req_access = newlist()
+	},
+/obj/structure/table/rack,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/tcomms)
+"fp" = (
+/obj/paint/merc,
+/obj/wallframe_spawn/reinforced,
+/obj/machinery/door/blast/regular{
+	dir = 4;
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"fs" = (
+/obj/wallframe_spawn/reinforced,
+/obj/paint/merc,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"fu" = (
+/obj/structure/closet/crate,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"fF" = (
+/obj/structure/bed/padded,
+/obj/structure/curtain/open/bed,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/obj/submap_landmark/spawnpoint/halifax_rigger,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"fQ" = (
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"fT" = (
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"fU" = (
+/obj/structure/closet/crate/warhammer/freezer,
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/random/medical/lite,
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"gb" = (
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"ge" = (
+/obj/structure/hygiene/sink{
+	dir = 1;
+	pixel_y = 16
+	},
+/obj/structure/iv_stand,
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"gi" = (
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/storage)
+"gj" = (
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"gm" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"gr" = (
+/obj/structure/table/steel_reinforced,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/obj/random/medical/lite,
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"gw" = (
+/obj/structure/table/steel_reinforced,
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"gD" = (
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"hj" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers,
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"hT" = (
+/obj/catwalk_plated/dark,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/storage)
+"ib" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/floor_decal/corner_steel_grid/diagonal,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	default_hailing = 1;
+	dir = 1;
+	pixel_y = -32
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"io" = (
+/obj/wallframe_spawn/reinforced,
+/obj/paint/merc,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/commons)
+"iq" = (
+/obj/wallframe_spawn/reinforced,
+/obj/paint/merc,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/ship)
+"is" = (
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/commons)
+"iv" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 6
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"iT" = (
+/obj/machinery/light,
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"jo" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/obj/structure/hygiene/sink{
+	dir = 8;
+	pixel_x = -12
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"jq" = (
+/obj/paint/merc,
+/obj/wallframe_spawn/reinforced,
+/obj/machinery/door/blast/regular{
+	dir = 4;
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"kb" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"ke" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1380;
+	id_tag = "playablecolonymain2_interior_door"
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
+/obj/machinery/meter,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/external)
+"kF" = (
+/obj/catwalk_plated/dark,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"lj" = (
+/obj/machinery/firealarm{
+	pixel_y = 24
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/random/loot/frontier_cache/industrial,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"lU" = (
+/obj/paint/merc,
+/turf/simulated/wall,
+/area/map_template/colony2/atmospherics)
+"lW" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/radio_beacon,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"lZ" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/atmospherics/unary/tank/air{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"ni" = (
+/obj/floor_decal/industrial/warning{
+	dir = 1;
+	icon_state = "warning"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/external_air{
+	dir = 1;
+	id_tag = "playablecolonymain2_pump_out_external"
+	},
+/turf/simulated/floor/reinforced{
+	map_airless = 1
+	},
+/area/map_template/colony2/external)
+"nU" = (
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/access_button/airlock_interior{
+	frequency = 1380;
+	master_tag = "playablecolonymain2";
+	pixel_x = -22;
+	pixel_y = -20
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
+/obj/catwalk_plated/dark,
+/obj/floor_decal/industrial/warning,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 10
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"ob" = (
+/obj/paint/merc,
+/turf/simulated/wall,
+/area/map_template/colony2/engineering)
+"or" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/telecomms/broadcaster/map_preset/playablecolony2,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/tcomms)
+"oC" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/telecomms/receiver/map_preset/playablecolony2,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	dir = 8;
+	pixel_x = 21
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/tcomms)
+"oK" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"oQ" = (
+/obj/machinery/firealarm{
+	pixel_y = 24
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/structure/girder/displaced,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"oU" = (
+/obj/floor_decal/corner/black,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 6
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/atmospherics)
+"pe" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"qb" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/civilian,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"qf" = (
+/obj/paint/merc,
+/turf/simulated/wall/r_wall,
+/area/map_template/colony2/storage)
+"qj" = (
+/obj/paint/merc,
+/turf/simulated/wall,
+/area/map_template/colony2/tcomms)
+"qo" = (
+/obj/structure/closet/crate,
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/engineering)
+"qI" = (
+/obj/machinery/alarm{
+	dir = 1;
+	locked = 0;
+	pixel_y = -22;
+	req_access = newlist()
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"rm" = (
+/obj/structure/bed/chair/shuttle/white{
+	dir = 8
+	},
+/obj/floor_decal/corner_steel_grid/diagonal,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"ro" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers{
+	dir = 1
+	},
+/obj/catwalk_plated/dark,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/ship)
+"rp" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/firealarm{
+	dir = 8;
+	pixel_x = -24
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"so" = (
+/obj/machinery/door/airlock/civilian,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"sE" = (
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"sG" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/engineering)
+"tb" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"tu" = (
+/obj/machinery/cryopod{
+	dir = 2
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"tT" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/catwalk_plated/dark,
+/obj/machinery/alarm{
+	dir = 4;
+	locked = 0;
+	pixel_x = -21;
+	req_access = newlist()
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"uT" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"vf" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/machinery/alarm{
+	dir = 8;
+	locked = 0;
+	pixel_x = 25;
+	req_access = newlist()
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"vh" = (
+/obj/machinery/door/airlock/external{
+	frequency = 1380;
+	id_tag = "playablecolonymain2_exterior_door";
+	locked = 1
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible{
+	dir = 4
+	},
+/turf/simulated/floor/reinforced{
+	map_airless = 1
+	},
+/area/map_template/colony2/external)
+"vn" = (
+/obj/paint/merc,
+/turf/simulated/wall/r_wall,
+/area/map_template/colony2/atmospherics)
+"vO" = (
+/obj/machinery/computer/cryopod{
+	pixel_y = 25
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/commons)
+"wm" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/machinery/power/apc{
+	dir = 1;
+	locked = 0;
+	name = "north bump";
+	pixel_y = 24;
+	req_access = newlist()
+	},
+/obj/structure/closet/crate,
+/obj/floor_decal/corner/black/mono,
+/obj/random/tool,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"wp" = (
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/obj/machinery/power/apc{
+	dir = 4;
+	locked = 0;
+	name = "east bump";
+	pixel_x = 24;
+	req_access = newlist()
+	},
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"wx" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"xv" = (
+/obj/paint/merc,
+/turf/simulated/wall,
+/area/map_template/colony2/commons)
+"xx" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"xB" = (
+/obj/structure/closet/walllocker{
+	name = "dented locker";
+	pixel_y = 28;
+	pixel_z = 3
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"yu" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"yJ" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers,
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/ship)
+"yO" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"zv" = (
+/obj/catwalk_plated/dark,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/commons)
+"Af" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/structure/closet/crate,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"Ap" = (
+/obj/machinery/cryopod{
+	dir = 2
+	},
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"AE" = (
+/obj/paint/merc,
+/turf/simulated/wall/r_wall,
+/area/map_template/colony2/engineering)
+"AK" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/table/steel_reinforced,
+/obj/machinery/microwave,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"AS" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"AU" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/catwalk_plated/dark,
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"Bc" = (
+/obj/floor_decal/corner/black/mono,
+/obj/random/loot/frontier_cache/survival,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"Bf" = (
+/obj/catwalk_plated/dark,
+/obj/structure/girder/displaced,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"Bk" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/structure/closet/cabinet,
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"BI" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/atmospherics/unary/tank{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"BU" = (
+/obj/catwalk_plated/dark,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/storage)
+"Ch" = (
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/machinery/power/apc{
+	dir = 1;
+	locked = 0;
+	name = "north bump";
+	pixel_y = 24;
+	req_access = newlist()
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"Ci" = (
+/obj/floor_decal/corner/black,
+/obj/machinery/meter,
+/obj/machinery/light_switch{
+	pixel_x = 22
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/atmospherics)
+"Cr" = (
+/obj/machinery/door/airlock/civilian,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/storage)
+"CA" = (
+/obj/machinery/alarm{
+	dir = 8;
+	locked = 0;
+	pixel_x = 25;
+	req_access = newlist()
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"CJ" = (
+/obj/machinery/door/airlock/civilian,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/commons)
+"Dd" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/floor_decal/corner_steel_grid/diagonal,
+/obj/machinery/computer/air_control{
+	dir = 4;
+	name = "Atmospheric Sensors";
+	sensor_tag = "Halifax_out"
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"Dv" = (
+/obj/machinery/alarm{
+	dir = 4;
+	locked = 0;
+	pixel_x = -21;
+	req_access = newlist()
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"DD" = (
+/obj/machinery/light,
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"DG" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"DQ" = (
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"DR" = (
+/obj/structure/closet/crate,
+/obj/floor_decal/corner/black/mono,
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/random/loot/frontier_cache/scrap,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"En" = (
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"Eo" = (
+/obj/catwalk_plated/dark,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/commons)
+"ED" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/girder/displaced,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"EN" = (
+/obj/machinery/optable,
+/obj/machinery/alarm{
+	dir = 8;
+	locked = 0;
+	pixel_x = 25;
+	req_access = newlist()
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"Fm" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/machinery/light_switch{
+	pixel_x = 22
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"Fn" = (
+/obj/machinery/alarm{
+	dir = 4;
+	locked = 0;
+	pixel_x = -21;
+	req_access = newlist()
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"Fq" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/machinery/light_switch{
+	pixel_x = -22
+	},
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/commons)
+"GS" = (
+/obj/structure/table/steel_reinforced,
+/obj/structure/cable,
+/obj/machinery/power/apc{
+	locked = 0;
+	name = "south bump";
+	pixel_y = -28;
+	req_access = list()
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"Hb" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 10
+	},
+/obj/machinery/door/airlock/external{
+	frequency = 1380;
+	id_tag = "playablecolonymain2_interior_door"
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/external)
+"Hw" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 1
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"HS" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"Iz" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/Hallway)
+"ID" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/tcomms)
+"IN" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/firealarm{
+	pixel_y = 24
+	},
+/obj/machinery/telecomms/bus/map_preset/playablecolony2,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/tcomms)
+"Jv" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"JN" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/table/steel_reinforced,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"Kg" = (
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/machinery/firealarm{
+	pixel_y = 24
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"Kz" = (
+/obj/structure/table/steel_reinforced,
+/obj/machinery/light,
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"KA" = (
+/obj/wallframe_spawn/reinforced,
+/obj/paint/merc,
+/obj/machinery/door/blast/regular{
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"KU" = (
+/obj/machinery/atmospherics/pipe/simple/visible/universal{
+	dir = 4
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"Ls" = (
+/obj/paint/merc,
+/turf/simulated/wall/r_wall,
+/area/map_template/colony2/external)
+"Mb" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/telecomms/hub/map_preset/playablecolony2,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/tcomms)
+"Mc" = (
+/obj/paint/merc,
+/obj/wallframe_spawn/reinforced,
+/obj/machinery/door/blast/regular{
+	dir = 4;
+	id_tag = "colony2";
+	name = "Window Blast Shutter"
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/commons)
+"Mh" = (
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/machinery/power/apc{
+	dir = 8;
+	locked = 0;
+	name = "west bump";
+	pixel_x = -24
+	},
+/obj/floor_decal/corner_steel_grid/diagonal,
+/obj/structure/bed/chair/shuttle/white{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"Nb" = (
+/obj/machinery/light,
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/white,
+/area/map_template/colony2/ship)
+"Nf" = (
+/obj/structure/table/steel_reinforced,
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/alarm{
+	dir = 8;
+	locked = 0;
+	pixel_x = 25;
+	req_access = newlist()
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"Nl" = (
+/obj/machinery/atmospherics/pipe/simple/visible/universal{
+	dir = 6
+	},
+/obj/machinery/meter,
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"Nm" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/virology/console_broken,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"Oc" = (
+/obj/floor_decal/corner/black,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/storage)
+"Og" = (
+/obj/landmark/clear,
+/turf/template_noop,
+/area/template_noop)
+"Oy" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/tcomms)
+"Oz" = (
+/obj/floor_decal/corner/black/mono,
+/obj/item/device/radio/intercom/map_preset/playablecolony2{
+	pixel_y = 21
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"OB" = (
+/obj/machinery/firealarm{
+	pixel_y = 24
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"OK" = (
+/obj/machinery/door/firedoor,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/civilian,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 4
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/atmospherics)
+"OT" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/civilian,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/engineering)
+"OZ" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/floor_decal/corner/black,
+/obj/machinery/light_switch{
+	pixel_x = -22
+	},
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/engineering)
+"Pa" = (
+/obj/paint/merc,
+/turf/simulated/wall,
+/area/map_template/colony2/storage)
+"PF" = (
+/obj/floor_decal/corner/black/mono,
+/obj/random/halifax_suit,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"PU" = (
+/obj/paint/merc,
+/turf/simulated/wall/r_wall,
+/area/map_template/colony2/ship)
+"Qq" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"Qt" = (
+/obj/machinery/power/apc{
+	dir = 1;
+	locked = 0;
+	name = "north bump";
+	pixel_y = 24;
+	req_access = newlist()
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/light_switch{
+	pixel_x = 22
+	},
+/obj/machinery/telecomms/processor/map_preset/playablecolony2,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/tcomms)
+"Qw" = (
+/obj/structure/hygiene/shower{
+	dir = 8;
+	pixel_x = 8
+	},
+/obj/structure/curtain/open/shower,
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"QH" = (
+/obj/machinery/light,
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 5
+	},
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"QK" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/atmospherics/binary/pump/on{
+	dir = 4;
+	target_pressure = 100
+	},
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"QW" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/atmospherics/pipe/simple/visible{
+	dir = 9
+	},
+/obj/random/halifax_suit,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"QY" = (
+/obj/machinery/firealarm{
+	dir = 8;
+	pixel_x = -24
+	},
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/external_air{
+	dir = 1;
+	id_tag = "playablecolonymain2_pump";
+	power_rating = 25000
+	},
+/turf/simulated/floor/reinforced,
+/area/map_template/colony2/external)
+"Rs" = (
+/obj/structure/cable,
+/obj/machinery/power/smes/buildable/max_cap_in_out,
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"Rw" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/external_air{
+	id_tag = "playablecolonymain2_pump_out_internal";
+	power_rating = 25000
+	},
+/obj/machinery/embedded_controller/radio/airlock/airlock_controller{
+	cycle_to_external_air = 1;
+	dir = 4;
+	frequency = 1380;
+	id_tag = "playablecolonymain2";
+	pixel_x = -22;
+	tag_airpump = "playablecolonymain2_pump";
+	tag_chamber_sensor = "playablecolonymain2_sensor_chamber";
+	tag_exterior_door = "playablecolonymain2_exterior_door";
+	tag_interior_door = "playablecolonymain2_interior_door"
+	},
+/obj/machinery/airlock_sensor{
+	frequency = 1380;
+	id_tag = "playablecolonymain2_sensor_chamber";
+	pixel_x = -22;
+	pixel_y = 12
+	},
+/turf/simulated/floor/reinforced,
+/area/map_template/colony2/external)
+"Rz" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/obj/floor_decal/corner/black/borderfull,
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"Sl" = (
+/obj/machinery/power/terminal{
+	dir = 8
+	},
+/obj/structure/cable{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"SA" = (
+/obj/structure/cable{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/obj/machinery/light,
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/power/ship_reactor/salvage,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/engineering)
+"SQ" = (
+/obj/structure/closet/crate,
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"SR" = (
+/obj/machinery/power/apc{
+	dir = 4;
+	locked = 0;
+	name = "east bump";
+	pixel_x = 24;
+	req_access = newlist()
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/external_air{
+	id_tag = "playablecolonymain2_pump_out_internal";
+	power_rating = 25000
+	},
+/turf/simulated/floor/reinforced,
+/area/map_template/colony2/external)
+"Tr" = (
+/obj/catwalk_plated/dark,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"Ul" = (
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/yellow,
+/obj/machinery/hologram/holopad/longrange/voxcaster,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"UM" = (
+/obj/catwalk_plated/dark,
+/obj/machinery/atmospherics/pipe/simple/visible/universal,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/atmospherics)
+"UN" = (
+/obj/paint/merc,
+/turf/simulated/wall,
+/area/map_template/colony2/ship)
+"Vb" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible/scrubbers,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"Vt" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/external_air{
+	dir = 1;
+	id_tag = "playablecolonymain2_pump";
+	power_rating = 25000
+	},
+/obj/machinery/light/spot{
+	dir = 4
+	},
+/turf/simulated/floor/reinforced,
+/area/map_template/colony2/external)
+"Vv" = (
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/commons)
+"VA" = (
+/obj/structure/bed/padded,
+/obj/structure/curtain/open/bed,
+/obj/machinery/alarm{
+	dir = 4;
+	locked = 0;
+	pixel_x = -21;
+	req_access = newlist()
+	},
+/obj/submap_landmark/spawnpoint/halifax_cadian,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"VF" = (
+/obj/machinery/light/spot{
+	dir = 1
+	},
+/obj/floor_decal/industrial/warning/corner{
+	dir = 4
+	},
+/obj/machinery/air_sensor{
+	id_tag = "Halifax_out"
+	},
+/turf/simulated/floor/reinforced{
+	map_airless = 1
+	},
+/area/map_template/colony2/external)
+"VL" = (
+/obj/machinery/access_button/airlock_exterior{
+	frequency = 1380;
+	master_tag = "playablecolonymain2";
+	pixel_y = 22
+	},
+/obj/machinery/light/spot{
+	dir = 1
+	},
+/obj/floor_decal/industrial/warning/corner{
+	dir = 1
+	},
+/turf/simulated/floor/reinforced{
+	map_airless = 1
+	},
+/area/map_template/colony2/external)
+"Wd" = (
+/obj/machinery/door/airlock/civilian,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/door/firedoor,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/tcomms)
+"Wi" = (
+/obj/floor_decal/corner/black/mono,
+/obj/machinery/telecomms/server/map_preset/playablecolony2,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/tcomms)
+"Wk" = (
+/obj/floor_decal/corner/black/mono,
+/obj/structure/closet/crate,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/storage)
+"Wn" = (
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"Wu" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/commons)
+"Xc" = (
+/obj/structure/hygiene/toilet{
+	dir = 4
+	},
+/obj/machinery/light/small{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/freezer,
+/area/map_template/colony2/ship)
+"Xf" = (
+/obj/landmark/clear,
+/obj/landmark/scorcher,
+/turf/template_noop,
+/area/template_noop)
+"XX" = (
+/turf/simulated/floor/tiled/dark,
+/area/map_template/colony2/Hallway)
+"Yv" = (
+/obj/catwalk_plated/dark,
+/obj/decal/cleanable/ash,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"YQ" = (
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/floor_decal/corner/black/mono,
+/turf/simulated/floor/tiled/dark/monotile,
+/area/map_template/colony2/atmospherics)
+"YV" = (
+/obj/machinery/meter,
+/obj/machinery/door/airlock/external{
+	frequency = 1380;
+	id_tag = "playablecolonymain2_exterior_door";
+	locked = 1
+	},
+/obj/machinery/atmospherics/pipe/manifold/visible{
+	dir = 8
+	},
+/turf/simulated/floor/reinforced{
+	map_airless = 1
+	},
+/area/map_template/colony2/external)
+"Za" = (
+/obj/floor_decal/corner_steel_grid/diagonal,
+/obj/submap_landmark/spawnpoint/halifax_pilot,
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+"Zo" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/universal,
+/obj/machinery/meter,
+/obj/catwalk_plated/dark,
+/turf/simulated/floor/plating,
+/area/map_template/colony2/engineering)
+"ZJ" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/floor_decal/corner_steel_grid/diagonal{
+	dir = 4
+	},
+/obj/machinery/alarm{
+	dir = 1;
+	locked = 0;
+	pixel_y = -22;
+	req_access = newlist()
+	},
+/turf/simulated/floor/tiled/techmaint,
+/area/map_template/colony2/ship)
+
+(1,1,1) = {"
+aa
+Og
+PU
+PU
+PU
+PU
+PU
+PU
+PU
+qf
+bE
+bE
+qf
+vn
+vn
+jq
+jq
+vn
+vn
+Og
+Og
+"}
+
+(2,1,1) = {"
+Og
+Og
+PU
+eg
+VA
+UN
+xB
+jo
+Xc
+Pa
+DQ
+Oc
+Dv
+lU
+dn
+Nl
+lZ
+Fn
+cD
+Xf
+Og
+"}
+
+(3,1,1) = {"
+Og
+Og
+PU
+eR
+Qq
+aZ
+yO
+vf
+Qw
+Pa
+Wk
+gi
+DD
+lU
+YQ
+KU
+gD
+PF
+cD
+Xf
+Og
+"}
+
+(4,1,1) = {"
+Og
+Og
+PU
+Bk
+iT
+UN
+UN
+UN
+UN
+Pa
+xx
+BU
+DR
+lU
+SQ
+Hw
+UM
+QH
+vn
+Xf
+Og
+"}
+
+(5,1,1) = {"
+Og
+Og
+PU
+fF
+wx
+UN
+IN
+eY
+Wi
+Pa
+Af
+gi
+En
+lU
+Kg
+dY
+gD
+QK
+vn
+Og
+Og
+"}
+
+(6,1,1) = {"
+Og
+Og
+PU
+eg
+kb
+UN
+Mb
+ID
+or
+Pa
+eA
+hT
+ED
+lU
+fu
+Jv
+oU
+QW
+vn
+Og
+Og
+"}
+
+(7,1,1) = {"
+PU
+bh
+PU
+UN
+so
+UN
+Qt
+Oy
+oC
+Pa
+OB
+cQ
+Fm
+lU
+wm
+iv
+Ci
+dD
+vn
+Og
+Og
+"}
+
+(8,1,1) = {"
+PU
+de
+Dd
+Mh
+ib
+UN
+qj
+Wd
+qj
+Pa
+Pa
+Cr
+Pa
+lU
+fs
+OK
+vn
+vn
+Ls
+Ls
+VF
+"}
+
+(9,1,1) = {"
+aL
+rm
+Za
+aK
+ro
+qb
+HS
+AU
+HS
+tT
+HS
+AS
+bV
+rp
+yu
+nU
+ke
+QY
+Rw
+YV
+ni
+"}
+
+(10,1,1) = {"
+aL
+dh
+Ul
+pe
+yJ
+iq
+sE
+sE
+aN
+uT
+XX
+Iz
+Rz
+tb
+wp
+er
+Hb
+Vt
+SR
+vh
+ni
+"}
+
+(11,1,1) = {"
+PU
+dj
+lW
+ci
+ZJ
+UN
+xv
+io
+xv
+xv
+xv
+CJ
+xv
+ob
+ob
+OT
+AE
+AE
+Ls
+Ls
+VL
+"}
+
+(12,1,1) = {"
+PU
+bh
+PU
+UN
+so
+UN
+cz
+is
+gj
+xv
+tu
+Eo
+Fq
+ob
+Ch
+Vb
+OZ
+qo
+AE
+Og
+Og
+"}
+
+(13,1,1) = {"
+Og
+Og
+PU
+fQ
+dM
+UN
+Wu
+Vv
+qI
+xv
+vO
+zv
+GS
+ob
+DG
+hj
+sG
+Rs
+AE
+Og
+Og
+"}
+
+(14,1,1) = {"
+Og
+Og
+PU
+fU
+gm
+UN
+fT
+Vv
+gb
+xv
+Ap
+Vv
+is
+ob
+lj
+Tr
+Wn
+Sl
+AE
+Og
+Og
+"}
+
+(15,1,1) = {"
+Og
+Og
+PU
+ge
+Nb
+UN
+oQ
+Vv
+cX
+cX
+AK
+Vv
+JN
+ob
+Oz
+Tr
+kF
+SA
+AE
+Xf
+Og
+"}
+
+(16,1,1) = {"
+Og
+Og
+PU
+gr
+fQ
+UN
+eJ
+Vv
+Vv
+Vv
+Vv
+Vv
+Kz
+ob
+oK
+ab
+Zo
+BI
+KA
+Xf
+Og
+"}
+
+(17,1,1) = {"
+Og
+Og
+PU
+gw
+EN
+UN
+gj
+gj
+Bc
+gj
+cq
+fT
+Nf
+ob
+Nm
+Bf
+Yv
+CA
+KA
+Xf
+Og
+"}
+
+(18,1,1) = {"
+Og
+Og
+PU
+PU
+PU
+PU
+cr
+cr
+cr
+cr
+Mc
+Mc
+cr
+AE
+AE
+fp
+fp
+AE
+AE
+Og
+Og
+"}

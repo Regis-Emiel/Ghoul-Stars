@@ -1,0 +1,1195 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"ac" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"ad" = (
+/obj/effect/map_effect/portal/cave_stairs{
+	dir = 4;
+	pixel_x = -32
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"ae" = (
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"af" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"ag" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"ah" = (
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"ai" = (
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"aj" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"ak" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"al" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"am" = (
+/obj/structure/hivedecor/bookcase,
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"an" = (
+/obj/structure/torchwall,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"ao" = (
+/obj/spawner/simple/monasterium_saint,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"ap" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"aq" = (
+/obj/structure/table/warhammer/old_table,
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"ar" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"as" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"at" = (
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"au" = (
+/obj/item/flame/candle{
+	pixel_x = 5
+	},
+/obj/item/flame/candle{
+	pixel_x = -5;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"av" = (
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"aw" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"ax" = (
+/obj/item/pyre/self_lit/church/tripod{
+	lit = 0;
+	self_lighting = 0
+	},
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"ay" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"az" = (
+/obj/structure/sign/stainedglass1,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"aA" = (
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"aB" = (
+/obj/structure/grille/warhammer,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"aC" = (
+/obj/structure/bed/chair/warhammer/pew{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"aD" = (
+/obj/item/pyre/self_lit/church,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"aE" = (
+/obj/structure/grille/warhammer,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"aF" = (
+/obj/structure/statue/prayer,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"aG" = (
+/obj/item/pyre/self_lit/church/tripod,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"aH" = (
+/obj/structure/statue/column,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"aI" = (
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"aJ" = (
+/obj/item/flame/candle{
+	pixel_x = -5
+	},
+/obj/item/flame/candle{
+	pixel_x = 6;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"aK" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 9
+	},
+/area/template_noop)
+"aL" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 8
+	},
+/area/template_noop)
+"aM" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 8
+	},
+/area/template_noop)
+"aN" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 10
+	},
+/area/template_noop)
+"aO" = (
+/obj/machinery/door/unpowered/jail_door,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"aP" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"aQ" = (
+/obj/spawner/simple/monasterium_altar,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"aR" = (
+/obj/item/flame/candle/scented/incense,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"aS" = (
+/obj/structure/table/warhammer/shrine,
+/obj/item/book/manual/ministorum/mass{
+	pixel_y = 8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"aT" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 1
+	},
+/area/template_noop)
+"aU" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"aV" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/template_noop)
+"aW" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 2
+	},
+/area/template_noop)
+"aX" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"aY" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/stone/old3{
+	dirty = 0
+	},
+/area/template_noop)
+"aZ" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 5
+	},
+/area/template_noop)
+"ba" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 4
+	},
+/area/template_noop)
+"bb" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 4
+	},
+/area/template_noop)
+"bc" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 6
+	},
+/area/template_noop)
+"bd" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/template_noop)
+"be" = (
+/obj/item/pyre/self_lit/church/tripod{
+	lit = 0;
+	self_lighting = 0
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"bf" = (
+/obj/structure/statue/column,
+/obj/structure/rubble/monasterium,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"bg" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"bh" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"bi" = (
+/obj/item/pyre/self_lit/church/tripod,
+/turf/simulated/floor/warhammer/ceramic/old{
+	dirty = 0
+	},
+/area/template_noop)
+"bj" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/flame/lighter,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"bk" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/book/manual/ministorum/mass,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"bl" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/flame/candle,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+"bm" = (
+/obj/structure/sign/stainedglass3,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"bn" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"za" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"zb" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/old2{
+	dirty = 0
+	},
+/area/template_noop)
+"bo" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/template_noop)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+za
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ad
+zb
+af
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ag
+ae
+ah
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ae
+ae
+ae
+ag
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+af
+ag
+ae
+bo
+ai
+ae
+ae
+af
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aj
+af
+ae
+ah
+ai
+ae
+ak
+af
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ae
+ai
+al
+am
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+an
+ae
+af
+af
+ae
+ab
+ai
+ai
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(10,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ao
+ac
+ae
+af
+ae
+ap
+ai
+ah
+aq
+ai
+ai
+ai
+ar
+as
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(11,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+at
+au
+at
+av
+aw
+ai
+ai
+ah
+ai
+ai
+ai
+ai
+ax
+at
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(12,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ai
+at
+at
+at
+ay
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+at
+at
+az
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(13,1,1) = {"
+aa
+aa
+aa
+ab
+an
+ai
+ai
+ai
+ai
+an
+ai
+ab
+ai
+ab
+ai
+an
+ai
+ai
+ai
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(14,1,1) = {"
+aa
+aa
+aa
+ab
+aA
+aA
+aB
+ai
+ai
+aC
+ai
+ap
+al
+aC
+ai
+aC
+ai
+ai
+ai
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+"}
+
+(15,1,1) = {"
+aa
+ab
+ab
+ab
+aD
+aA
+aA
+aE
+ai
+aC
+ai
+aC
+ai
+aC
+ai
+aC
+ai
+ai
+ai
+ab
+aF
+aG
+ae
+aH
+ae
+aa
+"}
+
+(16,1,1) = {"
+aa
+ab
+ab
+aI
+aI
+aJ
+aA
+ai
+ai
+aK
+aL
+aL
+aM
+aL
+aL
+aL
+aL
+aN
+ai
+aO
+ae
+ae
+aP
+aI
+ae
+aa
+"}
+
+(17,1,1) = {"
+aa
+ab
+ab
+aI
+aQ
+aR
+aA
+aS
+ai
+aT
+aU
+aU
+aU
+aV
+aU
+aU
+aU
+aW
+ah
+aX
+ae
+ae
+ae
+aI
+aY
+aa
+"}
+
+(18,1,1) = {"
+aa
+ab
+ab
+aI
+aI
+aJ
+aA
+ai
+ai
+aZ
+ba
+ba
+ba
+bb
+ba
+ba
+ba
+bc
+ai
+bd
+ah
+ag
+ae
+aX
+ae
+aa
+"}
+
+(19,1,1) = {"
+aa
+ab
+ab
+ab
+aD
+aA
+aA
+aE
+ai
+aC
+ai
+aC
+ai
+aC
+ai
+aC
+ai
+ai
+ai
+ab
+aF
+be
+ag
+bf
+ae
+aa
+"}
+
+(20,1,1) = {"
+aa
+aa
+aa
+ab
+aA
+aA
+aB
+ai
+ai
+aC
+ai
+aC
+ai
+aC
+al
+ap
+ai
+ai
+ai
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+"}
+
+(21,1,1) = {"
+aa
+aa
+aa
+ab
+an
+ai
+ai
+ai
+ai
+an
+ai
+ab
+ai
+ab
+ai
+an
+ai
+ai
+ai
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+bg
+at
+at
+at
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+al
+at
+at
+az
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+bh
+au
+at
+at
+ai
+ai
+ai
+ai
+ai
+ai
+ay
+ap
+bi
+at
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ai
+at
+at
+bi
+bj
+ai
+aq
+bk
+bl
+ai
+ap
+al
+ar
+as
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ab
+an
+ab
+bm
+ab
+ab
+ab
+ab
+ab
+bm
+bn
+ag
+af
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(26,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

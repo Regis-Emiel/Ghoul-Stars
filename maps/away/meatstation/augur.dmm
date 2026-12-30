@@ -1,0 +1,172 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"bC" = (
+/obj/paint/meatstation{
+	color = "#38476a"
+	},
+/turf/simulated/wall/r_wall,
+/area/meatstation/augur)
+"bD" = (
+/obj/machinery/ion_engine/arcane{
+	dir = 2
+	},
+/obj/paint/meatstation{
+	color = "#38476a"
+	},
+/turf/simulated/wall/r_wall,
+/area/meatstation/augur)
+"bE" = (
+/obj/machinery/power/void_crystal,
+/obj/structure/cable{
+	d2 = 1;
+	icon_state = "0-1"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"bJ" = (
+/obj/machinery/power/apc{
+	dir = 8;
+	pixel_x = -24;
+	locked = 0
+	},
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/cable{
+	d2 = 1;
+	icon_state = "0-1"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"bP" = (
+/obj/machinery/power/shield_generator/ship/augur,
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"cc" = (
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"cv" = (
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"cD" = (
+/obj/machinery/computer/ship/sensors,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"dd" = (
+/obj/shuttle_landmark/augur,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"dP" = (
+/obj/structure/bed/chair/shuttle/blue{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"dU" = (
+/obj/machinery/computer/ship/helm,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"eu" = (
+/obj/machinery/door/unpowered/shuttle/hatch,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"eD" = (
+/obj/machinery/computer/shuttle_control/explore/augur,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"eH" = (
+/obj/machinery/computer/ship/engines,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"eI" = (
+/obj/structure/bed/chair/shuttle/blue{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+"eS" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/meatstation/augur)
+
+(1,1,1) = {"
+bC
+bC
+bC
+bC
+bC
+bC
+bC
+"}
+(2,1,1) = {"
+bC
+cv
+cc
+bP
+bJ
+bE
+bD
+"}
+(3,1,1) = {"
+bC
+cD
+cv
+cv
+cv
+cv
+bC
+"}
+(4,1,1) = {"
+bC
+dU
+dP
+dd
+bC
+bC
+bC
+"}
+(5,1,1) = {"
+bC
+eD
+dP
+cv
+eu
+cv
+eu
+"}
+(6,1,1) = {"
+bC
+eH
+cv
+cv
+bC
+bC
+bC
+"}
+(7,1,1) = {"
+bC
+cv
+eS
+cv
+eI
+eI
+bD
+"}
+(8,1,1) = {"
+bC
+bC
+bC
+bC
+bC
+bC
+bC
+"}

@@ -1,0 +1,1416 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/template_noop,
+/area/template_noop)
+"ab" = (
+/turf/simulated/wall/warhammer/zygote,
+/area/map_template/zygote_lab)
+"ac" = (
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ad" = (
+/obj/structure/hivedecor/floodlight{
+	light_range = 4;
+	light_power = 0.8;
+	light_color = "#E1F4FF";
+	desc = "A sealed lamp with a small power cell bolted to its base."
+	},
+/turf/template_noop,
+/area/template_noop)
+"ae" = (
+/obj/machinery/door/unpowered/shuttle/zygote{
+	name = "outer hatch"
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"af" = (
+/obj/machinery/door/unpowered/shuttle/zygote{
+	name = "inner hatch"
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"ag" = (
+/obj/floor_decal/industrial/warning{
+	dir = 1
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 2;
+	pixel_y = -3;
+	alpha = 255;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"ah" = (
+/obj/structure/zygote_strip,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"ai" = (
+/obj/structure/zygote_strip{
+	icon_state = "right"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"aj" = (
+/obj/structure/curtain/zygote,
+/obj/structure/zygote_fixture{
+	icon_state = "jamb"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"ak" = (
+/obj/structure/curtain/zygote,
+/obj/structure/zygote_fixture{
+	icon_state = "jamb_r"
+	},
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"al" = (
+/obj/structure/curtain/zygote,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"am" = (
+/obj/structure/sign/science_2{
+	pixel_y = 32
+	},
+/obj/structure/table/rack,
+/obj/item/stack/material/glass/ten{
+	pixel_x = -6;
+	pixel_y = 1
+	},
+/obj/item/stack/material/steel/ten{
+	pixel_x = 5;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"an" = (
+/obj/structure/zygote_fixture/lamp{
+	pixel_y = 29
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ao" = (
+/obj/structure/zygote_fixture/lamp{
+	pixel_y = -29
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ap" = (
+/obj/structure/zygote_fixture{
+	icon_state = "vent";
+	name = "vent grille";
+	pixel_y = 32
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aq" = (
+/obj/structure/sign/chemistry{
+	pixel_y = 32
+	},
+/obj/structure/hygiene/sink/kitchen,
+/obj/item/reagent_containers/glass/rag{
+	pixel_x = -9;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"ar" = (
+/obj/machinery/r_n_d/destructive_analyzer,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"as" = (
+/obj/machinery/computer/rdconsole/zygote,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"at" = (
+/obj/machinery/r_n_d/protolathe,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"au" = (
+/obj/machinery/r_n_d/circuit_imprinter,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"av" = (
+/obj/structure/table/rack,
+/obj/item/stock_parts/manipulator{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/obj/item/stock_parts/capacitor{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"aw" = (
+/obj/structure/table/steel,
+/obj/item/folder/blue{
+	pixel_x = 5;
+	pixel_y = 1
+	},
+/obj/item/disk/tech_disk{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"ax" = (
+/obj/structure/table/steel,
+/obj/item/material/clipboard/plastic{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"ay" = (
+/obj/structure/bed/chair/office/light{
+	dir = 1;
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 5;
+	pixel_y = -1;
+	alpha = 198;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"az" = (
+/obj/structure/table/steel,
+/obj/item/device/scanner/reagent{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/obj/item/paper{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"aA" = (
+/obj/structure/table/steel,
+/obj/item/reagent_containers/glass/beaker{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/dropper{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"aB" = (
+/obj/item/paper/crumpled{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aC" = (
+/obj/machinery/biomass_reclaimer,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"aD" = (
+/obj/machinery/chemical_dispenser/zygote,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"aE" = (
+/obj/machinery/chem_master,
+/turf/simulated/floor/zygote/tread,
+/area/map_template/zygote_lab)
+"aF" = (
+/obj/structure/table/rack,
+/obj/item/reagent_containers/glass/beaker{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/obj/item/clothing/gloves/latex{
+	pixel_x = 5;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"aG" = (
+/obj/machinery/power/apc/super{
+	pixel_y = -26;
+	locked = 0
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aH" = (
+/obj/structure/zygote_fixture/specimens,
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"aI" = (
+/obj/structure/table/steel,
+/obj/item/reagent_containers/glass/bottle{
+	pixel_x = 6;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/glass/beaker{
+	pixel_x = -5;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"aJ" = (
+/obj/structure/table/steel,
+/obj/item/reagent_containers/syringe{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/glass/bottle{
+	pixel_x = 5;
+	pixel_y = -1
+	},
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"aK" = (
+/obj/item/material/shard{
+	pixel_x = 1;
+	pixel_y = -4
+	},
+/obj/decal/cleanable/generic,
+/obj/decal/cleanable/blood/drip{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aL" = (
+/obj/structure/sign/warning/biohazard{
+	pixel_y = -32
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aM" = (
+/obj/decal/cleanable/blood/tracks/body/zygote{
+	dir = 2;
+	entry_dir = 0
+	},
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = -1;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aN" = (
+/obj/decal/cleanable/blood/tracks/body/zygote{
+	dir = 2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aO" = (
+/obj/decal/cleanable/blood/tracks/body/zygote{
+	dir = 2
+	},
+/obj/structure/curtain/medical/zygote,
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aP" = (
+/obj/structure/curtain/medical/zygote,
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = -1;
+	dir = 1;
+	alpha = 231
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aQ" = (
+/obj/structure/zygote_fixture/specimens/liver,
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aR" = (
+/obj/structure/zygote_fixture/lamp/emergency{
+	pixel_y = 27
+	},
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = 2;
+	pixel_y = -8;
+	alpha = 177
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aS" = (
+/obj/structure/zygote_fixture/lamp{
+	pixel_y = 27
+	},
+/obj/item/paper{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aT" = (
+/obj/decal/cleanable/blood/gibs/zygote{
+	pixel_x = 2;
+	pixel_y = -5
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 2;
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aU" = (
+/obj/decal/cleanable/blood{
+	pixel_x = 2;
+	pixel_y = -4
+	},
+/obj/decal/cleanable/zygote_entrails{
+	pixel_x = -4;
+	pixel_y = -1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aV" = (
+/obj/decal/cleanable/blood/zygote_spill{
+	layer = 2.04
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = -3;
+	pixel_y = 1
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 1;
+	pixel_x = 6;
+	pixel_y = 3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aW" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = 1;
+	pixel_y = -4
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 2;
+	pixel_x = 2;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aX" = (
+/obj/structure/zygote_trolley{
+	dir = 4
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aY" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/obj/item/organ/external/hand{
+	pixel_x = -3;
+	pixel_y = -2
+	},
+/obj/decal/cleanable/blood/gibs/zygote{
+	pixel_x = -6;
+	pixel_y = 3;
+	random_icon_states = list("gibarm")
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"aZ" = (
+/obj/decal/cleanable/blood/zygote_spill{
+	layer = 2.04
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = -3;
+	pixel_y = -4
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 1;
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ba" = (
+/obj/item/signal_stone,
+/turf/simulated/floor/zygote/sterile,
+/area/map_template/zygote_lab)
+"bb" = (
+/obj/decal/cleanable/blood/tracks/body/zygote{
+	dir = 8
+	},
+/obj/decal/cleanable/blood/gibs/zygote{
+	pixel_x = 3;
+	pixel_y = 0
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 2;
+	pixel_x = 4;
+	pixel_y = 1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bc" = (
+/obj/decal/cleanable/blood/tracks/body/zygote{
+	dir = 8;
+	entry_dir = 2
+	},
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bd" = (
+/obj/decal/cleanable/blood{
+	pixel_x = 1;
+	pixel_y = 3
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 2;
+	pixel_x = -6;
+	pixel_y = -1
+	},
+/obj/decal/cleanable/blood/gibs/zygote{
+	pixel_x = -3;
+	pixel_y = 4;
+	random_icon_states = list("gibmid3")
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"be" = (
+/obj/decal/cleanable/zygote_entrails{
+	pixel_x = 0;
+	pixel_y = -2
+	},
+/obj/decal/cleanable/blood{
+	pixel_x = 2;
+	pixel_y = 2
+	},
+/obj/item/stack/material/generic/bone{
+	default_type = "bone";
+	amount = 1;
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bf" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = -2;
+	pixel_y = 4
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/decal/cleanable/zygote_entrails{
+	pixel_x = -5;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bg" = (
+/obj/decal/cleanable/blood/gibs/zygote{
+	pixel_x = -1;
+	pixel_y = 2
+	},
+/obj/item/card/id/dog_tag/expedition{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bh" = (
+/obj/structure/table/steel/zygote{
+	dir = 1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bi" = (
+/obj/item/paper/crumpled{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/pen{
+	pixel_x = 5;
+	pixel_y = -6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bj" = (
+/obj/item/material/shard{
+	pixel_x = -6;
+	pixel_y = -2
+	},
+/obj/decal/cleanable/generic{
+	pixel_x = -3;
+	pixel_y = -2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bk" = (
+/obj/structure/table/steel/zygote{
+	dir = 4
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bl" = (
+/obj/structure/closet/crate/warhammer/is12/metal,
+/obj/item/stack/medical/bruise_pack,
+/obj/item/stack/medical/ointment,
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bm" = (
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bn" = (
+/obj/item/device/flashlight/lantern{
+	pixel_x = 4;
+	pixel_y = 2
+	},
+/obj/item/cell/high{
+	pixel_x = -6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bo" = (
+/obj/structure/table/rack,
+/obj/item/device/scanner/health{
+	pixel_x = -5;
+	pixel_y = 1
+	},
+/obj/item/disk/tech_disk{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bp" = (
+/obj/item/device/multitool{
+	pixel_x = 4;
+	pixel_y = -1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bq" = (
+/obj/item/stock_parts/scanning_module{
+	pixel_x = -5;
+	pixel_y = 1
+	},
+/obj/item/stock_parts/micro_laser{
+	pixel_x = 5;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"br" = (
+/obj/structure/closet/crate/warhammer/is12/field,
+/obj/item/stack/material/steel/ten,
+/obj/item/stack/material/glass/ten,
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bs" = (
+/obj/item/clothing/mask/breath{
+	pixel_x = 2;
+	pixel_y = -4
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 6;
+	pixel_y = 5;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bt" = (
+/obj/item/tank/oxygen{
+	pixel_x = 2;
+	pixel_y = 1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bu" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -3;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bv" = (
+/obj/item/trash/warfare_can{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/trash/cigbutt{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bw" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -3;
+	pixel_y = 6;
+	alpha = 195;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bx" = (
+/obj/decal/cleanable/generic{
+	pixel_x = 1;
+	pixel_y = -5
+	},
+/obj/item/stock_parts/circuitboard/broken{
+	pixel_x = -4;
+	pixel_y = 5
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = -2;
+	pixel_y = 2;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"by" = (
+/obj/decal/cleanable/generic{
+	pixel_x = -8;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bz" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -3;
+	pixel_y = -2;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/pen{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bA" = (
+/obj/item/trash/proteinbar{
+	pixel_x = -6;
+	pixel_y = 7
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = 2;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bB" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = 1;
+	pixel_y = -5;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bC" = (
+/obj/item/trash/liquidfood{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/decal/cleanable/generic{
+	pixel_x = -3;
+	pixel_y = 4;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "technical_pile1"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bD" = (
+/obj/structure/sign/medposter4{
+	pixel_x = -3;
+	pixel_y = -30
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bE" = (
+/obj/item/paper{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/obj/item/pen/red{
+	pixel_x = -3;
+	pixel_y = -3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bF" = (
+/obj/item/clothing/glasses/prescription{
+	pixel_x = -4;
+	pixel_y = -6
+	},
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 7;
+	pixel_y = -7
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bG" = (
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/clothing/head/surgery{
+	pixel_x = -4;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bH" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -3;
+	pixel_y = 5;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/reagent_containers/glass/bottle{
+	pixel_x = 2;
+	pixel_y = 5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bI" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = 5;
+	pixel_y = -1;
+	alpha = 210;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bJ" = (
+/obj/item/clothing/gloves/latex{
+	pixel_x = -6;
+	pixel_y = 3;
+	color = "#BC8A84"
+	},
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = -9;
+	pixel_y = -7;
+	alpha = 149
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bK" = (
+/obj/decal/cleanable/generic{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/syringe{
+	pixel_x = -3;
+	pixel_y = 5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bL" = (
+/obj/decal/cleanable/generic{
+	pixel_x = -6;
+	pixel_y = 1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bM" = (
+/obj/decal/cleanable/generic{
+	pixel_x = 3;
+	pixel_y = -5;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "junk_pile5"
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 2;
+	pixel_y = -4;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bN" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = 9;
+	pixel_y = -1;
+	dir = 1;
+	alpha = 123
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bO" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = 3;
+	dir = 1;
+	alpha = 78
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bP" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = 6;
+	dir = 1;
+	alpha = 169
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bQ" = (
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_y = 1;
+	dir = 1;
+	alpha = 179
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bR" = (
+/obj/structure/curtain/medical/zygote,
+/obj/decal/cleanable/blood/tracks/footprints/zygote{
+	pixel_x = -3;
+	dir = 1;
+	alpha = 211
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bS" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = -4;
+	pixel_y = 1;
+	alpha = 220
+	},
+/obj/item/clothing/mask/surgical{
+	pixel_x = 6;
+	pixel_y = -4;
+	color = "#9296B1"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bT" = (
+/obj/item/clothing/suit/armor/grim/toggle/labcoat{
+	pixel_x = -3;
+	pixel_y = -6
+	},
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 8;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bU" = (
+/obj/decal/cleanable/blood{
+	pixel_x = 3;
+	pixel_y = -7;
+	random_icon_states = list("mfloor4")
+	},
+/obj/item/organ/external/arm/right{
+	pixel_y = -7
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bV" = (
+/obj/decal/cleanable/blood/drip{
+	pixel_x = -8;
+	pixel_y = -7
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bW" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = 9;
+	pixel_y = -5;
+	alpha = 220
+	},
+/obj/item/reagent_containers/ivbag{
+	pixel_y = 1
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bX" = (
+/obj/decal/cleanable/blood{
+	pixel_x = 5;
+	pixel_y = 6;
+	random_icon_states = list("mfloor2")
+	},
+/obj/decal/cleanable/blood/gibs/zygote{
+	pixel_x = -2;
+	pixel_y = 3;
+	random_icon_states = list("gibmid1")
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bY" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = 9;
+	pixel_y = 5;
+	alpha = 220
+	},
+/obj/item/clothing/shoes/brown{
+	pixel_x = -7
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"bZ" = (
+/obj/decal/cleanable/blood/splatter{
+	pixel_x = -3;
+	pixel_y = 7;
+	alpha = 164
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ca" = (
+/obj/decal/cleanable/blood{
+	pixel_x = -4;
+	pixel_y = 5;
+	random_icon_states = list("mfloor6")
+	},
+/obj/item/organ/external/hand{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"cb" = (
+/obj/decal/cleanable/blood/drip{
+	pixel_x = -1;
+	pixel_y = 6
+	},
+/obj/decal/cleanable/generic{
+	pixel_x = 1;
+	pixel_y = -6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"cc" = (
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"cd" = (
+/obj/item/paper/crumpled/bloody{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ce" = (
+/obj/item/paper{
+	pixel_x = -3;
+	pixel_y = -5
+	},
+/obj/decal/cleanable/dirt{
+	pixel_x = 1;
+	pixel_y = -4;
+	alpha = 175;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"cf" = (
+/obj/decal/cleanable/dirt{
+	pixel_x = -4;
+	alpha = 230;
+	persistent = 0;
+	color = "#5C5048"
+	},
+/obj/item/trash/candy{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"cg" = (
+/obj/item/trash/liquidfood{
+	pixel_x = -4;
+	pixel_y = -6
+	},
+/obj/item/trash/warfare_can{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ch" = (
+/obj/decal/cleanable/generic{
+	pixel_x = -6;
+	pixel_y = 1;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "trash_pile2"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ci" = (
+/obj/item/clothing/under/color/grey{
+	pixel_x = -9;
+	pixel_y = -4
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"cj" = (
+/obj/structure/zygote_fixture/lamp{
+	pixel_y = 29
+	},
+/obj/decal/cleanable/generic{
+	pixel_x = -5;
+	pixel_y = 4;
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "technical_pile3"
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+"ck" = (
+/obj/item/trash/liquidfood{
+	pixel_x = 4;
+	pixel_y = -6
+	},
+/turf/simulated/floor/zygote,
+/area/map_template/zygote_lab)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ab
+ar
+as
+at
+au
+av
+ab
+aQ
+bW
+aX
+ab
+ab
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+am
+bx
+bz
+ac
+bB
+bC
+ab
+bT
+aT
+aY
+bX
+ab
+ab
+aa
+"}
+(5,1,1) = {"
+ad
+aa
+aa
+ab
+ab
+cj
+by
+bA
+ac
+ac
+bD
+ab
+bU
+aU
+aZ
+bd
+bY
+ab
+aa
+"}
+(6,1,1) = {"
+ab
+ab
+ab
+ab
+aj
+ac
+aw
+ay
+az
+bE
+ao
+ab
+aR
+aV
+ba
+be
+bg
+ab
+ab
+"}
+(7,1,1) = {"
+ab
+ah
+bv
+ab
+al
+ac
+ax
+bF
+aA
+aB
+bG
+ab
+bV
+aW
+bb
+bf
+bZ
+ch
+ab
+"}
+(8,1,1) = {"
+ae
+ag
+bu
+af
+al
+bw
+ac
+ac
+aM
+aN
+aN
+aO
+aO
+aN
+bc
+ca
+cc
+ci
+ab
+"}
+(9,1,1) = {"
+ab
+ai
+ac
+ab
+al
+ac
+ac
+bO
+bN
+bP
+bQ
+bR
+aP
+bS
+cb
+bj
+bh
+cg
+ab
+"}
+(10,1,1) = {"
+ab
+ab
+ab
+ab
+ak
+ap
+aH
+aI
+aJ
+aK
+aL
+ab
+cd
+bi
+bk
+bp
+bs
+ab
+ab
+"}
+(11,1,1) = {"
+ad
+aa
+aa
+ab
+ab
+an
+ac
+ac
+bJ
+bK
+ao
+ab
+aS
+ce
+bm
+bq
+bt
+ab
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+aq
+bH
+bI
+ck
+bL
+bM
+ab
+ac
+cf
+bn
+br
+ab
+ab
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ab
+aC
+aD
+aE
+aF
+aG
+ab
+ac
+bl
+bo
+ab
+ab
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

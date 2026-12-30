@@ -1,0 +1,11798 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/unsimulated/wall/groomlake/monasterium,
+/area/monasterium_crypt)
+"ab" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ac" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ad" = (
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"ae" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"af" = (
+/obj/structure/closet/crate/warhammer/is12/monasterium,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ag" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/warhammer/big_cables1{
+	dir = 5
+	},
+/turf/simulated/floor/reinforced{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ah" = (
+/obj/structure/sign{
+	icon_state = "aquilla"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ai" = (
+/obj/structure/table/warhammer/rusty_table,
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "trio"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aj" = (
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ak" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"al" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"am" = (
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"an" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ao" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aq" = (
+/obj/structure/sign{
+	icon_state = "aquilla"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "If thou seest a flaw in me - smite me"
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"ar" = (
+/obj/structure/sign{
+	icon_state = "aquilla"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "If Thou knowest a fault of mine - burn me"
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"as" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/obj/effect/floor_decal/warhammer/big_cables2,
+/turf/simulated/floor/reinforced{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"at" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"au" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"av" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aw" = (
+/obj/structure/torchwall{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ax" = (
+/obj/structure/statue/prayer{
+	dir = 4;
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/ancient_cobble_old{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ay" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"az" = (
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aA" = (
+/obj/structure/hivedecor/statue4{
+	pixel_x = -15;
+	pixel_y = 5;
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aB" = (
+/obj/item/pyre/self_lit/church/tripod,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aC" = (
+/obj/structure/grille/warhammer,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/statue/prayer{
+	dir = 4;
+	pixel_y = -8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aD" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/item/fluff_items/skull{
+	name = "Martyr"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aE" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive3"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aF" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/grille/warhammer,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aG" = (
+/obj/structure/bed/chair/warhammer/wood/fancy{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aH" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aI" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive2"
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aJ" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 9
+	},
+/area/monasterium_crypt)
+"aK" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/item/clothing/head/helmet/pilgrimcap/hospitallerhelm{
+	pixel_y = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 8
+	},
+/area/monasterium_crypt)
+"aL" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 8
+	},
+/area/monasterium_crypt)
+"aM" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/item/melee/whip/censer{
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 8
+	},
+/area/monasterium_crypt)
+"aN" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = 16;
+	pixel_y = 12;
+	name = "Martyr"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 8
+	},
+/area/monasterium_crypt)
+"aO" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 10
+	},
+/area/monasterium_crypt)
+"aQ" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aR" = (
+/obj/structure/statue/verina{
+	desc = "A polished stone statue of Saint Arabella.";
+	name = "Statue of Saint Arabella";
+	pixel_x = -15;
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aS" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive4"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aT" = (
+/obj/structure/sign/double/monasterium_plaque{
+	desc = "As I have been called to the holy work, so I will call others to me."
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aU" = (
+/obj/structure/sign{
+	icon_state = "aquilla";
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "Through death, may the God-Emperor make me whole."
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"aV" = (
+/obj/structure/flora/yes/plant,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aW" = (
+/obj/structure/sign{
+	icon_state = "aquilla";
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "Through trials, may the God-Emperor make me resolute."
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"aY" = (
+/obj/structure/sign/double/monasterium_plaque{
+	desc = "That which was will be.That which dieth will live. That which falleth will rise up. "
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"aZ" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 1
+	},
+/area/monasterium_crypt)
+"ba" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tilethick"
+	},
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bb" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bc" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tilethick"
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = 16;
+	pixel_y = 12;
+	name = "Martyr"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bd" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"be" = (
+/obj/structure/sign/double/monasterium_plaque{
+	desc = "Though the darkness will be rent by noise and flame. Let not men's souls be broken in the crucible of war."
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bf" = (
+/obj/random/loot/archeotech/vault/forge,
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 4;
+	icon_state = "wood_1tilethick"
+	},
+/obj/random/loot/monasterium/relic{
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bg" = (
+/obj/item/pyre/self_lit/church{
+	name = "Eternal Brazier"
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bh" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive7"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bi" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/grille/warhammer,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bj" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive6"
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bk" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bl" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"bm" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bn" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bo" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bp" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bq" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive5"
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"br" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 5
+	},
+/area/monasterium_crypt)
+"bs" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 8;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/item/reagent_containers/food/drinks/bottle/holywater{
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 4
+	},
+/area/monasterium_crypt)
+"bt" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 4
+	},
+/area/monasterium_crypt)
+"bu" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 8;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/item/clothing/suit/armor/grim/ministorumrobes{
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 4
+	},
+/area/monasterium_crypt)
+"bv" = (
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 8;
+	icon_state = "wood_1tileendtable"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 4
+	},
+/area/monasterium_crypt)
+"bw" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet{
+	dirty = 0;
+	dir = 6
+	},
+/area/monasterium_crypt)
+"bx" = (
+/obj/random/loot/archeotech/vault/armoury,
+/obj/structure/table/warhammer/wood_office_table{
+	dir = 8;
+	icon_state = "wood_1tileendtable"
+	},
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"by" = (
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bz" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/structure/flora/yes/plant,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bA" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"bB" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bC" = (
+/obj/structure/flora/ausbushes/ywflowers,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bD" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"bE" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bF" = (
+/obj/structure/statue/prayer{
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/ancient_cobble_old{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bG" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bH" = (
+/obj/structure/hivedecor/statue3{
+	pixel_x = -15;
+	pixel_y = 5;
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bI" = (
+/obj/structure/grille/warhammer,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/statue/prayer{
+	pixel_y = -8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bJ" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bK" = (
+/obj/structure/sign/ship{
+	icon_state = "trading";
+	desc = "The screen lists soldiers missing in action."
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"bL" = (
+/obj/structure/statue/guardshrine{
+	pixel_x = -17
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bM" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/trench_flooring{
+	dir = 9
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bN" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/trench_flooring{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"bO" = (
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bQ" = (
+/obj/structure/sign{
+	icon_state = "aquilla"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "If Thou seest light in me - grace me"
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"bR" = (
+/obj/structure/sign{
+	icon_state = "aquilla"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "If Thou hearest a plea of mine - bless me"
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"bS" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"bT" = (
+/obj/structure/statue/verina{
+	desc = "A polished stone statue of Saint Katherine.";
+	name = "Statue of Saint Katherine";
+	pixel_x = -15;
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bU" = (
+/obj/structure/sign/double/monasterium_plaque{
+	desc = "Give me a gun that never fires! Give me sword that is ever blunt! Give me a weapon that deals no wound as long as it always strikes awe!"
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bV" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/structure/flora/yes/plant,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bW" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bX" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bY" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"bZ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"ca" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cb" = (
+/obj/structure/closet/crate/warhammer/is12/monasterium/armoury,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cc" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cd" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/obj/structure/table/warhammer/pagan,
+/obj/item/book/manual/ministorum/rituals,
+/turf/simulated/floor/warhammer/fancyfloor/ancient_cobble_old{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ce" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cf" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 9
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cg" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/decal/cleanable/remains{
+	icon = 'icons/effects/blood2.dmi';
+	icon_state = "dead3"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ch" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 10
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ci" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive9"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cj" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive8"
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ck" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"cl" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cm" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cn" = (
+/obj/structure/hivedecor/statue5{
+	icon = 'icons/map_project/pillars.dmi';
+	icon_state = "1"
+	},
+/obj/decal/cleanable/cobweb2{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"co" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cp" = (
+/obj/structure/hivedecor/statue5{
+	icon = 'icons/map_project/pillars.dmi';
+	icon_state = "1"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cq" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cr" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/obj/decal/cleanable/blood,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cs" = (
+/obj/structure/table/warhammer/pagan,
+/obj/decal/cleanable/blood,
+/obj/item/flame/candle/scented/incense,
+/turf/simulated/floor/warhammer/fancyfloor/ancient_cobble_old{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ct" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cu" = (
+/obj/structure/sign{
+	icon_state = "aquilla";
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "Through pain, may the God-Emperor make me worthy."
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"cv" = (
+/obj/structure/sign{
+	icon_state = "aquilla";
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/obj/structure/sign/plate/written{
+	name = "Inscription";
+	desc = "Through suffering, may the God-Emperor make me strong."
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"cw" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cx" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cy" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cz" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cA" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cB" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cC" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cD" = (
+/obj/decal/cleanable/blood,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cE" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 1
+	},
+/obj/decal/cleanable/blood,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cF" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cG" = (
+/obj/structure/flora/yes/plant,
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cH" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cI" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cJ" = (
+/obj/structure/bed/chair/warhammer/wood/fancy{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cK" = (
+/obj/structure/grille/warhammer,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cL" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cM" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"cN" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"cO" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"cP" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"cQ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"cR" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"cS" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"cT" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"cU" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/obj/decal/cleanable/cobweb,
+/obj/decal/cleanable/remains{
+	icon = 'icons/effects/blood2.dmi';
+	icon_state = "dead1"
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"cV" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"cW" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"cX" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"cY" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/obj/decal/cleanable/blood/gibs/body,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"cZ" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"da" = (
+/obj/structure/flora/yes/plant,
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"db" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/rubble/monasterium,
+/obj/effect/floor_decal/warhammer/big_cables1{
+	dir = 4
+	},
+/turf/simulated/floor/reinforced{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"dc" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 4
+	},
+/obj/effect/floor_decal/warhammer/big_cables1{
+	dir = 9
+	},
+/turf/simulated/floor/reinforced{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"dd" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"de" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"df" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"dg" = (
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"dh" = (
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"di" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"dj" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"dk" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dl" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"dm" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"dn" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"do" = (
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"dp" = (
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"dq" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"dr" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ds" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"dt" = (
+/obj/effect/floor_decal/warhammer/big_cables1,
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"du" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"dv" = (
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"dw" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"dx" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"dy" = (
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"dz" = (
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"dA" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"dB" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"dC" = (
+/obj/decal/cleanable/blood/gibs/down/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"dD" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"dE" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dF" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dG" = (
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"dH" = (
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dI" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/obj/decal/cleanable/remains,
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"dJ" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"dK" = (
+/obj/decal/cleanable/blood/gibs/core,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"dL" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/obj/decal/cleanable/remains,
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"dM" = (
+/obj/effect/map_effect/portal/cave_stairs/up{
+	dir = 8;
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/simulated/floor/tiled/dark{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"dN" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/tiled/dark{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"dO" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"dP" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"dQ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"dR" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dS" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"dT" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"dU" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"dV" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"dW" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"dX" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dY" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"dZ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/obj/structure/closet/crate/warhammer/is12,
+/obj/item/flame/candle,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"ea" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"eb" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/obj/decal/cleanable/blood/gibs/limb,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ec" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"ed" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"ee" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/obj/structure/closet/crate/warhammer/is12,
+/obj/item/fluff_items/skull,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"eh" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ei" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/sign/chaos{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ej" = (
+/obj/structure/statue/column,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ek" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"el" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"em" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"en" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"eo" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"ep" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"eq" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"er" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"et" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"eu" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/structure/bed/chair,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"ev" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/item/flame/lighter,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"ew" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ex" = (
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ey" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"ez" = (
+/obj/effect/floor_decal/warhammer/big_cables1{
+	dir = 1
+	},
+/turf/simulated/wall/warhammer/monasterium,
+/area/monasterium_crypt)
+"eA" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb2{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"eB" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"eC" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"eD" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"eE" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"eF" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"eG" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"eH" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"eI" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"eK" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/item/reagent_containers/food/drinks/glass2/goblet,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"eL" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/obj/structure/bed/chair{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"eM" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"eN" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"eO" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"eP" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"eQ" = (
+/obj/decal/cleanable/cobweb2{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"eR" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"eS" = (
+/obj/decal/cleanable/cobweb2{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"eT" = (
+/obj/decal/cleanable/cobweb2{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"eU" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"eV" = (
+/obj/decal/cleanable/cobweb2{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"eW" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"eX" = (
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"eY" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"eZ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"fa" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"fb" = (
+/obj/decal/cleanable/remains,
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fc" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fd" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"fe" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"ff" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fg" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"fh" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"fi" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fj" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fk" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"fl" = (
+/obj/decal/cleanable/remains,
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"fm" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fn" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"fo" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fp" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fq" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"fr" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fs" = (
+/obj/structure/torchwall{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ft" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fu" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fv" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"fw" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fx" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"fy" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fz" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fA" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fB" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fD" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"fG" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 4
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fH" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fI" = (
+/obj/structure/hivedecor/statue4{
+	pixel_x = -15
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"fJ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"fK" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"fL" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"fM" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"fN" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fO" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fP" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fQ" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fR" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fS" = (
+/obj/effect/floor_decal/newcorner/nbar/corner,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fT" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"fU" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"fV" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"fW" = (
+/obj/structure/hivedecor/sarcofagus/monasterium{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"fX" = (
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"fY" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"fZ" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"ga" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gb" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"gc" = (
+/obj/structure/hivedecor/statue1,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gd" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ge" = (
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"gf" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gg" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gh" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"gi" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"gj" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"gk" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gl" = (
+/obj/item/fluff_items/skull{
+	pixel_x = 13;
+	pixel_y = -9
+	},
+/obj/item/fluff_items/skull{
+	pixel_y = -9;
+	pixel_x = 3
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"gm" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"gn" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"go" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"gp" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gq" = (
+/obj/structure/hivedecor/statue8,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gr" = (
+/obj/structure/table/warhammer/rusty_table/monasterium_key,
+/obj/structure/torchwall{
+	dir = 1
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive11"
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gs" = (
+/obj/structure/table/warhammer/rusty_table,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive10"
+	},
+/obj/random/loot/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gt" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gu" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gv" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gw" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gx" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gy" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gz" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gA" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gB" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gC" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gD" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gE" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gF" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"gG" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"gH" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"gI" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"gJ" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"gK" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"gL" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"gM" = (
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"gN" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"gO" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gP" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gQ" = (
+/obj/structure/hivedecor/statue8,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gR" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"gS" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"gU" = (
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gV" = (
+/obj/decal/cleanable/cobweb2,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"gW" = (
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"gY" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"gZ" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"hb" = (
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hc" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = -32
+	},
+/obj/item/reagent_containers/food/drinks/glass2/goblet{
+	pixel_y = 5
+	},
+/obj/item/exploration_loot/shiny_gem/ruby{
+	pixel_x = 7
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hd" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"he" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"hf" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"hg" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"hh" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"hi" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hj" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"hk" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"hl" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"hm" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"hn" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"ho" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hp" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"hq" = (
+/obj/structure/hivedecor/skulls,
+/obj/item/fluff_items/skull{
+	pixel_x = 15
+	},
+/obj/item/fluff_items/skull{
+	pixel_y = -18
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = 15;
+	pixel_y = -15
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hr" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"hs" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hu" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"hv" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"hw" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"hx" = (
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hy" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"hz" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"hA" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"hB" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"hC" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"hD" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"hE" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hF" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"hG" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hH" = (
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"hI" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hK" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"hL" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"hM" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"hN" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"hO" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"hP" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"hQ" = (
+/obj/effect/floor_decal/newcorner/nbar/corner,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hR" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hS" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 8
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hT" = (
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"hU" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hV" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hW" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hX" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"hY" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble{
+	pixel_y = 8
+	},
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"hZ" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ia" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ib" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"id" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"if" = (
+/obj/structure/hivedecor/statue8,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"ig" = (
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/obj/structure/hivedecor/skulls,
+/obj/item/fluff_items/skull{
+	pixel_x = 15;
+	pixel_y = -15
+	},
+/obj/item/fluff_items/skull{
+	pixel_y = -9;
+	pixel_x = 3
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ih" = (
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/obj/structure/hivedecor/skulls,
+/obj/item/fluff_items/skull{
+	pixel_x = 15
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = 13;
+	pixel_y = -9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ii" = (
+/obj/structure/hivedecor/statue8,
+/obj/decal/cleanable/cobweb2{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"ij" = (
+/obj/structure/table/warhammer/rusty_table,
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ik" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_x = -32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"il" = (
+/obj/structure/table/warhammer/rusty_table/monasterium_key,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"im" = (
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"in" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"io" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"ip" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"iq" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ir" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"is" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"it" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"iu" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"iv" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"iw" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ix" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/item/fluff_items/skull,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"iy" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/decal/cleanable/remains{
+	color = "grey"
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"iz" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/item/fluff_items/skull{
+	pixel_y = -18
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"iA" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"iB" = (
+/obj/structure/statue/prayer,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"iC" = (
+/obj/structure/bed/chair/warhammer/cage,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"iD" = (
+/obj/structure/bed/chair/warhammer/cage,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"iE" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"iF" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"iG" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"iH" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"iI" = (
+/obj/structure/statue/fountain{
+	pixel_y = 20
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"iJ" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"iK" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"iL" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"iM" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"iN" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 2
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"iO" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"iP" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"iQ" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"iR" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"iS" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"iT" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"iU" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"iV" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"iW" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"iX" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_x = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"iY" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"iZ" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/structure/table/warhammer/rusty_table,
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive12"
+	},
+/obj/random/loot/monasterium/vault,
+/obj/random/loot/monasterium{
+	pixel_x = -12
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"ja" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"jb" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"jc" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jd" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"je" = (
+/obj/structure/grille/warhammer/metal_bars,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jf" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jg" = (
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"jh" = (
+/obj/decal/cleanable/remains,
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"ji" = (
+/obj/decal/cleanable/cobweb2,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"jj" = (
+/obj/structure/hivedecor/statue8,
+/obj/structure/sign/plate/written{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"jk" = (
+/obj/item/fluff_items/skull{
+	pixel_y = -19;
+	pixel_x = 11
+	},
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jl" = (
+/obj/decal/cleanable/remains,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jm" = (
+/obj/effect/floor_decal/newcorner/nbar/corner,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"jn" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"jo" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jp" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 8
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jq" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jr" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"js" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"jt" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/obj/decal/cleanable/cobweb2{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"ju" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb2{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"jv" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"jw" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"jx" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"jy" = (
+/obj/decal/cleanable/cobweb2{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jA" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"jB" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"jC" = (
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jD" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jE" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/obj/decal/cleanable/cobweb2{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"jF" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jG" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = -32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"jH" = (
+/obj/structure/hivedecor/statue8,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jI" = (
+/obj/structure/table/warhammer/rusty_table,
+/obj/random/loot/monasterium,
+/obj/item/reagent_containers/food/drinks/glass2/goblet{
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jJ" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_x = 32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jK" = (
+/obj/structure/hivedecor/statue8,
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"jL" = (
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jM" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jN" = (
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/fancyfloor/ancient_cobble_old{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jO" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"jP" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"jQ" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jR" = (
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"jS" = (
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jT" = (
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jU" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"jW" = (
+/obj/structure/statue/verina/broken{
+	pixel_x = -15
+	},
+/turf/simulated/floor/warhammer/stone/ancient/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jX" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 6
+	},
+/obj/effect/floor_decal/newcorner/nbar/corner,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jY" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"jZ" = (
+/obj/effect/floor_decal/newcorner/stone/corner,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ka" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 8
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kb" = (
+/obj/structure/statue/verina{
+	desc = "A polished stone statue of Saint Katherine.";
+	name = "Statue of Saint Katherine";
+	pixel_x = -15;
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kc" = (
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/stone/ancient3/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kd" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"ke" = (
+/obj/structure/hivedecor/statue7,
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kf" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"kg" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"kh" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ki" = (
+/obj/structure/flora/yes/cross,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kj" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"kk" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"kl" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"km" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kn" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate{
+	pixel_y = -32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"ko" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive13"
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kp" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate/written{
+	pixel_x = 32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kq" = (
+/obj/item/fluff_items/skull,
+/obj/item/fluff_items/skull{
+	pixel_x = 12;
+	pixel_y = 13
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kr" = (
+/obj/item/fluff_items/skull{
+	pixel_x = 15
+	},
+/obj/item/fluff_items/skull{
+	pixel_y = -18
+	},
+/obj/item/fluff_items/skull{
+	pixel_x = 15;
+	pixel_y = -15
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ks" = (
+/obj/structure/table/warhammer/rusty_table,
+/obj/item/fluff_items/skull,
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/obj/random/loot/monasterium,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kt" = (
+/obj/structure/bed/chair/warhammer/throne,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ku" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/effect/floor_decal/newcorner/nbar,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kv" = (
+/obj/effect/floor_decal/newcorner/caveramp,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"kw" = (
+/turf/simulated/floor/warhammer/fancyfloor/ancient_cobble_old{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kx" = (
+/turf/simulated/floor/warhammer/stone/ancient3/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ky" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"kz" = (
+/obj/structure/bed/chair/warhammer/cage,
+/obj/decal/cleanable/remains,
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"kA" = (
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"kB" = (
+/obj/structure/bed/chair/warhammer/cage,
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"kC" = (
+/obj/structure/hivedecor/statue7,
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kD" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"kE" = (
+/obj/effect/floor_decal/newcorner/caveramp,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"kF" = (
+/obj/structure/hivedecor{
+	pixel_x = -15
+	},
+/turf/simulated/floor/warhammer/stone/ancient3/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kG" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"kH" = (
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"kJ" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_y = 32
+	},
+/obj/structure/sign/double/monasterium_votive{
+	icon_state = "votive14"
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kK" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 10
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"kL" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"kM" = (
+/obj/structure/bed/chair/warhammer/cage,
+/obj/decal/cleanable/remains,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"kN" = (
+/obj/structure/torchwall{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"kO" = (
+/obj/structure/bed/chair/warhammer/cage,
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"kP" = (
+/obj/effect/floor_decal/newcorner/caveramp,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"kQ" = (
+/turf/simulated/floor/warhammer/stone/ancient/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kR" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"kS" = (
+/obj/structure/statue/verina{
+	desc = "A polished stone statue of Saint Celestine.";
+	name = "Statue of Saint Celestine";
+	pixel_x = -15;
+	density = 0
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"kT" = (
+/obj/structure/hivedecor/skulls,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"kU" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_y = 32
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"kV" = (
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"kW" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"kX" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"kY" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"kZ" = (
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"la" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 5
+	},
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 1
+	},
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lb" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lc" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/obj/effect/floor_decal/newcorner/nbar/corner{
+	dir = 4
+	},
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ld" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = -32
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"le" = (
+/obj/structure/torchwall{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lf" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"lg" = (
+/obj/effect/floor_decal/newcorner/caveramp,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"lh" = (
+/obj/structure/hivedecor/sarcofagus/monasterium,
+/obj/structure/sign/plate{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"li" = (
+/obj/structure/hivedecor/sarcofagus/monasterium/noble,
+/obj/structure/sign/plate/written{
+	pixel_x = 32
+	},
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"lj" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"lk" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"ll" = (
+/obj/effect/floor_decal/newcorner/caveramp{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"lm" = (
+/turf/simulated/floor/cult{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ln" = (
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lo" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 2
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"lp" = (
+/obj/decal/cleanable/cobweb,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lq" = (
+/obj/structure/statue/prayer,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lr" = (
+/obj/structure/torchwall{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ls" = (
+/obj/structure/hivedecor/statue5{
+	icon = 'icons/map_project/pillars.dmi';
+	icon_state = "2";
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/turf/simulated/floor/cult{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lt" = (
+/obj/structure/rubble/monasterium,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lu" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lv" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lw" = (
+/obj/structure/hivedecor/statue5{
+	icon = 'icons/map_project/pillars.dmi';
+	icon_state = "2";
+	light_range = 3;
+	light_power = 1;
+	light_color = "#e09d37"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lx" = (
+/obj/decal/cleanable/cobweb{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ly" = (
+/obj/decal/cleanable/cobweb{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lz" = (
+/obj/structure/rubble/monasterium{
+	icon_state = "rock8";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lA" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"lB" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"lC" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"lD" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 9
+	},
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"lE" = (
+/obj/landmark/monasterium_hostile,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"lG" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"lH" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lJ" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lK" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/warhammer/fancyfloor/oldcobble{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lL" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/cult{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lM" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"lN" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"lO" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"lP" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"lQ" = (
+/obj/landmark/monasterium_hostile,
+/obj/structure/torchwall{
+	dir = 8
+	},
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"lR" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"lS" = (
+/obj/landmark/monasterium_hostile,
+/obj/structure/torchwall{
+	pixel_y = 32
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"lT" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"lU" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"lV" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"lW" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"lX" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/nbar{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"lZ" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/warhammer/stone/ancient3/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mb" = (
+/obj/effect/monasterium_glass/entrance,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/effect/floor_decal/newcorner/stone,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"mc" = (
+/obj/effect/monasterium_glass,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"md" = (
+/obj/machinery/door/unpowered/jail_door/monasterium/reliquary,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"me" = (
+/obj/machinery/door/unpowered/jail_door/monasterium/reliquary/inner,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mf" = (
+/obj/machinery/door/unpowered/jail_door/monasterium/reliquary,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mg" = (
+/obj/machinery/door/unpowered/jail_door/monasterium/reliquary,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/coralg{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mh" = (
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 1
+	},
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mi" = (
+/obj/effect/floor_decal/newcorner/stone,
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mj" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/factory_floor{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mk" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ml" = (
+/obj/structure/sign/plate/stoneshrine{
+	pixel_x = 32
+	},
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/stone/crafted_floor/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mm" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"mn" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 9
+	},
+/area/monasterium_crypt)
+"mo" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"mp" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"mq" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"mr" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"ms" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"mt" = (
+/obj/machinery/door/unpowered/jail_door/monasterium/creaking,
+/turf/simulated/floor/monasterium{
+	dir = 5
+	},
+/area/monasterium_crypt)
+"mu" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/warhammer/stone/crypt{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"mv" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"mw" = (
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 4
+	},
+/obj/effect/floor_decal/newcorner/stone/corner{
+	dir = 1
+	},
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"mx" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"my" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 10
+	},
+/area/monasterium_crypt)
+"mz" = (
+/obj/machinery/door/unpowered/jail_door/monasterium,
+/turf/simulated/floor/monasterium{
+	dir = 8
+	},
+/area/monasterium_crypt)
+"ap" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ae
+ac
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+ad
+af
+ad
+af
+ad
+af
+ad
+af
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ag
+ah
+ai
+aj
+ak
+al
+am
+an
+aj
+ai
+ah
+ao
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+md
+aq
+md
+ad
+md
+ar
+md
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+as
+at
+at
+at
+au
+am
+ap
+av
+at
+at
+at
+aw
+ad
+ax
+ao
+ay
+az
+ad
+aA
+az
+ay
+az
+az
+az
+ay
+az
+aB
+aC
+aD
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+aE
+aF
+az
+am
+aG
+aG
+am
+am
+am
+am
+aG
+aG
+am
+az
+ad
+at
+aH
+am
+az
+ad
+aI
+aJ
+aK
+aL
+aM
+aL
+aN
+aO
+az
+me
+aQ
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+aR
+aS
+aT
+am
+aU
+ad
+aV
+az
+az
+az
+ad
+aW
+am
+az
+mf
+az
+am
+am
+az
+mf
+aY
+aZ
+ba
+bb
+ba
+bb
+bc
+bd
+be
+me
+bf
+bg
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(10,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+bh
+bi
+az
+am
+ad
+ax
+bj
+bk
+bl
+bm
+ax
+ad
+bn
+az
+ad
+bo
+bp
+am
+az
+ad
+bq
+br
+bs
+bt
+bu
+bt
+bv
+bw
+az
+me
+bx
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(11,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+by
+am
+bz
+bA
+bB
+bC
+bC
+bD
+bE
+au
+am
+az
+ad
+bF
+ao
+bG
+az
+ad
+bH
+az
+bG
+az
+bG
+az
+bG
+az
+aB
+bI
+aD
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(12,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+aE
+aF
+az
+am
+az
+bJ
+bK
+ad
+bL
+bM
+bN
+be
+am
+bO
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+mg
+bQ
+mg
+ad
+mg
+bR
+mg
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+bS
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(13,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+bT
+aS
+bU
+am
+bV
+bW
+bX
+bC
+bC
+bY
+bZ
+ca
+am
+az
+ad
+ad
+ad
+aa
+aa
+aa
+ad
+cb
+ad
+cb
+ad
+cb
+ad
+cb
+ad
+ad
+cc
+cd
+ce
+ad
+ad
+ad
+aa
+aa
+ad
+ad
+ad
+cf
+cg
+ch
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(14,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ci
+bi
+az
+am
+ad
+bF
+cj
+ck
+cl
+cm
+bF
+ad
+bn
+az
+az
+az
+ad
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+cn
+aj
+co
+aj
+ce
+aj
+cp
+ad
+aa
+aa
+ad
+cn
+cq
+cr
+cs
+ct
+aj
+cp
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(15,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+az
+am
+cu
+ad
+aV
+az
+az
+az
+ad
+cv
+am
+am
+am
+az
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+cw
+cx
+cy
+aj
+cz
+cx
+cA
+ad
+aa
+aa
+ad
+cB
+cC
+cy
+cD
+cE
+cx
+cF
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(16,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+cG
+cH
+ay
+cI
+az
+am
+cJ
+cJ
+am
+am
+am
+am
+cJ
+cJ
+am
+am
+am
+bO
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+cK
+cL
+cL
+cL
+cK
+ad
+ad
+ad
+ad
+ad
+ad
+cK
+cL
+cL
+cL
+cK
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+"}
+
+(17,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cI
+al
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+am
+ap
+am
+az
+cM
+al
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+cN
+cK
+cO
+cP
+cQ
+bl
+cP
+cR
+cK
+cS
+ad
+cT
+cK
+cU
+bl
+cV
+cW
+cX
+cY
+cK
+cZ
+ad
+aa
+aa
+aa
+"}
+
+(18,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+da
+db
+dc
+az
+az
+az
+am
+az
+bG
+az
+az
+bG
+az
+az
+az
+az
+az
+bO
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dd
+cK
+de
+df
+dg
+lV
+di
+dj
+cK
+dk
+ad
+dl
+cK
+dm
+dn
+do
+dp
+dq
+dr
+cK
+ds
+ad
+aa
+aa
+aa
+"}
+
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+dt
+ad
+ad
+bG
+du
+az
+ad
+dv
+dv
+ad
+az
+ad
+ad
+az
+az
+az
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dw
+cK
+dx
+dy
+dh
+dz
+dp
+dA
+cK
+dg
+ad
+dB
+cK
+de
+dz
+dp
+dC
+dh
+dD
+cK
+do
+ad
+aa
+aa
+aa
+"}
+
+(20,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+al
+ad
+ad
+dv
+ae
+ad
+az
+ad
+ad
+ad
+al
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dE
+cK
+dF
+dG
+dH
+dG
+dH
+dr
+cK
+dI
+ad
+dJ
+cK
+dx
+dK
+lB
+dh
+dp
+dj
+cK
+dL
+ad
+aa
+aa
+aa
+"}
+
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dM
+dN
+ad
+az
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+dO
+di
+dy
+do
+dP
+dQ
+ad
+ad
+ad
+ad
+ad
+dR
+dn
+dp
+dz
+di
+dS
+ad
+ad
+ad
+aa
+aa
+aa
+"}
+
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+az
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dT
+dU
+dV
+dW
+dX
+dY
+ad
+aa
+aa
+aa
+ad
+dZ
+ea
+eb
+ec
+ed
+ee
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+mj
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+mi
+mh
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+bS
+eh
+ei
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ej
+ek
+ej
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+el
+cP
+em
+en
+cW
+eo
+ep
+eq
+en
+er
+cX
+cV
+cW
+eo
+cP
+cQ
+mk
+et
+eu
+ev
+cQ
+ew
+ad
+aa
+aa
+aa
+aa
+"}
+
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ex
+ey
+cP
+ez
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+eA
+dd
+ad
+de
+eB
+eC
+eD
+dU
+eE
+lU
+ea
+eF
+eG
+eH
+dX
+dX
+eI
+dU
+ed
+ml
+ck
+eK
+eL
+eH
+dY
+ad
+aa
+aa
+aa
+aa
+"}
+
+(26,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+do
+dy
+dH
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+eM
+dh
+cK
+eh
+eN
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+ad
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+aa
+aa
+aa
+aa
+"}
+
+(27,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dG
+dH
+dz
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+eO
+do
+cK
+dm
+dj
+ad
+eP
+dG
+ad
+dz
+eQ
+ad
+eR
+eS
+ad
+aa
+ad
+eP
+dG
+ad
+dz
+eT
+ad
+eU
+eV
+ad
+aa
+aa
+aa
+aa
+"}
+
+(28,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dz
+dH
+do
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+eW
+dG
+ad
+dF
+eN
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(29,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+eX
+eY
+eH
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+de
+eq
+cQ
+cQ
+cQ
+cQ
+cQ
+eZ
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(30,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ej
+mb
+ej
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+fb
+dp
+cK
+fc
+et
+fd
+lP
+fe
+dp
+dy
+dh
+ff
+ad
+fg
+ad
+fh
+ad
+fi
+ad
+fj
+ad
+fk
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(31,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+mj
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dG
+fl
+cK
+fm
+ec
+fn
+ad
+fo
+eD
+ea
+dX
+fp
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(32,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+fq
+fr
+eZ
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+fm
+fs
+ad
+ad
+ad
+ad
+ad
+cK
+cK
+ad
+fq
+cQ
+cX
+bl
+cV
+cP
+er
+cQ
+ft
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(33,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+fu
+fv
+eN
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+ad
+fw
+ad
+fx
+ad
+fy
+fz
+ad
+fA
+ad
+fB
+ad
+dy
+dH
+mo
+fD
+dg
+dz
+dG
+lB
+do
+dy
+dH
+dh
+mn
+dz
+dG
+dG
+mm
+fG
+fH
+aa
+aa
+"}
+
+(34,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+fI
+fJ
+fK
+dp
+fL
+cR
+fI
+ad
+ad
+ad
+aa
+aa
+ad
+cK
+ad
+cK
+ad
+mk
+mk
+ad
+cK
+ad
+cK
+ad
+do
+dh
+ad
+fM
+fN
+dU
+eH
+ea
+eD
+eG
+fO
+fz
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(35,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+am
+cK
+fP
+fQ
+lA
+dp
+dz
+fL
+fR
+cK
+am
+ad
+aa
+aa
+ad
+dz
+dH
+dp
+fS
+fT
+fU
+fV
+dH
+dp
+dz
+ad
+dp
+dz
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(36,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+fW
+cK
+fX
+dy
+do
+fY
+lB
+fZ
+eN
+cK
+ga
+ad
+aa
+ad
+ad
+ad
+ad
+dh
+gb
+am
+gc
+gd
+do
+do
+do
+ad
+ge
+dG
+ad
+gf
+ad
+gg
+ad
+gh
+ad
+gi
+ad
+gj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(37,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+am
+cK
+fy
+gk
+gl
+ad
+dH
+gm
+gn
+cK
+am
+ad
+aa
+ad
+dl
+eP
+cK
+dG
+go
+lJ
+am
+gp
+dp
+dy
+ad
+ad
+ad
+do
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(38,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+gq
+fX
+gr
+ad
+gs
+gt
+gq
+ad
+ad
+ad
+aa
+ad
+dd
+dl
+cK
+gu
+gv
+gw
+gx
+gy
+dz
+dy
+cK
+gz
+ad
+gA
+ad
+gB
+ad
+gC
+ad
+gD
+ad
+gB
+ad
+gE
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(39,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+am
+cK
+fP
+gF
+gG
+ad
+do
+gH
+cR
+ad
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+dg
+dH
+ad
+ad
+ad
+dh
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(40,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+fW
+cK
+lC
+dH
+gI
+gJ
+dh
+dg
+gK
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+ad
+dH
+dh
+cK
+gL
+ad
+gM
+ad
+gN
+er
+er
+er
+cP
+cP
+cV
+cV
+gO
+cK
+gP
+gQ
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(41,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+am
+cK
+fy
+gR
+gS
+dh
+fv
+dW
+lD
+mr
+gU
+gU
+gV
+gU
+gV
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+gW
+dh
+ad
+ad
+ad
+dG
+mq
+gY
+dG
+lW
+dh
+dG
+do
+dh
+dG
+gZ
+mp
+hb
+hb
+hc
+ad
+aa
+aa
+aa
+aa
+"}
+
+(42,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+hd
+he
+hf
+ad
+ad
+ad
+fI
+hg
+ed
+hh
+eD
+gn
+fI
+ad
+ad
+ad
+ad
+ad
+gU
+ad
+hi
+gU
+gU
+gU
+ad
+ad
+dp
+dg
+cK
+hj
+ad
+cS
+ad
+hk
+hl
+eH
+dU
+ck
+eD
+ea
+hm
+hn
+cK
+ho
+gQ
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(43,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+hp
+hq
+hr
+cK
+hs
+ad
+ad
+ad
+ad
+ms
+ad
+ad
+ad
+ad
+aa
+aa
+ad
+hi
+gU
+gV
+gU
+lT
+gU
+gU
+gU
+ad
+dz
+gM
+ad
+ad
+ad
+dy
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(44,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+hu
+cX
+hv
+cK
+ga
+ad
+am
+cK
+hw
+fr
+fR
+cK
+hx
+ad
+aa
+aa
+ad
+gV
+ad
+ad
+gU
+gU
+gU
+gU
+ad
+ad
+hy
+dz
+dG
+hz
+ad
+dH
+ad
+gf
+ad
+hA
+ad
+gj
+ad
+hB
+ad
+hC
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(45,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+hD
+dH
+lN
+ad
+ad
+ad
+hE
+cK
+fm
+lE
+hF
+cK
+hG
+ad
+aa
+aa
+ad
+gV
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+dH
+dG
+dy
+dz
+ad
+hH
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(46,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+fm
+dy
+eN
+cK
+hI
+ad
+am
+cK
+fX
+dp
+dD
+cK
+am
+ad
+ad
+ad
+ad
+mu
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+dg
+dH
+ad
+mt
+ad
+gB
+ad
+hK
+ad
+hL
+ad
+hM
+ad
+hN
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(47,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+dm
+do
+dA
+cK
+hI
+ad
+ad
+ad
+hO
+dp
+hP
+ad
+ad
+ad
+hQ
+lH
+hR
+hS
+ad
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+dp
+dp
+dp
+dp
+dp
+hT
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(48,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+hU
+cK
+de
+dp
+gt
+cK
+ga
+ad
+am
+cK
+eh
+do
+hF
+cK
+am
+ad
+hV
+am
+gc
+hW
+ad
+aa
+aa
+ad
+dz
+dp
+dy
+dh
+dz
+do
+dH
+dg
+dG
+do
+ad
+gN
+cP
+en
+cX
+cW
+cV
+bl
+cQ
+hX
+cK
+gP
+gQ
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(49,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+ad
+hY
+cK
+hZ
+lM
+hF
+cK
+ib
+ad
+fW
+cK
+de
+dy
+dD
+cK
+ga
+ad
+hV
+am
+am
+hW
+ad
+aa
+aa
+ad
+dH
+ad
+dh
+dp
+dg
+fY
+dz
+dy
+dz
+dH
+mw
+gY
+dp
+lV
+do
+dg
+dy
+dz
+dy
+id
+mv
+hb
+hb
+hc
+ad
+aa
+aa
+aa
+aa
+"}
+
+(50,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+if
+ad
+ig
+ad
+ih
+ad
+ii
+ad
+ij
+ik
+il
+ad
+aa
+ad
+ad
+ad
+ad
+fu
+dj
+ad
+ad
+ad
+im
+cK
+in
+io
+ip
+cK
+am
+ad
+iq
+ir
+is
+it
+ad
+aa
+aa
+ad
+cK
+ad
+iu
+dg
+dH
+ad
+cK
+cK
+cK
+cK
+ad
+hk
+fO
+dG
+eG
+eH
+dX
+dU
+fO
+gn
+cK
+ho
+gQ
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(51,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+iv
+cW
+iw
+ix
+cV
+iy
+iz
+iA
+ad
+am
+am
+am
+ad
+aa
+aa
+aa
+ad
+iB
+fm
+gK
+ad
+ad
+ad
+ad
+ad
+ad
+mv
+ad
+ad
+ad
+ad
+mu
+ad
+ad
+ad
+ad
+ad
+aa
+ad
+dz
+ad
+dp
+ad
+ad
+ad
+eP
+iC
+iD
+dd
+ad
+cK
+ad
+ek
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+
+(52,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+iE
+eB
+ea
+dV
+gm
+dU
+iF
+iG
+iH
+ad
+am
+am
+am
+ad
+aa
+aa
+aa
+ad
+iI
+dF
+iJ
+en
+iK
+cP
+bl
+cW
+cV
+iL
+er
+lG
+cQ
+cP
+bl
+cW
+iM
+iN
+iO
+ad
+aa
+ad
+iP
+ad
+dy
+ad
+fj
+ad
+ad
+ad
+ad
+ad
+ad
+iQ
+ad
+iR
+ad
+iS
+ad
+iT
+ad
+iU
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(53,1,1) = {"
+aa
+aa
+aa
+ad
+ad
+el
+cV
+iV
+hF
+ad
+fu
+lR
+ad
+fu
+hF
+ad
+ad
+ad
+mk
+ad
+ad
+ad
+ad
+aa
+ad
+am
+fX
+ec
+iW
+eD
+ea
+eG
+eD
+ea
+iW
+eD
+ea
+eH
+eD
+ea
+hm
+dV
+dG
+dj
+ad
+ad
+ad
+ad
+ad
+dh
+ad
+cK
+ad
+iX
+ad
+aa
+aa
+ad
+ad
+ad
+iY
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(54,1,1) = {"
+aa
+aa
+aa
+ad
+iZ
+fm
+dH
+dH
+gt
+ad
+dT
+hn
+ad
+dx
+gH
+er
+ja
+cW
+cQ
+cQ
+jb
+ft
+ad
+aa
+ad
+am
+dm
+dA
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+cK
+cK
+ad
+fX
+do
+dA
+mm
+dp
+jc
+dG
+dz
+dz
+mn
+dg
+ad
+cK
+ad
+ad
+ad
+ad
+ad
+ad
+jd
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(55,1,1) = {"
+aa
+aa
+aa
+ad
+ad
+fy
+gk
+dp
+dA
+ad
+mk
+je
+ad
+hZ
+eH
+lQ
+ea
+dU
+eD
+eH
+gk
+eN
+ad
+aa
+ad
+iB
+jf
+iH
+ad
+jg
+jh
+ad
+ji
+jj
+ad
+jk
+eR
+ad
+if
+jl
+ad
+hZ
+dh
+fn
+ad
+ad
+cK
+cK
+ad
+ad
+ad
+jm
+lX
+jo
+jp
+cK
+gL
+ad
+jq
+cK
+jr
+cK
+js
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(56,1,1) = {"
+aa
+aa
+aa
+aa
+ad
+ad
+dx
+eB
+jt
+ad
+dp
+dh
+ad
+ad
+ad
+ad
+ad
+mk
+ad
+ad
+dx
+hF
+ad
+ad
+ad
+ad
+ad
+mv
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ms
+ad
+aa
+ad
+dz
+dy
+ad
+ju
+cK
+jv
+am
+gc
+jw
+ad
+ad
+ad
+ad
+ad
+jx
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(57,1,1) = {"
+aa
+aa
+aa
+ad
+ad
+ad
+dF
+dA
+ad
+ad
+dh
+dy
+dp
+cK
+hG
+ad
+jy
+am
+am
+ad
+dm
+gH
+cQ
+ft
+mx
+mc
+dz
+dh
+ad
+do
+dG
+cK
+dH
+ad
+dG
+dg
+cK
+am
+ad
+ad
+jA
+lG
+jB
+ad
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+jC
+am
+am
+gd
+cK
+jD
+ad
+ad
+jE
+jF
+cK
+jG
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(58,1,1) = {"
+aa
+aa
+aa
+ad
+jH
+cK
+fu
+dD
+ad
+dG
+dG
+dG
+dp
+cK
+ga
+ad
+jI
+jJ
+il
+ad
+fM
+lP
+hm
+fz
+ad
+jK
+dg
+dg
+ad
+dd
+dG
+cK
+dG
+ad
+jL
+dp
+cK
+jM
+ad
+jN
+fX
+dH
+jO
+ad
+aa
+aa
+aa
+aa
+ad
+jP
+cK
+gv
+jQ
+jR
+jS
+ad
+ad
+ad
+ad
+ad
+mx
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(59,1,1) = {"
+aa
+aa
+aa
+ad
+ad
+ad
+lS
+hF
+ad
+jU
+eD
+eG
+ed
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+my
+ad
+ad
+ad
+ad
+dh
+ad
+do
+dH
+cK
+am
+ad
+jW
+dx
+dH
+dQ
+ad
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+dg
+dG
+ad
+cK
+ad
+jX
+jY
+jY
+jY
+jZ
+jY
+ka
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(60,1,1) = {"
+aa
+aa
+aa
+ad
+kb
+cK
+dF
+dr
+ad
+cK
+cK
+cK
+cK
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dz
+dH
+dp
+dg
+do
+dz
+lO
+dp
+mn
+do
+ad
+ad
+ad
+ad
+kc
+fu
+dH
+kd
+ad
+aa
+ad
+ad
+ke
+cK
+kf
+dz
+dH
+dp
+ad
+kg
+ad
+kh
+ki
+kj
+kk
+kl
+gq
+km
+cK
+kn
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(61,1,1) = {"
+aa
+aa
+aa
+ad
+ko
+cK
+de
+dj
+ad
+kp
+kq
+kr
+kp
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dH
+ad
+ad
+ad
+my
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+ad
+ad
+fy
+dX
+iH
+ad
+aa
+ad
+ks
+kt
+cK
+dh
+dH
+dy
+do
+ad
+ad
+ad
+ku
+kv
+kw
+kw
+kx
+ky
+km
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(62,1,1) = {"
+aa
+aa
+aa
+ad
+fW
+cK
+dx
+dA
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+lB
+ad
+kz
+dH
+kA
+kB
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+mn
+ad
+aa
+ad
+ad
+kC
+cK
+kD
+dG
+dp
+do
+dH
+dh
+mn
+ku
+kE
+lZ
+kF
+kw
+kG
+km
+my
+kH
+dy
+dH
+dh
+dg
+dG
+dp
+mz
+fH
+fH
+aa
+aa
+"}
+
+(63,1,1) = {"
+aa
+aa
+aa
+ad
+kJ
+cK
+fX
+iJ
+kK
+cK
+kL
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dh
+ad
+kM
+kN
+dy
+kO
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dG
+ad
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+dz
+dy
+ad
+ad
+ad
+ku
+kP
+kw
+kQ
+kx
+kR
+km
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+
+(64,1,1) = {"
+aa
+aa
+aa
+ad
+kS
+cK
+de
+dH
+eN
+cK
+kT
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+do
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+dy
+ad
+aa
+aa
+aa
+aa
+ad
+kU
+cK
+dg
+kV
+ad
+aa
+ad
+ku
+gq
+kW
+kX
+kY
+ki
+km
+cK
+jD
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(65,1,1) = {"
+aa
+aa
+aa
+ad
+ad
+ad
+eh
+dr
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+kZ
+dz
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+mp
+ad
+ad
+ad
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+ad
+la
+lb
+lb
+lb
+lb
+lb
+lc
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(66,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ad
+fX
+dj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ld
+le
+am
+le
+ld
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+cK
+ad
+cK
+ad
+cK
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(67,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ad
+de
+dA
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+lf
+am
+am
+am
+lJ
+am
+lg
+aj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+lh
+ad
+li
+ad
+gj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(68,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ad
+my
+ms
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+do
+dp
+lj
+kj
+lk
+kk
+ll
+aj
+aj
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(69,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+dh
+dh
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+lK
+gU
+aj
+aj
+aj
+gU
+aj
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(70,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+fH
+dh
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+aj
+aj
+lm
+gU
+aj
+gU
+ln
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(71,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+lo
+dh
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+lp
+aj
+lq
+gU
+gU
+aj
+aj
+lr
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(72,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+fH
+fH
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ls
+gU
+gU
+lm
+gU
+gU
+aj
+aj
+lm
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(73,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+lt
+lt
+gU
+aj
+gU
+gU
+gU
+gU
+lm
+gU
+gU
+aj
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(74,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+lt
+gU
+gU
+aj
+lm
+gU
+gU
+gU
+aj
+lL
+gU
+aj
+gU
+gU
+gU
+gU
+gU
+gU
+gU
+gU
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(75,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+lu
+lt
+lm
+aj
+aj
+gU
+gU
+lm
+aj
+aj
+gU
+gU
+gU
+gU
+gU
+gU
+gU
+gU
+gU
+lv
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(76,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+lw
+aj
+gU
+gU
+gU
+lm
+gU
+gU
+aj
+ad
+ad
+ad
+ad
+ad
+ad
+lt
+lt
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(77,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+lx
+aj
+aj
+gU
+gU
+gU
+aj
+ly
+ad
+ad
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(78,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+lx
+aj
+aj
+aj
+ad
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(79,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+lz
+ad
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(80,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(81,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

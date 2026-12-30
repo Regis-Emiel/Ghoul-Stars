@@ -1,0 +1,142 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/obj/paint/black,
+/turf/simulated/wall/ocp_wall,
+/area/map_template/ejected_datapod)
+"c" = (
+/obj/landmark/scorcher,
+/turf/template_noop,
+/area/template_noop)
+"f" = (
+/turf/simulated/floor/reinforced,
+/area/map_template/ejected_datapod)
+"g" = (
+/obj/landmark/map_load_mark/ejected_datapod,
+/turf/simulated/floor/reinforced,
+/area/map_template/ejected_datapod)
+"e" = (
+/obj/landmark/scorcher,
+/obj/floor_decal/field/crater,
+/turf/template_noop,
+/area/template_noop)
+"h" = (
+/obj/paint/black,
+/obj/floor_decal/field/crater,
+/turf/simulated/wall/ocp_wall,
+/area/map_template/ejected_datapod)
+"i" = (
+/obj/landmark/scorcher,
+/obj/floor_decal/field/scrap,
+/turf/template_noop,
+/area/template_noop)
+"j" = (
+/obj/paint/black,
+/obj/floor_decal/field/scrap,
+/turf/simulated/wall/ocp_wall,
+/area/map_template/ejected_datapod)
+"k" = (
+/obj/landmark/scorcher,
+/obj/floor_decal/field/spoil,
+/turf/template_noop,
+/area/template_noop)
+"l" = (
+/obj/machinery/door/blast/shutters,
+/obj/floor_decal/industrial/warning/dust,
+/turf/simulated/floor/reinforced,
+/area/map_template/ejected_datapod)
+"m" = (
+/obj/floor_decal/field/rust,
+/turf/simulated/floor/reinforced,
+/area/map_template/ejected_datapod)
+"n" = (
+/obj/floor_decal/field/rust/edge,
+/turf/simulated/floor/reinforced,
+/area/map_template/ejected_datapod)
+
+(1,1,1) = {"
+a
+k
+c
+b
+b
+b
+b
+b
+b
+a
+"}
+(2,1,1) = {"
+a
+i
+b
+b
+b
+b
+b
+b
+b
+b
+"}
+(3,1,1) = {"
+c
+e
+b
+b
+m
+f
+f
+f
+b
+b
+"}
+(4,1,1) = {"
+c
+c
+c
+l
+f
+g
+f
+n
+b
+b
+"}
+(5,1,1) = {"
+c
+c
+h
+b
+f
+f
+f
+m
+b
+b
+"}
+(6,1,1) = {"
+k
+c
+j
+b
+b
+b
+b
+b
+b
+b
+"}
+(7,1,1) = {"
+a
+c
+c
+b
+b
+b
+b
+b
+b
+a
+"}

@@ -1,0 +1,75 @@
+{{if data.ping}}
+	<h3>Laser ping</h3>
+	<div class="statusDisplay">
+		<b>{{:data.ping.grid}}</b> &nbsp; {{:data.ping.seconds}} s left
+		{{if !data.ping.in_range}}Out of range.{{/if}}
+	</div>
+{{/if}}
+<h3>Orbital pods</h3>
+<div class="statusDisplay">
+	{{if data.pods.length}}
+		{{for data.pods}}
+			<div class="item"><b>{{:value.name}}</b> &nbsp; {{:value.count}} pod{{if value.count != 1}}s{{/if}}
+				{{if data.ping}}
+					{{:helper.link('Drop', null, {'drop_pod': index + 1, 'ping': data.ping.serial}, value.count && data.ping.in_range ? null : 'disabled')}}
+				{{/if}}
+			</div>
+		{{/for}}
+	{{else}}
+		No pods aboard. Insert a pod chip to load one.<br>
+	{{/if}}
+	Link a targeting device or marker light here. Pods need clear ground within one square.
+	{{if data.last_drop}}<div class="item">Last release &nbsp; {{:data.last_drop}}</div>{{/if}}
+</div>
+
+<h3>Turrets</h3>
+<div class="statusDisplay">
+	{{if data.guns.length}}
+		<table style="width:100%">
+		<tr><th>Mount</th><th>Location</th><th>Burst</th><th>Load</th></tr>
+		{{for data.guns}}
+			<tr class="candystripe">
+				<td>{{:helper.link((index + 1) + '. ' + value.name, null, {'select_gun': value.reference}, null, value.selected ? 'selected' : null)}}</td>
+				<td>{{:value.area}}</td>
+				<td>{{:value.burst}}</td>
+				<td>{{:value.ammo}}/{{:value.capacity}} {{if value.firing}}Firing{{else value.wait}}({{:value.wait}} s){{/if}}</td>
+			</tr>
+		{{/for}}
+		</table>
+	{{else}}
+		No turrets connected.
+	{{/if}}
+</div>
+
+<h3>Ships within one square</h3>
+<div class="statusDisplay">
+	{{if !data.online}}
+		Firing controls available in open space only.
+	{{else}}
+		{{if data.lost}}<div class="bad">Target out of range or no longer in flight.</div>{{/if}}
+		{{if data.targets.length}}
+			{{for data.targets}}
+				<div class="item">
+					{{:helper.link(value.name, null, {'select_target': value.reference}, null, value.selected ? 'selected' : null)}}
+					({{:value.x}}, {{:value.y}})
+				</div>
+			{{/for}}
+		{{else}}
+			No ships in range.
+		{{/if}}
+	{{/if}}
+</div>
+{{if data.direction}}<div class="item">Shots enter the target deck from the {{:data.direction}}.</div>{{/if}}
+{{if data.decks.length}}
+	<div class="statusDisplay">
+		<div class="item">
+			<b>Deck</b>
+			{{for data.decks}}
+				{{:helper.link(value, null, {'deck': value, 'target': data.target}, null, data.deck == value ? 'selected' : null)}}
+			{{/for}}
+		</div>
+	</div>
+{{/if}}
+<div class="item">
+	{{:helper.link('Fire', null, {'fire': 1, 'gun': data.gun, 'target': data.target, 'aim_deck': data.deck}, data.ready ? null : 'disabled')}}
+</div>

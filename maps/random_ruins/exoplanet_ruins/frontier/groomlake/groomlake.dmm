@@ -1,0 +1,18124 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/unsimulated/mineral/groomlake,
+/area/groomlake)
+"ab" = (
+/turf/unsimulated/mineral/groomlake/face,
+/area/groomlake)
+"ac" = (
+/turf/unsimulated/wall/cult,
+/area/groomlake)
+"ad" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "necro1";
+	color = "#cb9679"
+	},
+/area/groomlake)
+"ae" = (
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"af" = (
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ag" = (
+/obj/structure/railing/mapped{
+	dir = 8
+	},
+/obj/structure/railing/mapped{
+	dir = 2
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ah" = (
+/turf/unsimulated/wall/groomlake/rust{
+	icon_state = "rust2"
+	},
+/area/groomlake)
+"ai" = (
+/turf/unsimulated/wall/groomlake/rust{
+	icon_state = "rust3"
+	},
+/area/groomlake)
+"aj" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall6"
+	},
+/area/groomlake)
+"ak" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall3"
+	},
+/area/groomlake)
+"al" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall5"
+	},
+/area/groomlake)
+"am" = (
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"an" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ao" = (
+/obj/structure/railing/mapped{
+	dir = 2
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ap" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall12"
+	},
+/area/groomlake)
+"aq" = (
+/obj/structure/hivedecor/groomlake{
+	name = "bookcase";
+	icon = 'icons/map_project/furniture_and_decor.dmi';
+	icon_state = "bookcase_small"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ar" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"as" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"at" = (
+/obj/item/paper/groomlake/seolite/spies,
+/obj/structure/hivedecor/groomlake{
+	name = "Ancient Table";
+	icon = 'icons/obj/cult.dmi';
+	icon_state = "talismanaltar"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"au" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 1;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"av" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ay" = (
+/obj/structure/hivedecor/groomlake{
+	name = "ancient pylon";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "interdictionlensinactive";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"az" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall7"
+	},
+/area/groomlake)
+"aA" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall13"
+	},
+/area/groomlake)
+"aD" = (
+/obj/machinery/door/airlock/warhammer/groomlake/glass{
+	name = "Glass Airlock";
+	icon = 'icons/obj/doors/Doorcomaltglass.dmi'
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"aH" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall8"
+	},
+/area/groomlake)
+"aJ" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"aK" = (
+/obj/machinery/door/airlock/warhammer/groomlake/vault{
+	name = "Gold Airlock";
+	icon = 'icons/obj/doors/Doorgold.dmi'
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"aL" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"aM" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall4"
+	},
+/area/groomlake)
+"aN" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall9"
+	},
+/area/groomlake)
+"aQ" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall10"
+	},
+/area/groomlake)
+"aS" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall14"
+	},
+/area/groomlake)
+"aT" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"aU" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"aX" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 1;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"aY" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall15"
+	},
+/area/groomlake)
+"aZ" = (
+/obj/effect/groomlake{
+	name = "Air Scrubber";
+	icon = 'icons/atmos/vent_scrubber.dmi';
+	icon_state = "map_scrubber_off"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ba" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall11"
+	},
+/area/groomlake)
+"bb" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall1"
+	},
+/area/groomlake)
+"be" = (
+/obj/structure/hivedecor/groomlake{
+	name = "BIOHAZARD";
+	icon = 'icons/obj/decals.dmi';
+	icon_state = "bio";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall12"
+	},
+/area/groomlake)
+"bf" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"bg" = (
+/obj/structure/railing/mapped{
+	dir = 4
+	},
+/obj/structure/railing/mapped{
+	dir = 2
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"bh" = (
+/obj/machinery/door/airlock/warhammer/groomlake{
+	name = "Groomlake Facility"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bi" = (
+/obj/structure/hivedecor/groomlake{
+	name = "festering nganga";
+	icon = 'icons/obj/nganga.dmi';
+	icon_state = "nganga"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bj" = (
+/obj/structure/hivedecor/groomlake{
+	name = "ancient pylon";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "interdictionlensinactive";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bar3"
+	},
+/area/groomlake)
+"bk" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bar2"
+	},
+/area/groomlake)
+"bl" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bar2"
+	},
+/area/groomlake)
+"bm" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"bq" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/circuit.dmi';
+	icon_state = "gcircuit";
+	color = "#3a664b"
+	},
+/area/groomlake)
+"bt" = (
+/obj/machinery/door/airlock/warhammer/groomlake/vault{
+	name = "Crucible";
+	icon = 'icons/obj/doors/Doorphoron.dmi'
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"bv" = (
+/obj/structure/hivedecor/groomlake{
+	name = "gas tank";
+	icon = 'icons/atmos/tank.dmi';
+	icon_state = "co2";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"bw" = (
+/obj/structure/hivedecor/groomlake{
+	name = "BIOHAZARD";
+	icon = 'icons/obj/decals.dmi';
+	icon_state = "bio";
+	density = 0
+	},
+/turf/unsimulated/wall/cult,
+/area/groomlake)
+"bx" = (
+/obj/effect/groomlake{
+	name = "hazard stripes";
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "warning";
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"by" = (
+/obj/machinery/door/airlock/warhammer/groomlake/vault{
+	name = "Secure Storage";
+	icon = 'icons/obj/doors/Doorphoron.dmi'
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bC" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 4;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bJ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "holo-globe";
+	icon = 'icons/obj/planetarytrade.dmi';
+	icon_state = "globe_on";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bP" = (
+/obj/structure/hivedecor/groomlake{
+	name = "ancient pylon";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "interdictionlensinactive";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bX" = (
+/obj/machinery/door/airlock/warhammer/groomlake{
+	name = "Viewing Chamber"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"cb" = (
+/obj/structure/hivedecor/groomlake{
+	name = "window";
+	icon = 'icons/obj/cs.dmi';
+	icon_state = "window1";
+	color = "#b7b2ab"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "grille";
+	icon = 'icons/obj/structures.dmi';
+	icon_state = "grille";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"cg" = (
+/obj/machinery/door/airlock/warhammer/groomlake/vault{
+	name = "Product Storage 1"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ch" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall2"
+	},
+/area/groomlake)
+"cj" = (
+/obj/structure/hivedecor/groomlake{
+	name = "old statue";
+	icon = 'icons/obj/64x64.dmi';
+	icon_state = "statue";
+	color = "#b7b2ab";
+	pixel_x = -15
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ck" = (
+/obj/machinery/door/airlock/warhammer/groomlake{
+	name = "Product Storage"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"cl" = (
+/obj/machinery/door/airlock/warhammer/groomlake/vault{
+	name = "Product Storage 2"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cn" = (
+/obj/machinery/door/airlock/warhammer/groomlake{
+	name = "Groomlake Facility"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cr" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ct" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cu" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall6"
+	},
+/area/groomlake)
+"cv" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall3"
+	},
+/area/groomlake)
+"cw" = (
+/obj/structure/hivedecor/groomlake{
+	name = "BIOHAZARD";
+	icon = 'icons/obj/decals.dmi';
+	icon_state = "bio";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall1"
+	},
+/area/groomlake)
+"cx" = (
+/obj/structure/hivedecor/groomlake{
+	name = "BIOHAZARD";
+	icon = 'icons/obj/decals.dmi';
+	icon_state = "bio";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall2"
+	},
+/area/groomlake)
+"cz" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cA" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/obj/effect/groomlake{
+	name = "scrap";
+	icon = 'icons/mob/robots_gibs.dmi';
+	icon_state = "gib1";
+	color = "#635552"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "turret frame";
+	icon = 'icons/obj/turrets.dmi';
+	icon_state = "turret_frame"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cB" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall10"
+	},
+/area/groomlake)
+"cC" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall5"
+	},
+/area/groomlake)
+"cD" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall12"
+	},
+/area/groomlake)
+"cE" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall14"
+	},
+/area/groomlake)
+"cF" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall9"
+	},
+/area/groomlake)
+"cG" = (
+/obj/item/paper/groomlake/seolite/nurse,
+/obj/structure/hivedecor/groomlake{
+	name = "Ancient Table";
+	icon = 'icons/obj/cult.dmi';
+	icon_state = "talismanaltar"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cH" = (
+/obj/structure/hivedecor/groomlake{
+	name = "Desk";
+	icon = 'icons/obj/cult.dmi';
+	icon_state = "tomealtar";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cJ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cK" = (
+/obj/machinery/door/unpowered/physician,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cL" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"cM" = (
+/obj/structure/hivedecor/groomlake/dispenser,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cN" = (
+/obj/structure/hivedecor/groomlake/study_lever,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"cO" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 1;
+	density = 0;
+	pixel_y = -13
+	},
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall1"
+	},
+/area/groomlake)
+"cP" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	density = 0;
+	pixel_y = 30
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"cR" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall4"
+	},
+/area/groomlake)
+"cS" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall13"
+	},
+/area/groomlake)
+"cT" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall7"
+	},
+/area/groomlake)
+"cU" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall terminal";
+	icon = 'icons/obj/monitors.dmi';
+	icon_state = "alarm0";
+	color = "#b7b2ab";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall5"
+	},
+/area/groomlake)
+"cV" = (
+/obj/random/loot/archeotech/medicae,
+/obj/random/loot/seolite/study,
+/obj/item/cell/high,
+/obj/item/paper/groomlake/seolite/physician,
+/obj/structure/hivedecor/groomlake{
+	name = "Ancient Table";
+	icon = 'icons/obj/cult.dmi';
+	icon_state = "talismanaltar"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"cW" = (
+/obj/structure/hivedecor/groomlake{
+	name = "strange device";
+	icon = 'icons/obj/stationobjs.dmi';
+	icon_state = "bspacerelay";
+	color = "#b7b2ab"
+	},
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/obj/effect/groomlake{
+	name = "inscribed circle";
+	icon = 'icons/obj/rune.dmi';
+	icon_state = "golem"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"cX" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall15"
+	},
+/area/groomlake)
+"cZ" = (
+/obj/random/loot/seolite/salvage,
+/obj/structure/hivedecor/groomlake{
+	name = "ancient pylon";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "interdictionlensinactive";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"db" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"dc" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dd" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"de" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall0"
+	},
+/area/groomlake)
+"df" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	density = 0;
+	pixel_y = 30
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dg" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall11"
+	},
+/area/groomlake)
+"dh" = (
+/obj/random/loot/seolite/salvage,
+/obj/random/loot/seolite/tools,
+/obj/item/exploration_loot/shiny_gem{
+	name = "cut ruby";
+	color = "#e85468"
+	},
+/obj/item/reagent_containers/hypospray/autoinjector/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "bronze statue";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "tinkerscache"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"dl" = (
+/obj/item/material/shard,
+/obj/item/material/shard,
+/obj/item/material/shard,
+/obj/structure/hivedecor/groomlake{
+	name = "grille";
+	icon = 'icons/obj/structures.dmi';
+	icon_state = "grille";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "dark";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dn" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dr" = (
+/obj/machinery/door/unpowered/groomlake{
+	name = "Clinic";
+	icon = 'icons/obj/doors/Doorphoron.dmi'
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ds" = (
+/obj/machinery/door/unpowered/groomlake/double{
+	name = "Airlock"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dt" = (
+/obj/machinery/door/unpowered/groomlake/double{
+	name = "Airlock"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dv" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"dz" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dA" = (
+/obj/effect/groomlake{
+	name = "pipe";
+	icon = 'icons/atmos/pipes.dmi';
+	icon_state = "intact";
+	dir = 10;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dB" = (
+/obj/effect/groomlake{
+	name = "pipe manifold";
+	icon = 'icons/atmos/manifold.dmi';
+	icon_state = "map";
+	dir = 4;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dC" = (
+/obj/effect/groomlake{
+	name = "4-way pipe manifold";
+	icon = 'icons/atmos/manifold.dmi';
+	icon_state = "map_4way";
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dD" = (
+/obj/effect/groomlake{
+	name = "pipe";
+	icon = 'icons/atmos/pipes.dmi';
+	icon_state = "intact";
+	dir = 9;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dG" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/window/reinforced{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dH" = (
+/obj/structure/hivedecor/groomlake{
+	name = "big broken grated hole";
+	icon = 'icons/obj/structures/sewers.dmi';
+	icon_state = "wall_hole2";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dI" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall2"
+	},
+/area/groomlake)
+"dJ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "window";
+	icon = 'icons/obj/cs.dmi';
+	icon_state = "window1";
+	color = "#b7b2ab"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "grille";
+	icon = 'icons/obj/structures.dmi';
+	icon_state = "grille";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "dark";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dK" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dN" = (
+/obj/effect/groomlake{
+	name = "pipe";
+	icon = 'icons/atmos/pipes.dmi';
+	icon_state = "intact";
+	dir = 6;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dO" = (
+/obj/effect/groomlake{
+	name = "Gas mixer";
+	icon = 'icons/atmos/mixer.dmi';
+	icon_state = "map";
+	dir = 8;
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dQ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dR" = (
+/obj/structure/hivedecor/groomlake/dispenser,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"dT" = (
+/obj/structure/hivedecor/groomlake{
+	name = "gas tank";
+	icon = 'icons/atmos/tank.dmi';
+	icon_state = "o2";
+	dir = 8;
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dU" = (
+/obj/structure/hivedecor/groomlake{
+	name = "gas tank";
+	icon = 'icons/atmos/tank.dmi';
+	icon_state = "phoron";
+	dir = 8;
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dV" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall8"
+	},
+/area/groomlake)
+"dW" = (
+/obj/structure/hivedecor/groomlake{
+	name = "watertank";
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "watertank";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ea" = (
+/obj/machinery/door/unpowered/groomlake/glass{
+	name = "Glass Airlock";
+	icon = 'icons/obj/doors/Doorglassone.dmi'
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"eb" = (
+/obj/structure/hivedecor/groomlake{
+	name = "big broken grated hole";
+	icon = 'icons/obj/structures/sewers.dmi';
+	icon_state = "wall_hole2";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"ec" = (
+/obj/machinery/door/airlock/warhammer/groomlake{
+	name = "Groomlake Facility"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ed" = (
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ee" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	density = 0;
+	pixel_y = 30
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ef" = (
+/obj/structure/hivedecor/groomlake{
+	name = "gas cooling system";
+	icon = 'icons/obj/Cryogenic2.dmi';
+	icon_state = "freezer_0"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eh" = (
+/obj/effect/groomlake{
+	name = "Air Scrubber";
+	icon = 'icons/atmos/vent_scrubber.dmi';
+	icon_state = "map_scrubber_off"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ej" = (
+/obj/structure/bed/warhammer/royal/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eo" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ep" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"eq" = (
+/obj/structure/roller_bed,
+/obj/effect/groomlake/seolite_remains/on_bed{
+	pixel_x = 0
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"es" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall terminal";
+	icon = 'icons/obj/monitors.dmi';
+	icon_state = "alarm0";
+	color = "#b7b2ab";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall13"
+	},
+/area/groomlake)
+"et" = (
+/obj/structure/bed/chair/wheelchair,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ev" = (
+/obj/structure/hivedecor/groomlake/sign/curfew,
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ew" = (
+/obj/structure/hivedecor/groomlake{
+	name = "Sulphuric Acid Dispenser";
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "acidtank"
+	},
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall9"
+	},
+/area/groomlake)
+"ey" = (
+/obj/random/loot/archeotech/medicae,
+/obj/random/loot/seolite/specimen,
+/obj/random/loot/seolite/laboratory,
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ez" = (
+/obj/effect/groomlake{
+	name = "pipe";
+	icon = 'icons/atmos/pipes.dmi';
+	icon_state = "intact";
+	dir = 4;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"eA" = (
+/obj/structure/hivedecor/groomlake{
+	name = "drinks dispenser";
+	icon = 'icons/obj/vending.dmi';
+	icon_state = "coffee"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"eB" = (
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall1"
+	},
+/area/groomlake)
+"eC" = (
+/obj/machinery/door/unpowered/groomlake/glass{
+	name = "Storage";
+	icon = 'icons/obj/doors/Doorglassone.dmi'
+	},
+/obj/structure/barricade/concrete{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"eD" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"eF" = (
+/obj/item/stack/material/phoron/ten,
+/obj/structure/table/warhammer/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "All-In-One Grinder";
+	icon = 'icons/obj/kitchen.dmi';
+	icon_state = "juicer1";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eH" = (
+/obj/effect/groomlake{
+	name = "pipe manifold";
+	icon = 'icons/atmos/manifold.dmi';
+	icon_state = "map";
+	dir = 8;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"eI" = (
+/obj/effect/groomlake{
+	name = "pipe manifold";
+	icon = 'icons/atmos/manifold.dmi';
+	icon_state = "map";
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"eK" = (
+/obj/effect/groomlake{
+	name = "pipe";
+	icon = 'icons/atmos/pipes.dmi';
+	icon_state = "intact";
+	dir = 9;
+	color = "#928477"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"eL" = (
+/obj/structure/closet/crate/warhammer/freezer/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eM" = (
+/obj/structure/hivedecor/groomlake{
+	name = "mixing station";
+	icon = 'icons/obj/chemical.dmi';
+	icon_state = "mixer0";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eN" = (
+/obj/structure/hivedecor/groomlake{
+	name = "chemical dispenser";
+	icon = 'icons/obj/chemical.dmi';
+	icon_state = "dispenser";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eO" = (
+/obj/structure/hivedecor/groomlake{
+	name = "alien machine";
+	icon = 'icons/obj/hydroponics_machines.dmi';
+	icon_state = "traitcopier"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eP" = (
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/stonefloor.dmi';
+	icon_state = "extra"
+	},
+/area/groomlake)
+"eQ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "necro1";
+	color = "#cb9679"
+	},
+/area/groomlake)
+"eU" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"eX" = (
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fb" = (
+/obj/structure/barricade/barbed,
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall13"
+	},
+/area/groomlake)
+"ff" = (
+/obj/structure/barricade/barbed,
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fk" = (
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall0"
+	},
+/area/groomlake)
+"fn" = (
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/obj/item/material/sword/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fr" = (
+/obj/structure/barricade/barbed,
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fy" = (
+/obj/structure/barricade/concrete{
+	dir = 4
+	},
+/obj/structure/barricade/concrete,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fA" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/dirt.dmi';
+	icon_state = "dirt1";
+	color = "#736768"
+	},
+/area/groomlake)
+"fB" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "dark";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"fC" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/carpet.dmi';
+	icon_state = "green";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"fD" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/random/loot/seolite/residential,
+/obj/item/handcuffs/cable,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/carpet.dmi';
+	icon_state = "green";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"fF" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/obj/structure/table/warhammer/reinf_table/crossroads,
+/obj/item/exploration_loot/crossroads/balance,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fG" = (
+/obj/structure/bed/warhammer/crossroads,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/carpet.dmi';
+	icon_state = "green";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"fH" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "shaftplating"
+	},
+/area/groomlake)
+"fI" = (
+/obj/machinery/door/unpowered/inn{
+	name = "ancient door";
+	use_power = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fJ" = (
+/obj/machinery/door/unpowered/inn{
+	name = "ancient door";
+	use_power = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "rectangles2"
+	},
+/area/groomlake)
+"fK" = (
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fL" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fM" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/dirt.dmi';
+	icon_state = "mud";
+	color = "#445861"
+	},
+/area/groomlake)
+"fP" = (
+/obj/structure/closet/crate/warhammer/is12/field,
+/obj/random/loot/seolite/tools,
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fQ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "rusted catwalk";
+	icon = 'icons/obj/catwalks.dmi';
+	icon_state = "catwalknewblock";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/stonefloor.dmi';
+	icon_state = "extra3"
+	},
+/area/groomlake)
+"fR" = (
+/obj/structure/hivedecor/groomlake{
+	name = "rusted catwalk";
+	icon = 'icons/obj/catwalks.dmi';
+	icon_state = "catwalknewblock";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/stonefloor.dmi';
+	icon_state = "MAIN"
+	},
+/area/groomlake)
+"fT" = (
+/obj/structure/hivedecor/groomlake{
+	name = "rusted catwalk";
+	icon = 'icons/obj/catwalks.dmi';
+	icon_state = "catwalknewblock";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/stonefloor.dmi';
+	icon_state = "extra1"
+	},
+/area/groomlake)
+"fU" = (
+/obj/structure/hivedecor/groomlake{
+	name = "rusted catwalk";
+	icon = 'icons/obj/catwalks.dmi';
+	icon_state = "catwalknewblock";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/stonefloor.dmi';
+	icon_state = "extra2"
+	},
+/area/groomlake)
+"fW" = (
+/obj/structure/hivedecor/groomlake{
+	name = "small grated hole";
+	icon = 'icons/obj/structures/sewers.dmi';
+	icon_state = "wall_hole";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall0"
+	},
+/area/groomlake)
+"fX" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/dirt.dmi';
+	icon_state = "dirt1";
+	color = "#736768"
+	},
+/area/groomlake)
+"fY" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gb" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/item/clothing/under/syndicate/combat,
+/obj/random/loot/seolite/residential,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"gg" = (
+/obj/effect/map_effect/portal/cave_stairs/up,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gh" = (
+/obj/structure/hivedecor/groomlake{
+	name = "mushrooms";
+	icon = 'icons/obj/flora/ausflora2.dmi';
+	icon_state = "minishroom";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/dirt.dmi';
+	icon_state = "dirt1";
+	color = "#736768"
+	},
+/area/groomlake)
+"gi" = (
+/obj/machinery/door/unpowered/inn{
+	name = "ancient door";
+	use_power = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"go" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/stonefloor.dmi';
+	icon_state = "extra"
+	},
+/area/groomlake)
+"gp" = (
+/obj/item/paper/groomlake/seolite/vats,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gt" = (
+/obj/item/paper/groomlake/seolite/trapped,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"gu" = (
+/obj/item/reagent_containers/glass/bottle/ammonia,
+/obj/item/paper/groomlake/seolite/thaven,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gy" = (
+/obj/random/loot/seolite/medical,
+/obj/random/loot/seolite/medical,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gz" = (
+/obj/item/exploration_loot/shiny_gem/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "ancient structure";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "maniamotor";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "n00"
+	},
+/area/groomlake)
+"gA" = (
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gB" = (
+/obj/item/clothing/mask/breath/anesthetic,
+/obj/item/tank/anesthetic,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gC" = (
+/obj/structure/iv_stand,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gD" = (
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gE" = (
+/obj/structure/bed/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gF" = (
+/obj/item/clothing/mask/breath/anesthetic,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gG" = (
+/obj/item/scalpel/laser/seolite,
+/obj/item/storage/firstaid/surgery,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gH" = (
+/obj/structure/hivedecor/groomlake{
+	name = "cryo cell";
+	icon = 'icons/obj/cryogenics.dmi';
+	icon_state = "pod_preview";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gI" = (
+/obj/item/reagent_containers/glass/beaker/cryoxadone,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "surgery2"
+	},
+/area/groomlake)
+"gJ" = (
+/obj/random/loot/seolite/expedition,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "surgery2"
+	},
+/area/groomlake)
+"gK" = (
+/obj/random/loot/seolite/laboratory,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gL" = (
+/obj/random/loot/seolite/equipment,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "surgery2"
+	},
+/area/groomlake)
+"gM" = (
+/obj/random/loot/seolite/expedition{
+	spawn_nothing_percentage = 50;
+	pixel_x = 7
+	},
+/obj/structure/bed/warhammer/royal/seolite,
+/obj/effect/groomlake/seolite_remains/on_bed,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gN" = (
+/obj/structure/hivedecor/groomlake/cracked_cell,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gO" = (
+/obj/random/loot/seolite/specimen,
+/obj/random/loot/seolite/equipment,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "surgery2"
+	},
+/area/groomlake)
+"gP" = (
+/obj/machinery/body_scanconsole,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gQ" = (
+/obj/random/loot/seolite/laboratory,
+/obj/item/reagent_containers/glass/beaker/cryoxadone,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gR" = (
+/obj/machinery/bodyscanner,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gS" = (
+/obj/structure/hivedecor/groomlake{
+	name = "scanner console";
+	icon = 'icons/map_project/port/is12_terminals.dmi';
+	icon_state = "console";
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gT" = (
+/obj/random/loot/seolite/tools,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gU" = (
+/obj/structure/hivedecor/groomlake{
+	name = "body scanner";
+	icon = 'icons/map_project/port/is12_medical.dmi';
+	icon_state = "body_scanner_closed";
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gV" = (
+/obj/structure/roller_bed,
+/turf/unsimulated/floor/groomlake/surgery,
+/area/groomlake)
+"gW" = (
+/obj/random/loot/seolite/equipment,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gX" = (
+/obj/random/loot/seolite/laboratory,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gY" = (
+/obj/random/loot/seolite/equipment,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"gZ" = (
+/obj/item/reagent_containers/food/snacks/soylentgreen,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ha" = (
+/obj/item/reagent_containers/glass/beaker/large,
+/obj/item/storage/box/beakers,
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hb" = (
+/obj/random/loot/seolite/medical,
+/obj/random/loot/seolite/medical,
+/obj/random/loot/seolite/medical,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hc" = (
+/obj/random/loot/seolite/salvage,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hd" = (
+/obj/item/reagent_containers/food/drinks/cans/tonic,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"he" = (
+/obj/random/loot/seolite/specimen,
+/obj/structure/bed/warhammer/royal/seolite,
+/obj/effect/groomlake/seolite_remains/on_bed,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hf" = (
+/obj/random/loot/seolite/salvage,
+/obj/random/loot/seolite/equipment,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hg" = (
+/obj/random/loot/seolite/laboratory,
+/obj/item/gun/launcher/syringe,
+/obj/item/storage/box/syringes,
+/obj/structure/table/rack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hh" = (
+/obj/machinery/door/airlock/warhammer/groomlake/entry{
+	name = "Groomlake Facility"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hi" = (
+/obj/random/single/seolite_card/entry,
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/random/loot/seolite/tools{
+	pixel_x = -9;
+	pixel_y = -4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"hj" = (
+/obj/random/single/seolite_card/lab,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hk" = (
+/obj/random/single/seolite_card/security,
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hl" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hm" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hn" = (
+/obj/effect/groomlake/seolite_remains,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ho" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"hp" = (
+/obj/effect/groomlake/seolite_remains,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"hq" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"hs" = (
+/obj/random/loot/archeotech/armoury,
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/item/rnd/combat5,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cI" = (
+/obj/item/device/flashlight/maglight,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cY" = (
+/obj/structure/barricade/concrete{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"du" = (
+/obj/structure/barricade/concrete,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"dw" = (
+/obj/structure/barricade/barbed,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ei" = (
+/obj/structure/table/warhammer/reinf_table/crossroads,
+/obj/item/wrench/crystal{
+	name = "Seolite wrench"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"er" = (
+/obj/structure/table/warhammer/reinf_table/crossroads,
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ex" = (
+/obj/random/loot/seolite/residential,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ht" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hu" = (
+/obj/structure/hivedecor/groomlake/crossroads/dresser,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hv" = (
+/obj/effect/groomlake/wreck,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hw" = (
+/obj/item/exploration_loot/crossroads/plate,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hx" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/random/loot/seolite/residential,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hA" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hB" = (
+/obj/structure/bed/warhammer/crossroads,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hC" = (
+/obj/structure/bed/warhammer/crossroads,
+/obj/item/exploration_loot/crossroads/linen{
+	pixel_x = -3
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hE" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/exploration_loot/crossroads/lamp,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hF" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/random/loot/seolite/salvage,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hG" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/item/storage/box/survival,
+/obj/item/storage/box/ammo/stunshells,
+/obj/item/clothing/suit/armor/seolarmor,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hI" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/exploration_loot/crossroads/dyes,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hJ" = (
+/obj/structure/bed/warhammer/crossroads,
+/obj/item/exploration_loot/crossroads{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hT" = (
+/obj/item/exploration_loot/crossroads/linen,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"hX" = (
+/obj/structure/bed/warhammer/crossroads/mat,
+/obj/random/loot/seolite/residential,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/carpet.dmi';
+	icon_state = "blue2"
+	},
+/area/groomlake)
+"ia" = (
+/obj/structure/bed/warhammer/crossroads/mat,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/carpet.dmi';
+	icon_state = "blue2"
+	},
+/area/groomlake)
+"ib" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/item/clothing/mask/gas/half/cadianrespirator{
+	pixel_x = 6;
+	pixel_y = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ic" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/reagent_containers/pill/tramadol{
+	pixel_x = -8;
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/pill/tramadol{
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/pill/tramadol{
+	pixel_x = 8;
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ie" = (
+/obj/effect/groomlake/wreck,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/dirt.dmi';
+	icon_state = "dirt1";
+	color = "#736768"
+	},
+/area/groomlake)
+"ii" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/reagent_containers/pill/noexcutite{
+	pixel_x = -5;
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/pill/noexcutite{
+	pixel_x = 5;
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"iw" = (
+/obj/structure/bed/warhammer/crossroads/mat,
+/obj/effect/groomlake/seolite_remains/on_bed{
+	pixel_x = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ix" = (
+/obj/item/exploration_loot/crossroads/bowl,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iy" = (
+/obj/structure/table/warhammer/safre,
+/obj/random/loot/seolite/residential,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iz" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/item/storage/box/survival,
+/obj/random/loot/seolite/residential,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iA" = (
+/obj/item/exploration_loot/crossroads/lamp,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iB" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/item/gun/projectile/shotgun/doublebarrel,
+/obj/item/ammo_magazine/shotholder,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iC" = (
+/obj/structure/hivedecor/groomlake/crossroads/dresser,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eZ" = (
+/obj/effect/groomlake/wreck,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"fc" = (
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"fd" = (
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"fE" = (
+/obj/structure/hivedecor/groomlake{
+	name = "xenos broadcaster";
+	icon = 'icons/map_project/port/comm_tower3.dmi';
+	icon_state = "static1_broken"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"fN" = (
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"fO" = (
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"fS" = (
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"fV" = (
+/obj/structure/hivedecor/groomlake/crossroads,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"fZ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	density = 0;
+	pixel_y = 30
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"gc" = (
+/obj/structure/hivedecor/groomlake{
+	name = "old statue";
+	icon = 'icons/obj/64x64.dmi';
+	icon_state = "statue";
+	color = "#b7b2ab";
+	pixel_x = -15
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"gj" = (
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"gm" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"gn" = (
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iD" = (
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"iE" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iF" = (
+/obj/structure/hivedecor/groomlake{
+	name = "old statue";
+	icon = 'icons/obj/64x64.dmi';
+	icon_state = "statue";
+	color = "#b7b2ab";
+	pixel_x = -15
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iG" = (
+/obj/structure/hivedecor/groomlake{
+	name = "big broken grated hole";
+	icon = 'icons/obj/structures/sewers.dmi';
+	icon_state = "wall_hole2";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"iH" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	density = 0;
+	pixel_y = 30
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iI" = (
+/obj/effect/groomlake/wreck,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iJ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iK" = (
+/obj/structure/hivedecor/groomlake/crossroads/cask,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"iL" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iM" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay1"
+	},
+/area/groomlake)
+"iN" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay4"
+	},
+/area/groomlake)
+"iO" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay7"
+	},
+/area/groomlake)
+"iP" = (
+/obj/item/exploration_loot/crossroads/jar,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"iQ" = (
+/obj/structure/table/warhammer/safre/stall,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"iR" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay2"
+	},
+/area/groomlake)
+"iS" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay5"
+	},
+/area/groomlake)
+"iT" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay8"
+	},
+/area/groomlake)
+"iU" = (
+/obj/structure/barricade/barbed,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"iV" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay3"
+	},
+/area/groomlake)
+"iW" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay6"
+	},
+/area/groomlake)
+"iX" = (
+/turf/unsimulated/floor/groomlake/paving/inlay{
+	icon_state = "inlay9"
+	},
+/area/groomlake)
+"iY" = (
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"iZ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"ja" = (
+/obj/structure/bed/chair/warhammer/wood{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jb" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"jc" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/reagent_containers/food/snacks/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jd" = (
+/obj/structure/table/warhammer/safre,
+/obj/random/loot/seolite/tavern,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"je" = (
+/obj/item/exploration_loot/crossroads/lamp,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jf" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/exploration_loot/crossroads/bowl,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jg" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/reagent_containers/food/drinks/bottle/small/ale/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jh" = (
+/obj/structure/bed/chair/warhammer/wood{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"ji" = (
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jj" = (
+/obj/structure/bed/chair/warhammer/wood{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jk" = (
+/obj/structure/bed/chair/warhammer/wood{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jl" = (
+/obj/structure/table/warhammer/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jm" = (
+/obj/structure/hivedecor/groomlake/crossroads/dresser,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jn" = (
+/obj/item/material/knife/combat{
+	pixel_x = -5
+	},
+/obj/item/retractor{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jo" = (
+/obj/effect/groomlake{
+	name = "cold hearth";
+	icon = 'icons/map_project/port/structures.dmi';
+	icon_state = "campfire"
+	},
+/obj/item/reagent_containers/food/snacks/safre{
+	pixel_x = -10;
+	pixel_y = 12
+	},
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jp" = (
+/obj/structure/table/warhammer/safre/stall{
+	icon_state = "stall_red"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"jq" = (
+/obj/structure/hivedecor/groomlake/sign/tavern,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"jr" = (
+/obj/structure/hivedecor/groomlake{
+	name = "metal barricade";
+	icon = 'icons/obj/warfare.dmi';
+	icon_state = "anti-tank"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"js" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/random/loot/seolite/expedition{
+	pixel_x = -5
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"jt" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"ju" = (
+/obj/structure/hivedecor/groomlake/crossroads,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"jv" = (
+/obj/machinery/door/unpowered/inn{
+	name = "ancient door";
+	use_power = 0
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jw" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/grenade/frag/high_yield/krak,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jx" = (
+/obj/random/loot/seolite/salvage,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jy" = (
+/obj/item/hemostat,
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jz" = (
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/obj/item/exploration_loot/crossroads/plate,
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jA" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"jB" = (
+/turf/unsimulated/floor/groomlake/safre/runner,
+/area/groomlake)
+"jC" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/safre/runner,
+/area/groomlake)
+"jD" = (
+/obj/random/loot/seolite/expedition,
+/turf/unsimulated/floor/groomlake/safre/scorched,
+/area/groomlake)
+"jE" = (
+/obj/structure/hivedecor/groomlake{
+	name = "ancient pylon";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "interdictionlensinactive";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"jF" = (
+/obj/item/paper/groomlake/tome,
+/obj/item/clothing/gloves/thick/swat/sister{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/obj/random/loot/seolite/medical{
+	pixel_x = 8;
+	pixel_y = -3
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"jG" = (
+/obj/effect/groomlake/wreck,
+/obj/random/loot/seolite/commercial,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"jH" = (
+/obj/structure/hivedecor/groomlake/sign/tavern,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"jI" = (
+/obj/effect/groomlake{
+	name = "human remains";
+	icon_state = "remains";
+	color = "#a49482"
+	},
+/obj/random/loot/seolite/expedition{
+	pixel_x = 7
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jJ" = (
+/obj/effect/groomlake/seolite_remains,
+/obj/random/loot/seolite/expedition{
+	pixel_x = 7;
+	pixel_y = -3
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jK" = (
+/obj/structure/barricade/barbed,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"jL" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/obj/item/device/flashlight/flare{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving3"
+	},
+/area/groomlake)
+"jM" = (
+/obj/structure/table/warhammer/safre,
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered";
+	layer = 2.24
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jN" = (
+/obj/structure/table/warhammer/safre/stall{
+	icon_state = "stall_red"
+	},
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"jO" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/exploration_loot/crossroads/lamp,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jP" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/dice/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jQ" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/reagent_containers/food/snacks/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jR" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/clothing/head/helmet/space/void/engineering/salvage/seolite,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jS" = (
+/obj/random/loot/archeotech/specialist/forge,
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/rnd/eng5,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jT" = (
+/obj/structure/hivedecor/groomlake/sign/row,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving1"
+	},
+/area/groomlake)
+"jU" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/obj/random/loot/seolite/tavern{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jV" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jW" = (
+/obj/structure/hivedecor/groomlake/crossroads/cask,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jX" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/exploration_loot/crossroads/plate,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jY" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/exploration_loot/crossroads/plate,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"jZ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"ka" = (
+/obj/structure/table/warhammer/safre/counter,
+/obj/item/reagent_containers/food/drinks/bottle/small/ale/safre{
+	pixel_x = -8;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/food/drinks/bottle/small/ale/safre{
+	pixel_x = 7;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/food/drinks/bottle/small/ale/safre{
+	pixel_y = -4
+	},
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"kb" = (
+/obj/structure/table/warhammer/safre,
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"cQ" = (
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"dx" = (
+/turf/simulated/mineral/random/groomlake,
+/area/groomlake)
+"dX" = (
+/turf/simulated/mineral/random/groomlake/deep,
+/area/groomlake)
+"eT" = (
+/obj/structure/closet/crate/warhammer/mining/groomlake,
+/obj/random/loot/seolite/haulage,
+/obj/item/pickaxe,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fl" = (
+/obj/structure/closet/crate/warhammer/mining/groomlake,
+/obj/item/device/scanner/mining,
+/obj/random/loot/seolite/haulage,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fm" = (
+/obj/structure/closet/crate/warhammer/mining/groomlake,
+/obj/item/clothing/head/hardhat,
+/obj/item/storage/ore,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fp" = (
+/obj/random/loot/seolite/barricades,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ga" = (
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake/seolite_remains,
+/obj/random/loot/seolite/barricades{
+	pixel_x = -6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gd" = (
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/obj/effect/groomlake/seolite_remains,
+/obj/random/loot/seolite/barricades{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ge" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"gl" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "sprawled"
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hy" = (
+/obj/effect/groomlake{
+	name = "broken servos";
+	icon = 'icons/mob/robots_gibs.dmi';
+	icon_state = "remainsrobot";
+	color = "#9e9280"
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hz" = (
+/obj/structure/barricade/barbed,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hD" = (
+/obj/effect/groomlake{
+	name = "xenos remains";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "xgib1";
+	color = "#968458"
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hH" = (
+/obj/effect/groomlake{
+	name = "dried blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#691b15"
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hK" = (
+/obj/structure/barricade/concrete,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hL" = (
+/obj/item/stack/material/silver,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hM" = (
+/obj/item/stack/material/gold,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hN" = (
+/obj/structure/bed/warhammer/crossroads,
+/obj/item/material/knife/ritual,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hO" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/random/loot/seolite/guard_post,
+/obj/random/loot/seolite/guard_post,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hP" = (
+/obj/item/device/scanner/health,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hQ" = (
+/obj/structure/closet/crate/warhammer/is12/field,
+/obj/random/loot/seolite/guard_post,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hR" = (
+/obj/effect/groomlake{
+	name = "dried blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#691b15"
+	},
+/obj/random/loot/seolite/guard_post,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hS" = (
+/obj/structure/closet/crate/warhammer/mining/groomlake,
+/obj/random/loot/seolite/west_tunnel,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hU" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/obj/random/loot/seolite/west_tunnel{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hV" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/obj/random/loot/seolite/west_tunnel{
+	pixel_x = -6
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hW" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/random/loot/seolite/haulage{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hY" = (
+/obj/effect/groomlake{
+	name = "spent mine casing";
+	icon = 'icons/obj/weapons/mines.dmi';
+	icon_state = "uglymine";
+	color = "#867a68"
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"hZ" = (
+/obj/structure/reagent_dispensers/fueltank,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"id" = (
+/obj/machinery/mining/brace{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"if" = (
+/obj/machinery/mining/brace{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"ig" = (
+/obj/machinery/mining/drill,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"ih" = (
+/obj/random/loot/archeotech/specialist/reactor,
+/obj/structure/closet/crate/warhammer/mining/groomlake,
+/obj/item/clothing/suit/space/void/engineering/salvage/seolite,
+/obj/item/clothing/head/helmet/space/void/engineering/salvage/seolite,
+/obj/item/rnd/power5,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"ij" = (
+/obj/random/loot/archeotech/forge,
+/obj/structure/closet/crate/warhammer/is12/metal,
+/obj/random/loot/seolite/drill_site,
+/obj/item/wrench,
+/obj/item/cell/high,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"ik" = (
+/obj/random/loot/seolite/drill_site,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
+"ZZ" = (
+/turf/unsimulated/wall/groomlake,
+/area/groomlake)
+"dL" = (
+/obj/structure/bed/warhammer/crossroads,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"dZ" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eg" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "necro1";
+	color = "#cb9679"
+	},
+/area/groomlake)
+"eR" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fz" = (
+/obj/random/loot/archeotech/vault/armoury,
+/obj/structure/closet/warhammer/darkwood,
+/obj/random/loot/seolite/armoury,
+/obj/random/loot/dungeon_relic,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gf" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "torchwall1";
+	dir = 4;
+	density = 0;
+	pixel_x = -13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gk" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/random/loot/seolite/armoury,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gx" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/item/exploration_loot/shiny_gem/ruby,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"hr" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/item/storage/box/seolite,
+/obj/random/loot/seolite/barracks,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"il" = (
+/obj/random/loot/archeotech/armoury,
+/obj/structure/closet/warhammer/darkwood,
+/obj/random/loot/seolite/armoury_research,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"im" = (
+/obj/machinery/door/airlock/warhammer/groomlake/glass/security,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"in" = (
+/obj/structure/hivedecor/groomlake{
+	name = "window";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "window1";
+	color = "#b7b2ab"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "grille";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "grille";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "dark";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"io" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/item/shield/riot/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ip" = (
+/obj/structure/closet/warhammer/darkwood,
+/obj/item/material/hatchet/machete/deluxe/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"iq" = (
+/obj/structure/hivedecor/groomlake/maw,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "necro1";
+	color = "#cb9679"
+	},
+/area/groomlake)
+"ir" = (
+/obj/effect/groomlake{
+	name = "Air Scrubber";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "map_scrubber_off"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"is" = (
+/obj/structure/closet/crate/warhammer/is12,
+/obj/item/reagent_containers/hypospray/autoinjector/seolite/watch,
+/obj/item/stack/medical/bruise_pack,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"it" = (
+/obj/machinery/door/airlock/warhammer/groomlake/vault/armoury,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "dark";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iu" = (
+/obj/structure/hivedecor/groomlake{
+	name = "big broken grated hole";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "wall_hole2";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"iv" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "torchwall1";
+	density = 0;
+	pixel_y = 30
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kc" = (
+/obj/effect/groomlake{
+	name = "Air Scrubber";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "map_scrubber_off"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kd" = (
+/obj/machinery/door/airlock/warhammer/groomlake/glass/security,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "dark";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ke" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/suit/armor/seolarmor{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/clothing/suit/armor/seolarmor{
+	pixel_x = 6;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"kf" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/accessory/storage/holster/waist/seolite{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/clothing/accessory/storage/holster/waist/seolite{
+	pixel_x = 6;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"kg" = (
+/obj/structure/reagent_dispensers/watertank/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kh" = (
+/obj/item/paper/groomlake/seolite/seed,
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/random/single/seolite_card/armoury{
+	pixel_x = 8;
+	pixel_y = 3
+	},
+/obj/item/storage/fancy/matches/matchbox/seolite{
+	pixel_x = -7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ki" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/reagent_containers/food/snacks/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kj" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kk" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/reagent_containers/food/drinks/bottle/small/ale/safre,
+/obj/random/loot/seolite/kitchen{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kl" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/suit/space/void/engineering/salvage/seolite{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/clothing/head/helmet/space/void/engineering/salvage/seolite{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"km" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/head/helmet/pilgrimhelm/xenos{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/clothing/head/helmet/pilgrimhelm/xenos{
+	pixel_x = 6;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"kn" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/material/knife/kitchen/cleaver/seolite,
+/obj/item/material/kitchen/rollingpin{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ko" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall terminal";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "alarm0";
+	color = "#b7b2ab";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall12"
+	},
+/area/groomlake)
+"kp" = (
+/obj/item/paper/groomlake/seolite/archivists,
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/random/loot/seolite/checkpoint{
+	pixel_x = 8;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kq" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/device/flashlight/maglight/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kr" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/random/single/seolite_card/armoury,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ks" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/exploration_loot/crossroads/watch,
+/obj/random/loot/seolite/checkpoint{
+	pixel_x = -8;
+	pixel_y = 4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kt" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/structure/hivedecor/groomlake{
+	name = "futuristic cooking device";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "mw"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ku" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/glasses/scanners/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"kv" = (
+/obj/structure/table/rack/seolite,
+/obj/item/exploration_loot/crossroads/target,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"kw" = (
+/obj/structure/hivedecor/groomlake/security_terminal,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kx" = (
+/obj/structure/closet/warhammer/iron_c/watch,
+/obj/random/loot/seolite/watch,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"ky" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall terminal";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "alarm0";
+	color = "#b7b2ab";
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall4"
+	},
+/area/groomlake)
+"kz" = (
+/obj/structure/hivedecor/groomlake{
+	name = "wall torch";
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "torchwall1";
+	dir = 8;
+	density = 0;
+	pixel_x = 13
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kA" = (
+/obj/structure/closet/crate/warhammer/freezer/security,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"kB" = (
+/obj/structure/table/rack/seolite,
+/obj/item/storage/box/teargas/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"kC" = (
+/obj/structure/closet/warhammer/iron_c/watch,
+/obj/item/exploration_loot/shiny_gem/sapphire,
+/obj/random/loot/seolite/watch,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eV" = (
+/obj/structure/hygiene/shower/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eW" = (
+/obj/structure/closet/warhammer/decontamination,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steelold";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"eY" = (
+/obj/effect/groomlake/seolite_remains,
+/obj/random/loot/seolite/lab_salvage,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fe" = (
+/obj/effect/groomlake{
+	name = "air scrubber";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "map_scrubber_off"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fh" = (
+/obj/random/loot/archeotech/vault/archive,
+/obj/effect/groomlake{
+	name = "machine wreckage";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "remainsrobot";
+	color = "#b1a797"
+	},
+/obj/item/rnd/illegal8,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fi" = (
+/obj/random/loot/seolite/lab_expedition,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fj" = (
+/obj/structure/hivedecor/groomlake/storage_terminal,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fo" = (
+/obj/structure/hivedecor/groomlake/storage_terminal/east,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fq" = (
+/obj/structure/hivedecor/groomlake/sentry,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fs" = (
+/turf/unsimulated/floor/groomlake/contact,
+/area/groomlake)
+"ft" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake/contact,
+/area/groomlake)
+"fu" = (
+/obj/structure/hivedecor/groomlake/specimen_cell,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fv" = (
+/obj/structure/table/warhammer/seolite,
+/obj/random/loot/seolite/treatment{
+	pixel_y = 8
+	},
+/obj/item/clothing/mask/breath/anesthetic/seolite{
+	pixel_y = -5
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fw" = (
+/obj/structure/table/warhammer/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/obj/random/loot/seolite/treatment{
+	pixel_y = 8
+	},
+/obj/item/clothing/mask/breath/anesthetic/seolite{
+	pixel_y = -5
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"fx" = (
+/obj/item/paper/groomlake/seolite/report/incident{
+	pixel_x = -6
+	},
+/obj/item/paper/groomlake/seolite/report/approval{
+	pixel_x = 6
+	},
+/obj/structure/table/warhammer/seolite,
+/obj/item/clothing/mask/breath/anesthetic/seolite{
+	pixel_y = -8
+	},
+/obj/random/loot/seolite/treatment{
+	pixel_y = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kD" = (
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kE" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kF" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "broken"
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kG" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kH" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kI" = (
+/obj/effect/groomlake{
+	name = "machine wreckage";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "remainsrobot";
+	color = "#b1a797"
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kJ" = (
+/obj/structure/table/warhammer/seolite,
+/obj/random/loot/seolite/treatment{
+	pixel_y = 8
+	},
+/obj/item/clothing/mask/breath/anesthetic/seolite{
+	pixel_y = -5
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kK" = (
+/obj/structure/hivedecor/groomlake/specimen_cell,
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kL" = (
+/obj/structure/table/warhammer/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 4;
+	color = "#dcc594";
+	density = 0
+	},
+/obj/random/loot/seolite/treatment{
+	pixel_y = 8
+	},
+/obj/item/clothing/mask/breath/anesthetic/seolite{
+	pixel_y = -5
+	},
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kM" = (
+/obj/structure/hivedecor/groomlake/cracked_cell/storage,
+/turf/unsimulated/floor/groomlake/surgery/storage,
+/area/groomlake)
+"kN" = (
+/obj/structure/table/rack/seolite,
+/obj/item/reagent_containers/syringe/ld50_syringe/choral/seolite{
+	pixel_x = -6
+	},
+/obj/random/loot/seolite/injector_rifle{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kO" = (
+/obj/structure/table/rack/seolite,
+/obj/item/reagent_containers/syringe/ld50_syringe/choral/seolite,
+/obj/item/syringe_cartridge/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kP" = (
+/obj/structure/table/rack/seolite,
+/obj/random/loot/seolite/chemicals{
+	pixel_x = -6
+	},
+/obj/random/loot/seolite/chemicals{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kQ" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/glasses/blindfold/seolite{
+	pixel_x = -6
+	},
+/obj/random/loot/seolite/restraints{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kR" = (
+/obj/structure/bed/chair/wheelchair/seolite{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kS" = (
+/obj/structure/bed/chair/wheelchair/seolite{
+	dir = 8
+	},
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 4;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kT" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/storage/med_pouch/trauma/seolite{
+	pixel_x = -7
+	},
+/obj/random/loot/seolite/observation{
+	pixel_x = 7
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kU" = (
+/obj/random/loot/archeotech/reactor,
+/obj/structure/table/warhammer/seolite,
+/obj/random/loot/seolite/lab_salvage,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kV" = (
+/obj/structure/table/warhammer/seolite,
+/obj/random/loot/seolite/observation,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kW" = (
+/obj/structure/hivedecor/groomlake{
+	name = "carbon dioxide tank";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "co2";
+	color = "#b7b2ab"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kX" = (
+/obj/structure/bed/warhammer/seolite{
+	name = "narrow bed"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kY" = (
+/obj/effect/groomlake{
+	name = "suspicious vent";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "igniter1"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"kZ" = (
+/obj/structure/hivedecor/groomlake/game_terminal,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"la" = (
+/obj/structure/table/warhammer/viewing,
+/obj/item/toy/figure/assistant/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lb" = (
+/obj/item/paper/groomlake/lectitio{
+	pixel_x = -7
+	},
+/obj/structure/table/warhammer/viewing,
+/obj/item/storage/fancy/crayons/seolite{
+	pixel_x = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lc" = (
+/obj/structure/table/warhammer/viewing,
+/obj/item/toy/therapy_blue/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bY" = (
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake/containment)
+"bZ" = (
+/obj/effect/groomlake/human_remains,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake/containment)
+"ca" = (
+/obj/effect/groomlake{
+	name = "suspicious vent";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "igniter1"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake/containment)
+"cd" = (
+/obj/effect/groomlake/human_remains/child,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ce" = (
+/turf/unsimulated/wall/fakeglass/groomlake,
+/area/groomlake)
+"bz" = (
+/turf/unsimulated/floor/groomlake/vat,
+/area/groomlake)
+"bA" = (
+/obj/structure/hivedecor/groomlake/maw,
+/turf/unsimulated/floor/groomlake/vat,
+/area/groomlake)
+"cf" = (
+/obj/structure/hivedecor/groomlake/maw,
+/obj/item/exploration_loot/crossroads/vat_badge,
+/turf/unsimulated/floor/groomlake/vat,
+/area/groomlake)
+"ci" = (
+/obj/structure/hivedecor/groomlake/storage_terminal/vat,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cm" = (
+/obj/structure/closet/warhammer/decontamination/vat,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"co" = (
+/obj/structure/hivedecor/groomlake/storage_terminal/vat/east,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cp" = (
+/obj/effect/groomlake/human_remains,
+/obj/random/loot/seolite/vat_research,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cq" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/obj/random/loot/seolite/vat_research,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"cs" = (
+/obj/random/loot/seolite/vat_sample,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"fg" = (
+/obj/random/loot/archeotech/archive,
+/obj/effect/groomlake{
+	name = "machine wreckage";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "remainsrobot"
+	},
+/obj/item/rnd/illegal8,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"gr" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "scattered"
+	},
+/obj/item/gun/projectile/heavysniper/boltaction/imperial,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gs" = (
+/obj/item/ammo_magazine/speedloader/clip/stub/ms,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gv" = (
+/obj/structure/railing/mapped{
+	dir = 1
+	},
+/obj/item/clothing/head/helmet/pilgrimhelm/flak/foxhelm,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"gw" = (
+/obj/random/loot/seolite/vat_marksman,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"ax" = (
+/obj/structure/hivedecor/groomlake/research_shelf,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bD" = (
+/obj/structure/hivedecor/groomlake{
+	name = "Desk";
+	icon = 'icons/obj/cult.dmi';
+	icon_state = "tomealtar";
+	density = 0
+	},
+/obj/random/loot/seolite/quarters,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ld" = (
+/obj/structure/hivedecor/groomlake/research_shelf/cache,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"le" = (
+/obj/structure/bed/chair/warhammer/padded/teal{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lf" = (
+/obj/structure/table/warhammer/viewing,
+/obj/item/storage/fancy/smokable/cigar/seolite{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/flame/lighter/zippo/seolite{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lg" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/item/clothing/head/helmet/space/void/engineering/salvage/seolite{
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lh" = (
+/obj/structure/table/warhammer/viewing,
+/obj/item/reagent_containers/food/snacks/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"li" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/structure/hivedecor/groomlake{
+	name = "broken oven";
+	icon = 'icons/map_project/port/seolite_southern.dmi';
+	icon_state = "mw"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lj" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 8;
+	color = "#dcc594";
+	density = 0
+	},
+/obj/random/loot/seolite/mess,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lk" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ll" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/random/loot/seolite/mess,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lm" = (
+/obj/structure/table/warhammer/viewing,
+/obj/random/loot/seolite/quarters,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ln" = (
+/obj/structure/table/warhammer/viewing,
+/obj/item/storage/pill_bottle/methylphenidate{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lo" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/material/knife/kitchen/cleaver/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lp" = (
+/obj/effect/groomlake{
+	name = "Air Scrubber";
+	icon = 'icons/map_project/port/seolite_lab.dmi';
+	icon_state = "map_scrubber_off"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lq" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lr" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/storage/fancy/matches/matchbox/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ls" = (
+/obj/structure/table/warhammer/viewing,
+/obj/random/loot/seolite/sidearm{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/exploration_loot/crossroads/vat_badge{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lt" = (
+/obj/structure/table/warhammer/reinf_table/crossroads/security,
+/obj/item/reagent_containers/food/snacks/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lu" = (
+/obj/structure/hivedecor/groomlake/maw,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lv" = (
+/obj/structure/closet/crate/warhammer/freezer/security,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lw" = (
+/obj/structure/hivedecor/groomlake{
+	name = "broken jukebox";
+	icon = 'icons/map_project/port/seolite_southern.dmi';
+	icon_state = "jukebox2-nopower"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lx" = (
+/obj/effect/groomlake/seolite_remains,
+/obj/item/reagent_containers/hypospray/autoinjector/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ly" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/clothing/head/helmet/pilgrimhelm/xenos/power,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lz" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lA" = (
+/obj/structure/table/warhammer/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lB" = (
+/obj/structure/hivedecor/groomlake/storage_terminal/fabricator,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lC" = (
+/obj/effect/groomlake/seolite_remains{
+	icon_state = "curled"
+	},
+/obj/item/gun/energy/plasma/pistol/xenos{
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lD" = (
+/obj/structure/closet/warhammer/iron_c/theatre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lH" = (
+/obj/structure/hivedecor/groomlake/storage_terminal/theatre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lP" = (
+/obj/structure/hivedecor/groomlake{
+	name = "gas heating system";
+	icon = 'icons/map_project/port/seolite_southern.dmi';
+	icon_state = "heater_0"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lQ" = (
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	color = "#dcc594";
+	density = 0
+	},
+/obj/structure/closet/crate/warhammer/freezer/security/grafts,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lR" = (
+/obj/machinery/optable/seolite,
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lS" = (
+/obj/structure/table/warhammer/rusty_table,
+/obj/item/reagent_containers/hypospray/autoinjector/coagulant/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lT" = (
+/obj/machinery/optable/seolite,
+/obj/effect/groomlake{
+	name = "blood";
+	icon = 'icons/effects/blood.dmi';
+	icon_state = "mfloor1";
+	color = "#721a16"
+	},
+/obj/effect/groomlake/human_remains{
+	layer = 3.1
+	},
+/obj/item/clothing/mask/muzzle/seolite{
+	pixel_x = -6;
+	pixel_y = 7
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lU" = (
+/obj/item/paper/groomlake/seolite/vials,
+/obj/structure/table/warhammer/rusty_table,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lV" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/storage/firstaid/surgery/seolite{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/random/loot/seolite/theatre{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lW" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/storage/firstaid/surgery/seolite{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/scalpel/laser/seolite{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lX" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/clothing/mask/muzzle/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lY" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/clothing/glasses/scanners/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"lZ" = (
+/obj/structure/table/warhammer/seolite,
+/obj/structure/hivedecor/groomlake{
+	name = "light fixture";
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "tube1";
+	dir = 4;
+	color = "#dcc594";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ma" = (
+/obj/structure/table/warhammer/seolite,
+/obj/random/loot/seolite/theatre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"mb" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/organ/internal/eyes/robot/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"mc" = (
+/obj/structure/table/warhammer/seolite,
+/obj/item/stock_parts/scanning_module/adv/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"aw" = (
+/obj/structure/hivedecor/groomlake/bronze_cache,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"aB" = (
+/obj/structure/hivedecor/groomlake/press,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"aE" = (
+/obj/structure/hivedecor/groomlake{
+	name = "crystal";
+	icon = 'icons/map_project/port/seolite_crucible.dmi';
+	icon_state = "crystal3";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"aF" = (
+/obj/structure/hivedecor/groomlake{
+	name = "heater";
+	icon = 'icons/map_project/port/seolite_crucible.dmi';
+	icon_state = "heater"
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"aG" = (
+/obj/structure/hivedecor/groomlake{
+	name = "Crystal";
+	icon = 'icons/map_project/port/seolite_crucible.dmi';
+	icon_state = "crystal";
+	density = 0
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"aI" = (
+/obj/structure/table/warhammer/seolite/crucible,
+/obj/item/stack/material/adamantium{
+	amount = 2;
+	pixel_x = -7
+	},
+/obj/item/stack/material/diamond{
+	amount = 3;
+	pixel_x = 7
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"br" = (
+/obj/structure/table/warhammer/seolite/crucible,
+/obj/item/device/depth_scanner/seolite{
+	pixel_x = -6
+	},
+/obj/item/exploration_loot/crossroads/vat_badge{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"bs" = (
+/obj/structure/table/warhammer/seolite/crucible,
+/obj/item/clothing/head/helmet/space/void/engineering/salvage/seolite{
+	pixel_x = -7
+	},
+/obj/item/clothing/suit/space/void/engineering/salvage/seolite{
+	pixel_x = 7
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"bB" = (
+/obj/structure/table/warhammer/seolite/crucible,
+/obj/item/shield/riot/seolite{
+	pixel_x = -6
+	},
+/obj/item/gun/energy/plasmacutter/seolite{
+	pixel_x = 7
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"bE" = (
+/obj/structure/table/warhammer/seolite/crucible,
+/obj/item/material/hatchet/machete/deluxe/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"bF" = (
+/obj/structure/hivedecor/groomlake{
+	name = "strange relic";
+	icon = 'icons/cadia-sprites/migrated/clockwork.dmi';
+	icon_state = "mendingmotor"
+	},
+/obj/random/loot/seolite/forge_tools,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"bG" = (
+/obj/structure/table/rack/seolite,
+/obj/item/stack/material/uranium/ten,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bH" = (
+/obj/structure/table/rack/seolite,
+/obj/random/loot/seolite/vault_medical,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bI" = (
+/obj/structure/table/rack/seolite,
+/obj/random/loot/seolite/forge_tools,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bK" = (
+/obj/structure/table/rack/seolite,
+/obj/random/loot/seolite/vault_parts{
+	pixel_x = -6
+	},
+/obj/random/loot/seolite/vault_parts{
+	pixel_x = 6
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bL" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/suit/armor/seolarmor,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bM" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/suit/armor/seolsuit,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bN" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/glasses/scanners/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bO" = (
+/obj/structure/table/rack/seolite,
+/obj/item/exploration_loot/crossroads/watch,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bR" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/suit/radiation/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bS" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/head/radiation/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bT" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/suit/armor/grim/cadian,
+/obj/item/clothing/head/helmet/flak,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bU" = (
+/obj/structure/table/rack/seolite,
+/obj/item/stack/animalhide/human/groomlake,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bV" = (
+/obj/structure/table/rack/seolite,
+/obj/item/reagent_containers/food/snacks/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"bW" = (
+/obj/structure/table/rack/seolite,
+/obj/random/loot/seolite/vault_provisions,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"cc" = (
+/obj/random/loot/archeotech/vault/medicae,
+/obj/structure/table/rack/seolite,
+/obj/item/rnd/biospace8,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"aO" = (
+/obj/structure/hivedecor/groomlake/growing_tray,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"bo" = (
+/obj/structure/hivedecor/groomlake/root_feeder,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"bp" = (
+/obj/structure/closet/warhammer/iron_c/botany,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"bu" = (
+/obj/structure/hivedecor/groomlake/seed_archive,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"gq" = (
+/obj/structure/table/warhammer/seolite/crucible,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"aP" = (
+/obj/structure/table/rack/seolite,
+/obj/item/seolite_plate,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"aV" = (
+/obj/structure/table/rack/seolite,
+/obj/item/seolite_plate/ballistic,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"bc" = (
+/obj/structure/table/rack/seolite,
+/obj/item/organ/internal/augment/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"bd" = (
+/obj/structure/table/rack/seolite,
+/obj/item/melee/energy/armour_drill/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"bn" = (
+/obj/structure/table/rack/seolite,
+/obj/random/loot/tech1,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"da" = (
+/obj/structure/table/rack/seolite,
+/obj/item/gun/launcher/syringe/rapid/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"dm" = (
+/obj/structure/table/rack/seolite,
+/obj/item/clothing/head/helmet/flak/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"dy" = (
+/obj/structure/table/rack/seolite,
+/obj/item/stack/material/diamond{
+	amount = 3
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"dM" = (
+/obj/structure/table/rack/seolite,
+/obj/item/gun/energy/lasgun/laspistol/hellpistol/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"dS" = (
+/obj/structure/table/rack/seolite,
+/obj/item/exploration_loot/shiny_gem/seolite/ruby,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"md" = (
+/obj/structure/table/rack/seolite,
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = -9;
+	pixel_y = 4
+	},
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = -3;
+	pixel_y = 4
+	},
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = 3;
+	pixel_y = 4
+	},
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = 9;
+	pixel_y = 4
+	},
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = -6;
+	pixel_y = -4
+	},
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = 0;
+	pixel_y = -4
+	},
+/obj/item/syringe_cartridge/seolite{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"me" = (
+/obj/structure/table/rack/seolite,
+/obj/item/reagent_containers/food/snacks/soylentgreen,
+/obj/item/reagent_containers/food/drinks/bottle/pwine/safre,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"mf" = (
+/mob/living/simple_animal/seolite_porter,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"mg" = (
+/obj/structure/hivedecor/groomlake/mender,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"mh" = (
+/obj/structure/hivedecor/groomlake/stores,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"mi" = (
+/obj/structure/hivedecor/groomlake/forge,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "clockwork"
+	},
+/area/groomlake)
+"mj" = (
+/obj/item/seolite_hammer,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "bloodbar2"
+	},
+/area/groomlake)
+"mk" = (
+/obj/structure/table/rack/seolite,
+/obj/item/tank/oxygen_emergency/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"ml" = (
+/obj/structure/table/rack/seolite,
+/obj/item/cell/high/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"mm" = (
+/obj/structure/window/reinforced{
+	dir = 1
+	},
+/obj/structure/hivedecor/groomlake/stores/atmos,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"mn" = (
+/obj/structure/table/rack/seolite,
+/obj/item/welder_tank/seolite,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"mo" = (
+/obj/item/rnd/seolite_regulator,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/floors.dmi';
+	icon_state = "lfloorscorched1"
+	},
+/area/groomlake)
+"mp" = (
+/obj/structure/hivedecor/groomlake/derelict,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"mq" = (
+/obj/item/seolite_pad,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"mr" = (
+/obj/structure/hivedecor/groomlake/derelict/bank,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"ms" = (
+/obj/structure/hivedecor/groomlake/derelict/bank,
+/obj/random/loot/seolite/transfer,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "cluster"
+	},
+/area/groomlake)
+"mt" = (
+/obj/structure/hivedecor/groomlake/derelict{
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake/seolite{
+	icon_state = "rwall12"
+	},
+/area/groomlake)
+"mu" = (
+/obj/structure/hivedecor/groomlake/derelict{
+	density = 0
+	},
+/turf/unsimulated/wall/cult,
+/area/groomlake)
+"mv" = (
+/obj/structure/hivedecor/groomlake/derelict{
+	density = 0
+	},
+/turf/unsimulated/wall/groomlake{
+	icon_state = "rrwall9"
+	},
+/area/groomlake)
+"mw" = (
+/obj/effect/groomlake/burner,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"mx" = (
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/obj/structure/hivedecor/groomlake/{
+	name = "furnace jet";
+	icon = 'icons/map_project/port/seolite_tech.dmi';
+	icon_state = "jet";
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"my" = (
+/obj/structure/hivedecor/groomlake/{
+	name = "furnace jet";
+	icon = 'icons/map_project/port/seolite_tech.dmi';
+	icon_state = "jet";
+	dir = 4
+	},
+/obj/structure/window/reinforced{
+	dir = 4
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"mz" = (
+/obj/effect/groomlake/belt{
+	dir = 1
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"mA" = (
+/obj/effect/groomlake/belt{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating";
+	color = "#a6a2a0"
+	},
+/area/groomlake)
+"mB" = (
+/obj/effect/groomlake/belt{
+	dir = 8
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"mC" = (
+/obj/structure/window/reinforced{
+	dir = 2
+	},
+/obj/structure/hivedecor/groomlake/disposal,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"mD" = (
+/obj/structure/hivedecor/groomlake/disposal/ignition{
+	pixel_x = 30
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"aC" = (
+/obj/landmark/needlewort,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/turf/flooring/decals.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"aR" = (
+/obj/landmark/needlewort,
+/turf/unsimulated/floor/groomlake/paving{
+	icon_state = "paving2"
+	},
+/area/groomlake)
+"aW" = (
+/obj/landmark/needlewort,
+/turf/unsimulated/floor/groomlake/safre,
+/area/groomlake)
+"zQ" = (
+/obj/structure/table/rack/seolite,
+/obj/item/ammo_magazine/pulsemag{
+	pixel_x = -7;
+	pixel_y = 2
+	},
+/obj/item/ammo_magazine/pulsemag{
+	pixel_x = 7;
+	pixel_y = -2
+	},
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+"zR" = (
+/obj/structure/table/rack/seolite,
+/obj/random/single/seolite_chemrail,
+/turf/unsimulated/floor/groomlake{
+	icon = 'icons/map_project/port/seolite_security.dmi';
+	icon_state = "platingfull";
+	color = "#bbaea4"
+	},
+/area/groomlake)
+
+(1,1,1) = {"
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+"}
+(2,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(3,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(4,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(5,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(6,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(7,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(8,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(9,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bz
+bz
+bz
+bz
+ac
+bz
+bz
+ac
+bz
+bz
+ac
+ac
+ac
+ac
+bz
+bz
+ac
+bz
+bz
+ac
+ac
+ac
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(10,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+cf
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bA
+bz
+ac
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(11,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bA
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(12,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+ac
+bz
+ae
+af
+ag
+ah
+ai
+ac
+ac
+ac
+ac
+ac
+bz
+bz
+bz
+bz
+bz
+bz
+ac
+ac
+ac
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aj
+ak
+ak
+ak
+ak
+ak
+ak
+al
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(13,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+bz
+am
+an
+ao
+bz
+bz
+ac
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ax
+ar
+as
+at
+ar
+ar
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(14,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+ac
+bz
+am
+an
+ao
+bz
+bz
+ac
+ab
+ab
+ac
+ac
+au
+an
+an
+an
+av
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+ld
+ar
+ar
+bD
+ar
+ar
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(15,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+bz
+bz
+am
+an
+an
+af
+af
+ac
+ac
+ac
+ac
+cm
+an
+an
+an
+an
+an
+ci
+ac
+ab
+ab
+ab
+ab
+aj
+ak
+ak
+ak
+ak
+az
+ak
+ak
+aA
+ax
+ar
+ar
+lf
+le
+ar
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(16,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bz
+bz
+bz
+am
+an
+an
+an
+an
+aD
+an
+gp
+aD
+an
+an
+an
+an
+an
+an
+an
+ac
+ab
+ab
+ab
+ab
+ap
+ll
+lk
+lj
+li
+ap
+ar
+as
+aH
+ax
+ar
+ar
+lh
+lg
+ar
+ap
+ab
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(17,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bz
+bz
+bz
+am
+an
+an
+an
+an
+aD
+an
+cp
+aD
+an
+an
+an
+an
+an
+an
+an
+ac
+ab
+ab
+ab
+ab
+ap
+hl
+ar
+ar
+lo
+ap
+ar
+ar
+aK
+ar
+ar
+ar
+ln
+lm
+ar
+ap
+ab
+aa
+aa
+ab
+ab
+aj
+ak
+ak
+ak
+al
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(18,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bz
+bz
+bz
+am
+an
+an
+aL
+aL
+ac
+ac
+ac
+ac
+cm
+an
+an
+an
+an
+an
+co
+ac
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+ar
+ar
+aH
+ar
+ar
+aM
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+aa
+aa
+ab
+aj
+aN
+br
+aw
+aw
+aQ
+al
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(19,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+bz
+bz
+am
+an
+ao
+bz
+bz
+ac
+ab
+ab
+ac
+ac
+au
+an
+an
+an
+av
+ac
+ac
+ab
+ab
+ab
+ab
+mt
+ar
+ar
+ar
+hm
+aK
+ar
+ar
+aS
+az
+al
+ar
+ar
+aT
+aj
+aA
+ab
+ab
+ab
+ab
+ap
+aI
+aU
+aU
+aU
+mi
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(20,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+ac
+bz
+am
+cs
+ao
+bz
+bz
+ac
+ab
+ab
+ab
+ac
+mu
+an
+an
+an
+an
+ac
+ac
+ab
+ab
+ab
+ab
+ap
+ar
+lr
+lq
+ar
+aM
+aX
+ar
+aS
+aY
+aA
+ar
+ar
+lp
+aS
+aY
+ak
+ak
+ak
+ak
+ba
+bb
+aU
+bF
+mj
+aE
+be
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(21,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+bz
+bf
+aL
+bg
+ah
+ai
+ac
+ab
+ab
+ab
+ab
+ac
+ac
+bh
+bh
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ap
+aX
+ll
+lt
+ar
+ap
+ar
+ar
+aS
+aY
+aA
+bi
+ls
+ar
+aS
+aA
+bj
+bk
+bl
+bl
+bl
+bm
+aU
+aB
+aU
+aF
+be
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(22,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bz
+bz
+bz
+bz
+bz
+bz
+ac
+ab
+ab
+ab
+ac
+ac
+ac
+au
+an
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+lu
+ar
+ap
+ar
+lp
+aS
+ba
+ba
+ak
+ak
+ak
+ba
+ba
+al
+bl
+aj
+ak
+ak
+al
+aU
+aU
+aU
+aG
+be
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(23,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+ac
+ab
+ab
+ab
+ac
+bq
+bq
+am
+an
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+lw
+ar
+lv
+lv
+ap
+ar
+ar
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+bl
+ap
+ab
+ab
+ap
+bs
+bB
+bE
+aj
+aN
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(24,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+bz
+bz
+bz
+bz
+bz
+bz
+bz
+ac
+ac
+ab
+ab
+ab
+ac
+bq
+bq
+am
+an
+ac
+ak
+ak
+ak
+ak
+ak
+ak
+ba
+ak
+ak
+ak
+ak
+aN
+ar
+lx
+aQ
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+aN
+bt
+ap
+ab
+ab
+aQ
+ak
+ak
+ak
+aN
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(25,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+ab
+ab
+bz
+bz
+bA
+ac
+bz
+bz
+ac
+bz
+bz
+ac
+ab
+ab
+ab
+ab
+ac
+bq
+bq
+am
+an
+bh
+ar
+ar
+as
+ar
+ar
+ar
+ar
+as
+ar
+ar
+ar
+as
+ar
+ar
+as
+ar
+ar
+ar
+ar
+ar
+as
+ar
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(26,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+ab
+ab
+bz
+bz
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ac
+bq
+bq
+am
+an
+bh
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+aS
+ak
+ak
+ak
+ak
+ak
+ak
+al
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(27,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+ab
+bz
+bz
+bz
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ac
+bq
+bq
+am
+an
+ac
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+al
+bh
+bh
+aj
+ak
+ak
+ak
+ak
+ak
+al
+ar
+ar
+ar
+ap
+ar
+as
+bK
+bI
+bH
+bG
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(28,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+ab
+bz
+bz
+ab
+ab
+ac
+ac
+bY
+bY
+bZ
+bY
+ac
+ac
+ac
+ac
+ab
+ac
+bq
+bq
+am
+an
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+ap
+ar
+ar
+ar
+ar
+ar
+ap
+ar
+ar
+ar
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(29,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ac
+bY
+bY
+bY
+bY
+bY
+bY
+ac
+bv
+ac
+ac
+ac
+bq
+bq
+am
+av
+ac
+ak
+ak
+ak
+ak
+al
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ap
+aX
+ar
+ar
+aH
+ar
+ar
+bO
+bN
+bM
+bL
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(30,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bY
+bZ
+bY
+bY
+bY
+bY
+bw
+au
+bx
+an
+an
+af
+af
+an
+an
+ac
+as
+ar
+ar
+ar
+ap
+ab
+ab
+aj
+ak
+ak
+ak
+aN
+bh
+bh
+ap
+ab
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+ar
+by
+ar
+ar
+ar
+ar
+ar
+aT
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(31,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+bY
+bY
+ca
+bY
+bZ
+ce
+an
+bx
+an
+an
+an
+an
+an
+cq
+bh
+ar
+ar
+ar
+aZ
+ap
+ab
+ab
+ap
+lA
+lz
+ly
+as
+ar
+ar
+aQ
+ak
+al
+ab
+ab
+ab
+ap
+ar
+ar
+ar
+aM
+ar
+ar
+bU
+bT
+bS
+bR
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(32,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bY
+bY
+bY
+bZ
+bY
+bY
+bw
+au
+bx
+an
+an
+aL
+aL
+an
+an
+ac
+bC
+ar
+ar
+fg
+ap
+ab
+ab
+ap
+ar
+ar
+lC
+ar
+ar
+ar
+as
+lB
+ap
+ab
+ab
+ab
+ap
+ar
+ar
+ar
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(33,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bZ
+bY
+bY
+bY
+bY
+bY
+ac
+bv
+ac
+ac
+ac
+bq
+bq
+am
+av
+ac
+ak
+al
+ar
+ar
+ap
+ab
+aj
+aN
+aX
+ar
+ar
+ar
+ar
+ar
+ar
+lD
+aQ
+ak
+al
+ab
+ap
+ar
+ar
+ar
+ap
+ar
+bC
+bH
+cc
+bW
+bV
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(34,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+bY
+bY
+bZ
+bY
+ac
+ac
+ac
+ac
+ab
+ac
+bq
+bq
+am
+an
+ac
+ab
+ap
+ar
+ar
+ap
+ab
+ap
+ms
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+mr
+ap
+ab
+ap
+ar
+ar
+aZ
+aS
+ak
+ak
+ak
+ak
+ak
+ak
+aN
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(35,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ac
+bq
+bq
+am
+gw
+ac
+ab
+ap
+aX
+ar
+ap
+ab
+ap
+mr
+ar
+ar
+ar
+lH
+ar
+bJ
+ar
+ar
+ar
+mr
+ap
+ab
+ap
+ar
+ar
+ar
+ap
+ar
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(36,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+ab
+ac
+bq
+bq
+am
+gs
+ac
+ab
+ap
+ar
+ar
+ap
+ab
+ap
+ms
+ar
+ar
+ar
+mp
+ar
+mr
+ar
+ar
+ar
+mr
+ap
+ab
+ap
+aX
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(37,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+bq
+bq
+gv
+gr
+ac
+ab
+ap
+ar
+ar
+ap
+ab
+ap
+mr
+ar
+ar
+ar
+mq
+ar
+bP
+ar
+ar
+ar
+mr
+ap
+ab
+ap
+mr
+ar
+ar
+aQ
+ak
+ak
+ak
+al
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(38,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ap
+ar
+ar
+ap
+ab
+ap
+mr
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+mr
+ap
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+hl
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(39,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+ap
+ab
+mt
+aX
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+lP
+ap
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ar
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(40,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+aj
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+al
+ab
+aj
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+al
+ab
+ap
+ar
+ar
+ap
+ab
+aQ
+al
+ar
+ar
+lU
+lT
+ar
+lS
+lR
+ar
+lQ
+aj
+aN
+ab
+ap
+ar
+ar
+ar
+ar
+bC
+hn
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(41,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ar
+ar
+ar
+cd
+bX
+as
+ar
+ap
+ab
+ap
+fu
+fv
+ar
+fu
+fw
+ar
+fu
+fx
+ap
+ab
+ap
+ar
+ar
+ap
+ab
+ab
+ap
+lW
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+lV
+ap
+ab
+ab
+aQ
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+aN
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(42,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+kX
+ar
+ar
+ar
+cb
+kT
+ar
+ap
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+ap
+aX
+ar
+ap
+ab
+ab
+ap
+mc
+mb
+ma
+bC
+ar
+ar
+lZ
+lY
+lX
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(43,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+aX
+ar
+kY
+ar
+cb
+kU
+ar
+ap
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+ap
+ar
+ar
+ap
+ab
+ab
+aQ
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+aN
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(44,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ar
+ar
+ar
+ar
+cb
+kV
+ar
+ap
+ab
+ap
+ar
+bC
+ar
+ar
+ar
+ar
+bC
+ar
+ap
+ab
+ap
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ar
+ar
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(45,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+lc
+lb
+la
+kZ
+aM
+kW
+aT
+ap
+ab
+aQ
+az
+ak
+ak
+ak
+bb
+cg
+ch
+ak
+aY
+az
+aN
+bh
+bh
+ap
+ab
+ab
+ab
+ab
+aj
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+al
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(46,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+aQ
+ak
+ak
+ak
+ak
+aY
+bb
+bh
+ap
+ab
+ab
+ap
+fj
+ar
+as
+ar
+ar
+ar
+ar
+aQ
+aN
+as
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ap
+ar
+ar
+ar
+ar
+as
+ar
+ar
+ar
+ar
+aH
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(47,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ap
+as
+ar
+aQ
+ak
+ak
+ba
+bb
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ap
+ar
+cj
+ar
+ar
+ar
+ar
+ar
+cj
+ar
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(48,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+as
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+bC
+ar
+ar
+ar
+fe
+aQ
+ak
+ak
+ak
+ak
+aN
+aX
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+aT
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(49,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+aj
+az
+az
+az
+az
+al
+fi
+ar
+ar
+ar
+bh
+ar
+as
+ar
+ar
+ck
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+aM
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(50,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+aQ
+ba
+ba
+ba
+ba
+aN
+ar
+ar
+fh
+ar
+bh
+ar
+ar
+ar
+ar
+ck
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+ab
+aa
+aa
+aa
+ZZ
+"}
+(51,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+ar
+ar
+bC
+ar
+ar
+ar
+fq
+fs
+ft
+fs
+fs
+fs
+fs
+ar
+ar
+ar
+ar
+ar
+aj
+ak
+ak
+ak
+ak
+al
+aX
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+aT
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(52,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ap
+bC
+ar
+aj
+ak
+ak
+az
+bb
+fs
+fs
+fs
+fs
+fs
+fs
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+ap
+ar
+cj
+ar
+ar
+ar
+ar
+ar
+cj
+ar
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cR
+aa
+aa
+aa
+ZZ
+"}
+(53,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aj
+ba
+bb
+bh
+ap
+ab
+ab
+ap
+fo
+ar
+ar
+ar
+ar
+bC
+aj
+al
+ar
+ar
+bC
+aj
+aA
+ab
+aa
+aa
+ab
+ap
+ar
+ar
+eY
+ar
+ar
+ar
+ar
+ar
+ar
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cD
+aa
+aa
+aa
+ZZ
+"}
+(54,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+kN
+ar
+gt
+ap
+ab
+aj
+ba
+ak
+ak
+ak
+bb
+cl
+ch
+ba
+aY
+ak
+ak
+ak
+ba
+aN
+ab
+aa
+aa
+ab
+aQ
+ak
+ak
+al
+aX
+ar
+fe
+aj
+ak
+ak
+aN
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+dI
+eB
+ab
+ab
+cQ
+cQ
+dV
+aa
+aa
+aa
+ZZ
+"}
+(55,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+kO
+ar
+ar
+ap
+ab
+ap
+kD
+kG
+kD
+kD
+kF
+kD
+kE
+kD
+ap
+ab
+ar
+ar
+ab
+ab
+ab
+aa
+aa
+ab
+ab
+ab
+ab
+mt
+ar
+ar
+ar
+ap
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+cQ
+hy
+cQ
+cQ
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(56,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+kP
+ar
+ar
+ap
+ar
+ap
+kD
+kI
+kD
+kD
+kD
+kH
+kD
+kD
+ap
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aS
+bb
+cn
+ch
+aA
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+hN
+cQ
+de
+cQ
+cQ
+hz
+cQ
+hz
+cQ
+cQ
+cR
+aa
+aa
+aa
+aa
+ZZ
+"}
+(57,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+kQ
+kS
+kR
+ap
+ab
+ap
+kD
+kD
+kD
+kD
+kD
+kD
+kD
+kI
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+eV
+cr
+eW
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+hy
+hD
+hD
+cQ
+cD
+aa
+aa
+aa
+aa
+ZZ
+"}
+(58,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aQ
+ak
+ak
+ak
+aN
+ab
+ap
+kK
+kJ
+kD
+kM
+kL
+kD
+kK
+kJ
+ap
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aS
+bb
+ct
+ch
+aA
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+hO
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+hD
+hD
+dV
+aa
+aa
+aa
+aa
+ZZ
+"}
+(59,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aQ
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+aN
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ap
+eV
+hj
+eW
+ap
+ab
+ab
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+cQ
+cQ
+hP
+cQ
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(60,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cu
+cv
+ba
+cw
+hh
+cx
+ba
+al
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+cQ
+cQ
+cQ
+hH
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(61,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cu
+cv
+mv
+an
+cz
+an
+hi
+an
+cA
+cB
+cC
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+hK
+cR
+aa
+aa
+aa
+aa
+ZZ
+"}
+(62,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+an
+an
+an
+an
+an
+an
+an
+an
+an
+cE
+cv
+cv
+cv
+cv
+cv
+cv
+cv
+cv
+cv
+cv
+cC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+hQ
+cR
+hK
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+dV
+aa
+aa
+aa
+aa
+ZZ
+"}
+(63,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+an
+an
+an
+an
+an
+an
+an
+an
+cu
+cF
+cG
+cH
+gy
+cJ
+cK
+cL
+cL
+cL
+cL
+cL
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+dV
+cQ
+cQ
+cQ
+hH
+hK
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(64,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+an
+an
+hp
+an
+an
+an
+an
+an
+cD
+cM
+cr
+cN
+cr
+cr
+cu
+cO
+cP
+cL
+gz
+cL
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+hR
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(65,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+aj
+az
+al
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+cR
+an
+aa
+cu
+cS
+an
+an
+an
+an
+ay
+an
+an
+an
+cE
+cT
+cU
+cr
+cr
+cr
+cD
+cV
+cL
+cL
+cW
+cL
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(66,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aj
+ak
+ak
+ak
+aY
+ba
+ba
+ak
+ak
+ak
+ak
+ak
+ak
+ak
+al
+ab
+aa
+cu
+cF
+an
+an
+cB
+cF
+an
+an
+an
+an
+an
+an
+an
+an
+cE
+cX
+cS
+gA
+gA
+cr
+cD
+cZ
+cL
+cL
+gz
+cL
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+de
+hz
+hz
+de
+cQ
+cQ
+de
+aa
+aa
+aa
+aa
+ZZ
+"}
+(67,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+aO
+db
+aO
+ap
+dc
+dc
+dc
+dc
+dc
+dc
+dc
+dc
+dc
+ap
+ab
+aa
+cD
+an
+an
+an
+an
+dd
+an
+an
+an
+an
+hq
+an
+de
+df
+cB
+dg
+cF
+cr
+cr
+cr
+cD
+dh
+cL
+cL
+cL
+cL
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+de
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(68,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+aO
+db
+aO
+ap
+dc
+dc
+mw
+mw
+mw
+mw
+mz
+mz
+dc
+ap
+ab
+aa
+cD
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+dl
+cr
+cr
+cr
+cr
+cr
+cB
+cv
+cv
+cv
+cv
+cv
+dg
+cv
+cv
+cv
+cv
+cC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(69,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+db
+db
+bo
+ap
+dc
+dn
+mx
+mx
+my
+mx
+dn
+mA
+dc
+ap
+ab
+aa
+cD
+an
+an
+an
+an
+an
+an
+cu
+cv
+cC
+an
+an
+an
+an
+dr
+cr
+cr
+cr
+cr
+cr
+ds
+cr
+cr
+cr
+dt
+gD
+gD
+dv
+gD
+gC
+gB
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+de
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(70,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+db
+db
+bp
+ap
+dc
+dz
+dA
+dB
+dC
+dD
+mC
+mB
+dG
+ap
+ab
+aa
+cD
+dH
+an
+an
+cR
+ab
+dI
+cF
+aa
+cB
+cC
+an
+an
+an
+dJ
+cr
+cr
+cr
+dK
+cr
+cr
+cr
+dK
+cr
+an
+gD
+gD
+gD
+gD
+gD
+gE
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(71,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+db
+db
+bu
+ap
+dc
+dz
+an
+dN
+dO
+an
+an
+mB
+an
+ap
+ab
+aa
+cB
+cC
+an
+dQ
+cD
+aa
+aa
+aa
+aa
+aa
+cB
+cT
+cv
+cv
+cv
+cT
+cv
+cv
+cv
+cT
+cv
+cv
+cv
+cv
+cC
+dR
+gD
+gD
+gF
+gD
+gD
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+hS
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(72,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+aO
+db
+gq
+ap
+dc
+dz
+an
+dT
+dU
+an
+an
+an
+an
+ap
+ab
+aa
+ab
+cD
+an
+an
+cB
+cv
+cC
+aa
+aa
+aa
+aa
+cD
+cr
+cr
+cr
+cD
+cr
+cr
+cr
+dV
+dW
+dW
+gJ
+gI
+cD
+gH
+gD
+gD
+gE
+gC
+gG
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+de
+cQ
+hD
+cQ
+de
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(73,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ap
+aO
+db
+gq
+ap
+dc
+dz
+an
+an
+an
+an
+mD
+an
+an
+ap
+ab
+aa
+ab
+cD
+an
+an
+an
+an
+cD
+aa
+aa
+aa
+aa
+cD
+cr
+cr
+cr
+cD
+gM
+cr
+cr
+ea
+cr
+cr
+cr
+gL
+cD
+gK
+eb
+gD
+gD
+gD
+gE
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+hD
+hD
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(74,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aQ
+al
+ec
+ch
+ba
+ak
+ak
+ak
+bb
+ec
+ec
+ch
+ak
+ak
+aA
+ab
+ab
+ab
+cD
+an
+ed
+an
+an
+cB
+cC
+aa
+aa
+aa
+cD
+cr
+cr
+cr
+cD
+cr
+cr
+cr
+cR
+cr
+cr
+cr
+gO
+cD
+gN
+gD
+gD
+gF
+gD
+gD
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+de
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(75,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+aS
+az
+az
+az
+aA
+an
+an
+an
+an
+an
+cD
+aa
+aa
+aa
+cD
+cr
+cr
+cr
+cE
+cv
+cv
+cv
+cS
+ee
+cr
+cr
+ef
+cD
+gQ
+gD
+gD
+gE
+gD
+gP
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+hV
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(76,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+aQ
+ba
+ba
+ba
+aN
+an
+an
+an
+an
+an
+cB
+cC
+aa
+aa
+cD
+cr
+cr
+cr
+cD
+cr
+cr
+cr
+dV
+cr
+cr
+cr
+eh
+cD
+gH
+gD
+gD
+gD
+gD
+gR
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+hL
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(77,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+ec
+an
+an
+an
+ec
+an
+dQ
+an
+an
+an
+an
+cD
+aa
+aa
+cD
+cr
+cr
+cr
+cD
+ej
+cr
+cr
+ea
+cr
+cr
+cr
+cr
+dV
+gT
+gD
+gD
+gD
+gD
+gS
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(78,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+an
+an
+aM
+mh
+mh
+mh
+aj
+al
+an
+aM
+me
+an
+ec
+an
+an
+an
+ec
+an
+an
+cI
+an
+an
+an
+cD
+aa
+aa
+cE
+cT
+cT
+cT
+cS
+cr
+cr
+cr
+cR
+cr
+eo
+cr
+cr
+dr
+gD
+ep
+eq
+gV
+gV
+gU
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+de
+cQ
+cQ
+cQ
+de
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(79,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+an
+an
+aS
+ak
+ak
+ak
+ba
+aA
+an
+aS
+az
+az
+az
+az
+az
+az
+al
+an
+an
+an
+an
+an
+an
+cB
+cv
+cv
+dg
+dg
+cX
+cX
+cX
+cv
+cv
+cv
+es
+cr
+et
+cr
+cr
+dI
+cv
+cv
+cT
+cT
+cT
+cv
+dg
+cC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(80,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aS
+al
+an
+ap
+aP
+bd
+dm
+dS
+aH
+an
+aQ
+ba
+ba
+aY
+ba
+ba
+ba
+ba
+cv
+cC
+an
+an
+an
+an
+an
+an
+ev
+an
+an
+cB
+dg
+cS
+cr
+cr
+cr
+dV
+cr
+cr
+cr
+cr
+cr
+cr
+cr
+cB
+dg
+ew
+gW
+ey
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+cQ
+cQ
+ab
+ab
+aa
+aa
+aa
+aa
+ZZ
+"}
+(81,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aS
+aA
+an
+ap
+db
+mf
+db
+db
+ec
+an
+ec
+db
+ez
+ap
+aa
+aa
+aa
+aa
+aa
+cB
+cC
+an
+an
+an
+an
+an
+an
+an
+an
+an
+an
+cD
+gM
+cr
+cr
+ea
+cr
+cr
+dK
+cr
+cr
+cr
+cr
+ea
+cr
+cr
+cr
+gu
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+cQ
+cQ
+de
+aa
+aa
+aa
+ZZ
+"}
+(82,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aS
+aA
+eA
+ap
+bc
+bn
+dy
+db
+aj
+az
+bb
+db
+ez
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+cB
+cC
+an
+an
+an
+an
+an
+an
+an
+an
+an
+cD
+cr
+cr
+cr
+cu
+eB
+ea
+dI
+cT
+eB
+eC
+dI
+cC
+gX
+cr
+cr
+cr
+cE
+cv
+cv
+cv
+cv
+cv
+cv
+eB
+cQ
+cQ
+ab
+ab
+ab
+ab
+de
+ab
+ab
+de
+ab
+ab
+de
+cQ
+cQ
+cQ
+gl
+cQ
+cQ
+dx
+aa
+aa
+ZZ
+"}
+(83,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aQ
+aY
+az
+aA
+mg
+db
+db
+db
+aS
+aA
+eD
+db
+mk
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cB
+cv
+cv
+cC
+an
+an
+an
+an
+an
+an
+cB
+cT
+cT
+cT
+cS
+cr
+cr
+cr
+cD
+gZ
+hk
+gY
+cD
+eF
+cr
+cr
+cr
+cD
+an
+an
+an
+an
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+hY
+hL
+cQ
+cQ
+cQ
+dx
+dx
+aa
+aa
+aa
+ZZ
+"}
+(84,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aQ
+ba
+aA
+aV
+da
+dM
+md
+aS
+aA
+mm
+eH
+eI
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cE
+eB
+an
+an
+aC
+an
+an
+an
+cE
+dg
+dg
+cS
+he
+cr
+cr
+cD
+hd
+hc
+hb
+cD
+ha
+cr
+cr
+cr
+cD
+an
+an
+an
+an
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+cQ
+de
+cQ
+cQ
+cQ
+dx
+aa
+aa
+aa
+ZZ
+"}
+(85,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aQ
+az
+ak
+ak
+ak
+ba
+aA
+mm
+eK
+ez
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+an
+an
+an
+an
+an
+an
+cu
+cS
+cr
+ab
+cD
+cr
+cr
+cr
+cD
+hg
+eL
+hf
+cD
+eM
+eN
+eO
+eO
+cD
+ho
+an
+an
+eP
+cQ
+cQ
+ge
+cQ
+cQ
+cQ
+cQ
+cQ
+hW
+cQ
+cQ
+ge
+cQ
+cQ
+cQ
+ab
+ab
+ab
+cQ
+cQ
+hU
+dx
+aa
+aa
+aa
+ZZ
+"}
+(86,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+aa
+aa
+aa
+aa
+ap
+eD
+db
+ml
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+eZ
+fc
+fd
+ad
+an
+cu
+dg
+dg
+cv
+cv
+dg
+cv
+cv
+cv
+dg
+cv
+cv
+cT
+cX
+cT
+cv
+cv
+cv
+cF
+an
+an
+dI
+cT
+cv
+cv
+eB
+ab
+ab
+de
+ab
+ab
+de
+ab
+ab
+de
+hZ
+cQ
+de
+aa
+aa
+aa
+ab
+dx
+dx
+aa
+aa
+aa
+aa
+ZZ
+"}
+(87,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aj
+aN
+aa
+aa
+aa
+aa
+aQ
+al
+mo
+ez
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fc
+fc
+ad
+ad
+ad
+cD
+ad
+ad
+eQ
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ab
+cB
+dg
+cF
+an
+an
+an
+an
+an
+an
+eT
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(88,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aj
+ak
+aN
+aa
+aa
+aa
+aa
+aa
+aa
+ap
+mn
+ez
+ap
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fE
+ad
+ad
+ad
+dI
+cF
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+aa
+an
+eU
+an
+an
+an
+an
+fl
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(89,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aj
+aA
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aQ
+ak
+ak
+aN
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fd
+fN
+ad
+ad
+ad
+ad
+ad
+ab
+ab
+ab
+aa
+aa
+ad
+ad
+ad
+ad
+ad
+aa
+aa
+an
+an
+cu
+cC
+an
+an
+an
+fm
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(90,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aj
+aY
+aA
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fd
+fN
+ad
+ad
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ad
+aa
+aa
+aa
+an
+an
+cB
+cF
+an
+an
+cu
+cv
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(91,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+aj
+ak
+ak
+ak
+ak
+az
+ak
+ak
+ba
+ba
+ba
+ak
+ak
+az
+ak
+ak
+ak
+al
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fN
+fN
+ad
+cR
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cu
+cT
+eB
+aa
+aa
+aa
+an
+an
+an
+an
+an
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cQ
+cQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(92,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+gk
+gf
+fz
+eR
+ap
+eg
+eg
+eg
+eg
+eg
+eg
+eg
+ap
+dL
+dZ
+dL
+ap
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fN
+fd
+fc
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cE
+cS
+an
+an
+an
+an
+an
+an
+an
+an
+eX
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+de
+cQ
+cQ
+de
+dX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(93,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+il
+eR
+gk
+eR
+ap
+eg
+eg
+eg
+eg
+eg
+eg
+eg
+aH
+hr
+dZ
+gx
+aQ
+ak
+ak
+ak
+al
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+fc
+fd
+fN
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+cE
+cS
+an
+an
+an
+an
+an
+cY
+cY
+an
+an
+an
+cu
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+ik
+cQ
+id
+dX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(94,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+ip
+eR
+io
+eR
+ap
+eg
+eg
+eg
+eg
+eg
+eg
+eg
+in
+dZ
+dZ
+dZ
+im
+dZ
+dZ
+dZ
+aS
+az
+az
+az
+cv
+cv
+cT
+cv
+cv
+cT
+cT
+cv
+cF
+fd
+fd
+fd
+cD
+ab
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+cB
+fb
+an
+dw
+an
+an
+dw
+an
+du
+an
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+ig
+dX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(95,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+zQ
+eR
+eR
+ir
+aH
+eg
+eg
+eg
+eg
+iq
+eg
+eg
+in
+dL
+dZ
+dL
+aj
+ak
+bb
+im
+aQ
+ba
+ba
+aN
+an
+an
+cD
+ab
+ab
+cB
+cS
+fN
+fN
+fO
+fd
+fS
+cD
+ab
+aa
+ab
+cu
+cv
+cv
+cv
+eB
+aa
+dV
+aJ
+an
+an
+an
+an
+an
+ff
+ga
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+ig
+dX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(96,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+zR
+eR
+eR
+eR
+it
+eg
+eg
+eg
+eg
+eg
+eg
+eg
+aM
+hr
+dZ
+is
+ap
+dZ
+dZ
+dZ
+dZ
+dZ
+dZ
+im
+an
+an
+cD
+ab
+ab
+ab
+cB
+cv
+cC
+fV
+fc
+fN
+cD
+ab
+ab
+ab
+cD
+fZ
+fd
+eZ
+fd
+aa
+aa
+fp
+an
+an
+an
+an
+an
+an
+dw
+an
+an
+cD
+an
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+if
+dX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(97,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+kf
+eR
+ke
+eR
+aj
+ak
+ak
+ak
+bb
+kd
+ch
+ak
+aA
+iv
+dZ
+kc
+ap
+iv
+dZ
+iu
+dZ
+dZ
+dZ
+fk
+an
+an
+cD
+ab
+ab
+ab
+ab
+ab
+cB
+cC
+fS
+fd
+cB
+cv
+cv
+cv
+cF
+gc
+fc
+fc
+fd
+gj
+aa
+aa
+an
+an
+an
+fn
+an
+an
+an
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+de
+dX
+dX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(98,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+km
+eR
+kl
+eR
+ap
+kk
+kj
+ki
+kh
+dZ
+dZ
+kg
+ap
+dL
+dZ
+dL
+ap
+dZ
+dZ
+dZ
+dZ
+dZ
+dZ
+im
+an
+an
+cD
+ab
+ab
+ab
+ab
+ab
+ab
+cD
+fc
+fc
+gm
+fN
+fN
+fN
+fN
+fN
+fN
+fd
+gn
+fd
+an
+aa
+aa
+an
+an
+an
+an
+fp
+dw
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+cQ
+cQ
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(99,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ko
+eR
+eR
+eR
+eR
+ap
+kn
+dZ
+dZ
+dZ
+dZ
+dZ
+dZ
+aH
+dZ
+dZ
+hr
+aS
+ak
+bb
+kd
+in
+in
+ch
+al
+an
+an
+cD
+fc
+ab
+ab
+ab
+cu
+cv
+cF
+fN
+fd
+fc
+fN
+fd
+fc
+fN
+fd
+fc
+fN
+fd
+iD
+an
+fp
+an
+an
+cu
+cC
+an
+fr
+an
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+cQ
+ij
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(100,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+kv
+eR
+ku
+eR
+ap
+kt
+dZ
+dZ
+dZ
+dZ
+dZ
+dZ
+im
+dZ
+dZ
+dZ
+ap
+ks
+dZ
+dZ
+kr
+kq
+kp
+ap
+an
+an
+cB
+cv
+cv
+cv
+cv
+cF
+fc
+fd
+fN
+fc
+iE
+fc
+fd
+fN
+fc
+fd
+fN
+fc
+gj
+fc
+an
+aa
+aa
+an
+cB
+cF
+an
+du
+an
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+cQ
+ih
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(101,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+ap
+kv
+eR
+kB
+eR
+ap
+kk
+kA
+kz
+dZ
+dZ
+dZ
+dZ
+ky
+kx
+dZ
+kx
+ap
+kw
+dZ
+dZ
+dZ
+dZ
+dZ
+ap
+an
+an
+fc
+fc
+fc
+fc
+fd
+fd
+fd
+fN
+fN
+fN
+cu
+cv
+cv
+cv
+cC
+iF
+fd
+fd
+fN
+fN
+dQ
+aa
+aa
+hs
+an
+an
+an
+fy
+an
+an
+cu
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+hM
+cQ
+ge
+cQ
+cQ
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(102,1,1) = {"
+ZZ
+aa
+aa
+aa
+ab
+aS
+az
+az
+az
+az
+aY
+az
+az
+az
+az
+az
+az
+az
+aY
+az
+ak
+az
+aA
+kC
+dZ
+dZ
+dZ
+dZ
+dZ
+ap
+an
+an
+fc
+fc
+fN
+fd
+fd
+fc
+fc
+iG
+fN
+fd
+cD
+ab
+ab
+ab
+cD
+iH
+fc
+fN
+fN
+cu
+cC
+aa
+aa
+an
+an
+an
+gd
+du
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+ik
+cQ
+de
+cQ
+cQ
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(103,1,1) = {"
+ZZ
+aa
+aa
+aa
+dI
+dg
+dg
+dg
+dg
+dg
+dg
+dg
+dg
+dg
+dg
+cX
+cX
+cX
+dg
+cF
+ar
+cE
+ba
+ak
+ak
+az
+ak
+ak
+ak
+aA
+an
+an
+fd
+fN
+fd
+fN
+fd
+fc
+fd
+fc
+fd
+fc
+cD
+ab
+aa
+ab
+cB
+cv
+cv
+cv
+cv
+dg
+cX
+cT
+cC
+an
+an
+an
+an
+du
+an
+an
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+cQ
+cQ
+dx
+dx
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(104,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fA
+fA
+fA
+fA
+fA
+fA
+fB
+cE
+cX
+cF
+ar
+ar
+ex
+cD
+fC
+fC
+fD
+cD
+er
+fF
+ei
+cB
+cv
+cT
+cT
+cT
+cv
+cv
+cC
+fN
+fc
+fc
+iI
+cu
+cF
+ab
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+cB
+dg
+cS
+an
+eU
+an
+an
+an
+cu
+cv
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dx
+dx
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(105,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fA
+fA
+fA
+fA
+fA
+fA
+fB
+cB
+cS
+hu
+ar
+ar
+ar
+cD
+fC
+fC
+fG
+cD
+ar
+ar
+ar
+ar
+ht
+cB
+cX
+cS
+aa
+aa
+cB
+cC
+fd
+fd
+fd
+cD
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+cB
+cv
+cv
+cv
+cv
+cv
+cF
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(106,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fA
+fA
+fA
+fH
+fH
+fH
+fH
+fH
+cB
+eB
+fI
+dI
+cv
+dg
+eB
+fI
+dI
+cF
+ar
+ar
+ar
+ar
+hv
+ar
+cE
+cX
+cC
+aa
+aa
+cD
+fZ
+fd
+fS
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(107,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+an
+fH
+fH
+fH
+fH
+fH
+fH
+fH
+fJ
+fK
+ar
+ar
+ar
+hw
+fL
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+ar
+cE
+cX
+dg
+cv
+cv
+cF
+iJ
+fN
+fc
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(108,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cr
+fM
+fM
+fM
+fM
+fM
+fH
+fH
+cu
+eB
+fI
+dI
+cv
+cC
+fI
+dI
+cv
+cC
+aq
+aq
+aq
+aq
+cu
+cT
+cX
+cS
+fd
+fd
+fN
+fN
+fN
+fc
+cu
+cS
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(109,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cr
+fM
+fM
+fM
+fM
+fM
+fM
+fH
+cD
+hx
+ar
+ar
+hx
+cD
+ar
+ar
+fP
+cE
+cT
+cv
+cv
+cv
+dg
+dg
+dg
+cF
+fc
+fN
+fN
+fd
+fd
+dI
+dg
+cS
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(110,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cr
+fQ
+fR
+fH
+fM
+fM
+fM
+fH
+cD
+hC
+ar
+ar
+hB
+cD
+hA
+ar
+ar
+cE
+cS
+iK
+iL
+fc
+gm
+fc
+fN
+fc
+iM
+iN
+iO
+iI
+fN
+fd
+fN
+cB
+cC
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(111,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fM
+fM
+fM
+fT
+fM
+fM
+fM
+fH
+cD
+hG
+ar
+ar
+hF
+cD
+hE
+ar
+ar
+cE
+cS
+iP
+fN
+fc
+fd
+iQ
+fN
+fc
+iR
+iS
+iT
+fc
+fd
+fd
+fN
+fc
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+cu
+cv
+cv
+cv
+cv
+cv
+cv
+cv
+cv
+cC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(112,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fM
+fM
+fM
+fU
+fB
+fB
+fB
+fH
+cD
+hB
+ar
+ar
+hJ
+cD
+hI
+ar
+ar
+cE
+cS
+iU
+fc
+fc
+fc
+fc
+fc
+fc
+iV
+iW
+iX
+fN
+fN
+fN
+fN
+fN
+cD
+ab
+ab
+aa
+aa
+aa
+aa
+cu
+cF
+iY
+iY
+iY
+iZ
+iY
+ja
+iY
+iY
+cB
+cC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(113,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cr
+fM
+fM
+cr
+cr
+cr
+fB
+fH
+cB
+cv
+cv
+cv
+cv
+cS
+hu
+ar
+ht
+cE
+cS
+jb
+iI
+fc
+fN
+fd
+fc
+fN
+fd
+fc
+cu
+eB
+fc
+fN
+fd
+fc
+cB
+cC
+ab
+aa
+aa
+aa
+aa
+cD
+iZ
+jc
+jd
+iY
+iY
+iY
+je
+iY
+iY
+iZ
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(114,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fW
+fM
+fM
+cr
+cr
+de
+fX
+fH
+fH
+fH
+fY
+fY
+fY
+cE
+cv
+cv
+cv
+cX
+dg
+cv
+cv
+cv
+cC
+fc
+fd
+fN
+fc
+dI
+cF
+fd
+fN
+fc
+fd
+fN
+fc
+cD
+ab
+ab
+cu
+cv
+cv
+cS
+iY
+jd
+jf
+iY
+iY
+iY
+jg
+jf
+jh
+iY
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(115,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fA
+fA
+ji
+ji
+jj
+ji
+cD
+iQ
+fN
+fN
+cD
+gb
+ar
+fL
+hT
+cB
+cC
+fN
+fN
+fN
+fN
+fc
+fc
+fc
+aR
+fd
+fd
+fd
+cB
+cv
+cv
+cF
+fc
+fc
+dV
+iY
+jk
+iY
+iY
+iY
+iY
+jl
+jd
+iY
+jm
+dV
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(116,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fA
+fA
+ji
+jn
+jo
+fY
+cD
+jp
+fd
+fd
+cD
+ar
+ar
+ar
+ar
+hX
+cD
+fN
+fN
+fd
+fc
+fc
+fN
+fN
+fd
+jq
+fc
+fN
+jr
+fd
+js
+jt
+ju
+fN
+jv
+iY
+iY
+iY
+jw
+iY
+aW
+iY
+iY
+iY
+jx
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(117,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ie
+cR
+ji
+jy
+jz
+ji
+cD
+fN
+fd
+fN
+cD
+ic
+ib
+ar
+ar
+ia
+cD
+fc
+fd
+fc
+fd
+fc
+fN
+fc
+fN
+jA
+fN
+fc
+fN
+fd
+fN
+fd
+fN
+fd
+de
+iY
+iY
+iY
+de
+jB
+jB
+jB
+jC
+jB
+jB
+jv
+an
+gg
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(118,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+gh
+cD
+jD
+ji
+ji
+ji
+cD
+fN
+fc
+fd
+cD
+ii
+ar
+ar
+ar
+cu
+cF
+fc
+fd
+fN
+jE
+jF
+fd
+fN
+fN
+cu
+cC
+jG
+jH
+fc
+fd
+fd
+jr
+fc
+jv
+iY
+iY
+iY
+iZ
+jI
+iY
+iY
+de
+iY
+jJ
+cR
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(119,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fc
+cB
+cv
+cv
+cv
+cv
+cF
+jK
+jL
+dI
+dg
+eB
+gi
+dI
+cv
+cF
+fd
+fd
+fd
+fd
+fc
+fc
+fc
+fc
+cu
+cX
+cX
+cv
+cv
+cv
+cv
+cC
+fN
+fN
+cR
+ja
+iY
+ja
+iY
+ja
+iY
+iY
+jM
+iY
+iY
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(120,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fc
+fN
+fd
+fc
+fN
+fO
+ju
+fN
+fd
+fc
+fN
+fd
+fc
+fN
+fd
+fc
+fN
+jG
+fc
+fN
+jN
+fc
+fN
+dI
+dg
+dg
+cS
+ab
+ab
+ab
+ab
+cB
+cv
+cv
+cS
+jO
+jP
+jQ
+jR
+jS
+iY
+iY
+iY
+iY
+iY
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(121,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+iE
+fN
+fc
+fd
+fN
+fc
+fd
+fc
+fd
+fN
+fc
+fd
+fN
+fc
+fN
+jA
+fd
+fN
+jT
+fd
+fN
+fd
+fN
+fc
+fd
+jK
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+iY
+iY
+jU
+iY
+jV
+jh
+iY
+jg
+jd
+iY
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(122,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cu
+gi
+cv
+cv
+cv
+cC
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cu
+cC
+fc
+fc
+fd
+fd
+fd
+fN
+fN
+cD
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+jW
+iY
+iY
+iY
+jX
+iY
+iY
+jd
+jY
+jZ
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(123,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+cr
+cr
+ix
+iw
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cB
+dg
+eB
+fd
+fd
+fc
+fc
+de
+fZ
+dV
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+cB
+cC
+ka
+kb
+jZ
+iY
+iY
+iY
+iY
+iY
+cu
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(124,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+iy
+cr
+cr
+cr
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+cB
+cv
+cv
+eB
+go
+dI
+cv
+cv
+cv
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(125,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+iA
+cr
+cr
+iz
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(126,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cD
+iC
+cr
+cr
+iB
+cD
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(127,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cB
+cv
+cv
+cv
+cv
+cF
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(128,1,1) = {"
+ZZ
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ZZ
+"}
+(129,1,1) = {"
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+ZZ
+"}

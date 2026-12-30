@@ -1,0 +1,53 @@
+<div class="stat-sheet">
+	<div class="stat-header">
+		<h2>{{:data.name}}</h2>
+		{{if data.job}}<span>{{:data.job}}</span>{{/if}}
+		{{if data.can_spend}}{{:helper.link('Spend job points', null, {'spend_skill_points':1})}}{{/if}}
+		{{if data.can_choose}}
+			<div><strong>{{:data.remaining}} / {{:data.budget}} pts</strong></div>
+			{{if data.review}}
+				Unspent points will be lost.
+				{{:helper.link('Back', null, {'edit':1,'revision':data.revision})}}
+				{{:helper.link('Confirm training', null, {'submit':1,'revision':data.revision})}}
+			{{else}}
+				{{:helper.link('Review', null, {'review':1,'revision':data.revision}, data.pending && data.remaining >= 0 ? null : 'disabled')}}
+			{{/if}}
+		{{else}}
+		{{:helper.link(data.hide_unskilled ? 'Show all' : 'Hide basic skills', null, {'toggle_hide_unskilled':1})}}
+			{{:helper.link('Request reset', null, {'admin_reset':1})}}
+		{{/if}}
+		{{if data.meal_until}}<div>Meal &nbsp; +1 Vigor until {{:data.meal_until}}</div>{{/if}}
+		{{if data.drink_until}}<div>Drink &nbsp; +1 Willpower until {{:data.drink_until}}</div>{{/if}}
+	</div>
+	{{if data.review}}
+		<h3>Review purchases</h3>
+		{{for data.skills_by_cat}}
+			{{for value.skills :s:k}}
+				{{if s.added}}
+					<div class="stat-review"><strong>{{:s.name}}</strong> {{:s.start}} &rarr; {{:s.number}} ({{:s.rank}}) &nbsp;|&nbsp; {{:s.spent}} points</div>
+				{{/if}}
+			{{/for}}
+		{{/for}}
+	{{else}}
+	{{for data.skills_by_cat}}
+		<h3>{{:value.name}}</h3>
+		<div class="stat-grid">
+		{{for value.skills :s:k}}
+			<div class="stat-card{{if s.added}} invested{{/if}}">
+				<div class="stat-score">{{:s.number}}<small>{{:s.modifier}}</small></div>
+				<div><strong>{{:s.name}}</strong><br>{{:s.rank}}
+				{{if data.can_choose}}
+					<small>{{if s.cost}}{{:s.cost}} pt{{if s.cost != 1}}s{{/if}}{{else}}Max{{/if}}{{if s.changed}} &nbsp;|&nbsp; Effective {{:s.live}}{{/if}}</small></div>
+					<div class="stat-actions">
+						{{:helper.link('&minus;', null, {'adjust':s.stat_ref,'delta':-1,'revision':data.revision}, s.added ? null : 'disabled')}}
+						{{:helper.link('+', null, {'adjust':s.stat_ref,'delta':1,'revision':data.revision}, s.can_add ? null : 'disabled')}}
+					</div>
+				{{else}}
+					{{if s.changed}}<small>Training {{:s.training_rank}} {{:s.training}}</small>{{/if}}</div>
+				{{/if}}
+			</div>
+		{{/for}}
+		</div>
+	{{/for}}
+	{{/if}}
+</div>

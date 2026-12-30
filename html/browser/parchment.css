@@ -1,0 +1,64 @@
+body {
+	color: #241a12;
+	background: #d6c3a6 url("parchment.png") repeat;
+	background-image: radial-gradient(ellipse at center, rgba(255, 236, 189, .23) 15%, rgba(133, 80, 27, .04) 68%, rgba(99, 53, 13, .22)), url("parchment.png");
+	background-attachment: fixed, scroll;
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid #866948;
+}
+
+a:link { color: #203d59; }
+a:visited { color: #582949; }
+a:hover, a:focus { color: #7b2315; }
+
+.paper-sheet {
+	position: relative;
+	min-height: 420px;
+	padding: 8px;
+}
+
+.paper-sheet:after {
+	content: "";
+	display: block;
+	clear: both;
+}
+
+.paper-imprint {
+	position: absolute;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 208px;
+	max-width: 90%;
+	word-wrap: break-word;
+	border: 4px double currentColor;
+	border-radius: 5px;
+	padding: 4px 9px;
+	color: #182e57;
+	font-size: 16px;
+	font-weight: bold;
+	letter-spacing: .6px;
+	line-height: 1.1;
+	text-align: center;
+	text-transform: uppercase;
+	opacity: .84;
+	pointer-events: none;
+}
+
+.paper-imprint.vermillion { color: #8c1c10; }
+
+.stamp-target {
+	position: absolute;
+	z-index: 2;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	cursor: crosshair;
+	background: rgba(255,255,255,0);
+}
+
+.stamp-target .paper-imprint { visibility: hidden; }
+.stamp-target:hover .paper-imprint { visibility: visible; opacity: .55; }

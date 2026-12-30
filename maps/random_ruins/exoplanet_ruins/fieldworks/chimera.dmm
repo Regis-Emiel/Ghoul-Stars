@@ -1,0 +1,159 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"c" = (
+/obj/decal/cleanable/blood/oil/streak,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"d" = (
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"e" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"f" = (
+/obj/floor_decal/field/crater,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"g" = (
+/obj/spawner/simple/field_chimera,
+/obj/decal/cleanable/blood/oil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"h" = (
+/obj/floor_decal/field/radio,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"i" = (
+/obj/decal/cleanable/blood/oil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"j" = (
+/obj/random/loot/field_supplies,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"k" = (
+/obj/floor_decal/field/ruts,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"l" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"m" = (
+/obj/landmark/needlewort,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"n" = (
+/obj/landmark/needlewort,
+/obj/decal/cleanable/blood/oil/streak,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+d
+c
+a
+b
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+b
+e
+f
+e
+e
+k
+k
+k
+k
+"}
+(4,1,1) = {"
+c
+f
+e
+g
+c
+k
+k
+k
+a
+"}
+(5,1,1) = {"
+a
+a
+e
+e
+i
+c
+m
+a
+a
+"}
+(6,1,1) = {"
+a
+e
+a
+e
+i
+a
+f
+l
+a
+"}
+(7,1,1) = {"
+a
+n
+f
+h
+e
+a
+a
+a
+a
+"}
+(8,1,1) = {"
+a
+f
+a
+c
+j
+l
+a
+a
+a
+"}
+(9,1,1) = {"
+b
+a
+b
+a
+a
+a
+a
+a
+a
+"}

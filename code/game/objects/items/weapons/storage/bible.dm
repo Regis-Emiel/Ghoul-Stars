@@ -1,0 +1,134 @@
+/obj/item/storage/bible
+	name = "imperial cult"
+	desc = "The imperial creed deems the God Emperor as the master of Mankind, by the will of the gods."
+	icon = 'icons/obj/books.dmi'
+	icon_state ="bible"
+	throw_speed = 1
+	throw_range = 5
+	w_class = ITEM_SIZE_NORMAL
+	max_w_class = ITEM_SIZE_SMALL
+	max_storage_space = 4
+	var/mob/affecting = null
+	var/deity_name = "The God Emperor"
+	var/renamed = 0
+	var/icon_changed = 0
+
+/obj/item/storage/bible/booze
+	name = "bible"
+	desc = "To be applied to the head repeatedly."
+	icon_state ="bible"
+
+	startswith = list(
+		/obj/item/reagent_containers/food/drinks/bottle/small/beer,
+		/obj/item/spacecash/bundle/c50,
+		/obj/item/spacecash/bundle/c50,
+		)
+
+/obj/item/storage/bible/bible
+	icon = 'icons/obj/items/books.dmi'
+	icon_state = "ERIT"
+	renamed = 1
+	icon_changed = 1
+
+/obj/item/storage/bible/tanakh
+	name = "\improper Tanakh"
+	desc = "The central religious text of Judaism."
+	icon_state = "torah"
+	renamed = 1
+	icon_changed = 1
+
+/obj/item/storage/bible/quran
+	name = "\improper Quran"
+	desc = "The central religious text of Islam."
+	icon_state = "koran"
+	renamed = 1
+	icon_changed = 1
+
+/obj/item/storage/bible/kojiki
+	name = "\improper Kojiki"
+	desc = "A collection of myths from ancient Japan."
+	icon_state = "kojiki"
+	renamed = 1
+	icon_changed = 1
+
+/obj/item/storage/bible/aqdas
+	name = "\improper Kitab-i-Aqdas"
+	desc = "The central religious text of the Baha'i Faith."
+	icon_state = "ninestar"
+	renamed = 1
+	icon_changed = 1
+
+/obj/item/storage/bible/guru
+	name = "\improper Guru Granth Sahib"
+	desc = "The central religious text of the Sikh Faith."
+	icon_state = "guru"
+	renamed = 1
+	icon_changed = 1
+
+/obj/item/storage/bible/use_before(mob/living/carbon/human/M, mob/living/carbon/human/user)
+	. = FALSE
+	if (user == M || !ishuman(user) || !ishuman(M))
+		return FALSE
+	if (user.mind && istype(user.mind.assigned_job, /datum/job/chaplain_militant))
+		user.visible_message(SPAN_NOTICE("\The [user] places \the [src] on \the [M]'s forehead, reciting a prayer..."))
+		if (do_after(user, 5 SECONDS, M, DO_DEFAULT | DO_USER_UNIQUE_ACT | DO_PUBLIC_PROGRESS) && user.Adjacent(M))
+			var/datum/pronouns/pronouns = user.choose_from_pronouns()
+			user.visible_message("\The [user] finishes reciting [pronouns.his] prayer, removing \the [src] from \the [M]'s forehead.", "You finish reciting your prayer, removing \the [src] from \the [M]'s forehead.")
+		return TRUE
+
+/obj/item/storage/bible/use_after(atom/A, mob/living/user, click_parameters)
+	if(ishuman(user) && isobj(A))
+		var/mob/living/carbon/human/H = user
+		if(H.can_bless() && H.blessable(A))
+			H.bless_item(A)
+			return TRUE
+	return ..()
+
+/obj/item/storage/bible/use_tool(obj/item/W, mob/living/user, list/click_params)
+	if (use_sound)
+		playsound(loc, use_sound, 50, 1, -5)
+	return ..()
+
+/obj/item/storage/bible/attack_self(mob/living/carbon/human/user)
+	if(!ishuman(user))
+		return
+	if(user.mind && istype(user.mind.assigned_job, /datum/job/chaplain_militant))
+		user.visible_message("\The [user] begins to read a passage from \the [src]...", "You begin to read a passage from \the [src]...")
+		if(do_after(user, 5 SECONDS, src, do_flags = DO_PUBLIC_UNIQUE))
+			user.visible_message("\The [user] reads a passage from \the [src].", "You read a passage from \the [src].")
+
+/obj/item/storage/bible/verb/rename_bible()
+	set name = "Rename Bible"
+	set category = "Actions"
+	set desc = "Click to rename your bible."
+
+	if(!renamed)
+		var/input = sanitizeSafe(input("What do you want to rename your bible to? You can only do this once.", ,""), MAX_NAME_LEN)
+
+		var/mob/M = usr
+		if(src && input && !M.stat && in_range(M,src))
+			SetName(input)
+			to_chat(M, "You name your religious book [input].")
+			renamed = 1
+			return 1
+
+/obj/item/storage/bible/verb/set_icon()
+	set name = "Change Icon"
+	set category = "Actions"
+	set desc = "Click to change your book's icon."
+
+	if(!icon_changed)
+		var/mob/M = usr
+
+		for(var/i = 10; i >= 0; i -= 1)
+			if(src && !M.stat && in_range(M,src))
+				var/icon_picked = input(M, "Icon?", "Book Icon", null) in list("don't change", "bible", "koran", "scrapbook", "white", "holylight", "atheist", "kojiki", "torah", "kingyellow", "ithaqua", "necronomicon", "ninestar")
+				if(icon_picked != "don't change" && icon_picked)
+					icon_state = icon_picked
+				if(i != 0)
+					var/confirm = alert(M, "Is this what you want? Chances remaining: [i]", "Confirmation", "Compliance", "No")
+					if(confirm == "Compliance")
+						icon_changed = 1
+						break
+				if(i == 0)
+					icon_changed = 1

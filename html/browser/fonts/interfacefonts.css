@@ -1,0 +1,11 @@
+@font-face {
+	font-family: Pterra;
+	src: local("Pterra"), local("Pterra-dactyl"), url("pterra.woff") format("woff");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Blackmoor LET";
+	src: local("Blackmoor LET"), local("BlackmoorLetPlain"), url("blackmoorlet.woff") format("woff");
+	font-display: swap;
+}

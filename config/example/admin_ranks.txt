@@ -1,0 +1,20 @@
+# Rank names are case-sensitive. Each line lists its complete permissions.
+# See load_admin_ranks() in code/modules/admin/admin_ranks.dm for the flags.
+
+# Aghost and return to body only. No staff holder or ban exemption.
+RetiredAdmin
+
+# Player support, chat and moderation tools.
+Moderator   +MOD
+
+# In-round administration and bans. No server, debug or permission management.
+Admin       +MOD +ADMIN +BAN +STEALTH +REJUV +FUN +POSSESS +SOUND +SPAWN
+
+# Server and debug tools, without permission management.
+ServerAdmin +MOD +ADMIN +BAN +STEALTH +REJUV +FUN +POSSESS +SOUND +SPAWN +BUILDMODE +VAREDIT +DEBUG +SERVER
+
+# Trusted administrators with server, debug and permission management.
+SeniorAdmin +ADMIN +BAN +STEALTH +REJUV +FUN +POSSESS +SOUND +SPAWN +BUILDMODE +VAREDIT +DEBUG +SERVER +PERMISSIONS
+
+# All flags, including host and moderator tools.
+Host        +EVERYTHING

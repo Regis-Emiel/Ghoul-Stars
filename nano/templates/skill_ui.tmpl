@@ -1,0 +1,22 @@
+<div class="stat-sheet">
+	<div class="stat-header">
+		<h2>{{:data.name}}</h2>
+		{{if data.job}}<span>{{:data.job}}</span>{{/if}}
+		{{if data.can_spend}}{{:helper.link('Spend job points', null, {'spend_skill_points':1})}}{{/if}}
+		{{:helper.link(data.hide_unskilled ? 'Show all' : 'Hide basic skills', null, {'toggle_hide_unskilled':1})}}
+		{{if data.meal_until}}<div>Meal &nbsp; +1 Vigor until {{:data.meal_until}}</div>{{/if}}
+		{{if data.drink_until}}<div>Drink &nbsp; +1 Willpower until {{:data.drink_until}}</div>{{/if}}
+	</div>
+	{{for data.skills_by_cat}}
+		<h3>{{:value.name}}</h3>
+		<div class="stat-grid">
+		{{for value.skills :s:k}}
+			<div class="stat-card">
+				<div class="stat-score">{{:s.number}}<small>{{:s.modifier}}</small></div>
+				<div><strong>{{:s.name}}</strong><br>{{:s.rank}}
+				{{if s.changed}}<small>Training {{:s.training_rank}} {{:s.training}}</small>{{/if}}</div>
+			</div>
+		{{/for}}
+		</div>
+	{{/for}}
+</div>

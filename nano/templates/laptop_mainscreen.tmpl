@@ -1,0 +1,20 @@
+{{if data.updating}}
+<div class='block' style="background-color: #001d4c; color: #FFFFFF; text-align: center; padding: 50px 0;">
+	Please do not power off or unplug your machine.
+	<br>
+	Installing update {{:data.update_progress}}/{{:data.updates}}
+</div>
+{{else}}
+{{if data.imperial_issue}}
+<div style="color:#dbbc7a;border-bottom:1px solid #957442;padding:4px 0;margin-bottom:6px;letter-spacing:2px">IMPERIAL ISSUE &nbsp; / &nbsp; DATA-SLATE</div>
+{{else}}
+<i>No program loaded. Please select program from list below.</i>
+{{/if}}
+<table>
+{{for data.programs}}
+	<tr><td>{{:helper.link(value.desc, value.icon, {'PC_runprogram' : value.name})}}
+	<td>{{:helper.link('X', null, {'PC_killprogram' : value.name}, (value.running ? null : 'disabled'))}} 
+	<td>{{:helper.link('AR', null, {'PC_setautorun' : value.name}, null, (value.autorun ? 'yellowButton' : null))}} 
+{{/for}}
+</table>
+{{/if}}

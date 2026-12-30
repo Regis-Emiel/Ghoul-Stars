@@ -1,0 +1,36 @@
+<div style="padding:12px;background:#101c1a;border:1px solid #566b5b;color:#b6caba">
+	<div style="float:right;text-align:right">LOCAL ADDRESS<br><b style="font: bold 18px monospace;color:#f2d699">{{>data.address}}</b></div>
+	<div style="letter-spacing:2px">LONG-RANGE VOX</div>
+	<div style="font: bold 18px monospace;color:#92e5b4;margin-top:4px">{{>data.status}}</div>
+</div>
+<div class="statusDisplay">
+	{{if data.incoming}}
+		{{:helper.link('Answer', null, {answer:1,generation:data.generation})}}
+		{{:helper.link('Decline', null, {hangup:1,generation:data.generation})}}
+		<div>Answer to save the caller's address.</div>
+	{{else data.busy}}
+		{{:helper.link(data.status == 'Calling' ? 'Cancel call' : 'Hang up', null, {hangup:1,generation:data.generation})}}
+		&nbsp; <b>{{>data.remote}}</b>
+	{{else}}
+		Calling shares this address when the other party answers.
+	{{/if}}
+</div>
+<div style="float:right">{{:helper.link('Add address', 'plus', {add:1})}}</div>
+<h3>Address library</h3>
+{{if data.contacts.length}}
+	{{for data.contacts}}
+		<div style="padding:8px 2px;border-bottom:1px solid #47514d">
+			<div style="float:right">
+				{{if !value.permanent}}
+					{{:helper.link('Name', null, {label:1,address:value.address})}}
+					{{:helper.link('Forget', null, {forget:1,address:value.address})}}
+				{{/if}}
+				{{:helper.link('Call', null, {call:1,address:value.address}, data.busy ? 'disabled' : null)}}
+			</div>
+			<div style="width:205px;word-wrap:break-word">{{>value.label}}</div>
+			<span style="font-family:monospace;color:#f2d699">{{>value.address}}</span>
+		</div>
+	{{/for}}
+{{else}}
+	<div class="notice">No contacts saved. Enter an address or answer a call to add one.</div>
+{{/if}}

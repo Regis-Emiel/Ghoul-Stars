@@ -1,0 +1,668 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/turf/simulated/wall/warhammer,
+/area/template_noop)
+"c" = (
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"d" = (
+/obj/structure/bed/warhammer/barrack,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"e" = (
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"f" = (
+/obj/structure/closet/warhammer/wood,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"g" = (
+/obj/structure/hivedecor/bookcase,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"h" = (
+/obj/structure/closet/warhammer/darkwood{
+	desc = "A pocket diary is wedged behind a stack of expired permits."
+	},
+/obj/item/exploration_loot/guard_diary,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"i" = (
+/obj/structure/rubble/house,
+/turf/simulated/floor/warhammer/lfloorscorched1{
+	dirty = 0
+	},
+/area/template_noop)
+"j" = (
+/obj/structure/bed/chair/warhammer/stoolw,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"k" = (
+/obj/machinery/door/unpowered/simple/wood,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"l" = (
+/obj/structure/closet/crate/warhammer/freezer/rations/scavenged,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"m" = (
+/obj/structure/table/warhammer/old_table,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"n" = (
+/obj/machinery/door/unpowered/simple/iron,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"o" = (
+/obj/structure/table/warhammer/old_table,
+/obj/item/paper{
+	name = "transit log";
+	info = "Transit log. Hauler detained at the barricade. Both ore carts unloaded. Papers at the weigh desk, cargo in the bonded store."
+	},
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"p" = (
+/obj/structure/barricade/barrels/four,
+/turf/simulated/floor/warhammer/darkwood{
+	dirty = 0
+	},
+/area/template_noop)
+"q" = (
+/obj/machinery/door/unpowered/simple/wood,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"r" = (
+/turf/simulated/floor/warhammer/metal/west{
+	dirty = 0
+	},
+/area/template_noop)
+"s" = (
+/obj/structure/hivedecor/floodlight{
+	light_range = 4;
+	light_power = 0.85;
+	light_color = "#FFD390";
+	desc = "A sealed lamp with a small power cell bolted to its base."
+	},
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"t" = (
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"u" = (
+/obj/structure/barricade/barrels/four,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"v" = (
+/obj/structure/barricade/boards,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"w" = (
+/obj/effect/floor_decal/newcorner/crater_small,
+/turf/simulated/floor/warhammer/lfloorscorched1{
+	dirty = 0
+	},
+/area/template_noop)
+"x" = (
+/obj/structure/hivedecor/vehicle{
+	desc = "A requisition seal hangs from the cab. The rear axle has sheared clean through.";
+	pixel_x = -32;
+	bound_height = 96
+	},
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"y" = (
+/obj/decal/cleanable/blood/oil,
+/turf/simulated/floor/warhammer/lfloorscorched1{
+	dirty = 0
+	},
+/area/template_noop)
+"z" = (
+/turf/simulated/floor/warhammer/metal/east{
+	dirty = 0
+	},
+/area/template_noop)
+"A" = (
+/obj/machinery/door/unpowered/simple/iron,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"B" = (
+/obj/structure/closet/warhammer/metal,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"C" = (
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"D" = (
+/obj/random/loot/archeotech/armoury,
+/obj/structure/closet/crate/warhammer/is12,
+/obj/random/loot/frontier_cache/scrap,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"E" = (
+/obj/structure/closet/crate/warhammer/mining,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"F" = (
+/obj/structure/table/rack,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"G" = (
+/obj/structure/closet/crate/warhammer/is12,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"H" = (
+/mob/living/simple_animal/hostile/viscerator/hive,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"I" = (
+/obj/structure/bed/chair/warhammer/stoolw,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"J" = (
+/obj/structure/table/steel,
+/obj/item/exploration_loot/map,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"K" = (
+/obj/structure/closet/crate/warhammer/is12/field{
+	desc = "A numbered lead seal matches the last entry in the transit log."
+	},
+/obj/item/exploration_loot/package,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"L" = (
+/obj/structure/table/steel,
+/obj/item/pen{
+	pixel_x = 8
+	},
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"M" = (
+/obj/structure/table/rack,
+/obj/random/loot/frontier_cache/scrap,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"N" = (
+/obj/structure/table/steel,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"O" = (
+/obj/floor_decal/field/rust,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"P" = (
+/obj/floor_decal/industrial/warning/dust,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"Q" = (
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"R" = (
+/obj/floor_decal/field/timber,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"S" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"T" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"U" = (
+/obj/floor_decal/field/rust/edge,
+/turf/simulated/floor/warhammer/brick{
+	dirty = 0
+	},
+/area/template_noop)
+"V" = (
+/obj/floor_decal{
+	dir = 8;
+	icon_state = "borderfloor_black"
+	},
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"W" = (
+/obj/floor_decal{
+	dir = 4;
+	icon_state = "borderfloor_black"
+	},
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+"X" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/surface_floor{
+	dirty = 0
+	},
+/area/template_noop)
+"Y" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/metal{
+	dirty = 0
+	},
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(3,1,1) = {"
+a
+a
+b
+b
+b
+b
+b
+b
+b
+b
+c
+c
+a
+a
+a
+"}
+(4,1,1) = {"
+a
+b
+b
+d
+e
+b
+f
+g
+h
+b
+c
+i
+a
+a
+a
+"}
+(5,1,1) = {"
+a
+b
+d
+e
+j
+k
+e
+e
+e
+b
+c
+i
+a
+a
+a
+"}
+(6,1,1) = {"
+a
+b
+l
+e
+m
+b
+e
+j
+e
+n
+e
+c
+c
+a
+a
+"}
+(7,1,1) = {"
+a
+b
+f
+e
+e
+b
+m
+o
+e
+b
+c
+c
+p
+a
+a
+"}
+(8,1,1) = {"
+a
+b
+b
+b
+q
+b
+b
+b
+q
+b
+b
+S
+c
+c
+a
+"}
+(9,1,1) = {"
+c
+c
+r
+r
+r
+r
+r
+r
+r
+s
+r
+r
+r
+r
+c
+"}
+(10,1,1) = {"
+V
+V
+V
+u
+O
+V
+v
+V
+V
+t
+V
+w
+V
+P
+V
+"}
+(11,1,1) = {"
+Y
+O
+Q
+V
+t
+W
+v
+t
+t
+x
+Q
+V
+O
+P
+t
+"}
+(12,1,1) = {"
+W
+W
+W
+W
+W
+y
+t
+O
+R
+t
+W
+W
+W
+X
+t
+"}
+(13,1,1) = {"
+c
+c
+z
+s
+z
+z
+z
+z
+z
+z
+v
+z
+z
+c
+c
+"}
+(14,1,1) = {"
+a
+a
+b
+b
+b
+A
+b
+b
+b
+q
+b
+c
+c
+a
+a
+"}
+(15,1,1) = {"
+a
+a
+b
+B
+C
+C
+b
+C
+C
+C
+b
+D
+E
+a
+a
+"}
+(16,1,1) = {"
+a
+a
+i
+F
+C
+G
+b
+C
+C
+C
+q
+c
+T
+c
+a
+"}
+(17,1,1) = {"
+a
+c
+b
+C
+H
+C
+A
+U
+I
+J
+b
+C
+E
+i
+a
+"}
+(18,1,1) = {"
+a
+i
+b
+K
+C
+C
+b
+C
+C
+L
+b
+c
+c
+c
+a
+"}
+(19,1,1) = {"
+a
+i
+i
+C
+C
+M
+b
+F
+C
+N
+b
+c
+a
+a
+a
+"}
+(20,1,1) = {"
+a
+c
+b
+b
+b
+b
+b
+b
+b
+b
+b
+c
+a
+a
+a
+"}

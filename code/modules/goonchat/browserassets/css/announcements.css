@@ -1,0 +1,25 @@
+@import url('interfacefonts.css');
+
+@font-face {
+	font-family: UnifrakturCook;
+	src: url('unifrakturcook.woff') format('woff');
+	font-weight: 700;
+}
+
+@font-face {
+	font-family: Almendra;
+	src: url('almendra.woff') format('woff');
+	font-weight: 700;
+}
+
+h1.announcement {
+	font-family: "Blackmoor LET", UnifrakturCook, Georgia, serif;
+	font-size: 2.6em;
+	font-weight: normal;
+}
+
+h2.announcement {
+	font-family: Pterra, Almendra, Georgia, serif;
+	font-size: 1.5em;
+	font-weight: bold;
+}

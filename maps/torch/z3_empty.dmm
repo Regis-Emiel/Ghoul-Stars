@@ -1,0 +1,6 @@
+// Set the world bounds on the existing empty ninth level without moving the six ship decks.
+"a" = (/turf/space,/area/space)
+
+(250,250,1) = {"
+a
+"}

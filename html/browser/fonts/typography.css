@@ -1,0 +1,22 @@
+@import url('interfacefonts.css');
+
+:where(body:not([bgcolor])) {
+	background-color: #211f1d;
+	color: #e7decf;
+}
+:where(body:not([bgcolor]) a) { color: #e3bf83; }
+:where(button, input, select, textarea, option) {
+	color-scheme: dark;
+}
+body {
+	font-family: Pterra, Verdana, sans-serif;
+}
+
+h1, .uiTitle tt, #uiTitleText {
+	font-family: "Blackmoor LET", Georgia, serif;
+	font-weight: normal;
+}
+
+button, input, select, textarea {
+	font-family: inherit;
+}

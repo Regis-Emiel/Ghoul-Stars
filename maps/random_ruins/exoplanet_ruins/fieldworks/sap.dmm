@@ -1,0 +1,164 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/turf/template_noop,
+/area/template_noop)
+"b" = (
+/obj/floor_decal/field/stone,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"c" = (
+/obj/structure/barricade/sandbag/earth,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"d" = (
+/obj/floor_decal/field/tuft,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"e" = (
+/obj/floor_decal/field/crater,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"f" = (
+/obj/structure/trench,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"g" = (
+/obj/structure/trench/boarded,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"h" = (
+/obj/floor_decal/field/spoil,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"i" = (
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"j" = (
+/obj/floor_decal/field/scree,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+"k" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/exoplanet,
+/area/template_noop)
+
+(1,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+a
+a
+"}
+(2,1,1) = {"
+a
+a
+a
+h
+a
+e
+a
+a
+a
+f
+"}
+(3,1,1) = {"
+b
+c
+a
+a
+a
+a
+a
+d
+a
+f
+"}
+(4,1,1) = {"
+c
+f
+f
+i
+a
+a
+h
+a
+a
+f
+"}
+(5,1,1) = {"
+c
+g
+f
+g
+f
+k
+a
+f
+f
+g
+"}
+(6,1,1) = {"
+c
+f
+f
+j
+f
+a
+a
+f
+a
+f
+"}
+(7,1,1) = {"
+d
+c
+a
+a
+g
+f
+g
+f
+i
+f
+"}
+(8,1,1) = {"
+a
+h
+d
+a
+a
+k
+a
+j
+a
+f
+"}
+(9,1,1) = {"
+a
+a
+a
+a
+a
+a
+a
+a
+b
+f
+"}
+(10,1,1) = {"
+e
+a
+a
+a
+b
+a
+a
+a
+a
+f
+"}
