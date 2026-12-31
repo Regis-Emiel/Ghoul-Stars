@@ -131,6 +131,13 @@
 	if (item_flags & ITEM_FLAG_IS_CHAMELEON_ITEM)
 		SetupChameleonExtension(CHAMELEON_FLEXIBLE_OPTIONS_EXTENSION, FALSE, TRUE)
 
+/obj/item/forceMove(atom/dest)
+	if(!canremove && dest != loc && ishuman(loc) && !QDELING(src))
+		var/mob/living/carbon/human/H = loc
+		if(H.mech_hand == src && !QDELING(H))
+			return FALSE
+	return ..()
+
 /obj/item/Destroy()
 	QDEL_NULL(hidden_uplink)
 	if(ismob(loc))
@@ -262,10 +269,10 @@
 		if((MUTATION_FERAL in user.mutations) && (MUTATION_CLUMSY in user.mutations))
 			to_chat(user, SPAN_WARNING("You don't have the dexterity to pick up \the [src]!"))
 			return TRUE
-		if(temp && !temp.is_usable())
+		if(!H.mech_selected && temp && !temp.is_usable())
 			to_chat(user, SPAN_NOTICE("You try to move your [temp.name], but cannot!"))
 			return TRUE
-		if(!temp)
+		if(!H.mech_selected && !temp)
 			to_chat(user, SPAN_NOTICE("You try to use your hand, but realize it is no longer attached!"))
 			return TRUE
 

@@ -9,7 +9,6 @@
 	name = OUTFIT_JOB_NAME("Data Smith")
 	head = null
 	mask = /obj/item/clothing/mask/gas/techpriest
-	glasses = /obj/item/clothing/glasses/science/techpriest
 	belt = /obj/item/storage/belt/utility/full
 	suit = /obj/item/clothing/suit/armor/grim/storage/hooded/techpriest
 	shoes = /obj/item/clothing/shoes/techpriest
@@ -32,7 +31,6 @@
 	name = OUTFIT_JOB_NAME("Enginseer")
 	head = null
 	mask = /obj/item/clothing/mask/gas/techpriest
-	glasses = /obj/item/clothing/glasses/science/techpriest
 	belt = /obj/item/storage/belt/utility/full
 	suit = /obj/item/clothing/suit/armor/grim/storage/hooded/techpriest
 	shoes = /obj/item/clothing/shoes/techpriest

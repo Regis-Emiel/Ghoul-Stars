@@ -104,6 +104,9 @@
 	if(r_hand)
 		msg += "[P.He] [P.is] holding [r_hand.get_examine_line()] in [P.his] right hand.\n"
 
+	if(mech_hand)
+		msg += "[P.He] [P.is] holding [mech_hand.get_examine_line()] in a mechadendrite.\n"
+
 	//gloves
 	if(gloves && !skipgloves)
 		msg += "[P.He] [P.has] [gloves.get_examine_line()] on [P.his] hands.\n"
@@ -371,6 +374,9 @@
 /proc/hasHUD(mob/M as mob, hudtype)
 	if(istype(M, /mob/living/carbon/human))
 		var/mob/living/carbon/human/H = M
+		var/obj/item/organ/internal/eyes/robot/mechanicus/optics = H.active_optics()
+		if(optics && (optics.hud_modes & hudtype))
+			return TRUE
 		var/obj/item/clothing/glasses/G = H.glasses
 		var/obj/item/card/id/ID = M.GetIdCard()
 		var/obj/item/organ/internal/augment/active/hud/AUG

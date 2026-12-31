@@ -171,6 +171,10 @@
 
 /datum/job/submap/imperial/enginseer/equip(mob/living/carbon/human/H)
 	..()
+	var/obj/item/organ/internal/eyes/eyes = H.internal_organs_by_name[BP_EYES]
+	if(istype(eyes) && !istype(eyes, /obj/item/organ/internal/eyes/robot/mechanicus))
+		qdel(eyes)
+		H.internal_organs_by_name[BP_EYES] = new /obj/item/organ/internal/eyes/robot/mechanicus(H)
 	H.fit_mechanicus_extremities()
 
 /datum/job/submap/imperial/preacher
@@ -272,7 +276,6 @@
 	name = OUTFIT_JOB_NAME("Colonial Enginseer")
 	uniform = /obj/item/clothing/under/rank/engineer
 	mask = /obj/item/clothing/mask/gas/techpriest
-	glasses = /obj/item/clothing/glasses/science/techpriest
 	suit = /obj/item/clothing/suit/armor/grim/storage/hooded/techpriest
 	shoes = /obj/item/clothing/shoes/techpriest
 	gloves = null

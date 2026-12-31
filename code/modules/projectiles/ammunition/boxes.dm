@@ -58,6 +58,14 @@
 	marking_color = COLOR_BLUE
 	sales_price = 300
 
+/obj/item/ammo_magazine/shotholder/rubber
+	name = "16mm rubber slug holder"
+	desc = "A violet-striped pouch for eight 16mm rubber slugs."
+	ammo_type = /obj/item/ammo_casing/shotgun/rubber
+	marking_color = COLOR_VIOLET
+	matter = list(MATERIAL_STEEL = 720)
+	sales_price = 180
+
 /obj/item/ammo_magazine/shotholder/beanbag
 	name = "beanbag shell holder"
 	ammo_type = /obj/item/ammo_casing/shotgun/beanbag

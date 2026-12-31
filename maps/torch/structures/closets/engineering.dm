@@ -37,6 +37,9 @@
 
 /obj/structure/closet/secure_closet/engineering_chief_torch/WillContain()
 	return list(
+		/obj/item/organ/internal/augment/active/item/injector,
+		/obj/item/organ/internal/augment/active/item/weapon/striker,
+		/obj/item/organ/internal/augment/active/item/weapon/rotary,
 		/obj/item/blueprints,
 		/obj/item/clothing/gloves/insulated,
 		/obj/item/device/radio/headset/heads/ce,

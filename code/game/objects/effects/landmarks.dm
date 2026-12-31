@@ -553,6 +553,41 @@
 	desc = "spawn high tech"
 	icon_state = "armoraccessory"
 
+/obj/random/loot/augmetic
+	name = "augmetic cache"
+	icon_state = "lootdrop"
+
+/obj/random/loot/augmetic/spawn_choices()
+	return list(
+		/obj/item/organ/internal/augment/active/item/injector = 4,
+		/obj/item/organ/internal/augment/active/item/diagnostic = 3,
+		/obj/item/organ/internal/augment/active/item/auspex = 3,
+		/obj/item/organ/internal/augment/active/item/wrist_blade = 3,
+		/obj/item/organ/internal/augment/active/item/armblade = 2,
+		/obj/item/organ/internal/augment/active/item/wolverine = 2,
+		/obj/item/organ/internal/augment/active/item/popout_shotgun = 2,
+		/obj/item/organ/internal/augment/active/item/weapon/striker = 3,
+		/obj/item/organ/internal/augment/active/item/weapon/rotary = 1,
+		/obj/item/organ/internal/augment/mechadendrites = 1
+	)
+
+/obj/random/loot/augmetic/weapon
+	name = "weapon augmetic cache"
+
+/obj/random/loot/augmetic/weapon/spawn_choices()
+	return list(
+		/obj/item/organ/internal/augment/active/item/weapon/blade = 5,
+		/obj/item/organ/internal/augment/active/item/weapon/heavy = 4,
+		/obj/item/organ/internal/augment/active/item/weapon/rotary = 4,
+		/obj/item/organ/internal/augment/active/item/weapon/plasma_pistol = 3,
+		/obj/item/organ/internal/augment/active/item/weapon/forearm = 3,
+		/obj/item/organ/internal/augment/active/item/weapon/toxin = 2,
+		/obj/item/organ/internal/augment/active/item/weapon/plasma = 1,
+		/obj/item/organ/internal/augment/active/item/weapon/flamer = 1,
+		/obj/item/organ/internal/augment/active/item/weapon/bolter = 1,
+		/obj/item/organ/internal/augment/active/item/weapon/cannon = 1
+	)
+
 /obj/random/loot/tech2/spawn_choices()
 	switch(rand(1, 1000))
 		if(1)
@@ -561,6 +596,9 @@
 			return list(/obj/item/stack/material/blackstone = 1)
 		if(7 to 16)
 			return list(/obj/item/rnd/eng10, /obj/item/rnd/power10, /obj/item/rnd/biospace10, /obj/item/rnd/combat10, /obj/item/rnd/illegal10)
+		if(17 to 66)
+			if(!isStationLevel(z))
+				return list(/obj/random/loot/augmetic = 1)
 	return list(/obj/item/rnd/eng3 = 12,
 				/obj/item/rnd/eng5 = 8,
 				/obj/item/rnd/eng8 = 5,
@@ -1502,6 +1540,7 @@
 
 /obj/random/loot/dungeon_relic/spawn_choices()
 	return list(
+		/obj/random/loot/augmetic/weapon = 2,
 		/obj/spawner/simple/kroot_rifle = 1,
 		/obj/random/loot/aeldari_weapon = 1,
 		/obj/random/loot/necron_weapon = 1,

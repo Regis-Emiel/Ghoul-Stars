@@ -262,14 +262,6 @@
 
 /obj/item/clothing/mask/gas/techpriest/skitarius
 	armor = list(bio = ARMOR_BIO_STRONG)
-	name = "mechanized visage"
-	desc = "Staring into the metallic visage its hard to believe this being is human..."
-	icon_state = "techpriest"
-	item_state = "skitshoes"
-	flash_protection = FLASH_PROTECTION_MAJOR
-	siemens_coefficient = 0.7
-	canremove = 1
-	unacidable = 1
 
 /obj/item/clothing/mask/gas/techpriest/magos
 	icon_state = "magos"

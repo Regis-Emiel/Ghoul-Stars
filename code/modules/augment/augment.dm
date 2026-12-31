@@ -138,6 +138,8 @@
 			found = FALSE
 		if (BP_L_ARM, BP_R_ARM)
 			found = augment_slots & AUGMENT_ARM
+			if(!(augment_flags & AUGMENT_BIOLOGICAL) && (augment_flags & AUGMENT_MECHANICAL) && !(parent.status & ORGAN_ROBOTIC))
+				found = FALSE
 		if (BP_L_HAND, BP_R_HAND)
 			found = augment_slots & AUGMENT_HAND
 		if (BP_L_LEG, BP_R_LEG)

@@ -8,6 +8,9 @@
 	var/arm_strength = 0
 	var/leg_support = 0
 	var/insulated = FALSE
+	var/max_heat
+	var/min_cold
+	var/max_pressure
 	var/traction = FALSE
 	var/list/plating = list(melee = 3, bullet = 8, laser = 6, energy = 3, bio = 10, rad = 5, bomb = 3)
 
@@ -62,6 +65,13 @@
 	traction = TRUE
 	plating = list(melee = ARMOR_MELEE_FLAK-1, bullet = 21, laser = 21, energy = 10, bio = ARMOR_BIO_THIRTY+5, rad = ARMOR_RAD_THIRTY+55, bomb = 20)
 
+/singleton/prosthesis/mechanicus/skitarii
+	max_heat = ARMOR_MAX_HEAT_PROTECTION_TEMPERATURE + 1000
+	min_cold = HELMET_MIN_COLD_PROTECTION_TEMPERATURE
+	max_pressure = LIGHT_RIG_MAX_PRESSURE
+	pattern = "Skitarii"
+	plating = list(melee = ARMOR_MELEE_FLAK-1, bullet = ARMOR_BALLISTIC_FLAK-1, laser = ARMOR_LASER_FLAK-1, energy = ARMOR_ENERGY_TEN, bio = ARMOR_BIO_THIRTY+5, rad = ARMOR_RAD_THIRTY+55, bomb = ARMOR_BOMB_TEN+10)
+
 /obj/item/organ/external
 	var/singleton/prosthesis/prosthesis
 
@@ -71,6 +81,8 @@
 	var/singleton/prosthesis/P = GET_SINGLETON(path)
 	if(!P || P == prosthesis)
 		return
+	max_pressure_protection = P.max_pressure
+	min_pressure_protection = P.max_pressure ? 0 : null
 	prosthesis = P
 	armor = P.plating.Copy()
 	if(istype(P, /singleton/prosthesis/mechanicus) && (body_part & HANDS))
@@ -88,6 +100,8 @@
 /obj/item/organ/external/proc/clear_prosthesis()
 	if(!prosthesis)
 		return
+	max_pressure_protection = initial(max_pressure_protection)
+	min_pressure_protection = initial(min_pressure_protection)
 	prosthesis = null
 	remove_extension(src, /datum/extension/armor)
 	armor = initial(armor)
@@ -175,6 +189,10 @@
 		bio = 100,
 		bomb = ARMOR_BOMB_TEN + 20
 	)
+
+/obj/item/organ/internal/augment/armor/skin/skitarii
+	name = "Skitarii iron flesh"
+	desc = "Articulated steel plates replace the skin. Flexible seals cover the joints of the limbs."
 
 /obj/item/organ/internal/augment/armor/skin/explorator
 	name = "Explorator iron flesh"
@@ -287,6 +305,7 @@
 	dice_controlled = TRUE
 	var/standby = FALSE
 	name = "mechadendrite array"
+	action_button_name = "Select mechadendrite"
 	desc = "A dorsal mount for articulated manipulators. The servos steady held items and support heavy loads, but the array slows its bearer."
 	icon = 'icons/map_project/port/mechadendrites.dmi'
 	icon_state = "array"
@@ -311,6 +330,9 @@
 
 /obj/item/organ/internal/augment/mechadendrites/proc/update_assistance()
 	assisting = servos_online()
+	var/mob/living/carbon/human/H = owner
+	if(istype(H) && H.mech_selected && !assisting)
+		H.swap_hand()
 	var/list/modifiers = list("movement" = 1.2, "minimum_step_delay" = 3)
 	if(assisting)
 		modifiers["load"] = 0.8
@@ -319,6 +341,8 @@
 
 /obj/item/organ/internal/augment/mechadendrites/removed(mob/living/user, drop_organ = TRUE)
 	var/mob/living/carbon/human/previous = owner
+	if(!QDELETED(previous))
+		previous.release_mech_hand()
 	. = ..()
 	if(!QDELETED(previous))
 		previous.set_physiology_modifiers(organ_tag, null)
@@ -326,6 +350,8 @@
 
 /obj/item/organ/internal/augment/mechadendrites/Destroy()
 	var/mob/living/carbon/human/previous = owner
+	if(!QDELETED(previous))
+		previous.release_mech_hand()
 	. = ..()
 	if(!QDELETED(previous))
 		previous.set_physiology_modifiers(organ_tag, null)
@@ -343,3 +369,20 @@
 		if(!internal_organs_by_name[initial(path.organ_tag)])
 			var/obj/item/organ/internal/augment/A = new path(src)
 			A.replaced(src, chest, TRUE)
+
+/obj/item/organ/internal/augment/mechadendrites/attack_self(mob/user)
+	if(..() && ishuman(user))
+		var/mob/living/carbon/human/H = user
+		H.toggle_mech_hand()
+
+/obj/item/organ/internal/augment/mechadendrites/refresh_action_button()
+	. = ..()
+	var/mob/living/carbon/human/H = owner
+	if(!action || !istype(H))
+		return
+	action.button_overlay_icon = icon
+	action.button_icon_state = icon_state
+	action.name = H.mech_selected ? "Return to hands" : initial(action_button_name)
+	if(action.button)
+		action.button.SetName(action.name)
+		action.button.UpdateIcon()

@@ -87,7 +87,6 @@
 	name = OUTFIT_JOB_NAME("Magos Biologis")
 	head = /obj/item/clothing/head/hardhat/techpriest/biologis
 	mask = /obj/item/clothing/mask/gas/techpriest/magos
-	glasses = /obj/item/clothing/glasses/science/magos
 	belt = /obj/item/storage/belt/medical
 	suit = /obj/item/clothing/suit/armor/grim/mechanicus/biologis
 	shoes = /obj/item/clothing/shoes/techpriest
@@ -106,7 +105,6 @@
 	name = OUTFIT_JOB_NAME("Magos Explorator")
 	head = /obj/item/clothing/head/hardhat/techpriest/magos
 	mask = /obj/item/clothing/mask/gas/techpriest/magos
-	glasses = /obj/item/clothing/glasses/science/magos
 	belt = /obj/item/storage/belt/utility/full
 	suit = /obj/item/clothing/suit/armor/grim/mechanicus/magos
 	shoes = /obj/item/clothing/shoes/techpriest

@@ -144,9 +144,10 @@
 	name = "toxic bolt"
 	icon_state = "energy"
 	fire_sound = 'sound/effects/stealthoff.ogg'
-	damage = 20
+	damage = 14
 	damage_type = DAMAGE_TOXIN
-	irradiate = 20
+	damage_flags = DAMAGE_FLAG_BIO
+	irradiate = 8
 
 /obj/item/projectile/energy/plasmastun
 	name = "plasma pulse"

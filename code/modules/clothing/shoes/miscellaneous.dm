@@ -264,49 +264,6 @@
 
 
 //ADEPTUS MECHANICUS
-/obj/item/clothing/shoes/jackboots/skitshoes //walking sounds only play with shoes and I was losing my mind
-	armor_repair_type = /singleton/armor_repair/metal
-	name = "Skitarii feet"
-	desc = "Augmented for speed and power."
-	icon_state = "skitshoes"
-	item_state = "skitshoes"
-	siemens_coefficient = 1
-	unacidable = 1
-	canremove = 0
-	item_flags = ITEM_FLAG_NOSLIP
-	canremove = FALSE
-	max_pressure_protection = LIGHT_RIG_MAX_PRESSURE
-	max_heat_protection_temperature = ARMOR_MAX_HEAT_PROTECTION_TEMPERATURE+1000
-	armor = list(
-		melee = ARMOR_MELEE_FLAK-1,
-		bullet = ARMOR_BALLISTIC_FLAK-1,
-		laser = ARMOR_LASER_FLAK-1,
-		energy = ARMOR_ENERGY_TEN,
-		bio = ARMOR_BIO_THIRTY+5,
-		rad = ARMOR_RAD_THIRTY+55,
-		bomb = ARMOR_BOMB_TEN+10
-	)
-
-/obj/item/clothing/shoes/jackboots/skitshoes/ruststalker //walking sounds only play with shoes and I was losing my mind not having them
-	name = "ruststalker feet"
-	desc = "Augmented for speed and power"
-	icon_state = "skitshoes"
-	item_state = "skitshoes"
-	siemens_coefficient = 1
-	unacidable = 1
-	item_flags = ITEM_FLAG_NOSLIP
-	canremove = FALSE
-
-/obj/item/clothing/shoes/jackboots/skitshoes/vanguard //walking sounds only play with shoes and I was losing my mind not having them
-	name = "vanguard feet"
-	desc = "Augmented for speed and power"
-	icon_state = "skitshoes"
-	item_state = "skitshoes"
-	siemens_coefficient = 1
-	unacidable = 1
-	item_flags = ITEM_FLAG_NOSLIP
-	canremove = FALSE
-
 /obj/item/clothing/shoes/techpriest
 	name = "Mechanicus work boots"
 	desc = "Soft black boots cut to fit over augmetic feet."

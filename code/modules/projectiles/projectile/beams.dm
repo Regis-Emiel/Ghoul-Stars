@@ -587,7 +587,9 @@
 /obj/item/projectile/beam/confuseray/on_hit(atom/target, blocked = 0)
 	if(istype(target, /mob/living))
 		var/mob/living/L = target
-		var/potency = rand(potency_min, potency_max)
+		var/potency = round(rand(potency_min, potency_max) * blocked_mult(blocked))
+		if(potency <= 0)
+			return FALSE
 		L.mod_confused(potency)
 		L.eye_blurry += potency
 		if(L.is_confused(10))

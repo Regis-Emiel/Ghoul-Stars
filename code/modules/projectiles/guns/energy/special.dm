@@ -153,6 +153,7 @@
 	icon_state = "toxgun"
 	w_class = ITEM_SIZE_NORMAL
 	origin_tech = list(TECH_COMBAT = 2, TECH_PHORON = 4)
+	charge_cost = 65
 	projectile_type = /obj/item/projectile/energy/phoron
 
 /obj/item/gun/energy/plasmacutter

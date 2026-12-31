@@ -113,6 +113,30 @@
 	part = list(BP_R_LEG, BP_R_FOOT)
 	bp_tag = BP_R_LEG
 
+/obj/item/robot_parts/augmetic/skitarii_foot
+	abstract_type = /obj/item/robot_parts/augmetic/skitarii_foot
+	pattern = /singleton/prosthesis/mechanicus/skitarii
+	icon = 'icons/map_project/port/limb_mechanicus.dmi'
+	desc = "An armoured augmetic foot with a jointed ankle and a serrated sole."
+
+/obj/item/robot_parts/augmetic/skitarii_foot/fits_patient(mob/living/user, mob/living/carbon/human/target, zone)
+	if(!..())
+		return FALSE
+	var/obj/item/organ/external/leg = target.get_organ(zone == BP_L_FOOT ? BP_L_LEG : BP_R_LEG)
+	return leg && !leg.is_stump()
+
+/obj/item/robot_parts/augmetic/skitarii_foot/left
+	name = "Skitarii left foot"
+	icon_state = "l_foot"
+	part = list(BP_L_FOOT)
+	bp_tag = BP_L_FOOT
+
+/obj/item/robot_parts/augmetic/skitarii_foot/right
+	name = "Skitarii right foot"
+	icon_state = "r_foot"
+	part = list(BP_R_FOOT)
+	bp_tag = BP_R_FOOT
+
 /obj/item/robot_parts/augmetic/medicae_arm
 	abstract_type = /obj/item/robot_parts/augmetic/medicae_arm
 	pattern = /singleton/prosthesis/medicae

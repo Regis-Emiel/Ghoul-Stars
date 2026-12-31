@@ -134,6 +134,8 @@
 	if(old_stat == DEAD && stat != DEAD)
 		corpse_trauma = 0
 	if(stat)
+		if(mech_hand || mech_selected)
+			release_mech_hand()
 		set_combat_mode(FALSE)
 		update_skin(1)
 	if(client && client.is_afk())
@@ -171,6 +173,11 @@
 		var/zone_exposure = skin_exposure
 		for(var/obj/item/clothing/C in covers)
 			zone_exposure = min(zone_exposure, C.get_pressure_weakness(pressure,zone))
+		if(zone == FEET && zone_exposure)
+			var/obj/item/organ/external/left = organs_by_name[BP_L_FOOT]
+			var/obj/item/organ/external/right = organs_by_name[BP_R_FOOT]
+			if(left?.prosthesis?.max_pressure && right?.prosthesis?.max_pressure)
+				zone_exposure = min(zone_exposure, max(left.get_pressure_weakness(pressure), right.get_pressure_weakness(pressure)))
 		if(zone_exposure >= 1)
 			return 1
 		pressure_adjustment_coefficient = max(pressure_adjustment_coefficient, zone_exposure)
@@ -512,6 +519,12 @@
 	var/obj/item/organ/internal/augment/armor/skin/skin = get_iron_flesh()
 	if(skin && temperature <= skin.max_heat_protection_temperature)
 		. |= FULL_TORSO | LEGS | ARMS | HEAD
+	var/obj/item/organ/external/left = organs_by_name[BP_L_FOOT]
+	var/obj/item/organ/external/right = organs_by_name[BP_R_FOOT]
+	if(left?.prosthesis?.max_heat && temperature <= left.prosthesis.max_heat)
+		. |= FOOT_LEFT
+	if(right?.prosthesis?.max_heat && temperature <= right.prosthesis.max_heat)
+		. |= FOOT_RIGHT
 	//Handle normal clothing
 	for(var/obj/item/clothing/C in list(head,wear_suit,w_uniform,shoes,gloves,wear_mask))
 		if(C)
@@ -528,6 +541,12 @@
 	var/obj/item/organ/internal/augment/armor/skin/skin = get_iron_flesh()
 	if(skin && temperature >= skin.min_cold_protection_temperature)
 		. |= FULL_TORSO | LEGS | ARMS | HEAD
+	var/obj/item/organ/external/left = organs_by_name[BP_L_FOOT]
+	var/obj/item/organ/external/right = organs_by_name[BP_R_FOOT]
+	if(left?.prosthesis?.min_cold && temperature >= left.prosthesis.min_cold)
+		. |= FOOT_LEFT
+	if(right?.prosthesis?.min_cold && temperature >= right.prosthesis.min_cold)
+		. |= FOOT_RIGHT
 	//Handle normal clothing
 	for(var/obj/item/clothing/C in list(head,wear_suit,w_uniform,shoes,gloves,wear_mask))
 		if(C)

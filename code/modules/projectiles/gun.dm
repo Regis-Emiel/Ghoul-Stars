@@ -101,6 +101,7 @@
 	var/list/dispersion = list(0)
 	var/human_pistol_grip = FALSE
 	var/oversized_grip = FALSE
+	var/requires_power_armour = FALSE
 	var/one_hand_penalty
 	var/wielded_item_state
 	var/obj/item/device/flashlight/weapon_light
@@ -200,10 +201,18 @@
 /obj/item/gun/energy/stunrevolver/human_pistol_grip = TRUE
 /obj/item/gun/energy/stunrevolver/rifle/human_pistol_grip = FALSE
 
+/obj/item/gun/proc/has_armour_support(mob/living/carbon/human/user)
+	if(!requires_power_armour || (istype(user) && user.power_armour))
+		return TRUE
+	to_chat(user, SPAN_WARNING("You need active power armour to use \the [src]."))
+	return FALSE
+
 //Checks whether a given mob can use the gun
 //Any checks that shouldn't result in handle_click_empty() being called if they fail should go here.
 //Otherwise, if you want handle_click_empty() to be called, check in consume_next_projectile() and return null there.
 /obj/item/gun/proc/special_check(mob/user)
+	if(requires_power_armour && !has_armour_support(user))
+		return FALSE
 
 	if(!istype(user, /mob/living))
 		return 0
@@ -344,6 +353,8 @@
 		if(QDELETED(src) || QDELETED(user) || !target || user.poise_break_serial != break_serial || user.daemon_restricts_weapons())
 			break
 		if(i > 1)
+			if(requires_power_armour && !has_armour_support(user))
+				break
 			if(target.z != user.z || safety() || user.is_physically_disabled() || (!waterproof && submerged()))
 				break
 			if(held && ((active ? user.get_active_hand() : user.get_inactive_hand()) != src || last_handled != handling_start))
