@@ -164,6 +164,9 @@
 /turf/simulated/floor/tiled/techmaint,
 /area/map_template/colony2/ship)
 "dn" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
 /obj/floor_decal/corner/black/mono,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/map_template/colony2/atmospherics)
@@ -1119,6 +1122,7 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/map_template/colony2/storage)
 "En" = (
+/obj/machinery/mining/drill,
 /obj/floor_decal/corner/black/mono,
 /obj/decal/cleanable/ash,
 /turf/simulated/floor/tiled/dark/monotile,

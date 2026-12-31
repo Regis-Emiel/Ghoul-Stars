@@ -251,8 +251,13 @@
 	var/diamond = mine.stock_remaining[/obj/item/ore/diamond]
 	if(iron < 39 || iron > 41 || diamond < 5 || diamond > 7)
 		errors += "Mining Beacon iron [iron], diamond [diamond]"
+	if(mine.stock_remaining[/obj/machinery/field_refiner] != 1 || mine.stock_remaining[/obj/machinery/mining/drill] != 1)
+		errors += "Mining Beacon drill or refiner stock"
 	qdel(mine)
 	var/datum/trader/mining/bulk = new
+	var/refiner_price = merchant_retail_price(/obj/machinery/field_refiner)
+	if(bulk.stock_remaining[/obj/machinery/field_refiner] != 1 || !refiner_price || refiner_price >= merchant_retail_price(/obj/machinery/mining/drill))
+		errors += "Mining trader refiner stock or price [refiner_price]"
 	var/steel = bulk.stock_remaining[/obj/item/stack/material/steel/fifty]
 	if(steel < 5 || steel > 7 || bulk.stock_remaining[/obj/machinery/mining/drill] != 1)
 		errors += "Mining trader steel bundles [steel] or drill stock"

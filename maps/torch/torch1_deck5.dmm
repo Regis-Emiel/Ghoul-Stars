@@ -396,9 +396,6 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "bq" = (
-/obj/machinery/mining/brace{
-	dir = 4
-	},
 /obj/machinery/power/apc{
 	dir = 8;
 	name = "west bump";
@@ -1400,28 +1397,12 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/item/stock_parts/micro_laser/ultra,
-/obj/item/stock_parts/matter_bin/adv,
-/obj/item/stock_parts/circuitboard/biogenerator,
-/obj/item/stock_parts/matter_bin/super,
-/obj/item/stack/material/uranium/ten,
-/obj/item/stock_parts/circuitboard/oxyregenerator,
-/obj/item/stock_parts/circuitboard/unary_atmos/heater,
-/obj/item/stock_parts/circuitboard/unary_atmos/cooler,
-/obj/item/device/scanner/gas,
-/obj/item/solar_assembly,
-/obj/item/solar_assembly,
-/obj/item/solar_assembly,
-/obj/structure/closet/crate/warhammer/xenos/chest{
-	name = "secure chest";
-	req_access = list("ACCESS_RESTRICTED")
-	},
-/obj/floor_decal/industrial/outline/orange,
-/obj/item/clothing/suit/armor/grim/storage/hooded/mechanicus/bondsman,
-/obj/item/clothing/accessory/armor_plate/bodyglovebio,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/exploration_shuttle/cargo)
 "dK" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
 /obj/floor_decal/techfloor{
 	dir = 8
 	},
@@ -2294,7 +2275,6 @@
 /turf/simulated/floor/warhammer/newsteel/dark2,
 /area/exploration_shuttle/atmos)
 "gp" = (
-/obj/machinery/mining/drill,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/storage)
 "gq" = (
@@ -2558,9 +2538,6 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/rnd/canister)
 "hk" = (
-/obj/machinery/mining/brace{
-	dir = 8
-	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/storage)
 "hm" = (
@@ -2690,14 +2667,20 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "hO" = (
-/obj/structure/closet/secure_closet/explorer,
-/obj/item/material/twohanded/jack,
-/obj/random/loot/lightmelee,
 /obj/structure/torchwall{
 	dir = 4
 	},
-/obj/item/clothing/accessory/armor_plate/bodyglove,
-/obj/item/clothing/accessory/armor_plate/flakheavy,
+/obj/structure/closet/crate/plastic{
+	name = "specimen collection kit"
+	},
+/obj/item/device/scanner/xenobio,
+/obj/item/device/scanner/plant,
+/obj/item/storage/plants,
+/obj/item/device/scanner/xenobio,
+/obj/item/device/scanner/plant,
+/obj/item/storage/plants,
+/obj/item/clothing/glasses/science,
+/obj/item/clothing/glasses/science,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "hP" = (
@@ -2870,9 +2853,6 @@
 /turf/simulated/floor/tiled/dark/monotile,
 /area/command/pilot)
 "iw" = (
-/obj/machinery/mining/brace{
-	dir = 4
-	},
 /obj/machinery/light/small{
 	dir = 1
 	},
@@ -3055,7 +3035,10 @@
 	pixel_x = -3;
 	pixel_y = 7
 	},
-/obj/item/folder/blue,
+/obj/item/folder/blue{
+	pixel_x = 3;
+	pixel_y = -5
+	},
 /obj/structure/sign/ecplaque{
 	pixel_y = 30
 	},
@@ -3069,7 +3052,14 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "iQ" = (
-/obj/machinery/suit_storage_unit/explorer,
+/obj/structure/closet/crate{
+	name = "landing supplies - steel and glass"
+	},
+/obj/item/stack/material/steel/fifty,
+/obj/item/stack/material/glass{
+	amount = 20
+	},
+/obj/floor_decal/industrial/outline/orange,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "iS" = (
@@ -3362,21 +3352,31 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/quartermaster/hangar)
 "jD" = (
-/obj/random/loot/rigloot,
-/obj/structure/closet/crate/warhammer/xenos/chest3{
-	req_access = list("ACCESS_DAUNTLESS");
-	name = "secure chest"
+/obj/structure/table/steel,
+/obj/item/device/geiger{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/device/geiger{
+	pixel_x = 5;
+	pixel_y = 4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "jE" = (
-/obj/structure/closet/crate/warhammer/xenos/chest{
-	name = "secure chest";
-	req_access = list("ACCESS_RESTRICTED")
+/obj/structure/closet/crate/warhammer/is12{
+	name = "landing supplies - rations and water"
 	},
-/obj/item/clothing/mask/gas/half,
-/obj/random/loot/armorinserts,
-/obj/random/loot/armorinserts,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "jF" = (
@@ -3638,10 +3638,8 @@
 	icon_state = "0-4"
 	},
 /obj/structure/closet/secure_closet/explorer,
-/obj/item/material/twohanded/ravenor/axe,
-/obj/random/loot/lightmelee,
-/obj/item/clothing/accessory/armor_plate/bodyglove2,
-/obj/item/clothing/accessory/armor_plate/flaklamellar,
+/obj/item/clothing/accessory/armor_plate/bodyglove,
+/obj/item/clothing/accessory/armor_plate/flakheavy,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "ki" = (
@@ -3652,8 +3650,6 @@
 /area/quartermaster/exploration)
 "kj" = (
 /obj/structure/closet/secure_closet/explorer,
-/obj/item/material/twohanded/jack,
-/obj/random/loot/lightmelee,
 /obj/item/clothing/accessory/armor_plate/bodyglove,
 /obj/item/clothing/accessory/armor_plate,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -3696,24 +3692,13 @@
 "kn" = (
 /obj/structure/table/steel,
 /obj/machinery/recharger,
-/obj/item/clothing/glasses/science,
-/obj/item/clothing/glasses/science,
-/obj/item/clothing/glasses/science,
-/obj/item/device/geiger,
-/obj/item/device/geiger,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "ko" = (
-/obj/structure/closet/crate/warhammer/biohazard,
 /obj/structure/torchwall{
 	dir = 4
 	},
-/obj/item/clothing/accessory/armor_plate/paddingmech,
-/obj/item/clothing/accessory/armor_plate/paddingmech,
-/obj/item/clothing/accessory/armor_plate/paddingmech,
-/obj/item/clothing/accessory/armor_plate/paddingmech,
-/obj/item/clothing/accessory/armor_plate/paddingmech,
-/obj/item/clothing/accessory/armor_plate/paddingmech,
+/obj/machinery/suit_storage_unit/explorer,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kp" = (
@@ -3730,14 +3715,19 @@
 /area/quartermaster/exploration)
 "kr" = (
 /obj/structure/table/rack/dark,
-/obj/item/storage/box/greenglowsticks,
-/obj/item/storage/box/greenglowsticks,
-/obj/item/clothing/mask/gas/half,
-/obj/item/clothing/mask/gas/half,
-/obj/item/clothing/mask/gas/half,
+/obj/item/storage/box/ammo/flashshells{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/storage/box/greenglowsticks{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/item/gun/projectile/flare{
+	pixel_x = 0;
+	pixel_y = -7
+	},
 /obj/floor_decal/industrial/warning/corner,
-/obj/item/storage/box/ammo/flashshells,
-/obj/item/gun/projectile/flare,
 /obj/machinery/alarm{
 	pixel_y = 23;
 	req_access = list("ACCESS_MECHANICUS_COMMAND")
@@ -3753,32 +3743,27 @@
 /turf/simulated/floor/warhammer/metal,
 /area/quartermaster/exploration)
 "ku" = (
-/obj/floor_decal/industrial/warning/corner{
+/obj/machinery/mining/drill,
+/obj/floor_decal/industrial/warning/cee{
 	dir = 4;
 	icon_state = "warningcorner"
 	},
-/obj/machinery/mech_recharger,
-/obj/floor_decal/industrial/warning{
-	dir = 5;
-	icon_state = "warning"
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 10
-	},
-/mob/living/exosuit/premade/light/exploration,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kv" = (
-/obj/floor_decal/industrial/warning{
-	dir = 4
+/obj/structure/table/steel,
+/obj/item/stack/flag/red{
+	pixel_x = -6;
+	pixel_y = 5
 	},
-/obj/structure/sign/ecplaque{
-	pixel_y = -30
+/obj/item/stack/flag/green{
+	pixel_x = 6;
+	pixel_y = 5
 	},
-/obj/random/loot/rigloot,
-/obj/structure/closet/crate/warhammer/xenos/chest3{
-	req_access = list("ACCESS_DAUNTLESS");
-	name = "secure chest"
+/obj/item/device/drone_designator{
+	network = "torch_transport";
+	pixel_x = -7;
+	pixel_y = -6
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
@@ -3801,44 +3786,47 @@
 /area/quartermaster/hangar)
 "ky" = (
 /obj/structure/table/rack/dark,
-/obj/item/stack/flag/green,
-/obj/item/stack/flag/green,
-/obj/item/stack/flag/green,
-/obj/item/stack/flag/green,
-/obj/item/stack/flag/red,
-/obj/item/stack/flag/red,
-/obj/item/stack/flag/red,
-/obj/item/stack/flag/red,
-/obj/item/device/scanner/mining,
-/obj/item/device/scanner/mining,
-/obj/item/device/scanner/mining,
-/obj/item/device/scanner/mining,
-/obj/item/device/drone_designator{
-	network = "torch_transport"
+/obj/item/device/scanner/mining{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/device/scanner/mining{
+	pixel_x = 7;
+	pixel_y = 5
 	},
 /obj/item/device/drone_designator{
-	network = "torch_transport"
+	network = "torch_transport";
+	pixel_x = 0;
+	pixel_y = -7
 	},
-/obj/item/device/camera,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kz" = (
 /obj/structure/table/rack/dark,
-/obj/item/device/scanner/xenobio,
-/obj/item/device/scanner/xenobio,
-/obj/item/device/scanner/xenobio,
-/obj/item/device/scanner/xenobio,
-/obj/item/storage/plants,
-/obj/item/storage/plants,
-/obj/item/storage/plants,
-/obj/item/device/scanner/plant,
-/obj/item/device/scanner/plant,
-/obj/item/device/scanner/plant,
-/obj/item/device/scanner/plant,
+/obj/item/device/scanner/xenobio{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/obj/item/storage/plants{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/obj/item/device/scanner/plant{
+	pixel_x = 7;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kA" = (
 /obj/structure/table/steel,
+/obj/item/pen/blue{
+	pixel_x = 5;
+	pixel_y = 3
+	},
+/obj/item/paper{
+	pixel_x = -4;
+	pixel_y = 0
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kB" = (
@@ -3954,8 +3942,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kM" = (
-/obj/structure/closet/crate/warhammer/biohazard,
-/obj/random/loot/heavymelee,
+/obj/machinery/suit_storage_unit/explorer,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kP" = (
@@ -3969,7 +3956,16 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kQ" = (
-/obj/structure/table/rack/dark,
+/obj/structure/closet/crate/warhammer/is12/metal{
+	name = "geological survey kit"
+	},
+/obj/item/device/scanner/mining,
+/obj/item/device/scanner/mining,
+/obj/item/stack/flag/green,
+/obj/item/stack/flag/red,
+/obj/item/pickaxe,
+/obj/item/shovel,
+/obj/item/clothing/glasses/science,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kS" = (
@@ -9260,6 +9256,25 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "BQ" = (
+/obj/item/stock_parts/micro_laser/ultra,
+/obj/item/stock_parts/matter_bin/adv,
+/obj/item/stock_parts/circuitboard/biogenerator,
+/obj/item/stock_parts/matter_bin/super,
+/obj/item/stack/material/uranium/ten,
+/obj/item/stock_parts/circuitboard/oxyregenerator,
+/obj/item/stock_parts/circuitboard/unary_atmos/heater,
+/obj/item/stock_parts/circuitboard/unary_atmos/cooler,
+/obj/item/device/scanner/gas,
+/obj/item/solar_assembly,
+/obj/item/solar_assembly,
+/obj/item/solar_assembly,
+/obj/structure/closet/crate/warhammer/xenos/chest{
+	name = "secure chest";
+	req_access = list("ACCESS_RESTRICTED")
+	},
+/obj/floor_decal/industrial/outline/orange,
+/obj/item/clothing/suit/armor/grim/storage/hooded/mechanicus/bondsman,
+/obj/item/clothing/accessory/armor_plate/bodyglovebio,
 /obj/floor_decal/techfloor{
 	dir = 4
 	},
@@ -10338,8 +10353,6 @@
 /area/maintenance/fifthdeck/aftstarboard)
 "Lx" = (
 /obj/structure/closet/secure_closet/explorer,
-/obj/random/loot/basicarmorbundle,
-/obj/random/loot/swordmelee,
 /obj/item/clothing/accessory/armor_plate/bodyglove,
 /obj/item/clothing/accessory/armor_plate/flaklamellar,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -10563,15 +10576,14 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "Oj" = (
-/obj/structure/closet/crate/warhammer/xenos/chest{
-	name = "secure chest";
-	req_access = list("ACCESS_RESTRICTED")
+/obj/structure/closet/crate/warhammer/is12/field{
+	name = "landing supplies - first aid and lighting"
 	},
-/obj/random/loot/gunbundle,
-/obj/random/loot/sidearmbundle,
-/obj/random/loot/randomsupply/engineering,
-/obj/random/loot/randomsupply/tech,
-/obj/random/loot/sidearmbundle,
+/obj/item/storage/firstaid/regular,
+/obj/item/storage/box/greenglowsticks,
+/obj/item/device/flashlight/lantern,
+/obj/item/clothing/mask/gas/half,
+/obj/item/clothing/mask/gas/half,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "Ol" = (
@@ -11230,8 +11242,6 @@
 /area/space)
 "We" = (
 /obj/structure/closet/secure_closet/explorer,
-/obj/random/loot/basicarmorbundle,
-/obj/random/loot/swordmelee,
 /obj/item/clothing/accessory/armor_plate/bodyglove,
 /obj/item/clothing/accessory/armor_plate,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -11717,6 +11727,27 @@
 /turf/simulated/wall/r_wall/hull,
 /area/maintenance/fifthdeck/aftstarboard)
 
+"Qz" = (
+/obj/structure/closet/secure_closet/explorer,
+/obj/item/clothing/accessory/armor_plate/bodyglove2,
+/obj/item/clothing/accessory/armor_plate/flaklamellar,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/quartermaster/exploration)
+"Qx" = (
+/obj/structure/closet/crate/warhammer/is12/field{
+	name = "landing supplies - tools and wiring"
+	},
+/obj/item/storage/toolbox/mechanical,
+/obj/item/stack/cable_coil,
+/obj/item/shovel,
+/obj/item/pickaxe,
+/obj/item/device/flashlight/lantern,
+/obj/item/stack/material/phoron{
+	amount = 2
+	},
+/obj/floor_decal/industrial/outline/orange,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/quartermaster/exploration)
 (1,1,1) = {"
 aa
 aa
@@ -26160,7 +26191,7 @@ MR
 rS
 MR
 wS
-hz
+Qz
 iu
 kf
 kk
@@ -26570,7 +26601,7 @@ hz
 Jn
 ky
 OX
-iQ
+Qx
 hz
 hz
 kw

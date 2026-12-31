@@ -2351,6 +2351,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining)
 "fa" = (
+/obj/machinery/mining/drill,
 /obj/machinery/light/small{
 	dir = 4;
 	pixel_y = 0
@@ -3934,6 +3935,12 @@
 /turf/simulated/floor/warhammer/necro2,
 /area/outpost/mining/relay)
 
+"ZZ" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/asteroid,
+/area/mine/unexplored)
 (1,1,1) = {"
 gB
 gB
@@ -24628,7 +24635,7 @@ fA
 ap
 ap
 ap
-ap
+ZZ
 gZ
 aa
 aa

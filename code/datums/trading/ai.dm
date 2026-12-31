@@ -174,7 +174,8 @@ They sell generic supplies and ask for generic supplies.
 		/obj/item/stack/material/steel = 40,
 		/obj/item/stack/material/tritium = 5,
 		/obj/item/stack/material/uranium = 8,
-		/obj/machinery/mining/drill = 1
+		/obj/machinery/mining/drill = 1,
+		/obj/machinery/field_refiner = 1
 	)
 	origin = "Mining Beacon"
 
@@ -196,6 +197,7 @@ They sell generic supplies and ask for generic supplies.
 								/obj/item/stack/material/osmium           = TRADER_THIS_TYPE,
 								/obj/item/stack/material/steel            = TRADER_THIS_TYPE,
 								/obj/item/stack/material/plasteel         = TRADER_THIS_TYPE,
+								/obj/machinery/field_refiner              = TRADER_THIS_TYPE,
 								/obj/machinery/mining                     = TRADER_SUBTYPES_ONLY
 								)
 

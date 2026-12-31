@@ -787,7 +787,7 @@
 	icon_state = "bulb1"
 	},
 /obj/floor_decal/industrial/warning/corner,
-/obj/machinery/mining/brace,
+/obj/machinery/mining/drill,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
 "bP" = (
@@ -2570,6 +2570,12 @@
 /turf/simulated/wall/r_titanium,
 /area/ship/scrap/gambling)
 
+"ZZ" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
 (1,1,1) = {"
 aa
 aa
@@ -9590,7 +9596,7 @@ aE
 aP
 aQ
 QD
-aQ
+ZZ
 bQ
 ce
 cu

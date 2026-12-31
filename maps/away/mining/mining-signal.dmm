@@ -2211,6 +2211,18 @@
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 
+"ZZ" = (
+/obj/machinery/mining/drill,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/outpost/abandoned)
+"ZY" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/obj/decal/cleanable/dirt,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/outpost/abandoned)
 (1,1,1) = {"
 aa
 aa
@@ -14633,7 +14645,7 @@ db
 af
 dN
 bQ
-bL
+ZY
 eZ
 fv
 fN
@@ -14833,7 +14845,7 @@ bZ
 tb
 bZ
 cy
-bx
+ZZ
 bQ
 bL
 fa

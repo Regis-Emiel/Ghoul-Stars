@@ -51,7 +51,7 @@
 
 /obj/item/pickaxe/hammer
 	name = "sledgehammer"
-	desc = "A mining hammer made of reinforced metal. You feel like smashing your boss in the face with this."
+	desc = "A mining hammer made of reinforced metal."
 	icon = 'icons/obj/weapons/melee_physical.dmi'
 	icon_state = "sledgehammer"
 

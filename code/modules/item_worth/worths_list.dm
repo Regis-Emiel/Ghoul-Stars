@@ -780,7 +780,6 @@ var/global/list/worths = list(
 					/mob/living = 100,
 //MACHINERY,
 					/obj/machinery/mineral/unloading_machine = -500,
-					/obj/machinery/mining/brace = -300,
 					/obj/machinery/drone_fabricator = -3000,
 					/obj/machinery/photocopier/faxmachine = -500,
 					/obj/machinery/papershredder = -80,

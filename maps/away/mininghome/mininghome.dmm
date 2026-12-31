@@ -235,9 +235,6 @@
 /turf/simulated/floor/steel_dirty,
 /area/map_template/mininghome_hangar)
 "bA" = (
-/obj/machinery/mining/brace{
-	dir = 4
-	},
 /turf/simulated/floor/steel_dirty,
 /area/map_template/mininghome_hall)
 "bF" = (
@@ -947,9 +944,6 @@
 /turf/simulated/floor/steel_dirty,
 /area/map_template/mininghome_lockers)
 "hw" = (
-/obj/machinery/mining/brace{
-	dir = 8
-	},
 /obj/floor_decal/corner/brown/half{
 	dir = 4
 	},
@@ -1878,9 +1872,6 @@
 /turf/simulated/floor/wood/walnut,
 /area/map_template/mininghome_power)
 "rb" = (
-/obj/machinery/mining/brace{
-	dir = 8
-	},
 /obj/machinery/light{
 	dir = 4
 	},
@@ -3622,7 +3613,6 @@
 /turf/simulated/floor/steel_dirty,
 /area/map_template/mininghome_hangar)
 "GX" = (
-/obj/machinery/mining/drill,
 /obj/floor_decal/corner/brown/half{
 	dir = 4
 	},
@@ -5921,6 +5911,12 @@
 /turf/simulated/floor/tiled/white,
 /area/map_template/mininghome_mess)
 
+"ZZ" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/steel_dirty,
+/area/map_template/mininghome_hall)
 (1,1,1) = {"
 eh
 eh
@@ -19939,7 +19935,7 @@ Gc
 yj
 WB
 bA
-bA
+ZZ
 wi
 Vz
 cZ

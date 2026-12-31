@@ -40,36 +40,45 @@
 
 	// Create open icon.
 	var/icon/new_icon = new
-	open_icon = icon(base_icon, "base")
-	open_icon.Blend(icon(base_icon, "open"), ICON_OVERLAY)
-	open_icon.Blend(color, BLEND_ADD)
-	if(decal_icon)
-		for(var/thing in decals)
-			var/icon/this_decal_icon
-			if (icon_states.Find("[thing]_open"))
-				this_decal_icon = icon(decal_icon, "[thing]_open")
-			else if (icon_states.Find(thing))
-				this_decal_icon = icon(decal_icon, thing)
-			if(this_decal_icon)
-				this_decal_icon.Blend(decals[thing], BLEND_ADD)
-				open_icon.Blend(this_decal_icon, ICON_OVERLAY)
-	open_icon.Blend(icon(base_icon, "interior"), ICON_OVERLAY)
+	if(base_icon == 'icons/obj/closets/bases/closet.dmi')
+		var/housing = can_lock ? "secure" : "plain"
+		open_icon = icon(base_icon, "[housing]_open")
+		closed_emagged_icon = icon(base_icon, "[housing]_closed")
 
-	// Generate basic closed icons.
-	closed_emagged_icon = icon(base_icon, "base")
-	if(can_lock)
-		closed_emagged_icon.Blend(icon(base_icon, "lock"), ICON_OVERLAY)
-	closed_emagged_icon.Blend(color, BLEND_ADD)
-	if(decal_icon)
-		for(var/thing in decals)
-			var/icon/this_decal_icon
-			if (icon_states.Find("[thing]_closed"))
-				this_decal_icon = icon(decal_icon, "[thing]_closed")
-			else if (icon_states.Find(thing))
-				this_decal_icon = icon(decal_icon, thing)
-			if(this_decal_icon)
-				this_decal_icon.Blend(decals[thing], BLEND_ADD)
-				closed_emagged_icon.Blend(this_decal_icon, ICON_OVERLAY)
+	else if(type == /singleton/closet_appearance/crate || type == /singleton/closet_appearance/crate/plastic)
+		var/skin = type == /singleton/closet_appearance/crate ? "freight" : "resin"
+		open_icon = icon('icons/map_project/port/is12_storage.dmi', "[skin]-open")
+		closed_emagged_icon = icon('icons/map_project/port/is12_storage.dmi', skin)
+	else
+		open_icon = icon(base_icon, "base")
+		open_icon.Blend(icon(base_icon, "open"), ICON_OVERLAY)
+		open_icon.Blend(color, BLEND_ADD)
+		if(decal_icon)
+			for(var/thing in decals)
+				var/icon/this_decal_icon
+				if (icon_states.Find("[thing]_open"))
+					this_decal_icon = icon(decal_icon, "[thing]_open")
+				else if (icon_states.Find(thing))
+					this_decal_icon = icon(decal_icon, thing)
+				if(this_decal_icon)
+					this_decal_icon.Blend(decals[thing], BLEND_ADD)
+					open_icon.Blend(this_decal_icon, ICON_OVERLAY)
+		open_icon.Blend(icon(base_icon, "interior"), ICON_OVERLAY)
+
+		closed_emagged_icon = icon(base_icon, "base")
+		if(can_lock)
+			closed_emagged_icon.Blend(icon(base_icon, "lock"), ICON_OVERLAY)
+		closed_emagged_icon.Blend(color, BLEND_ADD)
+		if(decal_icon)
+			for(var/thing in decals)
+				var/icon/this_decal_icon
+				if (icon_states.Find("[thing]_closed"))
+					this_decal_icon = icon(decal_icon, "[thing]_closed")
+				else if (icon_states.Find(thing))
+					this_decal_icon = icon(decal_icon, thing)
+				if(this_decal_icon)
+					this_decal_icon.Blend(decals[thing], BLEND_ADD)
+					closed_emagged_icon.Blend(this_decal_icon, ICON_OVERLAY)
 	closed_locked_icon =   icon(closed_emagged_icon)
 	closed_unlocked_icon = icon(closed_emagged_icon)
 

@@ -55,7 +55,9 @@
 /obj/structure/closet/secure_closet/explorer
 	name = "explorer's locker"
 	req_access = list(access_dauntless)
-	closet_appearance = /singleton/closet_appearance/secure_closet/torch/exploration
+	closet_appearance = null
+	icon = 'icons/map_project/port/expedition_locker.dmi'
+	icon_state = "closed_locked"
 
 /obj/structure/closet/secure_closet/explorer/WillContain()
 	return list(
