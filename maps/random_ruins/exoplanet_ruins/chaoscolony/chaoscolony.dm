@@ -17,18 +17,23 @@
 	descriptor = "chaos colony"
 	whitelisted_species = list(SPECIES_HUMAN, SPECIES_SPACER)
 	blacklisted_species = list()
-	crew_jobs = list(/datum/job/submap/bloodpactmagir, /datum/job/submap/bloodpactsoldier/commando, /datum/job/submap/bloodpactsoldier)
+	crew_jobs = list(/datum/job/submap/bloodpactmagir, /datum/job/submap/bloodpactsoldier/commando, /datum/job/submap/bloodpactsoldier/heretek, /datum/job/submap/bloodpactsoldier)
+
+/singleton/submap_archetype/chaoscolony/roster_cost(list/local_jobs)
+	return min(5, ..())
 
 /singleton/submap_archetype/chaoscolony/draft_crew(datum/submap/site, list/lobby)
 	var/datum/job/submap/magir = site.jobs["Bloodpact Magir"]
 	var/datum/job/submap/commando = site.jobs["Bloodpact Death Brigade Commando"]
+	var/datum/job/submap/heretek = site.jobs["Bloodpact Heretek"]
 	var/datum/job/submap/soldier = site.jobs["Bloodpact Soldier"]
-	if(!length(magir?.spawnpoints) || !length(commando?.spawnpoints) || !soldier || length(soldier.spawnpoints) < soldier.total_positions)
+	if(!length(magir?.spawnpoints) || !length(commando?.spawnpoints) || !length(heretek?.spawnpoints) || !soldier || length(soldier.spawnpoints) < soldier.total_positions)
 		return FALSE
 
 	var/list/leaders = list()
 	var/list/veterans = list()
 	var/list/commandos = list()
+	var/list/hereteks = list()
 	var/list/volunteers = list()
 	for(var/mob/new_player/player in lobby)
 		if(!player.ready || !player.client || !player.mind || player.mind.assigned_role || player.mind.special_role)
@@ -44,6 +49,8 @@
 				veterans += player
 		if(commando.can_draft(player, species))
 			commandos += player
+		if(heretek.can_draft(player, species))
+			hereteks += player
 		if(soldier.can_draft(player, species))
 			volunteers += player
 
@@ -54,11 +61,18 @@
 	leader.mind.assigned_role = magir.title
 	volunteers -= leader
 	commandos -= leader
+	hereteks -= leader
 	if(length(commandos))
 		var/mob/new_player/specialist = pick(commandos)
 		specialist.mind.assigned_job = commando
 		specialist.mind.assigned_role = commando.title
 		volunteers -= specialist
+		hereteks -= specialist
+	if(length(hereteks))
+		var/mob/new_player/priest = pick(hereteks)
+		priest.mind.assigned_job = heretek
+		priest.mind.assigned_role = heretek.title
+		volunteers -= priest
 	var/remaining = soldier.total_positions
 	for(var/mob/new_player/player in shuffle(volunteers))
 		player.mind.assigned_job = soldier
@@ -73,6 +87,9 @@
 
 /obj/submap_landmark/spawnpoint/chaos3_spawn
 	name = "Bloodpact Soldier"
+
+/obj/submap_landmark/spawnpoint/bloodpact_heretek
+	name = "Bloodpact Heretek"
 
 /obj/submap_landmark/spawnpoint/death_brigade
 	name = "Bloodpact Death Brigade Commando"
@@ -93,12 +110,12 @@
 	blacklisted_species = null
 	skill_points = 3
 	min_skill = list(
-		SKILL_WILLPOWER = SKILL_EXPERIENCED,
-		SKILL_STRENGTH = SKILL_MASTER,
+		SKILL_WILLPOWER = SKILL_MASTER,
+		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_VIGOR = SKILL_MASTER,
 		SKILL_PILOT = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_MASTER,
-		SKILL_GUNS = SKILL_MASTER,
+		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_DEXTERITY = SKILL_TRAINED
 	)
 
@@ -117,6 +134,7 @@
 /datum/job/submap/bloodpactmagir/post_equip_rank(mob/living/carbon/human/H, alt_title)
 	..()
 	GLOB.bloodpact.add_antagonist(H.mind, ignore_role = TRUE, do_not_equip = TRUE)
+	H.show_role_intro("You are a Magir of the Blood Pact.<br><br>By the grace of the Blood God, this Imperial colony has fallen into your hands. You have been entrusted with command of its occupying forces.")
 
 /datum/job/submap/bloodpactsoldier
 	drafted_only = TRUE
@@ -157,6 +175,39 @@
 	..()
 	GLOB.bloodpact.add_antagonist(H.mind, ignore_role = TRUE, do_not_equip = TRUE)
 
+/datum/job/submap/bloodpactsoldier/heretek
+	title = "Bloodpact Heretek"
+	info = "You are the Heretek of the Blood Pact garrison. You answer to the Magir."
+	total_positions = 1
+	pact_rank = "Heretek"
+	bonus_languages = list(LANGUAGE_MECHANICUS)
+	outfit_type = /singleton/hierarchy/outfit/job/ccolony/bloodpact/heretek
+
+/datum/job/submap/bloodpactsoldier/heretek/New(datum/submap/_owner, abstract_job = FALSE)
+	..()
+	var/datum/job/magos_explorator/profile = SSjobs.get_by_path(/datum/job/magos_explorator)
+	if(!profile)
+		profile = new
+	skill_points = profile.skill_points
+	var/list/minimums = profile.min_skill
+	min_skill = minimums.Copy()
+	var/list/maximums = profile.max_skill
+	max_skill = maximums.Copy()
+
+/datum/job/submap/bloodpactsoldier/heretek/equip(mob/living/carbon/human/H)
+	..()
+	var/datum/species/human/techpriest/senior/explorator/pattern = all_species[SPECIES_MAGOS_EXPLORATOR]
+	var/list/implants = pattern.limb_augments.Copy()
+	implants[BP_R_ARM] = /obj/item/organ/internal/augment/active/item/weapon/rotary
+	pattern.handle_limbs_setup(H, implants)
+	var/optics = pattern.has_organ[BP_EYES]
+	var/obj/item/organ/internal/eyes/eyes = H.internal_organs_by_name[BP_EYES]
+	if(ispath(optics, /obj/item/organ/internal/eyes/robot) && eyes && !istype(eyes, optics))
+		qdel(eyes)
+		H.internal_organs_by_name[BP_EYES] = new optics(H)
+	H.install_priest_augments(/obj/item/organ/internal/augment/armor/skin/heretek, pattern.spine_type, pattern.has_mechadendrites)
+	pattern.fit_las_emitter(H)
+
 /datum/job/submap/bloodpactsoldier/commando
 	title = "Bloodpact Death Brigade Commando"
 	info = "You serve in the Death Brigade. When the Magir orders an assault, you go in first."
@@ -165,14 +216,14 @@
 	pact_rank = "Commando"
 	outfit_type = /singleton/hierarchy/outfit/job/ccolony/bloodpact/commando
 	min_skill = list(
-		SKILL_WILLPOWER = SKILL_TRAINED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_MASTER,
-		SKILL_VIGOR = SKILL_MASTER,
+		SKILL_VIGOR = SKILL_LEGEND,
 		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_PILOT = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_MASTER,
-		SKILL_GUNS = SKILL_MASTER
+		SKILL_GUNS = SKILL_LEGEND
 	)
 
 /obj/machinery/telecomms/hub/map_preset/chaoscolony
@@ -283,6 +334,26 @@
 			vest.attach_accessory(null, cloak)
 		else
 			H.equip_to_slot_or_store_or_drop(cloak, slot_in_backpack)
+
+/obj/item/clothing/suit/armor/grim/mechanicus/magos/bloodpact
+	name = "Heretek robes"
+	desc = "A dark red mantle over layers of heavy cloth."
+	color = "#bc8171"
+
+/obj/item/clothing/head/hardhat/techpriest/magos/bloodpact
+	name = "Heretek cowl"
+	color = "#c38b72"
+
+/singleton/hierarchy/outfit/job/ccolony/bloodpact/heretek
+	name = OUTFIT_JOB_NAME("Bloodpact Heretek")
+	suit = /obj/item/clothing/suit/armor/grim/mechanicus/magos/bloodpact
+	head = /obj/item/clothing/head/hardhat/techpriest/magos/bloodpact
+	belt = /obj/item/storage/belt/utility/full
+	back = /obj/item/storage/backpack/satchel/warfare/techpriest
+	field_supplies = list(/obj/item/stack/cable_coil = 1)
+
+/singleton/hierarchy/outfit/job/ccolony/bloodpact/heretek/issue_rifle(mob/living/carbon/human/H, lasgun)
+	return
 
 /singleton/hierarchy/outfit/job/ccolony/bloodpact/commando
 	name = OUTFIT_JOB_NAME("Bloodpact Death Brigade Commando")

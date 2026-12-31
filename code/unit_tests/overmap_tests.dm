@@ -230,8 +230,8 @@
 				count += J.total_positions
 				if(J.total_positions)
 					distinct++
-			var/expected_roles = imperial ? 4 : (wreck ? 2 : 3)
-			if(count != base + bonus || site.playable_slot_count() != count || distinct != expected_roles)
+			var/expected_roles = (imperial || chaos) ? 4 : (wreck ? 2 : 3)
+			if(count != base + bonus + chaos || site.playable_slot_count() != base + bonus || distinct != expected_roles)
 				errors += "[A.descriptor] at [population]: [count] slots, [site.playable_slot_count()] reported, [distinct] roles"
 			if(imperial)
 				var/datum/job/submap/C = site.jobs["Imperial Colonist"]
@@ -336,6 +336,64 @@
 		pass("Equipped.")
 	return TRUE
 
+/datum/unit_test/overmap_test/pact_heretek
+	name = "Bloodpact Heretek"
+
+/datum/unit_test/overmap_test/pact_heretek/start_test()
+	if(GLOB.using_map.path != "torch")
+		skip("Dauntless only.")
+		return TRUE
+	var/list/errors = list()
+	var/datum/job/submap/bloodpactsoldier/heretek/J = new
+	var/datum/job/reference = SSjobs.get_by_path(/datum/job/magos_explorator)
+	var/obj/submap_landmark/spawnpoint/point = /obj/submap_landmark/spawnpoint/bloodpact_heretek
+	if(!J.drafted_only || J.total_positions != 1 || initial(point.name) != J.title)
+		errors += "draft [J.title], [J.total_positions] positions"
+	if(J.training_budget() != reference.training_budget() || J.min_skill == reference.min_skill || J.max_skill == reference.max_skill)
+		errors += "training budget [J.training_budget()] or shared profile"
+	for(var/path in (reference.min_skill | reference.max_skill))
+		if(J.min_skill[path] != reference.min_skill[path] || J.max_skill[path] != reference.max_skill[path])
+			errors += "skill mismatch [path]"
+	var/mob/living/carbon/human/H = new(get_safe_turf(), SPECIES_HUMAN)
+	H.mind = new
+	H.mind.current = H
+	H.mind.assigned_job = J
+	H.mind.assigned_role = J.title
+	J.equip(H, J.title)
+	J.post_equip_rank(H, J.title)
+	if(H.mind.chaos_oath?.patron != GLOB.bloodpact || H.mind.chaos_oath?.favour != 5)
+		errors += "oath [H.mind.chaos_oath], favour [H.mind.chaos_oath?.favour]"
+	var/datum/species/human/techpriest/senior/explorator/pattern = all_species[SPECIES_MAGOS_EXPLORATOR]
+	if(!istype(H.internal_organs_by_name[BP_EYES], pattern.has_organ[BP_EYES]))
+		errors += "missing Explorator optics"
+	if(pattern.limb_augments[BP_R_ARM] != /obj/item/organ/internal/augment/active/item/auspex)
+		errors += "Explorator arm changed"
+	var/obj/item/organ/internal/augment/active/item/weapon/rotary/R = H.internal_organs_by_name["[BP_R_ARM]_aug"]
+	var/obj/item/gun/projectile/automatic/autogun/rotary/G = R?.item
+	if(!istype(G) || !length(G.ammo_magazine?.stored_ammo) || !R.deploy(FALSE) || !R.retract(FALSE))
+		errors += "Right arm stubber missing, empty or unusable"
+	for(var/tag in pattern.limb_augments)
+		if(tag != BP_R_ARM && !istype(H.internal_organs_by_name["[tag]_aug"], pattern.limb_augments[tag]))
+			errors += "missing [tag] implant"
+	for(var/obj/item/organ/internal/augment/path as anything in list(pattern.skin_type, pattern.spine_type, /obj/item/organ/internal/augment/mechadendrites, /obj/item/organ/internal/augment/active/las_emitter))
+		if(!istype(H.internal_organs_by_name[initial(path.organ_tag)], path))
+			errors += "missing [path]"
+	var/obj/item/organ/internal/augment/active/dice/controller = H.get_dice()
+	if(!controller || controller.offline() || !(H.internal_organs_by_name["head_aug"] in controller.panel_items()) || !(H.internal_organs_by_name[BP_CHEST + "_aug_mechadendrites"] in controller.panel_items()))
+		errors += "missing DICE controls"
+	if(can_fit_augment(H, H, /obj/item/organ/internal/augment/boost/muscle))
+		errors += "starting kit bypassed the surgery limit"
+	if(H.mind.chaos_oath)
+		GLOB.bloodpact.remove_antagonist(H.mind)
+	qdel(H.mind)
+	qdel(H)
+	qdel(J)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Heretek equipped.")
+	return TRUE
+
 /datum/unit_test/overmap_test/death_brigade
 	name = "Death Brigade roster, equipment and merchant stock"
 
@@ -364,7 +422,7 @@
 		var/datum/extension/armor/carrier = get_extension(vest, /datum/extension/armor)
 		if(!(carrier in chest) || chest[carrier] || carrier.get_value("bullet") != ARMOR_BALLISTIC_CARAPACE || carrier.get_value("laser") != ARMOR_LASER_CARAPACE)
 			errors += "commando carapace [vest.armor["bullet"]]/[vest.armor["laser"]], bonus [chest[carrier]]"
-		if(!H.head || H.head.armor_durability() != vest.armor_durability() || H.head.armor["bullet"] != ARMOR_BALLISTIC_CARAPACE-1)
+		if(!H.head || H.head.armor_durability() != 320 || vest.armor_durability() != 360 || H.head.armor["bullet"] != ARMOR_BALLISTIC_CARAPACE-1)
 			errors += "commando helmet [H.head] does not match the carapace"
 		var/singleton/hierarchy/outfit/regular_kit = GET_SINGLETON(/singleton/hierarchy/outfit/job/ccolony/bloodpact)
 		var/obj/item/clothing/suit/armor/regular = new regular_kit.suit(H.loc)
@@ -404,11 +462,16 @@
 		var/obj/item/clothing/C = new path(H.loc)
 		var/durability = 50
 		if(path == /obj/item/clothing/suit/inspector/armoured)
-			durability = 360
-		else if(path == /obj/item/clothing/suit/inspector || path == /obj/item/clothing/head/inspector)
+			durability = 385
+		else if(path == /obj/item/clothing/suit/inspector)
+			durability = 280
+		else if(path == /obj/item/clothing/suit/inspector/ordinator)
+			durability = 135
+		else if(path == /obj/item/clothing/head/inspector/ordinator)
+			durability = 125
+		else if(path == /obj/item/clothing/head/inspector)
 			durability = 230
-		else if(path in list(/obj/item/clothing/suit/inspector/confessor, /obj/item/clothing/suit/inspector/ordinator,
-			/obj/item/clothing/head/inspector/ordinator, /obj/item/clothing/head/inspector/absolver, /obj/item/clothing/gloves/inspector/mail))
+		else if(path in list(/obj/item/clothing/suit/inspector/confessor, /obj/item/clothing/head/inspector/absolver, /obj/item/clothing/gloves/inspector/mail))
 			durability = 100
 		if(!(path in shop.possible_trading_items) || get_value(path) <= 15 || C.armor_durability() != durability || !get_extension(C, /datum/extension/armor))
 			errors += "[path] stock, price [get_value(path)] or durability [C.armor_durability()]"

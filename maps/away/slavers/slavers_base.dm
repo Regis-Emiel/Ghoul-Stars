@@ -141,6 +141,7 @@ var/global/const/access_slavercult = "ACCESS_SLAVERCULT"
 	shoes = /obj/item/clothing/shoes/tactical
 
 /mob/living/simple_animal/hostile/abolition_extremist
+	skillset = /datum/skillset/combat_animal/fighter
 	attack_sound = 'sound/effects/clothingskit.ogg'
 	name = "abolition extremist"
 	desc = "Vigiliant fighter against slavery."

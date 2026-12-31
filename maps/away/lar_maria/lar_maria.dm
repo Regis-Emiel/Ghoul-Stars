@@ -22,6 +22,7 @@
 	genders_per_species = list(SPECIES_HUMAN = list(MALE))
 
 /mob/living/simple_animal/hostile/lar_maria
+	skillset = /datum/skillset/combat_animal/fighter
 	attack_sound = 'sound/voice/creatures/zombie.ogg'
 	name = "Lar Maria hostile mob"
 	desc = "You shouldn't see me!"
