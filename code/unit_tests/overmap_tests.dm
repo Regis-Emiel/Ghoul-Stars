@@ -23,6 +23,24 @@
 
 	return TRUE
 
+/datum/unit_test/overmap_test/auto_population
+	name = "Auto population budget"
+
+/datum/unit_test/overmap_test/auto_population/start_test()
+	var/list/expected = list("1" = 3, "11" = 3, "12" = 3, "14" = 4, "15" = 5, "17" = 6, "20" = 7)
+	for(var/count in expected)
+		var/points = SSticker.auto_budget_for(text2num(count))
+		if(points != expected[count])
+			fail("Auto gave [count] players [points] points, expected [expected[count]].")
+			return TRUE
+	for(var/count in list(12, 13, 14, 15, 20))
+		var/estimate = SSticker.estimate_auto_turnout(count)
+		if(estimate != count + 2 || SSticker.auto_budget_for(estimate) != SSticker.auto_budget_for(count + 2))
+			fail("Auto projected [estimate] from [count] connected players.")
+			return TRUE
+	pass("Budgets matched.")
+	return TRUE
+
 /datum/unit_test/overmap_test/mode_weights
 	name = "Infestation variants share one mode weight"
 

@@ -5,9 +5,40 @@
 	var/list/playable_submaps = list()
 	var/list/preferred_site_templates
 	var/round_sites_generated = FALSE
+	var/loading_lobby_sites = FALSE
+	var/lobby_sites_failed = FALSE
+	var/lobby_estimate = 0
+	var/lobby_mode_tag
+	var/list/lobby_mode_choices
 	var/round_population = 0
 	var/round_playable_budget = 0
 	var/round_budget_spent = 0
+
+/datum/controller/subsystem/ticker/proc/can_prepare_lobby_sites()
+	if(!round_progressing || round_test_population || lobby_estimate || loading_lobby_sites || round_sites_generated || lobby_sites_failed)
+		return FALSE
+	if(round_plan && round_plan["kind"] != "Auto")
+		return FALSE
+	return pregame_timeleft > 0 && pregame_timeleft <= min(2 MINUTES, config.pre_game_time SECONDS * 2 / 3)
+
+/datum/controller/subsystem/ticker/proc/prepare_lobby_sites()
+	set waitfor = FALSE
+	loading_lobby_sites = TRUE
+	try
+		choose_gamemode(TRUE)
+	catch(var/exception/error)
+		lobby_sites_failed = TRUE
+		loading_lobby_sites = FALSE
+		round_progressing = FALSE
+		message_admins("Map preparation failed. Restart the server to regenerate the map.")
+		throw error
+	loading_lobby_sites = FALSE
+
+/datum/controller/subsystem/ticker/proc/auto_budget_for(population)
+	return 3 + round((max(11, population) - 11) / 2)
+
+/datum/controller/subsystem/ticker/proc/estimate_auto_turnout(connected)
+	return max(11, connected + 2)
 
 /datum/controller/subsystem/ticker/proc/load_round_plan()
 	if(fexists(ROUND_PLAN_FILE))
@@ -60,6 +91,10 @@
 	return sites
 
 /datum/controller/subsystem/ticker/proc/has_required_sites(datum/game_mode/candidate, list/sites)
+	if(candidate.config_tag == MODE_TZEENTCH)
+		var/datum/map_template/ruin/away_site/meatstation/lab = SSmapping.away_sites_templates["Relic Station"]
+		if(!lab || (round_sites_generated && !lab.loaded))
+			return FALSE
 	for(var/archetype in candidate.required_playable_sites)
 		if(!sites[archetype])
 			return FALSE
@@ -108,7 +143,7 @@
 	fit_extra_sites(costs, round_playable_budget - round_budget_spent, reserved, selection)
 	return selection
 
-/datum/controller/subsystem/ticker/proc/prepare_round_sites(datum/game_mode/candidate)
+/datum/controller/subsystem/ticker/proc/prepare_round_sites(datum/game_mode/candidate, preload = FALSE, list/planned_sites)
 	var/list/templates = playable_templates()
 	var/list/manual_extras = list()
 	var/list/required_sites = candidate.required_playable_sites || list()
@@ -150,11 +185,20 @@
 	else if(!round_sites_generated)
 		for(var/datum/map_template/ruin/template in choose_extra_sites(candidate, templates, preferred_site_templates))
 			preferred_site_templates += template.type
+	else if(planned_sites)
+		preferred_site_templates |= planned_sites
 
 	if(!round_sites_generated)
-		to_world(SPAN_INFO("Preparing the round."))
+		if(!preload)
+			to_world(SPAN_INFO("Preparing the round."))
+		var/started = Uptime()
 		GLOB.using_map.build_away_sites(preferred_site_templates)
+		var/phase = preload ? (manual ? "pre-lobby" : "lobby") : "post-countdown"
+		log_world("Round setup: [phase] map loading took [(Uptime() - started) / 10]s.")
 		round_sites_generated = TRUE
+	if(preload)
+		round_budget_spent = 0
+		return TRUE
 	if(lab_site && !lab_site.loaded)
 		return FALSE
 	if(GLOB.using_map.failed_paired_site)

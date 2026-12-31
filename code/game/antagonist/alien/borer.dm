@@ -16,6 +16,10 @@ GLOBAL_DATUM_INIT(borers, /datum/antagonist/borer, new)
 
 	var/possessions_spawned = 0
 	var/list/possession_participants = list()
+	var/weakref/offered_host
+	var/offered_key
+	var/offer_until = 0
+	var/offer_limit = 0
 
 /hook/roundstart/proc/schedule_daemon_possession()
 	if(istype(SSticker.mode, /datum/game_mode/genestealer))
@@ -77,26 +81,54 @@ GLOBAL_DATUM_INIT(borers, /datum/antagonist/borer, new)
 			hosts += H
 	if(!length(hosts))
 		return FALSE
-	return possess_host(pick(hosts), spawn_limit)
+	return possess_host(pick(hosts), spawn_limit, offer_to_lobby = TRUE)
 
-/datum/antagonist/borer/proc/eligible_volunteer(mob/observer/ghost/G)
-	if(QDELETED(G) || !G.client || G.admin_ghosted || (G.ckey in possession_participants))
+/datum/antagonist/borer/proc/eligible_volunteer(mob/candidate)
+	if(QDELETED(candidate) || !candidate.client || (candidate.ckey in possession_participants))
 		return FALSE
-	if(!G.MayRespawn(FALSE, config.respawn_delay) || (G.mind?.current && G.mind.current.stat != DEAD))
+	var/mob/observer/ghost/G = candidate
+	if(istype(G))
+		if(G.admin_ghosted || !G.MayRespawn(FALSE, config.respawn_delay) || (G.mind?.current && G.mind.current.stat != DEAD))
+			return FALSE
+	else if(!isnewplayer(candidate))
 		return FALSE
-	if(config.use_age_restriction_for_jobs && isnum(G.client.player_age) && isnum(min_player_age) && G.client.player_age < min_player_age)
+	if(config.use_age_restriction_for_jobs && isnum(candidate.client.player_age) && isnum(min_player_age) && candidate.client.player_age < min_player_age)
 		return FALSE
-	return G.client.wishes_to_be_role(id) && !jobban_isbanned(G, id)
+	return candidate.client.wishes_to_be_role(id) && !jobban_isbanned(candidate, id)
 
-/datum/antagonist/borer/proc/possess_host(mob/living/carbon/human/host, limit, ignore_sanity = FALSE)
+/datum/antagonist/borer/proc/lobby_host()
+	if(world.time >= offer_until || !possession_available(offer_limit))
+		return
+	var/mob/living/carbon/human/H = offered_host?.resolve()
+	if(eligible_host(H) && H.ckey == offered_key)
+		return H
+
+/datum/antagonist/borer/proc/claim_lobby_host(mob/new_player/volunteer)
+	var/mob/living/carbon/human/H = lobby_host()
+	if(!H || !eligible_volunteer(volunteer))
+		return FALSE
+	offer_until = 0
+	if(!bind_volunteer(H, offer_limit, FALSE, volunteer))
+		return FALSE
+	if(offer_limit == 1)
+		addtimer(new Callback(src, PROC_REF(try_second_daemon)), 10 MINUTES)
+	return TRUE
+
+/datum/antagonist/borer/proc/possess_host(mob/living/carbon/human/host, limit, ignore_sanity = FALSE, offer_to_lobby = FALSE)
 	var/list/volunteers = list()
 	for(var/mob/observer/ghost/G in GLOB.player_list)
 		if(eligible_volunteer(G))
 			volunteers += G
 	if(!length(volunteers))
+		if(offer_to_lobby)
+			offered_host = weakref(host)
+			offered_key = host.ckey
+			offer_limit = limit
+			offer_until = world.time + 1 MINUTE
 		return FALSE
+	return bind_volunteer(host, limit, ignore_sanity, pick(volunteers))
 
-	var/mob/observer/ghost/volunteer = pick(volunteers)
+/datum/antagonist/borer/proc/bind_volunteer(mob/living/carbon/human/host, limit, ignore_sanity, mob/volunteer)
 	if(!possession_available(limit) || !eligible_host(host, ignore_sanity) || !eligible_volunteer(volunteer))
 		return FALSE
 	var/host_key = host.ckey
@@ -113,6 +145,7 @@ GLOBAL_DATUM_INIT(borers, /datum/antagonist/borer, new)
 			volunteer.key = daemon.key
 		daemon.end_possession()
 		return FALSE
+	offer_until = 0
 	possessions_spawned++
 	possession_participants |= list(host_key, volunteer_key)
 	to_chat(host, SPAN_WARNING("You feel something in your head."))

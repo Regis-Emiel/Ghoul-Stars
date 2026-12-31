@@ -72,8 +72,13 @@
 
 	SSatoms.InitializeAtoms() // The atoms should have been getting queued there. This flushes the queue.
 
-	SSmachines.setup_powernets_for_cables(cables)
-	SSmachines.setup_atmos_machinery(atmos_machines)
+	if(length(cables))
+		SSmachines.setup_powernets_for_cables(cables)
+	if(length(atmos_machines))
+		var/started = Uptime()
+		SSmachines.setup_atmos_machinery(atmos_machines)
+		if(Uptime() - started >= 1 SECOND)
+			log_world("Map load: [name] atmospheric machinery and pipe networks took [(Uptime() - started) / 10]s.")
 	if(notsuspended)
 		SSmachines.wake()
 

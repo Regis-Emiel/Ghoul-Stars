@@ -36,6 +36,7 @@
 	var/next_call = 0
 	var/voice_channel
 	var/last_call
+	var/list/recent_calls = list()
 	var/next_sweep = 0
 	var/next_strike = 0
 	var/next_rush = 0
@@ -44,6 +45,38 @@
 	var/collapsed = FALSE
 	var/list/holds = list()
 	var/list/retries = list()
+	var/obj/screen/text/role_intro/intro
+	var/intro_complete = FALSE
+	var/next_guidance = 0
+	var/obj/screen/text/guidance
+
+/mob/living/simple_animal/zygote/Login()
+	. = ..()
+	if(client && stat != DEAD && !intro_complete)
+		show_intro(client.screen, client)
+
+/mob/living/simple_animal/zygote/Logout()
+	clear_guidance()
+	intro?.detach()
+	return ..()
+
+/mob/living/simple_animal/zygote/proc/show_intro(list/display, client/viewer)
+	if(!intro)
+		intro = new
+		intro.add_blackout()
+		intro.maptext_height = 640
+		intro.start_y = -560
+		intro.duration = 38 SECONDS
+		intro.maptext = {"<span style='font-family:Consolas;font-size:12px;color:#ffffff;text-align:left'><b>We were the survey team sent to study the artefact.<br><br>I remember the sky at home. God-Emperor, it was blue. We'd lie in the long grass and watch the contrails of the orbital traffic.<br><br>My daughter used to count them.<br><br>I had no children.<br><br>I remember my wife. I remember being my wife.<br><br>We all came from the same world. The rest is difficult since we heard the Signal.<br><br>There were so many of us in here at first. Now, when I call out, only my own voice answers.<br><br>We are the Zygote.<br><br>The Signal has given us our orders.<br><br>GUARD THE ARTEFACT.<br>DESTROY ANYTHING THAT THREATENS IT OR OUR MAKER.</b></span>"}
+	intro.attach(display, viewer)
+	addtimer(new Callback(src, PROC_REF(finish_intro)), intro.duration - intro.elapsed)
+
+/mob/living/simple_animal/zygote/proc/finish_intro()
+	if(!intro?.display || world.time < intro.started_at + intro.duration - intro.elapsed)
+		return
+	intro_complete = TRUE
+	intro?.detach()
+	QDEL_NULL(intro)
 
 /mob/living/simple_animal/zygote/Stat()
 	..()
@@ -86,6 +119,8 @@
 	if(health <= 0)
 		death()
 		return
+	if(amount >= 100 || (health < 700 && isnull(exhausted_at)))
+		creature_call(TRUE, TRUE)
 	if(health < 700 && isnull(exhausted_at))
 		exhausted_at = world.time
 		icon_state = "spent"
@@ -143,29 +178,80 @@
 /mob/living/simple_animal/zygote/proc/shed(limb)
 	if(!isturf(loc))
 		return
+	var/side = pick(-1, 1)
+	return drop_zygote_piece(loc, limb, side, 32)
+
+/proc/drop_zygote_piece(turf/landing, limb, side, height)
+	if(!landing)
+		return
 	var/path = limb ? pick(/obj/item/organ/external/arm, /obj/item/organ/external/leg, /obj/item/organ/external/arm/right) : pick(/obj/item/organ/internal/heart, /obj/item/organ/internal/liver, /obj/item/organ/internal/kidneys)
-	var/obj/item/organ/piece = new path(loc)
-	piece.pixel_x = limb ? -12 : 11
-	piece.pixel_y = rand(-9, 3)
-	piece.layer = ABOVE_HUMAN_LAYER
+	var/obj/item/organ/piece = new path(landing)
+	piece.fall_from_zygote(limb, side, height)
 	return piece
+
+/obj/item/organ/proc/fall_from_zygote(limb, side, height)
+	if(limb)
+		color = list(
+			0.46, 0.09, 0.13, 0,
+			0.65, 0.61, 0.62, 0,
+			0.22, 0.18, 0.22, 0,
+			0, 0, 0, 1,
+			-0.52, -0.48, -0.49, 0
+		)
+	else
+		color = list(0.76, 0.21, 0.31, 0.20, 0.39, 0.33, 0.09, 0.10, 0.14)
+	layer = ABOVE_HUMAN_LAYER
+	var/edge = side * (limb ? rand(15, 18) : rand(17, 20))
+	var/floor_y = rand(-14, -11)
+	var/angle = side * (limb ? rand(58, 80) : rand(18, 40))
+	pixel_x = side * 4
+	pixel_y = height
+	pixel_z = 0
+	transform = matrix().Scale(0.6)
+	GLOB.moved_event.register(src, src, PROC_REF(clear_zygote_fall))
+	animate(src, pixel_x = side * 8, pixel_y = height - 4, transform = matrix().Turn(angle * 0.4), time = 2)
+	animate(pixel_x = edge, pixel_y = floor_y, transform = matrix().Turn(angle), time = height > 20 ? 4 : 3, easing = QUAD_EASING | EASE_IN)
+	animate(pixel_x = edge + side, pixel_y = floor_y + 1, transform = matrix().Turn(angle).Scale(1.1, 0.8), time = 1)
+	animate(pixel_x = edge + side * (limb ? 1 : 3), pixel_y = floor_y - 1, transform = matrix().Turn(angle + side * 6), time = 2, easing = QUAD_EASING | EASE_OUT)
+
+/obj/item/organ/proc/clear_zygote_fall()
+	GLOB.moved_event.unregister(src, src, PROC_REF(clear_zygote_fall))
+	animate(src)
+	pixel_x = initial(pixel_x)
+	pixel_y = initial(pixel_y)
+	pixel_z = initial(pixel_z)
+	layer = initial(layer)
+	transform = null
+
+/proc/spill_zygote_remains(turf/landing, spent)
+	set waitfor = FALSE
+	var/side = pick(-1, 1)
+	sleep(spent ? 3 : 5)
+	drop_zygote_piece(landing, TRUE, side, 16)
+	sleep(3)
+	drop_zygote_piece(landing, FALSE, -side, 8)
 
 /mob/living/simple_animal/zygote/death(gibbed, deathmessage = "falls apart!", show_dead_message)
 	if(collapsed || stat == DEAD)
 		return
 	collapsed = TRUE
+	clear_guidance()
+	intro?.detach()
+	QDEL_NULL(intro)
 	stop_voice()
 	release_all()
 	health = 0
-	if(!gibbed)
-		shed(TRUE)
-		shed(FALSE)
+	if(!gibbed && isturf(loc))
+		spill_zygote_remains(loc, !isnull(exhausted_at))
 	. = ..()
 	icon_state = icon_dead
 	if(!gibbed && !QDELETED(src))
 		flick(isnull(exhausted_at) ? "fall" : "fall_spent", src)
 
 /mob/living/simple_animal/zygote/Destroy()
+	clear_guidance()
+	intro?.detach()
+	QDEL_NULL(intro)
 	stop_voice()
 	release_all()
 	retries.Cut()
@@ -190,7 +276,14 @@
 	GLOB.sound_channels.ReleaseChannel(voice_channel)
 	voice_channel = null
 
-/mob/living/simple_animal/zygote/creature_call(combat = TRUE)
+/mob/living/simple_animal/zygote/say(message)
+	if(stat == DEAD)
+		return ..()
+	if(stat || !length(trimtext(message)) || warp_time_until || iron_shell || (client && (client.prefs.muted & MUTE_IC)))
+		return
+	creature_call(TRUE, TRUE)
+
+/mob/living/simple_animal/zygote/creature_call(combat = TRUE, screech = FALSE)
 	if(collapsed || stat == DEAD || !isturf(loc))
 		return
 	var/list/calls
@@ -199,20 +292,99 @@
 			return
 		next_creature_call = world.time + 7 SECONDS
 		calls = list(attack_sound, 'sound/voice/zygote/wail.ogg')
+		calls -= last_call
+		last_call = screech ? attack_sound : pick(calls)
+		next_call = world.time + 3 SECONDS
 	else
 		if(world.time < next_call)
 			return
-		calls = list('sound/voice/zygote/breath.ogg', 'sound/voice/zygote/rasp.ogg')
+		var/static/list/breaths = list(
+			'sound/voice/zygote/breath.ogg', 'sound/voice/zygote/breath2.ogg', 'sound/voice/zygote/breath3.ogg', 'sound/voice/zygote/breath4.ogg',
+			'sound/voice/zygote/rasp.ogg', 'sound/voice/zygote/rasp2.ogg', 'sound/voice/zygote/rasp3.ogg', 'sound/voice/zygote/rasp4.ogg'
+		)
+		var/static/list/vocals = list(
+			'sound/voice/zygote/growl.ogg', 'sound/voice/zygote/growl2.ogg', 'sound/voice/zygote/growl3.ogg', 'sound/voice/zygote/growl4.ogg',
+			'sound/voice/zygote/gurgle.ogg', 'sound/voice/zygote/gurgle2.ogg', 'sound/voice/zygote/gurgle3.ogg', 'sound/voice/zygote/gurgle4.ogg',
+			'sound/voice/zygote/moan.ogg', 'sound/voice/zygote/moan2.ogg', 'sound/voice/zygote/moan3.ogg', 'sound/voice/zygote/moan4.ogg'
+		)
+		var/static/list/long_calls = list(
+			'sound/voice/zygote/breath.ogg',
+			'sound/voice/zygote/rasp.ogg',
+			'sound/voice/zygote/growl.ogg',
+			'sound/voice/zygote/gurgle.ogg',
+			'sound/voice/zygote/moan.ogg'
+		)
+		calls = breaths.Copy()
 		if(isnull(exhausted_at))
-			calls += list('sound/voice/zygote/growl.ogg', 'sound/voice/zygote/gurgle.ogg', 'sound/voice/zygote/moan.ogg')
-	calls -= last_call
-	last_call = pick(calls)
-	next_call = world.time + 3 SECONDS
+			calls += vocals
+		calls -= recent_calls
+		last_call = pick(calls)
+		recent_calls += last_call
+		if(length(recent_calls) > 3)
+			recent_calls.Cut(1, 2)
+		next_call = world.time + ((last_call in long_calls) || prob(40) ? 4 SECONDS : 2 SECONDS)
 	if(!voice_channel)
 		voice_channel = GLOB.sound_channels.RequestChannel(src)
 	playsound(src, last_call, combat ? 50 : 35, FALSE, channel = voice_channel)
 
+/mob/living/simple_animal/zygote/proc/clear_guidance()
+	if(client && guidance)
+		client.screen -= guidance
+	QDEL_NULL(guidance)
+
+/mob/living/simple_animal/zygote/proc/stone_bearing()
+	var/turf/origin = get_turf(src)
+	if(!origin)
+		return
+	var/turf/nearest
+	var/distance = INFINITY
+	for(var/obj/item/signal_stone/stone in GLOB.signal_stones)
+		var/turf/T = get_turf(stone)
+		if(!T || T.z != origin.z)
+			continue
+		var/range_to_stone = get_dist(origin, T)
+		if(range_to_stone < distance)
+			distance = range_to_stone
+			nearest = T
+	if(!nearest || !distance)
+		return
+	var/dx = nearest.x - origin.x
+	var/dy = nearest.y - origin.y
+	if(abs(dx) * 2 < abs(dy))
+		return dy > 0 ? NORTH : SOUTH
+	if(abs(dy) * 2 < abs(dx))
+		return dx > 0 ? EAST : WEST
+	return get_dir(origin, nearest)
+
+/mob/living/simple_animal/zygote/proc/guide_to_stone()
+	set waitfor = FALSE
+	if(!client || !intro_complete || stat || world.time < next_guidance || guidance)
+		return
+	next_guidance = world.time + rand(25, 40) SECONDS
+	var/static/list/arrows = list("8593", "8595", null, "8594", "8599", "8600", null, "8592", "8598", "8601")
+	for(var/i in 1 to 8)
+		var/bearing = stone_bearing()
+		if(!bearing || !client || stat || QDELETED(src))
+			break
+		if(!guidance)
+			guidance = new
+			guidance.layer = HUD_ABOVE_HUD_LAYER
+			guidance.maptext_width = 48
+			guidance.maptext_height = 48
+			client.screen += guidance
+		var/x_offset = (bearing & EAST) ? 1 : ((bearing & WEST) ? -1 : 0)
+		var/y_offset = (bearing & NORTH) ? 1 : ((bearing & SOUTH) ? -1 : 0)
+		var/radius = x_offset && y_offset ? 86 : 122
+		guidance.screen_loc = "CENTER:[x_offset * radius - 8],CENTER:[y_offset * radius - 8]"
+		guidance.maptext = "<span style='font-family:Arial;font-size:30px;color:#ff3838;text-align:center;text-shadow:1px 1px 2px #260000'><b>&#[arrows[bearing]];</b></span>"
+		guidance.alpha = min(255, i * 90, (9 - i) * 90)
+		sleep(3)
+		if(!guidance)
+			return
+	clear_guidance()
+
 /mob/living/simple_animal/zygote/handle_special()
+	guide_to_stone()
 	stitch()
 	creature_call(FALSE)
 	sweep()

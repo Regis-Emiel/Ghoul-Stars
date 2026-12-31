@@ -102,6 +102,7 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 	var/id_hud_icons = 'icons/mob/hud.dmi' // Used by the ID HUD (primarily sechud) overlay.
 
 	var/num_exoplanets = 0
+	var/list/prepared_planets
 	var/list/planet_size  //dimensions of planet zlevel, defaults to world size. Due to how maps are generated, must be (2^n+1) e.g. 17,33,65,129 etc. Map will just round up to those if set to anything other.
 	var/away_site_budget = 0
 	var/failed_paired_site
@@ -289,6 +290,15 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 	return spawn_cost
 
 
+/datum/map/proc/prepare_planet_surfaces()
+	if(!use_overmap || prepared_planets)
+		return
+	prepared_planets = list()
+	for(var/i = 0, i < num_exoplanets, i++)
+		var/exoplanet_type = pick(subtypesof(/obj/overmap/visitable/sector/exoplanet))
+		var/obj/overmap/visitable/sector/exoplanet/planet = new exoplanet_type(null, planet_size[1], planet_size[2])
+		planet.prepare_surface()
+		prepared_planets += planet
 
 /datum/map/proc/build_away_sites(list/preferred_sites)
 #ifdef UNIT_TEST
@@ -354,11 +364,12 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 			reserve_upper_space = TRUE
 			break
 	for (var/datum/map_template/ruin/away_site/template in selected)
+		var/started = Uptime()
 		var/site_level = world.maxz + 1
 		if (template.load_new_z())
 			if(reserve_upper_space)
 				template.prepare_space_berths(site_level)
-			report_progress("Loaded away site [template]!")
+			report_progress("Loaded away site [template] in [(Uptime() - started) / 10]s.")
 		else
 			report_progress("Failed loading away site [template]!")
 			if(template.paired_planet_ruin)
@@ -377,16 +388,17 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 			message_admins("The planned planet dungeon is unavailable.")
 			dungeon = null
 
-	for(var/i = 0, i < num_exoplanets, i++)
-		var/exoplanet_type = pick(subtypesof(/obj/overmap/visitable/sector/exoplanet))
-		var/obj/overmap/visitable/sector/exoplanet/new_planet = new exoplanet_type(null, planet_size[1], planet_size[2], paired_sites)
-		new_planet.build_level(dungeon)
+	prepare_planet_surfaces()
+	for(var/obj/overmap/visitable/sector/exoplanet/new_planet as anything in prepared_planets)
+		new_planet.select_features(paired_sites)
+		new_planet.finish_surface(dungeon)
 		if(dungeon && (dungeon in new_planet.spawned_features))
 			message_admins("Placed [dungeon.handcrafted_dungeon] on [new_planet.name].")
 			dungeon = null
 		for(var/datum/map_template/ruin/ruin in new_planet.spawned_features)
 			if(paired_sites[ruin.type])
 				companions |= paired_sites[ruin.type]
+	prepared_planets = null
 	if(dungeon)
 		message_admins("No suitable planet placement for [dungeon.handcrafted_dungeon].")
 	return companions

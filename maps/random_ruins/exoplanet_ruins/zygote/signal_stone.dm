@@ -1,3 +1,5 @@
+GLOBAL_LIST_EMPTY(signal_stones)
+
 #define SIGNAL_BARE 0
 #define SIGNAL_FRAMED 1
 #define SIGNAL_SEALED 2
@@ -14,12 +16,17 @@
 	var/casket = SIGNAL_BARE
 	var/list/understood = list()
 	var/next_pulse = 0
+	var/camp_z
 
 /obj/item/signal_stone/Initialize()
 	. = ..()
+	if(istype(get_area(src), /area/map_template/zygote_lab))
+		camp_z = z
+	GLOB.signal_stones += src
 	START_PROCESSING(SSobj, src)
 
 /obj/item/signal_stone/Destroy()
+	GLOB.signal_stones -= src
 	STOP_PROCESSING(SSobj, src)
 	return ..()
 
@@ -30,6 +37,8 @@
 	return FALSE
 
 /obj/item/signal_stone/attack_hand(mob/user)
+	if(camp_z && casket == SIGNAL_BARE && user.Adjacent(src))
+		awaken_zygote(user, camp_z)
 	if(casket != SIGNAL_SEALED)
 		to_chat(user, SPAN_WARNING("You can drag it, but you can't get a grip to lift it."))
 		return TRUE
