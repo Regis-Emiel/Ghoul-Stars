@@ -1,7 +1,7 @@
 // Thermic spiders inject a special variant of thermite that burns someone from the inside.
 
 /mob/living/simple_animal/hostile/giant_spider/thermic
-	desc = "Mirage-cloaked and orange, it makes you shudder to look at it. This one has simmering orange eyes."
+	desc = "The air shimmers around this orange spider. Its eyes glow orange."
 
 	icon_state = "pit"
 	icon_living = "pit"

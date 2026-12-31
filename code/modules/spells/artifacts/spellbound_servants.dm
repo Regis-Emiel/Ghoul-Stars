@@ -124,7 +124,7 @@
 					laser = ARMOR_LASER_BASIC,
 					energy = ARMOR_ENERGY_TEN
 					)
-			familiar_type = /mob/living/simple_animal/hostile/bear
+			familiar_type = /mob/living/simple_animal/hostile/bear/familiar
 	var/spell/targeted/shapeshift/familiar/F = new()
 	F.possible_transformations = list(familiar_type)
 	H.add_spell(F)

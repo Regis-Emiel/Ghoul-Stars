@@ -17,42 +17,60 @@
 /datum/skillset/creature/daemon/hulk
 	fixed_scores = list(SKILL_STRENGTH = 32, SKILL_COMBAT = 18, SKILL_VIGOR = 28, SKILL_WILLPOWER = 16)
 
-/datum/skillset/creature/daemon/champion
-	fixed_scores = list(SKILL_STRENGTH = 26, SKILL_COMBAT = 24, SKILL_VIGOR = 24, SKILL_WILLPOWER = 22)
-
-/datum/skillset/creature/daemon/large
-	fixed_scores = list(SKILL_STRENGTH = 34, SKILL_COMBAT = 18, SKILL_VIGOR = 26, SKILL_WILLPOWER = 16)
-
 /datum/skillset/creature/daemon/minion
 	fixed_scores = list(SKILL_STRENGTH = 12, SKILL_COMBAT = 12, SKILL_VIGOR = 12, SKILL_WILLPOWER = 10)
 
-/datum/skillset/creature/daemon/headcrab
-	fixed_scores = list(SKILL_STRENGTH = 6, SKILL_COMBAT = 10, SKILL_VIGOR = 6, SKILL_WILLPOWER = 8)
+/datum/skillset/creature/daemon/wild
+	fixed_scores = list(SKILL_STRENGTH = 18, SKILL_COMBAT = 16, SKILL_DEXTERITY = 14, SKILL_VIGOR = 18, SKILL_WILLPOWER = 16)
 
-/datum/skillset/creature/daemon/headcrab/infestor
-	fixed_scores = list(SKILL_STRENGTH = 12, SKILL_COMBAT = 12, SKILL_VIGOR = 14, SKILL_WILLPOWER = 12)
+/datum/skillset/creature/daemon/wild/plaguebearer
+	fixed_scores = list(SKILL_STRENGTH = 20, SKILL_COMBAT = 16, SKILL_DEXTERITY = 8, SKILL_VIGOR = 24, SKILL_WILLPOWER = 18)
 
-/datum/skillset/creature/nurgling
-	fixed_scores = list(SKILL_STRENGTH = 8, SKILL_COMBAT = 10, SKILL_VIGOR = 14, SKILL_WILLPOWER = 8)
+/datum/skillset/creature/daemon/wild/zygote
+	fixed_scores = list(SKILL_STRENGTH = 16, SKILL_COMBAT = 12, SKILL_DEXTERITY = 10, SKILL_VIGOR = 20, SKILL_WILLPOWER = 10)
+
+/datum/skillset/creature/daemon/wild/hulk
+	fixed_scores = list(SKILL_STRENGTH = 32, SKILL_COMBAT = 18, SKILL_DEXTERITY = 6, SKILL_VIGOR = 28, SKILL_WILLPOWER = 16)
+
+/datum/skillset/creature/daemon/wild/champion
+	fixed_scores = list(SKILL_STRENGTH = 26, SKILL_COMBAT = 24, SKILL_DEXTERITY = 22, SKILL_VIGOR = 24, SKILL_WILLPOWER = 22)
+
+/datum/skillset/creature/daemon/wild/zygote/worm
+	fixed_scores = list(SKILL_STRENGTH = 16, SKILL_COMBAT = 10, SKILL_DEXTERITY = 6, SKILL_VIGOR = 18, SKILL_WILLPOWER = 10)
+
+/datum/skillset/creature/daemon/wild/large
+	fixed_scores = list(SKILL_STRENGTH = 30, SKILL_COMBAT = 18, SKILL_DEXTERITY = 12, SKILL_VIGOR = 26, SKILL_WILLPOWER = 16)
+
+/datum/skillset/creature/daemon/wild/minion
+	fixed_scores = list(SKILL_STRENGTH = 12, SKILL_COMBAT = 12, SKILL_DEXTERITY = 18, SKILL_VIGOR = 12, SKILL_WILLPOWER = 10)
+
+/datum/skillset/creature/daemon/wild/headcrab
+	fixed_scores = list(SKILL_STRENGTH = 6, SKILL_COMBAT = 10, SKILL_DEXTERITY = 22, SKILL_VIGOR = 6, SKILL_WILLPOWER = 8)
+
+/datum/skillset/creature/daemon/wild/headcrab/infestor
+	fixed_scores = list(SKILL_STRENGTH = 12, SKILL_COMBAT = 12, SKILL_DEXTERITY = 14, SKILL_VIGOR = 14, SKILL_WILLPOWER = 12)
+
+/datum/skillset/creature/daemon/wild/shadow
+	fixed_scores = list(SKILL_STRENGTH = 16, SKILL_COMBAT = 16, SKILL_DEXTERITY = 20, SKILL_VIGOR = 14, SKILL_WILLPOWER = 16)
 
 /mob/living/simple_animal/hostile/daemon
-	skillset = /datum/skillset/creature/daemon
-	name = "daemon thing"
-	desc = "A disgusting horror of the warp." // Fast moving daemon. Deadly in large mobs, especially against unarmored humans.
+	skillset = /datum/skillset/creature/daemon/wild
+	name = "lesser daemon"
+	desc = "A mass of raw, folded flesh on long, knuckled limbs. The folds twitch and draw tight as it moves."
 	icon = 'icons/mob/Demon.dmi' // Make sure to set this to the icon of whatever new mob you add.
 	icon_state = "demon"
 	icon_living = "demon"
 	icon_dead = "demon_dead"
-	speak_emote = list("twitches.")
+	speak_emote = list("growls")
 	turns_per_move = 5 // Don't change. Also doesn't seem to do anything unless you set it(like under vagrant)
 	see_in_dark = 7 // Not smart.
-	response_help  = "caresses"
+	response_help = "touches"
 	response_disarm = "shoves"
-	response_harm   = "mauls"
+	response_harm = "strikes"
 	maxhealth = 150
 	health = 150
 	movement_cooldown = 2
-	natural_weapon = /obj/item/natural_weapon/daemon
+	natural_weapon = /obj/item/natural_weapon/daemon/claws
 	heat_damage_per_tick = 2
 	cold_damage_per_tick = 0
 	faction = "Demon"
@@ -76,7 +94,7 @@
 	maxbodytemp = 800
 	dodgey = 15
 	blocky = 10
-	deathsound = null // Give a sound boi
+	deathsound = null
 	natural_armor = list(
 		melee = ARMOR_MELEE_FLAK,
 		bullet = ARMOR_BALLISTIC_FLAK+2,
@@ -87,7 +105,7 @@
 		bomb = 25,
 		)
 
-	ai_holder = /datum/ai_holder/simple_animal/melee/daemon // /datum/ai_holder/simple_animal/melee/evasive Use evasive and maybe more complex AI for certain types of daemons.
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild
 	say_list = /datum/say_list/daemon
 
 /mob/living/simple_animal/borer/is_pentagrammatic_target()
@@ -99,12 +117,10 @@
 /mob/living/simple_animal/passive/meatbeast/is_pentagrammatic_target()
 	return TRUE
 
-/mob/living/simple_animal/hostile/nurgling/is_pentagrammatic_target()
-	return TRUE
-
 /mob/living/simple_animal/hostile/is_pentagrammatic_target()
 	var/static/list/daemonic = typecacheof(list(
 		/mob/living/simple_animal/hostile/daemon,
+		/mob/living/simple_animal/hostile/shadow,
 		/mob/living/simple_animal/hostile/plague_zombie,
 		/mob/living/simple_animal/hostile/meat,
 		/mob/living/simple_animal/hostile/creature,
@@ -124,8 +140,20 @@
 	return damage
 
 /datum/say_list/daemon
-	emote_hear = list("roars!", "groans..")
-	emote_see = list("snaps it's head..", "twitches", "stops suddenly") // Swarm enemies don't get sounds to avoid too much fuckery
+	emote_hear = list("growls", "groans")
+	emote_see = list("twitches", "shudders")
+
+/datum/say_list/daemon/minion
+	emote_hear = list("snickers")
+	emote_see = list("blinks")
+
+/datum/say_list/daemon/headcrab
+	emote_hear = list("hisses")
+	emote_see = list("draws its limbs in close")
+
+/datum/say_list/daemon/warp_beak
+	emote_hear = list("croaks")
+	emote_see = list("tilts its head")
 
 /datum/ai_holder/simple_animal/melee/daemon
 	aggression_range = 7
@@ -141,6 +169,78 @@
 	destructive = TRUE
 	intelligence_level = AI_NORMAL
 
+/datum/ai_holder/simple_animal/melee/daemon/wild
+	violent_breakthrough = FALSE
+	destructive = FALSE
+	lose_target_timeout = 18 SECONDS
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/plaguebearer
+	aggression_range = 6
+	threaten_delay = 2 SECONDS
+	lose_target_timeout = 20 SECONDS
+
+/datum/ai_holder/simple_animal/melee/daemon/hulk
+	threaten_delay = 0.7 SECONDS
+	lose_target_timeout = 20 SECONDS
+
+/datum/ai_holder/simple_animal/melee/daemon/beast
+	threaten_delay = 0.8 SECONDS
+	cooperative = FALSE
+	lose_target_timeout = 8 SECONDS
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/brood
+	aggression_range = 5
+	run_hearing = 12
+	shot_hearing = 18
+	cooperative = FALSE
+	intelligence_level = AI_DUMB
+	can_breakthrough = FALSE
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/minion
+	aggression_range = 4
+	vision_range = 5
+	threaten_delay = 1.5 SECONDS
+	pursue_warning = FALSE
+	lose_target_timeout = 4 SECONDS
+	run_hearing = 5
+	shot_hearing = 8
+	cooperative = FALSE
+	can_breakthrough = FALSE
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/ambush
+	aggression_range = 4
+	vision_range = 5
+	threaten_delay = 0.7 SECONDS
+	pursue_warning = FALSE
+	lose_target_timeout = 3 SECONDS
+	wander = FALSE
+	run_hearing = 0
+	shot_hearing = 0
+	cooperative = FALSE
+	can_breakthrough = FALSE
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/ambush/heard_noise(list/reports)
+	return null
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/ambush/infestor/target_filter_closest(list/targets)
+	if(length(targets) < 2 || (preferred_target && retaliate_until > world.time && (preferred_target in targets)))
+		return ..()
+	var/mob/living/simple_animal/hostile/daemon/headcrab/infestor/I = holder
+	var/list/hosts
+	for(var/mob/living/carbon/human/H in targets)
+		if(!H.do_unique_target_user && isturf(H.loc) && I.viable_host(H))
+			LAZYADD(hosts, H)
+	return ..(length(hosts) ? hosts : targets)
+
+/datum/ai_holder/simple_animal/melee/daemon/wild/shadow
+	aggression_range = 4
+	threaten_delay = 0.6 SECONDS
+	lose_target_timeout = 6 SECONDS
+	run_hearing = 4
+	shot_hearing = 8
+	cooperative = FALSE
+	can_breakthrough = FALSE
+
 /obj/item/natural_weapon/daemon
 	force = 35
 	armor_penetration = 6
@@ -153,6 +253,8 @@
 	return creature_health_damage(amount, damage_type)
 
 /mob/living/simple_animal/hostile/daemon/warp_beak
+	say_list = /datum/say_list/daemon/warp_beak
+	speak_emote = list("croaks")
 	skillset = /datum/skillset/creature/daemon/warp_beak
 	name = "warrior of Tzeentch"
 	desc = "A blue, beaked daemon with a curved sword and a small brass shield."
@@ -319,13 +421,28 @@
 	return TRUE
 
 /mob/living/simple_animal/hostile/daemon/plaguebearer
-	skillset = /datum/skillset/creature/daemon/plaguebearer
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/plaguebearer
+	skillset = /datum/skillset/creature/daemon/wild/plaguebearer
 	name = "plaguebearer"
 	desc = "A single horn juts from the brow of this bloated daemon. Its entrails hang loose."
 	icon = 'icons/map_project/port/plaguebearers.dmi'
 	icon_state = "plaguebearer_horn"
 	icon_living = "plaguebearer_horn"
 	icon_dead = "plaguebearer_dead"
+	maxhealth = 190
+	health = 190
+	dodgey = 5
+	blocky = 10
+	natural_weapon = /obj/item/natural_weapon/daemon/plague_claws
+	natural_armor = list(
+		melee = ARMOR_MELEE_CARAPACE,
+		bullet = ARMOR_BALLISTIC_CARAPACE + 2,
+		laser = ARMOR_LASER_CARAPACE + 2,
+		energy = 40,
+		bio = 100,
+		rad = 100,
+		bomb = 25,
+		)
 
 /mob/living/simple_animal/hostile/daemon/plaguebearer/hornless
 	desc = "This bloated daemon has a bare brow and a split belly."
@@ -337,26 +454,31 @@
 	icon_state = "plaguebearer_armed"
 	icon_living = "plaguebearer_armed"
 	natural_weapon = /obj/item/natural_weapon/daemon/plaguesword
+	blocky = 15
 
 /obj/item/natural_weapon/daemon/plaguesword
 	name = "rusty sword"
 	attack_verb = list("slashed", "stabbed")
+	force = 35
+	armor_penetration = 7
+	attack_cooldown = 2.5 SECONDS
 
 /mob/living/simple_animal/hostile/daemon/zygote
-	skillset = /datum/skillset/creature/daemon/zygote
-	name = "daemon blob"
-	desc = "A disgusting horror of the warp." // Slow moving zygote, can resist lots of damage and defeat strong armor.
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/brood
+	skillset = /datum/skillset/creature/daemon/wild/zygote
+	name = "daemonic zygote"
+	desc = "A knot of red flesh hangs above a tangle of trailing cords. Thin, pale ribs show through its skin."
 	icon = 'icons/mob/animal2.dmi'
 	icon_state = "floater"
 	icon_living = "floater"
 	icon_dead = "floater2"
-	speak_emote = list("twitches.")
+	speak_emote = list("gurgles")
 	see_in_dark = 5 // Zygotes aren't too bright.
-	response_help  = "caresses"
+	response_help = "touches"
 	response_disarm = "shoves"
-	response_harm   = "mauls"
-	maxhealth = 200
-	health = 200
+	response_harm = "strikes"
+	maxhealth = 175
+	health = 175
 	movement_cooldown = 4
 	natural_weapon = /obj/item/natural_weapon/daemon/zygote
 	heat_damage_per_tick = 1
@@ -371,21 +493,21 @@
 	pry_desc = "squishing"
 	say_list = /datum/say_list/daemon/zygote
 	maxbodytemp = 2000 // equiv of a hardsuit alm
-	dodgey = 5 // stoopid
+	dodgey = 5
 	blocky = 5
 	natural_armor = list(
-		melee = ARMOR_MELEE_CARAPACE+1, // Almost equiv of power armor
-		bullet = ARMOR_BALLISTIC_FLAK,
-		laser = ARMOR_LASER_POWER_ARMOUR, // Almost immune to heat.
-		energy = 40,
+		melee = ARMOR_MELEE_FLAK,
+		bullet = 25,
+		laser = ARMOR_LASER_FLAK,
+		energy = 30,
 		bio = 100,
 		rad = 100,
 		bomb = 20,
 		)
 
 /obj/item/natural_weapon/daemon/zygote
-	force = 35
-	armor_penetration = 33 // Las AP is diff to melee.
+	force = 30
+	armor_penetration = 25
 	sharp = TRUE
 	edge = TRUE
 	attack_cooldown = 3 SECONDS
@@ -393,24 +515,30 @@
 	attack_verb = list("melted", "scorched")
 
 /datum/say_list/daemon/zygote
-	emote_hear = list("squishes excitedly", "gwibbles...")
-	emote_see = list("wobbles violently...", "farts loudly", "stops squibbling") // No sound for zygotes since swarm type enemy
+	emote_hear = list("gurgles", "makes a wet sucking sound")
+	emote_see = list("contracts sharply", "quivers")
 
 /mob/living/simple_animal/hostile/daemon/hulk
-	skillset = /datum/skillset/creature/daemon/hulk
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/hulk
+	special_attack_min_range = 1
+	special_attack_max_range = 1
+	special_attack_cooldown = 15 SECONDS
+	special_attack_delay = 1.8 SECONDS
+	special_warning = "raises both fists overhead!"
+	skillset = /datum/skillset/creature/daemon/wild/hulk
 	name = "daemonic hulk"
-	desc = "This violent bubbling hulk of flesh and meat crawls toward you." // Hulk similar to Zygotes are slow and more deadly in caves/dungeons.
+	desc = "This great slab of flesh drags itself along on its fists. A purple swelling pulses beneath the hide on its back."
 	icon = 'icons/mob/animal2.dmi'
 	icon_state = "oormat"
 	icon_living = "oormat"
 	icon_dead = "oormat2"
-	speak_emote = list("twitches.")
+	speak_emote = list("rumbles")
 	see_in_dark = 7
-	response_help  = "splooges"
+	response_help = "touches"
 	response_disarm = "slams"
-	response_harm   = "eviscerates"
-	maxhealth = 700
-	health = 700
+	response_harm = "strikes"
+	maxhealth = 550
+	health = 550
 	movement_cooldown = 6 // he fat
 	natural_weapon = /obj/item/natural_weapon/daemon/hulk
 	heat_damage_per_tick = 2
@@ -425,12 +553,12 @@
 	pry_desc = "tearing"
 	say_list = /datum/say_list/daemon/hulk
 	maxbodytemp = 1000
-	dodgey = 2
+	dodgey = 0
 	blocky = 5
 	natural_armor = list(
-		melee = ARMOR_MELEE_CARAPACE,
-		bullet = ARMOR_BALLISTIC_CARAPACE+2,
-		laser = ARMOR_LASER_CARAPACE+2,
+		melee = ARMOR_MELEE_CARAPACE + 2,
+		bullet = ARMOR_BALLISTIC_POWER_ARMOUR + 1,
+		laser = ARMOR_LASER_POWER_ARMOUR,
 		energy = 40,
 		bio = 100,
 		rad = 100,
@@ -438,33 +566,39 @@
 		)
 
 /obj/item/natural_weapon/daemon/hulk
+	swing_sound = "blunt_huge_swing"
 	force = 55
-	armor_penetration = 8 // Hits harder, penetrates all armor and faster attack then zygote.
-	sharp = TRUE
-	edge = TRUE
-	attack_cooldown = 2 SECONDS
+	armor_penetration = 8
+	sharp = FALSE
+	edge = FALSE
+	attack_cooldown = 2.5 SECONDS
 	attack_verb = list("crushed", "ripped")
 
 /datum/say_list/daemon/hulk
 	emote_hear = list("roars", "retches")
-	emote_see = list("charges!", "prepares it's mass...")
+	emote_see = list("shifts its weight onto one fist")
 	emotesee_sound = 'sound/effects/quotes/cults/demon/demon_spawn_alert.ogg'
 
 /mob/living/simple_animal/hostile/daemon/champion
-	skillset = /datum/skillset/creature/daemon/champion
-	name = "daemonic thing" // Originally champion. Now a generic daemon so it can be used for things non khornate
-	desc = "This thing is beyond you. RUN!"
+	special_attack_min_range = 1
+	special_attack_max_range = 1
+	special_attack_cooldown = 12 SECONDS
+	special_attack_delay = 1 SECONDS
+	special_warning = "draws its blade back for a wide cut!"
+	skillset = /datum/skillset/creature/daemon/wild/champion
+	name = "daemonic champion"
+	desc = "A horned daemon with a hide the colour of dried blood. The edge of its sword glows orange."
 	icon = 'icons/mob/animal2.dmi'
 	icon_state = "khorne_daemon"
 	icon_living = "khorne_daemon"
 	icon_dead = "khorne_daemon_dead_anim"
-	speak_emote = list("twitches.")
+	speak_emote = list("snarls")
 	see_in_dark = 7
-	response_help  = "splooges"
+	response_help = "touches"
 	response_disarm = "slams"
-	response_harm   = "eviscerates"
-	maxhealth = 500 // Not a hulk. But so much more deadly.
-	health = 500
+	response_harm = "strikes"
+	maxhealth = 350
+	health = 350
 	movement_cooldown = 2
 	natural_weapon = /obj/item/natural_weapon/daemon/champion
 	heat_damage_per_tick = 2
@@ -479,8 +613,8 @@
 	pry_desc = "tearing"
 	say_list = /datum/say_list/daemon/champion
 	maxbodytemp = 1200
-	dodgey = 30
-	blocky = 25
+	dodgey = 20
+	blocky = 20
 	natural_armor = list(
 		melee = ARMOR_MELEE_CARAPACE,
 		bullet = ARMOR_BALLISTIC_CARAPACE+2,
@@ -490,7 +624,11 @@
 		rad = 100,
 		bomb = 25,
 		)
-	ai_holder = /datum/ai_holder/simple_animal/melee/champion
+	ai_holder = /datum/ai_holder/simple_animal/melee/champion/daemon
+
+/datum/ai_holder/simple_animal/melee/champion/daemon
+	aggression_range = 7
+	threaten_delay = 0.6 SECONDS
 
 /datum/ai_holder/simple_animal/melee/champion
 	violent_breakthrough = TRUE // smashes objects in the way
@@ -503,283 +641,577 @@
 	pursue_warning = TRUE
 
 /obj/item/natural_weapon/daemon/champion
-	force = 45
-	armor_penetration = 7 // Weaker then a hulk but twice as fast.
+	swing_sound = "bladed_large_swing"
+	force = 38
+	armor_penetration = 7
 	sharp = TRUE
 	edge = TRUE
-	attack_cooldown = 1 SECONDS
+	attack_cooldown = 1.5 SECONDS
 	attack_verb = list("torn", "slashed")
 
 /datum/say_list/daemon/champion
-	emote_hear = list("roars!", "bellows!")
-	emote_see = list("charges!")
-	emotesee_sound = 'sound/effects/quotes/cults/demon/demon_spawn3.ogg'
+	emote_hear = list("roars", "bellows")
+	emote_see = list("tightens its grip on the sword")
 
 /mob/living/simple_animal/hostile/daemon/zygote/worm
 	name = "daemonic worm"
-	desc = "This disgusting worm-thing is coming for you!"
+	desc = "A thick, segmented grub. The soft folds beneath its head glisten with a caustic slime."
 	icon_state = "loge"
 	icon_living = "loge"
 	icon_dead = "loge2"
 	see_in_dark = 6
-	maxhealth = 255
-	health = 255
+	maxhealth = 180
+	health = 180
 	movement_cooldown = 4
 	move_to_delay = 3
 	speed = 4
 	bleed_colour = "#2f4b4b"
-	dodgey = 20 // silly worm
-	blocky = 10
+	dodgey = 5
+	blocky = 0
 	pass_flags = PASS_FLAG_TABLE
+	skillset = /datum/skillset/creature/daemon/wild/zygote/worm
+	natural_weapon = /obj/item/natural_weapon/daemon/zygote/worm
+	natural_armor = list(
+		melee = 6,
+		bullet = 18,
+		laser = 20,
+		energy = 25,
+		bio = 100,
+		rad = 100,
+		bomb = 20,
+		)
 
 /mob/living/simple_animal/hostile/daemon/large
-	skillset = /datum/skillset/creature/daemon/large
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/beast
+	special_attack_min_range = 2
+	special_attack_max_range = 5
+	special_attack_cooldown = 14 SECONDS
+	special_attack_delay = 1.2 SECONDS
+	special_warning = "crouches low and growls!"
+	skillset = /datum/skillset/creature/daemon/wild/large
 	name = "daemonic beast"
-	desc = "This disgusting thing is coming for you!"
+	desc = "A heavy, four-legged beast with a mane of black spines. Several pairs of eyes glow beneath the spines."
 	icon = 'icons/mob/Demon.dmi'
 	icon_state = "goliath"
 	icon_living = "goliath"
 	icon_dead = "goliath_dead"
 	see_in_dark = 7
-	maxhealth = 255
-	health = 255
+	maxhealth = 280
+	health = 280
 	movement_cooldown = 4
 	move_to_delay = 2
 	speed = 3
 	bleed_colour = "#4b3c2f"
-	dodgey = 12
-	blocky = 12
+	dodgey = 10
+	blocky = 5
 	pass_flags = 0
+	natural_weapon = /obj/item/natural_weapon/daemon/beast
+	natural_armor = list(
+		melee = ARMOR_MELEE_FLAK,
+		bullet = ARMOR_BALLISTIC_FLAK,
+		laser = ARMOR_LASER_FLAK,
+		energy = 30,
+		bio = 100,
+		rad = 100,
+		bomb = 25,
+		)
+
+/obj/item/natural_weapon/daemon/beast/pounce
+	force = 25
+	armor_penetration = 5
+
+/obj/item/natural_weapon/daemon/hulk/smash
+	force = 75
+	armor_penetration = 10
+
+/obj/item/natural_weapon/daemon/champion/cleave
+	force = 55
+	armor_penetration = 8
+
+/mob/living/simple_animal/hostile/daemon/should_special_attack(atom/A)
+	return isliving(A) && isturf(A.loc) && A.z == z && !IIsAlly(A) && a_intent != I_HELP && !throwing
+
+/mob/living/simple_animal/hostile/daemon/special_aim_valid(atom/A, turf/aim)
+	return aim.z == z && can_special_attack(aim) && should_special_attack(A)
+
+/mob/living/simple_animal/hostile/daemon/proc/strike_tile(turf/site, obj/item/weapon, scale = 1, zone = BP_CHEST)
+	if(!site || site.density || !site.Adjacent(src))
+		return
+	for(var/mob/living/victim in site)
+		if(victim == src || victim.stat == DEAD || IIsAlly(victim) || !victim.Adjacent(src))
+			continue
+		var/power = weapon.melee_force() * get_melee_size_damage_multiplier() * scale
+		if(ishuman(victim))
+			var/mob/living/carbon/human/H = victim
+			if(H.check_shields(power, weapon, src, zone))
+				return
+		if(victim.evade_hazard(src))
+			return
+		var/list/impact = list()
+		victim.hit_with_weapon(weapon, src, power, zone, impact)
+		if(impact["dealt"] && !QDELETED(victim) && victim.stat != DEAD)
+			return victim
+		return
+
+/mob/living/simple_animal/hostile/daemon/hulk/do_special_attack(atom/A, turf/aim)
+	var/obj/item/natural_weapon/daemon/hulk/smash/fist = new(src)
+	creature_strike(aim, fist, "blunt")
+	var/mob/living/victim = strike_tile(aim, fist)
+	victim?.lose_poise(20)
+	for(var/direction in GLOB.cardinal)
+		var/turf/side = get_step(aim, direction)
+		if(side && side != loc && side.Adjacent(aim))
+			strike_tile(side, fist, 0.4)
+	qdel(fist)
+	ai_holder?.set_busy_delay(2 SECONDS)
+	return TRUE
+
+/mob/living/simple_animal/hostile/daemon/champion/do_special_attack(atom/A, turf/aim)
+	var/obj/item/natural_weapon/daemon/champion/cleave/blade = new(src)
+	var/direction = get_dir(src, aim)
+	creature_strike(aim, blade, "cut")
+	strike_tile(aim, blade)
+	strike_tile(get_step(src, turn(direction, 45)), blade)
+	strike_tile(get_step(src, turn(direction, -45)), blade)
+	qdel(blade)
+	ai_holder?.set_busy_delay(1 SECOND)
+	return TRUE
+
+/mob/living/simple_animal/hostile/daemon/proc/pounce(turf/aim, obj/item/weapon, zone)
+	var/serial = poise_break_serial
+	playsound(src, 'sound/weapons/spiderlunge.ogg', 60, TRUE)
+	animate(src, pixel_z = 12, time = 2, easing = SINE_EASING | EASE_IN)
+	animate(pixel_z = default_pixel_z, time = 2, easing = SINE_EASING | EASE_OUT)
+	for(var/i in 1 to special_attack_max_range - 1)
+		if(get_dist(src, aim) <= 1)
+			break
+		var/direction = get_dir(src, aim)
+		var/turf/next = get_step(src, direction)
+		if(!next || next.density || !next.Adjacent(src) || !Move(next, direction))
+			break
+		sleep(1)
+		if(QDELETED(src) || loc != next || stat || throwing || serial != poise_break_serial || incapacitated())
+			return
+	creature_strike(aim, weapon)
+	return strike_tile(aim, weapon, 1, zone)
 
 /mob/living/simple_animal/hostile/daemon/large/do_special_attack(atom/A, turf/aim)
-	set waitfor = FALSE
 	set_AI_busy(TRUE)
+	var/obj/item/natural_weapon/daemon/beast/pounce/claws = new(src)
+	var/mob/living/victim = pounce(aim, claws, BP_CHEST)
+	qdel(claws)
+	if(QDELETED(src))
+		return FALSE
+	if(victim && !victim.lying && !victim.attribute_check(SKILL_STRENGTH, skill_roll() + attribute_roll_modifier(get_attribute(SKILL_STRENGTH))))
+		victim.Weaken(1)
+	ai_holder?.set_busy_delay(1.5 SECONDS)
+	return TRUE
 
-	// Do the actual leap.
-	status_flags |= LEAPING // Lets us pass over everything.
-	visible_message(SPAN_DANGER("\The [src] leaps at \the [A]!"))
-	throw_at(get_step(aim, get_turf(src)), special_attack_max_range+1, 1, src)
-	var/leap_sound = 'sound/weapons/spiderlunge.ogg'
-	playsound(src, leap_sound, 75, 1)
+/mob/living/simple_animal/hostile/daemon/headcrab/do_special_attack(atom/A, turf/aim)
+	set_AI_busy(TRUE)
+	var/mob/living/victim = pounce(aim, get_natural_weapon(), BP_HEAD)
+	if(!QDELETED(src) && ishuman(victim))
+		after_pounce(victim)
+	if(!QDELETED(src))
+		ai_holder?.set_busy_delay(1 SECOND)
+	return TRUE
 
-	sleep(5) // For the throw to complete. It won't hold up the AI ticker due to waitfor being false.
+/mob/living/simple_animal/hostile/daemon/headcrab/proc/after_pounce(mob/living/carbon/human/victim)
+	return
 
-	if(status_flags & LEAPING)
-		status_flags &= ~LEAPING // Revert special passage ability.
+/mob/living/simple_animal/hostile/daemon/headcrab/infestor/proc/can_feed(mob/living/carbon/human/victim)
+	return !QDELETED(victim) && victim.Adjacent(src) && viable_host(victim)
 
-	var/turf/T = get_turf(src) // Where we landed. This might be different than A's turf.
+/mob/living/simple_animal/hostile/daemon/headcrab/infestor/proc/viable_host(mob/living/carbon/human/victim)
+	return victim.stat != DEAD && !IIsAlly(victim) && !victim.HasTrait(/singleton/trait/daemon_host) && !victim.is_zombie() && !victim.isSynthetic() && !victim.is_species(SPECIES_DIONA) && (victim.species.name in GLOB.zombie_species) && victim.can_inject(null, BP_HEAD) == CAN_INJECT
 
-	. = FALSE
+/obj/temp_visual/infestor_tendrils
+	icon = 'icons/map_project/port/infestation.dmi'
+	icon_state = "feeding"
+	pixel_x = -32
+	pixel_y = -32
+	duration = 6 SECONDS
 
-	// Now for the stun.
-	var/mob/living/victim = null
-	for(var/mob/living/L in T) // So player-controlled spiders only need to click the tile to stun them.
-		if(L == src)
-			continue
+/mob/living/simple_animal/hostile/daemon/headcrab/infestor/proc/maintains_grip(mob/living/carbon/human/victim, serial, start_health)
+	return !stat && health >= start_health && serial == poise_break_serial && victim.stat != DEAD
 
-		if(ishuman(L))
-			var/mob/living/carbon/human/H = L
-			if(H.check_shields(damage = 0, damage_source = src, attacker = src, def_zone = null, attack_text = "the leap"))
-				continue // We were blocked.
-
-		victim = L
-		break
-	if(victim?.evade_hazard(src))
-		set_AI_busy(FALSE)
+/mob/living/simple_animal/hostile/daemon/headcrab/infestor/after_pounce(mob/living/carbon/human/victim)
+	if(!can_feed(victim) || victim.do_unique_target_user || !isturf(victim.loc))
 		return
-	if (victim?.skill_attempt(SKILL_COMBAT, SKILL_MASTER))
-		visible_message(SPAN_DANGER("\The [victim] knocks the [src] to the ground!"))
-		set_AI_busy(FALSE)
+	var/obj/temp_visual/infestor_tendrils/grip = new(victim.loc, get_dir(victim, src))
+	if(victim.lying)
+		grip.icon_state = "prone"
+	flick(grip.icon_state, grip)
+	visible_message(SPAN_DANGER("\The [src] hooks its tendrils around \the [victim]'s head!"))
+	to_chat(victim, SPAN_DANGER("You feel the hooks catch in your scalp. Pull away!"))
+	var/datum/callback/check = new(src, PROC_REF(maintains_grip), victim, poise_break_serial, health)
+	var/interrupted = do_after_detailed(src, 5 SECONDS, victim, DO_PUBLIC_UNIQUE, continue_check = check)
+	qdel(grip)
+	if(QDELETED(src) || QDELETED(victim))
 		return
-	if(victim)
-		victim.Weaken(rand(0,2))
-		victim.visible_message(SPAN_DANGER("\The [src] pounces on \the [victim]!"))
-		to_chat(victim, SPAN_CLASS("critical", "\The [src] pounces on you!"))
-		. = TRUE
+	if(interrupted || !can_feed(victim))
+		to_chat(victim, SPAN_NOTICE("The tendrils come loose."))
+		return
+	if(!isturf(victim.loc))
+		return
+	var/turf/site = victim.loc
+	victim.death()
+	if(QDELETED(victim) || victim.stat != DEAD || victim.loc != site)
+		return
+	victim.buckled?.unbuckle_mob()
+	victim.stop_pulling()
+	victim.release_puller()
+	for(var/obj/item/grab/G in victim.grabbed_by)
+		qdel(G)
+	var/mob/living/simple_animal/hostile/infested/host = new(site)
+	host.take_body(victim)
+	host.visible_message(SPAN_DANGER("Blood runs down [victim]'s face. The body jerks upright!"))
+	playsound(site, 'sound/effects/splat.ogg', 30, TRUE)
+	host.creature_call()
+	admin_attack_log(src, victim, "Infested their victim.", "Was infested.", "infested")
 
-	set_AI_busy(FALSE)
+/mob/living/simple_animal/hostile/infested
+	name = "infested body"
+	desc = "Blood streams from the scalp into the eyes and mouth. The fingers twitch and clutch at the air."
+	icon = 'icons/mob/human.dmi'
+	icon_state = "body_m_s"
+	faction = "Demon"
+	ai_holder = /datum/ai_holder/simple_animal/melee/infested
+	skillset = /datum/skillset/combat_animal/undead
+	natural_weapon = /obj/item/natural_weapon/claws
+	attack_sound = 'sound/voice/creatures/spider.ogg'
+	maxhealth = 100
+	health = 100
+	break_stuff_probability = 0
+	destroy_surroundings = FALSE
+	var/mob/living/carbon/human/body
+	var/obj/stop/infested_grip/grip
+
+/datum/ai_holder/simple_animal/melee/infested
+	violent_breakthrough = FALSE
+	can_breakthrough = FALSE
+	aggression_range = 7
+	pursue_warning = TRUE
+	mauling = TRUE
+	cooperative = FALSE
+
+/datum/ai_holder/simple_animal/melee/infested/can_pursue(atom/movable/target)
+	var/mob/living/L = target
+	if(!istype(L) || (L.stat == UNCONSCIOUS && holder.IIsAlly(L)))
+		return FALSE
+	return ..()
+
+/mob/living/simple_animal/hostile/infested/IIsAlly(mob/living/L)
+	if(!istype(L))
+		return FALSE
+	return ..() || istype(L, /mob/living/simple_animal/hostile/daemon) || istype(L, /mob/living/simple_animal/familiar/horror) || istype(L, /mob/living/simple_animal/borer) || (ishuman(L) && L.HasTrait(/singleton/trait/daemon_host))
+
+/mob/living/simple_animal/hostile/infested/proc/take_body(mob/living/carbon/human/H)
+	body = H
+	H.forceMove(src)
+	name = "infested [H.name]"
+	dir = H.dir
+	icon = H.stand_icon
+	icon_state = ""
+	icon_living = ""
+	var/list/layers = list()
+	for(var/entry in H.overlays_standing)
+		var/list/parts = islist(entry) ? entry : list(entry)
+		for(var/image/I in parts)
+			var/image/copy = image(null)
+			copy.appearance = I.appearance
+			copy.transform = null
+			layers += copy
+	var/obj/item/organ/external/head/head = H.organs_by_name[BP_HEAD]
+	if(istype(head) && !head.is_stump())
+		var/image/eyes = head.get_eye_overlay()
+		if(eyes)
+			layers += eyes
+	layers += overlay_image('icons/mob/human_races/species/human/blood_mask.dmi', "maskblood", "#ac1010", RESET_COLOR, layer = FLOAT_LAYER)
+	AddOverlays(layers)
+	var/list/scale = H.get_scale()
+	transform = matrix().Update(scale_x = scale[1], scale_y = scale[2], offset_y = 16 * (scale[2] - 1))
+
+/mob/living/simple_animal/hostile/infested/Life()
+	if(QDELETED(body) || body.loc != src || body.stat != DEAD)
+		qdel(src)
+		return
+	return ..()
+
+/mob/living/simple_animal/hostile/infested/death(gibbed, deathmessage, show_dead_message)
+	. = ..()
+	if(stat == DEAD && !QDELETED(src))
+		qdel(src)
+
+/mob/living/simple_animal/hostile/infested/Destroy()
+	QDEL_NULL(grip)
+	if(!QDELETED(body) && body.loc == src)
+		body.forceMove(get_turf(src))
+	body = null
+	return ..()
+
+/mob/living/simple_animal/hostile/infested/do_attack(atom/A, turf/T)
+	if(!isliving(A) || IIsAlly(A))
+		return FALSE
+	return ..()
+
+/mob/living/simple_animal/hostile/infested/apply_melee_effects(mob/living/prey)
+	if(grip || prey.stat == DEAD || prey.anchored || prey.buckled || !isturf(prey.loc) || !Adjacent(prey) || IIsAlly(prey))
+		return
+	for(var/obj/stop/S in prey.loc)
+		if(S.victim == prey)
+			return
+	if(prey.evade_grapple(src))
+		return
+	grip = new(prey.loc)
+	grip.host = src
+	grip.victim = prey
+	GLOB.moved_event.register(src, grip, /obj/stop/infested_grip/proc/release_grip)
+	GLOB.moved_event.register(prey, grip, /obj/stop/infested_grip/proc/release_grip)
+	GLOB.death_event.register(prey, grip, /obj/stop/infested_grip/proc/release_grip)
+	GLOB.destroyed_event.register(prey, grip, /obj/stop/infested_grip/proc/release_grip)
+	QDEL_IN(grip, 3 SECONDS)
+	prey.visible_message(SPAN_DANGER("\The [src] grabs \the [prey]!"), SPAN_WARNING("\The [src] grabs you! Resist to break free."))
+
+/obj/stop/infested_grip
+	name = "clutching fingers"
+	icon = null
+	mouse_opacity = 0
+	anchored = TRUE
+	var/mob/living/simple_animal/hostile/infested/host
+
+/obj/stop/infested_grip/proc/release_grip()
+	qdel(src)
+
+/obj/stop/infested_grip/Destroy()
+	GLOB.moved_event.unregister(host, src)
+	GLOB.moved_event.unregister(victim, src)
+	GLOB.death_event.unregister(victim, src)
+	GLOB.destroyed_event.unregister(victim, src)
+	host.grip = null
+	host = null
+	victim = null
+	return ..()
 
 /mob/living/simple_animal/hostile/daemon/minion
-	skillset = /datum/skillset/creature/daemon/minion
-	name = "???"
-	desc = "A vile banana thing of the warp."
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/minion
+	say_list = /datum/say_list/daemon/minion
+	speak_emote = list("snickers")
+	skillset = /datum/skillset/creature/daemon/wild/minion
+	name = "daemonic minion"
+	desc = "A squat, yellow-skinned daemon with a single staring eye. Its black claws nearly touch the ground."
 	icon = 'icons/mob/Demon.dmi'
 	icon_state = "minion_1"
 	icon_living = "minion_1"
-	icon_dead = "goliath_dead"
+	icon_dead = "minion_dead"
 	see_in_dark = 8
-	maxhealth = 255
-	health = 255
+	maxhealth = 90
+	health = 90
 	movement_cooldown = 3
 	move_to_delay = 2
 	speed = 2.5
 	bleed_colour = "#dfe764"
-	dodgey = 25
-	blocky = 15
+	dodgey = 20
+	blocky = 0
 	pass_flags = 0
+	natural_weapon = /obj/item/natural_weapon/daemon/minion
+	natural_armor = list(
+		melee = 5,
+		bullet = 15,
+		laser = 15,
+		energy = 20,
+		bio = 100,
+		rad = 100,
+		bomb = 25,
+		)
 
 /mob/living/simple_animal/hostile/daemon/headcrab
-	skillset = /datum/skillset/creature/daemon/headcrab
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/ambush
+	say_list = /datum/say_list/daemon/headcrab
+	speak_emote = list("hisses")
+	default_pixel_x = -16
+	pixel_x = -16
+	special_attack_min_range = 2
+	special_attack_max_range = 4
+	special_attack_cooldown = 10 SECONDS
+	special_attack_delay = 0.8 SECONDS
+	special_warning = "draws its legs beneath it!"
+	skillset = /datum/skillset/creature/daemon/wild/headcrab
 	name = "daemonic parasite"
-	desc = "A disgusting flesh creature formed out of flesh vines that have occupied a human head..."
+	desc = "A severed head scuttles along on the strands of muscle trailing from its neck."
 	icon = 'icons/map_project/port/components_large.dmi'
 	icon_state = "head"
 	icon_living = "head"
 	icon_dead = "head_dead_2"
 	see_in_dark = 8
-	maxhealth = 70
-	health = 70
+	maxhealth = 45
+	health = 45
 	movement_cooldown = 3
 	move_to_delay = 2
 	speed = 2.5
-	dodgey = 35
+	dodgey = 25
 	blocky = 0
 	pass_flags = PASS_FLAG_TABLE
 	natural_weapon = /obj/item/natural_weapon/daemon/infestor
 	natural_armor = list(
-		melee = ARMOR_MELEE_FLAK,
-		bullet = ARMOR_BALLISTIC_FLAK,
-		laser = ARMOR_LASER_FLAK,
-		energy = 25,
+		melee = 2,
+		bullet = 8,
+		laser = 8,
+		energy = 10,
 		bio = 100,
 		rad = 100,
 		bomb = 15,
 		)
 
 /obj/item/natural_weapon/daemon/infestor
-	force = 25
-	armor_penetration = 5
+	force = 15
+	armor_penetration = 3
 	sharp = TRUE
 	edge = TRUE
-	attack_cooldown = 3 SECONDS
+	attack_cooldown = 2 SECONDS
 	attack_verb = list("mauled", "bitten")
 
-/mob/living/simple_animal/hostile/daemon/headcrab/do_special_attack(atom/A, turf/aim)
-	set waitfor = FALSE
-	set_AI_busy(TRUE)
-
-	// Execute the leap
-	status_flags |= LEAPING
-	visible_message(SPAN_DANGER("\The [src] leaps at \the [A]!"))
-	throw_at(get_step(aim, get_turf(src)), special_attack_max_range+1, 1, src)
-	var/leap_sound = 'sound/weapons/spiderlunge.ogg'
-	playsound(src, leap_sound, 75, 1)
-	sleep(5)
-
-	if (status_flags & LEAPING)
-		status_flags &= ~LEAPING
-
-	var/turf/T = get_turf(src)
-	. = FALSE
-
-	// Attempt attack on landing
-	var/mob/living/carbon/human/victim = null
-	for (var/mob/living/carbon/human/L in T)
-		if (L == src)
-			continue
-		if (ishuman(L))
-			var/mob/living/carbon/human/H = L
-			if (H.check_shields(damage = 0, damage_source = src, attacker = src, def_zone = null, attack_text = "the leap"))
-				continue // Shield blocked the leap.
-
-			victim = L
-			break
-
-	if (victim && !victim.evade_hazard(src))
-		. = TRUE
-		victim.Weaken(rand(0,2))
-		victim.visible_message(SPAN_DANGER("\The [src] pounces on \the [victim]!"))
-		to_chat(victim, SPAN_CLASS("critical", "\The [src] pounces on you!"))
-
-		// Infection sequence
-		visible_message(SPAN_DANGER("\The [src] hunkers down over \the [victim], tearing into their flesh."))
-		playsound(loc, 'sound/effects/bonebreak3.ogg', 20, 1)
-
-		victim.adjustHalLoss(25)
-		if (do_after(src, 5 SECONDS, victim, DO_DEFAULT | DO_USER_UNIQUE_ACT, INCAPACITATION_KNOCKOUT))
-			admin_attack_log(src, victim, "Consumed their victim.", "Was consumed.", "consumed")
-
-			if (!victim.lying && victim.stat != DEAD)
-				return
-			if (victim.stat != DEAD && victim.skill_attempt(SKILL_COMBAT, SKILL_MASTER))
-				set_AI_busy(FALSE)
-				visible_message(SPAN_DANGER("\The [victim] knocks the [src] to the ground!"))
-				return
-			victim.reagents.add_reagent(/datum/reagent/zombie, 35) // Ensure infection
-			if (victim.getBruteLoss() > victim.maxhealth * 1.5)
-				to_chat(src, SPAN_WARNING("You've scraped \the [victim]'s brain down to the bones already!"))
-				if (victim.stat != DEAD)
-					victim.zombify()
-				else if (!(MUTATION_SKELETON in victim.mutations))
-					if (istype(victim, /mob/living/carbon/human/monkey))
-						victim.gib()
-					else
-						for (var/obj/item/clothing/clothing in victim.contents)
-							if (!istype(clothing, /obj/item/clothing/under) && !istype(clothing, /obj/item/clothing/suit))
-								victim.remove_from_mob(clothing)
-						victim.ChangeToSkeleton()
-						victim.adjustBruteLoss(500)
-					to_chat(src, SPAN_DANGER("You shred and rip apart \the [victim]'s brains!"))
-					playsound(loc, 'sound/effects/splat.ogg', 40, 1)
-				return
-
-			to_chat(victim, SPAN_DANGER("\The [src] scrapes your brain from your skull!"))
-			to_chat(src, SPAN_DANGER("You feed hungrily off \the [victim]'s brains."))
-			visible_message(SPAN_DANGER("\The [src] feeds hungrily off \the [victim]'s brains!"))
-
-			if (victim.is_zombie())
-				return
-
-			victim.adjustHalLoss(25)
-			victim.apply_damage(rand(50, 60), DAMAGE_BRUTE, BP_CHEST)
-			victim.adjustBruteLoss(20)
-			victim.update_surgery()
-
-			victim.adjust_nutrition(40)
-			victim.adjustToxLoss(-20)
-
-			playsound(loc, 'sound/effects/splat.ogg', 20, 1)
-			new /obj/decal/cleanable/blood/splatter(get_turf(src), victim.species.get_blood_colour(victim))
-			if (victim.getBruteLoss() > victim.maxhealth * 0.75 && prob(50))
-				gibs(get_turf(src), victim.dna)
-				visible_message(SPAN_DANGER("\The [src] tears out \the [victim]'s brain!"))
-
-			// Die after completing the full feeding sequence
-			src.health -= 100
-		else
-			visible_message(SPAN_WARNING("\The [src] leaves their meal for later."))
-			// If the attack is interrupted or abandoned, the creature will not die.
-
-	set_AI_busy(FALSE)
-
-
 /mob/living/simple_animal/hostile/daemon/headcrab/infestor
-	skillset = /datum/skillset/creature/daemon/headcrab/infestor
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/ambush/infestor
+	default_pixel_x = -8
+	pixel_x = -8
+	special_attack_min_range = 2
+	special_attack_max_range = 4
+	special_attack_cooldown = 15 SECONDS
+	special_attack_delay = 1.2 SECONDS
+	special_warning = "spreads its tendrils and crouches!"
+	skillset = /datum/skillset/creature/daemon/wild/headcrab/infestor
 	name = "daemonic infestor"
-	desc = "A disgusting motherly creature with long tentacles protruding from it's mating hole."
+	desc = "A split ribcage crawls on hooked limbs. A pair of thin red tendrils probe the air above it."
 	icon = 'icons/map_project/port/components_large.dmi'
 	icon_state = "example"
 	icon_living = "example"
-	icon_dead = "torso_lying_2"
+	icon_dead = "infestor_dead"
 	see_in_dark = 8
-	maxhealth = 155
-	health = 155
+	maxhealth = 140
+	health = 140
 	movement_cooldown = 3
 	move_to_delay = 2
 	speed = 3
 	dodgey = 10
-	blocky = 15
+	blocky = 5
 	pass_flags = null
-	natural_weapon = /obj/item/natural_weapon/daemon
+	natural_weapon = /obj/item/natural_weapon/daemon/mother
 	natural_armor = list(
-		melee = ARMOR_MELEE_FLAK,
-		bullet = ARMOR_BALLISTIC_FLAK,
-		laser = ARMOR_LASER_FLAK,
+		melee = 7,
+		bullet = 20,
+		laser = 20,
 		energy = 25,
 		bio = 100,
 		rad = 100,
 		bomb = 15,
 		)
+
+/obj/item/natural_weapon/daemon/claws
+	force = 32
+	armor_penetration = 6
+
+/obj/item/natural_weapon/daemon/plague_claws
+	force = 30
+	armor_penetration = 5
+	attack_cooldown = 2.5 SECONDS
+
+/obj/item/natural_weapon/daemon/zygote/worm
+	force = 25
+	armor_penetration = 20
+	attack_cooldown = 3 SECONDS
+
+/obj/item/natural_weapon/daemon/beast
+	swing_sound = "bladed_large_swing"
+	force = 36
+	armor_penetration = 7
+
+/obj/item/natural_weapon/daemon/minion
+	force = 22
+	armor_penetration = 4
+
+/obj/item/natural_weapon/daemon/mother
+	force = 28
+	armor_penetration = 5
+
+/mob/living/simple_animal/hostile/daemon/summoned
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon
+	skillset = /datum/skillset/creature/daemon
+	natural_weapon = /obj/item/natural_weapon/daemon
+
+/mob/living/simple_animal/hostile/daemon/hulk/summoned
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon
+	special_attack_min_range = null
+	special_attack_max_range = null
+	skillset = /datum/skillset/creature/daemon/hulk
+	natural_weapon = /obj/item/natural_weapon/daemon/hulk/summoned
+	health = 700
+	maxhealth = 700
+	dodgey = 2
+	natural_armor = list(
+		melee = ARMOR_MELEE_CARAPACE,
+		bullet = ARMOR_BALLISTIC_CARAPACE + 2,
+		laser = ARMOR_LASER_CARAPACE + 2,
+		energy = 40,
+		bio = 100,
+		rad = 100,
+		bomb = 25,
+		)
+
+/obj/item/natural_weapon/daemon/hulk/summoned
+	sharp = TRUE
+	edge = TRUE
+	attack_cooldown = 2 SECONDS
+
+/mob/living/simple_animal/hostile/daemon/zygote/worm/summoned
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon
+	skillset = /datum/skillset/creature/daemon/zygote
+	natural_weapon = /obj/item/natural_weapon/daemon/zygote/summoned
+	health = 255
+	maxhealth = 255
+	dodgey = 20
+	blocky = 10
+	natural_armor = list(
+		melee = 13,
+		bullet = ARMOR_BALLISTIC_FLAK,
+		laser = ARMOR_LASER_POWER_ARMOUR,
+		energy = 40,
+		bio = 100,
+		rad = 100,
+		bomb = 20,
+		)
+
+/obj/item/natural_weapon/daemon/zygote/summoned
+	force = 35
+	armor_penetration = 33
+
+/mob/living/simple_animal/hostile/shadow
+	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/shadow
+	name = "warping shadow"
+	desc = "What used to be human once has been turned into some sort of warping abomination, you cannot even tell if it's looking at you or preparing to attack."
+	icon = 'icons/map_project/creatures.dmi'
+	icon_state = "shadow"
+	icon_living = "shadow"
+	icon_dead = "shadow_dead"
+	skillset = /datum/skillset/creature/daemon/wild/shadow
+	faction = "Demon"
+	maxhealth = 130
+	health = 130
+	see_in_dark = 8
+	movement_cooldown = 2
+	speed = 1
+	dodgey = 25
+	blocky = 0
+	natural_weapon = /obj/item/natural_weapon/claws
+	can_bleed = FALSE
+	min_gas = null
+	max_gas = null
+	minbodytemp = 0
+	meat_type = null
+
+/mob/living/simple_animal/hostile/shadow/subject_22
+	desc = "Increased use of Obscura alongside other chemicals turned the heretical pilgrim into this, further study required once hostility lowers to an acceptable level."
+
 /*
 
 
@@ -913,84 +1345,6 @@
 	see_in_dark = 6
 
 	speed = 1.6
-
-/mob/living/simple_animal/hostile/nurgling
-	skillset = /datum/skillset/creature/nurgling
-	name = "nurgling"
-	desc = "A small, flabby, impish lesser daemon of Nurgle. It stares at you with a wide grin."
-	icon = 'icons/mob/animal2.dmi'
-	throw_range = 600
-	icon_state = "stinky"
-	icon_living = "stinky"
-	icon_dead = "stinky_dead"
-	pass_flags = PASS_FLAG_TABLE
-	speak = list("Hihihihihi", "Hreee!", "Teehee!")
-	speak_emote = list("giggles", "laughs", "sneers")
-	emote_hear = list("giggles", "smirks", "yaps", "squeals")
-	emote_see = list("jumps around!", "picks its nose", "claps")
-	speak_chance = 75
-	turns_per_move = 25
-	speed = 5
-	maxhealth = 450
-	health = 450
-	response_help  = "pats"
-	response_disarm = "kicks aside"
-	response_harm   = "stomps"
-	see_in_dark = 5
-	possession_candidate = 1
-	holder_type = /obj/item/holder
-	mob_size = 1
-	density = 0
-
-	var/death_msg = "lets out a waning screech, bursting into a mess of entrails."
-
-	harm_intent_damage = 35
-	melee_damage_lower = 30
-	melee_damage_upper = 40
-	attacktext = "slashed"
-	attack_sound = 'sound/weapons/bite.ogg'
-
-	faction = "Chaos"
-
-/mob/living/simple_animal/hostile/retaliate/nurgling/FindTarget()
-	. = ..()
-	if(.)
-		visible_emote("hisses angrily at [.]!")
-
-/mob/living/simple_animal/hostile/retaliate/nurgling/AttackingTarget()
-	. =..()
-	var/mob/living/L = .
-	if(istype(L))
-		if(prob(1))
-			L.Weaken(1)
-			L.visible_message("<span class='danger'>\the [src] knocks down \the [L]!</span>")
-
-/mob/living/simple_animal/hostile/shadow
-	name = "Warping Shadow"
-	desc = "What used to be human once has been turned into some sort of warping abomination, you cannot even tell if it's looking at you or preparing to attack."
-	icon = 'icons/map_project/creatures.dmi'
-	icon_state = "shadow"
-	icon_living = "shadow"
-	icon_dead = "shadow_dead"
-	speak_chance = 0
-	turns_per_move = 25
-	response_help = "passes through"
-	response_disarm = "shoves"
-	response_harm = "hits"
-	speed = 1
-	maxhealth = 320
-	health = 320
-	faction = "Demon"
-
-	harm_intent_damage = 20
-	melee_damage_lower = 25
-	melee_damage_upper = 45
-	attacktext = "slashes"
-	attack_sound = 'sound/hallucinations/growl1.ogg'
-
-
-/mob/living/simple_animal/hostile/shadow/subject_22 // Xeno Research Area
-	desc = "Increased use of Obscura alongside other chemicals turned the heretical pilgrim into this, further study required once hostility lowers to an acceptable level."
 
 /mob/living/simple_animal/hostile/undead
 	name = "Reanimated Corpse"

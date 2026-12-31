@@ -1,7 +1,7 @@
 /mob/living/carbon/human/proc/rise_from_blight(datum/plague/source)
 	if(QDELETED(src) || QDELETED(source) || plague != source || gibbing || HasTrait(/singleton/trait/daemon_host))
 		return
-	if(sworn_to_nurgle())
+	if(sworn_to_nurgle() || istype(loc, /mob/living/simple_animal/hostile/infested))
 		source.turning = FALSE
 		return
 	var/tears = istype(source, /datum/plague/tears)

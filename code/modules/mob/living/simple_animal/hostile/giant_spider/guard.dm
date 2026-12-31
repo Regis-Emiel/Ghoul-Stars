@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/giant_spider/guard
+	ai_holder = /datum/ai_holder/simple_animal/melee/spider/guard
 	desc = "A monstrously huge brown spider. This one has terrible red eyes."
 	icon_state = "guard"
 	icon_living = "guard"
@@ -19,10 +20,9 @@
 
 /obj/item/natural_weapon/bite/spider/strong
 
-/datum/ai_holder/simple_animal/melee/spider/guard/find_target(list/possible_targets, has_targets_list)
-	. = ..()
-	var/mob/living/simple_animal/hostile/giant_spider/guard/G = holder
-	G.find_nurse(possible_targets)
+/datum/ai_holder/simple_animal/melee/spider/guard
+	wander = FALSE
+	patrol_radius = 4
 
 /mob/living/simple_animal/hostile/giant_spider/guard/Life()
 	. = ..()

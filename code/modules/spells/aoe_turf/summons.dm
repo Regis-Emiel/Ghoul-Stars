@@ -21,6 +21,6 @@
 	summon_amt = 10
 	range = 3
 
-	summon_type = list(/mob/living/simple_animal/hostile/creature)
+	summon_type = list(/mob/living/simple_animal/hostile/creature/summoned)
 
 	hud_state = "wiz_creature"

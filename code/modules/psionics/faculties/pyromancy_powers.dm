@@ -54,7 +54,7 @@
 	use_description = "Leap into a visible floor fire, inferno or wall of flame. The fire remains dangerous when you arrive."
 
 /singleton/psionic_power/focused/field/fire_leap/cast_reach(datum/psi_complexus/psi)
-	return min(reach, 5 + psi.cast_grade(faculty) - min_rank)
+	return min(reach, 5 + casting_grade(psi) - min_rank)
 
 /singleton/psionic_power/focused/field/fire_leap/valid_target(mob/living/caster, atom/target)
 	if(!..() || caster.buckled || caster.anchored || caster.controlled_by_grab())

@@ -22,6 +22,7 @@ Small, little HP, poisonous.
 	mob_size = MOB_MINISCULE
 	can_escape = TRUE
 	pass_flags = PASS_FLAG_TABLE
+	special_warning = "rears up, baring its teeth!"
 	natural_weapon = /obj/item/natural_weapon/bite
 
 	ai_holder = /datum/ai_holder/hostile/melee/voxslug
@@ -34,6 +35,7 @@ Small, little HP, poisonous.
 			. -= H
 
 /datum/ai_holder/hostile/melee/voxslug/engage_target()
+	set waitfor = FALSE
 	if (isliving(holder.loc.loc))
 		return
 
@@ -43,7 +45,12 @@ Small, little HP, poisonous.
 	if(istype(target, /mob/living/carbon/human))
 		var/mob/living/carbon/human/H = target
 		if(prob(H.getBruteLoss()/2))
-			V.attach(H)
+			var/turf/aim = V.special_windup(H)
+			if(!aim)
+				return
+			V.creature_strike(aim, V.get_natural_weapon())
+			if(H.loc == aim)
+				V.attach(H)
 
 /mob/living/simple_animal/hostile/voxslug/get_scooped(mob/living/carbon/grabber)
 	if(grabber.species.get_bodytype() != SPECIES_VOX)

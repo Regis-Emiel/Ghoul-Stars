@@ -107,7 +107,7 @@
 	. = ..()
 	if(.)
 		to_chat(target, SPAN_NOTICE("A healing warmth suffuses you."))
-		var/removing = rand(15,20) + 5 * (user.psi.cast_grade(PSI_BIOMANCY) - min_rank)
+		var/removing = rand(15,20) + 5 * (casting_grade(user.psi) - min_rank)
 		if(target.radiation)
 			to_chat(user, SPAN_NOTICE("You repair some of the radiation-damaged tissue within \the [target]..."))
 			if(target.radiation > removing)
@@ -147,7 +147,7 @@
 	return TRUE
 
 /singleton/psionic_power/revive/invoke(mob/living/user, mob/living/target)
-	var/biomancy_rank = user.psi.cast_grade(PSI_BIOMANCY)
+	var/biomancy_rank = casting_grade(user.psi)
 	if(!isliving(target) || !istype(target) || user.zone_sel.selecting != BP_HEAD)
 		return FALSE
 	if(!can_revive(target))
@@ -160,7 +160,7 @@
 		user.visible_message(SPAN_NOTICE("<i>\The [user] splays out their hands over \the [target]'s body...</i>"))
 		if(!user.channel_psi_grab(target, BP_HEAD, 10 SECONDS))
 			return TRUE
-		if(!available_to(user.psi) || !user.psi.can_use_passive() || user.psi.cast_grade(PSI_BIOMANCY) < biomancy_rank || !can_revive(target))
+		if(!available_to(user.psi) || !user.psi.can_use_passive() || casting_grade(user.psi) < biomancy_rank || !can_revive(target))
 			return TRUE
 
 		if(prob(user.warp_mishap_chance(biomancy_rank, 20)))

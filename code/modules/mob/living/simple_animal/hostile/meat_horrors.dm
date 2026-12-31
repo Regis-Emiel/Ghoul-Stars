@@ -37,13 +37,14 @@
 	say_list = /datum/say_list/meat
 
 /obj/item/natural_weapon/meatbits
-	force = 30
+	force = 28
 	sharp = TRUE
 	edge = TRUE
 	attack_cooldown = 1.5 SECONDS
 	attack_verb = list("mauled", "slashed")
 
 /mob/living/simple_animal/hostile/meat/abomination
+	ai_holder = /datum/ai_holder/simple_animal/melee/meat/abomination
 	name = "abomination"
 	desc = "A monstrously huge wall of flesh, it looks like you took who knows how many humans and put them together..."
 	icon = 'icons/mob/simple_animal/nightmaremonsters.dmi'
@@ -113,6 +114,7 @@
 		)
 
 /mob/living/simple_animal/hostile/meat/strippedhuman
+	ai_holder = /datum/ai_holder/simple_animal/melee/meat/strippedhuman
 	name = "turned human"
 	desc = "What's left of a human. Their body's chest cavity is ripped open, their organs spilling out. It twitches, ready for it's next victim..."
 	icon = 'icons/mob/simple_animal/nightmaremonsters.dmi'
@@ -149,6 +151,7 @@
 	say_list = /datum/say_list/meat/human
 
 /mob/living/simple_animal/hostile/meat/humansecurity
+	ai_holder = /datum/ai_holder/simple_animal/melee/meat/humansecurity
 	name = "turned security"
 	desc = "What's left of a imperial security guard. The only way you can tell is by the tatters of their uniform. That armor they wore in life now gives them a bit of hardiness in death..."
 	icon = 'icons/mob/simple_animal/nightmaremonsters.dmi'
@@ -183,6 +186,7 @@
 		)
 
 /mob/living/simple_animal/hostile/meat/horrorminer
+	ai_holder = /datum/ai_holder/simple_animal/melee/meat/horrorminer
 	name = "turned miner"
 	desc = "What's left of a miner. Their head is hanging off the back by a few scraps of fabric."
 	icon = 'icons/mob/simple_animal/nightmaremonsters.dmi'
@@ -218,6 +222,7 @@
 		)
 
 /mob/living/simple_animal/hostile/meat/horrorsmall
+	ai_holder = /datum/ai_holder/simple_animal/melee/meat/horrorsmall
 	name = "smaller horror"
 	desc = "A creature with more legs than it could possibly need. It has multiple sets of eyes, though they're all human..."
 	icon = 'icons/mob/simple_animal/nightmaremonsters.dmi'
@@ -254,6 +259,38 @@
 
 /datum/ai_holder/simple_animal/melee/meat
 	speak_chance = 5
+	cooperative = FALSE
+	threaten_delay = 1 SECOND
+	run_hearing = 10
+	shot_hearing = 16
+	pursue_warning = TRUE
+
+/datum/ai_holder/simple_animal/melee/meat/strippedhuman
+	aggression_range = 4
+	threaten_delay = 1.5 SECONDS
+	run_hearing = 8
+	shot_hearing = 14
+	pursue_warning = FALSE
+
+/datum/ai_holder/simple_animal/melee/meat/horrorminer
+	threaten_delay = 1.5 SECONDS
+	run_hearing = 9
+
+/datum/ai_holder/simple_animal/melee/meat/humansecurity
+	run_hearing = 9
+
+/datum/ai_holder/simple_animal/melee/meat/horrorsmall
+	aggression_range = 4
+	threaten_delay = 0.75 SECONDS
+	run_hearing = 7
+	shot_hearing = 12
+	pursue_warning = FALSE
+
+/datum/ai_holder/simple_animal/melee/meat/abomination
+	aggression_range = 6
+	threaten_delay = 1.5 SECONDS
+	run_hearing = 12
+	shot_hearing = 20
 
 /datum/say_list/meat
 	emote_hear = list("roars!", "groans..")

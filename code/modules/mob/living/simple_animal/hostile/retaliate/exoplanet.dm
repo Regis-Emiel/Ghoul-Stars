@@ -14,7 +14,6 @@
 	next_hunt = world.time + 4 SECONDS
 	for(var/mob/living/carbon/human/H in view(hunt_range, src))
 		if(isturf(H.loc) && ai_holder.can_attack(H) && detects_prey(H))
-			visible_message(SPAN_WARNING("\The [src] fixes its gaze on [H]!"))
 			ai_holder.give_target(H)
 			return
 
@@ -335,14 +334,26 @@
 	speak_chance = 5
 
 /datum/ai_holder/simple_animal/samak
+	hostile = FALSE
+	warn_on_hunt = TRUE
+	threaten_delay = 1.5 SECONDS
+	run_hearing = 0
 	speak_chance = 5
 
 /datum/ai_holder/simple_animal/diyaab
+	hostile = FALSE
+	warn_on_hunt = TRUE
+	threaten_delay = 1 SECOND
+	run_hearing = 0
 	speak_chance = 5
 	returns_home = TRUE
 	max_home_distance = 2
 
 /datum/ai_holder/simple_animal/shantak
+	hostile = FALSE
+	warn_on_hunt = TRUE
+	threaten_delay = 0.75 SECONDS
+	run_hearing = 0
 	speak_chance = 2
 
 /datum/ai_holder/simple_animal/passive/thinbug

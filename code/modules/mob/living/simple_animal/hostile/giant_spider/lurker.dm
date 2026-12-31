@@ -4,7 +4,7 @@
 // Hitting the spider before it does its ambush attack will break the cloak and make the spider flee.
 
 /mob/living/simple_animal/hostile/giant_spider/lurker
-	desc = "Translucent and white, it makes you shudder to look at it. This one has incandescent red eyes."
+	desc = "A translucent white spider with glowing red eyes."
 
 	icon_state = "lurker"
 	icon_living = "lurker"

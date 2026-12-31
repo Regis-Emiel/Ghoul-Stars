@@ -47,7 +47,7 @@
 			return id
 
 /singleton/psionic_power/proc/casting_grade(datum/psi_complexus/psi)
-	return psi.cast_grade(alternate_disciplines ? casting_discipline(psi) : faculty)
+	return psi.cast_grade(alternate_disciplines ? casting_discipline(psi) : faculty, max(PSI_RANK_IOTA, min_rank))
 
 /singleton/psionic_power/proc/has_discipline(datum/psi_complexus/psi)
 	if(faculty in psi.active_disciplines)

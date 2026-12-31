@@ -303,6 +303,7 @@
 					break
 
 /mob/living/simple_animal/hostile/plague_zombie/monasterium
+	skillset = /datum/skillset/combat_animal/undead
 	ai_holder = /datum/ai_holder/simple_animal/melee/monasterium
 
 /datum/ai_holder/simple_animal/melee/monasterium
@@ -351,26 +352,42 @@
 	var/list/steps = list()
 	var/index = 1
 	var/finished = FALSE
+	var/last_slice
 	var/static/budget_tick
-	var/static/remaining
+	var/static/list/pending = list()
 
 /datum/monasterium_trail/New(turf/site)
 	steps[site] = site
 
 /datum/monasterium_trail/proc/next_step(turf/from)
-	if(finished || steps[from])
+	if(finished || steps[from] || last_slice == world.time || (src in pending))
 		return steps[from]
-	if(budget_tick != world.time)
-		budget_tick = world.time
-		remaining = 48
-	while(remaining > 0 && index <= length(steps))
+	if(!length(pending) && budget_tick != world.time)
+		expand()
+		return steps[from]
+
+	pending += src
+	if(length(pending) == 1)
+		addtimer(new Callback(src, PROC_REF(advance_queue)), world.tick_lag)
+
+/datum/monasterium_trail/proc/advance_queue()
+	pending.Cut(1, 2)
+	var/turf/site = steps[1]
+	if(site && (config.run_empty_levels || SSpresence.population(site.z)))
+		expand()
+	if(length(pending))
+		var/datum/monasterium_trail/next = pending[1]
+		addtimer(new Callback(next, PROC_REF(advance_queue)), world.tick_lag)
+
+/datum/monasterium_trail/proc/expand()
+	budget_tick = world.time
+	last_slice = world.time
+	var/limit = index + 48
+	while(index < limit && index <= length(steps))
 		var/turf/T = steps[index++]
-		remaining--
 		for(var/turf/neighbor in T.monasterium_routes(null))
 			if(!steps[neighbor])
 				steps[neighbor] = T
-		if(steps[from])
-			return steps[from]
 	if(index > length(steps))
 		finished = TRUE
 

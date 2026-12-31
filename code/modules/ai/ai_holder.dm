@@ -55,7 +55,7 @@ if (!(datum.process_flags & AI_FASTPROCESSING)) { \
 
 /mob/living/Logout()
 	if (!stat && !key && ai_holder)
-		ai_holder.manage_processing(AI_PROCESSING)
+		ai_holder.resume_processing()
 	return ..()
 
 /datum/ai_holder
@@ -140,9 +140,13 @@ if (!(datum.process_flags & AI_FASTPROCESSING)) { \
 	else
 		STOP_AIFASTPROCESSING(src)
 
+/datum/ai_holder/proc/resume_processing()
+	if(stance != STANCE_SLEEP && should_wake())
+		manage_processing((stance in fastprocess_stances) ? (AI_PROCESSING|AI_FASTPROCESSING) : AI_PROCESSING)
+
 /datum/ai_holder/proc/holder_stat_change(mob, old_stat, new_stat)
 	if (old_stat >= DEAD && new_stat <= DEAD) //Revived
-		manage_processing(AI_PROCESSING)
+		resume_processing()
 	else if (old_stat <= DEAD && new_stat >= DEAD) //Killed
 		manage_processing(AI_NO_PROCESS)
 
@@ -332,11 +336,10 @@ if (!(datum.process_flags & AI_FASTPROCESSING)) { \
 		remove_target()
 
 	if (stance in STANCES_COMBAT)
-		if (target && stance != STANCE_ALERT)
-			request_help()
 		if (target && hostile && !can_pursue(target))
-			ai_log("handle_stance_stragical() : Target no longer valid, dropping.", AI_LOG_TRACE)
 			remove_target()
+		else if (target && stance != STANCE_ALERT)
+			request_help()
 
 	switch(stance)
 		if (STANCE_IDLE)
@@ -426,7 +429,7 @@ if (!(datum.process_flags & AI_FASTPROCESSING)) { \
 /datum/ai_holder/proc/resume_unattended()
 	if(holder && !holder.client && holder.stat == CONSCIOUS)
 		autopilot = TRUE
-		manage_processing(AI_PROCESSING)
+		resume_processing()
 
 #undef AI_PROCESSING
 #undef AI_FASTPROCESSING

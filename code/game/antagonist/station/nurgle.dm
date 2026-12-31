@@ -921,6 +921,7 @@ GLOBAL_LIST_EMPTY(wilting_growths)
 		addtimer(new Callback(ai_holder, TYPE_PROC_REF(/datum/ai_holder, resume_unattended)), 1 SECOND)
 
 /mob/living/simple_animal/hostile/daemon/hulk/nurgle
+	parent_type = /mob/living/simple_animal/hostile/daemon/hulk/summoned
 	speak_emote = list("growls")
 	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/flock
 	maxhealth = 400
@@ -928,9 +929,24 @@ GLOBAL_LIST_EMPTY(wilting_growths)
 	natural_weapon = /obj/item/natural_weapon/daemon/hulk/nurgle
 
 /obj/item/natural_weapon/daemon/hulk/nurgle
+	parent_type = /obj/item/natural_weapon/daemon/hulk/summoned
 	force = 45
 
 /mob/living/simple_animal/hostile/daemon/plaguebearer/cradle
+	skillset = /datum/skillset/creature/daemon/plaguebearer
+	maxhealth = 150
+	health = 150
+	natural_weapon = /obj/item/natural_weapon/daemon
+	dodgey = 15
+	natural_armor = list(
+		melee = ARMOR_MELEE_FLAK,
+		bullet = ARMOR_BALLISTIC_FLAK + 2,
+		laser = ARMOR_LASER_CARAPACE,
+		energy = 35,
+		bio = 100,
+		rad = 100,
+		bomb = 25,
+		)
 	speak_emote = list("intones")
 	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/flock
 

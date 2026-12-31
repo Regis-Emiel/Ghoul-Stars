@@ -44,7 +44,7 @@
 /obj/item/natural_weapon/whalebone
 	name = "head"
 	attack_verb = list("ramed")
-	force = 37
+	force = 32
 
 /mob/living/simple_animal/hostile/retaliate/space_whale/Initialize()
 	. = ..()

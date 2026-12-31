@@ -82,11 +82,13 @@
 	else if (holder.ICheckRangedAttack(target) && (distance <= max_range(target)) )
 		on_engagement(target)
 		if (firing_lanes && !test_projectile_safety(target))
-			// Nudge them a bit, maybe they can shoot next time.
-			var/turf/T = get_step(holder, pick(GLOB.cardinal))
-			if (T)
-				holder.IMove(get_step_towards(holder, T)) // IMove() will respect movement cooldown.
-				holder.face_atom(target)
+			if(creature_ai)
+				try_sidestep(target)
+			else
+				var/turf/T = get_step(holder, pick(GLOB.cardinal))
+				if(T)
+					holder.IMove(get_step_towards(holder, T))
+					holder.face_atom(target)
 			ai_log("engage_target() : Could not safely fire at target. Exiting.", AI_LOG_DEBUG)
 			return
 
@@ -153,8 +155,9 @@
 	if(!creature_ai || !hostile || intelligence_level < AI_SMART || stand_ground || busy || world.time < next_sidestep || !isliving(A) || target != A)
 		return FALSE
 	next_sidestep = world.time + 3 SECONDS
-	var/side = prob(50) ? 90 : -90
-	var/turf/T = get_step(holder, turn(get_dir(holder, A), side))
+	var/direction = get_dir(holder, A)
+	var/side = (direction in GLOB.cornerdirs) ? 45 : 90
+	var/turf/T = get_step(holder, turn(direction, prob(50) ? side : -side))
 	if(!T || get_dist(T, A) > max(1, get_dist(holder, A)) || is_blocked_turf(T) || (locate(/mob/living) in T))
 		return FALSE
 	if(holder.IMove(T) != MOVEMENT_SUCCESSFUL)

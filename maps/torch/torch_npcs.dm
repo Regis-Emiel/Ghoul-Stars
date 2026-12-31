@@ -31,3 +31,29 @@
 	name = "Multi Point - Poppy"
 	id = "Poppy"
 	item_path = /mob/living/simple_animal/passive/opossum/poppy
+
+/datum/ai_holder/simple_animal/territorial/ship_horror
+	aggression_range = 4
+	threaten_delay = 1.5 SECONDS
+	run_hearing = 5
+	shot_hearing = 10
+	investigate_from_home = TRUE
+	violent_breakthrough = FALSE
+
+/mob/living/simple_animal/hostile/meat/abomination/ship
+	ai_holder = /datum/ai_holder/simple_animal/territorial/ship_horror
+
+/mob/living/simple_animal/hostile/meat/strippedhuman/ship
+	ai_holder = /datum/ai_holder/simple_animal/territorial/ship_horror
+
+/mob/living/simple_animal/hostile/meat/humansecurity/ship
+	ai_holder = /datum/ai_holder/simple_animal/territorial/ship_horror
+
+/mob/living/simple_animal/hostile/meatstation/meatball/ship
+	ai_holder = /datum/ai_holder/simple_animal/territorial/ship_horror
+
+/mob/living/simple_animal/hostile/meatstation/wormguard/ship
+	ai_holder = /datum/ai_holder/simple_animal/territorial/ship_horror
+
+/mob/living/simple_animal/hostile/meatstation/wormscientist/ship
+	ai_holder = /datum/ai_holder/simple_animal/territorial/ship_horror

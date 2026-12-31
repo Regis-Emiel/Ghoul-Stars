@@ -970,7 +970,7 @@
 			return FALSE
 	if(cost)
 		adjust_warp_power(-cost)
-	return !warp_target || !blank_blocks_power(warp_target)
+	return !warp_target || !blank_blocks_power(warp_target, psychic_cast = FALSE)
 
 /mob/living/carbon/human/proc/rite_blood(amount)
 	for(var/obj/item/vessel in list(get_active_hand(), get_inactive_hand()))

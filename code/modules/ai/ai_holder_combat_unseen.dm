@@ -11,6 +11,9 @@
 		else if (lose_target_time == world.time) // We last saw them next to us, so do a blind attack on that tile.
 			melee_on_tile(target_last_seen_turf)
 		else
+			if (creature_ai)
+				remove_target()
+				return
 			if (can_violently_breakthrough())
 				if(!breakthrough(target_last_seen_turf))
 					var/list/turf/search_turf_candidates = list()
@@ -34,7 +37,8 @@
 	var/turf/T = pick(RANGE_TURFS(targeted_turf, 2)) // The turf we're actually gonna shoot at.
 	on_engagement(T)
 	if (firing_lanes && !test_projectile_safety(T))
-		step_rand(holder)
+		if(!creature_ai)
+			step_rand(holder)
 		holder.face_atom(T)
 		return
 

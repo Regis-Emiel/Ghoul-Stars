@@ -7,6 +7,7 @@
 	var/handle_corpse = FALSE				// Allows AI to acknowledge corpses (e.g. nurse spiders)
 
 	var/atom/movable/target = null			// The thing (mob or object) we're trying to kill.
+	var/retaliate_until = 0
 	var/atom/movable/preferred_target = null// If set, and if given the chance, we will always prefer to target this over other options.
 	var/turf/target_last_seen_turf = null 	// Where the mob last observed the target being, used if the target disappears but the mob wants to keep fighting.
 
@@ -25,13 +26,15 @@
 
 /// Step 1, find out what we can see.
 /datum/ai_holder/proc/list_targets()
+	while(length(attackers) && attackers[attackers[1]] <= world.time)
+		attackers.Cut(1, 2)
 	var/radius = vision_range
 	if(aggression_range && !target && !length(attackers))
 		radius = min(radius, aggression_range)
 	. = ohearers(radius, holder)
 	. -= global.dview_mob // Not the dview mob!
 
-	for (var/HM in range(radius, holder))
+	for (var/atom/movable/HM in range(radius, holder))
 		if (!(istype(HM, /obj/machinery/porta_turret) || \
 			  istype(HM, /mob/living/exosuit) || \
 			  istype(HM, /obj/blob)))
@@ -67,6 +70,8 @@
 	if (!length(targets)) // We found nothing.
 		return
 
+	if(retaliate_until && world.time >= retaliate_until)
+		lose_taunt()
 	var/chosen_target
 	if (preferred_target && (preferred_target in targets))
 		chosen_target = preferred_target
@@ -81,6 +86,8 @@
 	target = new_target
 
 	if (target != null)
+		if (old_target != new_target && length(path))
+			forget_path()
 		lose_target_time = 0
 		track_target_position()
 		if (old_target != new_target || (urgent && stance == STANCE_ALERT))
@@ -165,6 +172,8 @@
 // For checking "soft loss" of a target. Some mobs can chase after a target if they cannot immediately see it.
 /datum/ai_holder/proc/can_attack(atom/movable/target, vision_required = TRUE)
 	ai_log("can_attack() : Entering.", AI_LOG_TRACE)
+	if (creature_ai && isliving(target))
+		return can_pursue(target) && (!vision_required || can_see_target(target))
 	if (vision_required && !can_see_target(target))
 		return FALSE
 	return can_pursue(target)
@@ -180,6 +189,10 @@
 		lose_target_time = world.time
 
 	give_up_movement()
+
+	if(creature_ai && idle_reactions && aggression_range && !pursue_warning && !check_attacker(old_target))
+		remove_target()
+		return FALSE
 
 	if ((!old_target || !can_see_target(old_target)) && target_last_seen_turf && intelligence_level >= AI_NORMAL)
 		ai_log("lose_target() : Going into 'engage unseen enemy' mode.", AI_LOG_INFO)
@@ -285,6 +298,7 @@
 	last_conflict_time = world.time
 	if (retaliate)
 		preferred_target = AM
+		retaliate_until = world.time + 1 MINUTE
 	add_attacker(AM)
 
 /// Checks to see if an atom attacked us lately
@@ -316,10 +330,12 @@
 */
 /datum/ai_holder/proc/receive_taunt(atom/movable/taunter, force_target_switch = FALSE)
 	ai_log("receive_taunt() : Was taunted by [taunter].", AI_LOG_INFO)
+	retaliate_until = 0
 	preferred_target = taunter
 	if (force_target_switch)
 		give_target(taunter)
 
 /datum/ai_holder/proc/lose_taunt()
 	ai_log("lose_taunt() : Resetting preferred_target.", AI_LOG_INFO)
+	retaliate_until = 0
 	preferred_target = null

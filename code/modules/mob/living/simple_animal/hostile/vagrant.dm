@@ -1,7 +1,7 @@
 
 /mob/living/simple_animal/hostile/vagrant
 	name = "creature"
-	desc = "You get the feeling you should run."
+	desc = "This creature can latch onto prey and drain its blood."
 	icon = 'icons/mob/mob.dmi'
 	icon_state = "vagrant"
 	icon_living = "vagrant"
@@ -23,6 +23,7 @@
 	min_gas = null
 	max_gas = null
 	minbodytemp = 0
+	special_warning = "draws its limbs in close!"
 	var/cloaked = 0
 	var/mob/living/carbon/human/gripping = null
 	var/blood_per_tick = 3
@@ -36,25 +37,31 @@
 /datum/ai_holder/hostile/melee/vagrant
 
 /datum/ai_holder/hostile/melee/vagrant/engage_target()
-	if(ishuman(target))
-		var/mob/living/carbon/human/H = target
-		var/mob/living/simple_animal/hostile/vagrant/V = holder
-		if(V.gripping == H)
-			H.Weaken(1)
-			H.Stun(1)
+	set waitfor = FALSE
+	if(!ishuman(target) || !can_attack(target))
+		remove_target()
+		return
+	track_target_position()
+	var/mob/living/carbon/human/H = target
+	var/mob/living/simple_animal/hostile/vagrant/V = holder
+	if(V.gripping == H)
+		H.Weaken(1)
+		H.Stun(1)
+		return
+	if(!V.gripping && (V.cloaked || prob(V.health + ((V.maxhealth - V.health) * 2))))
+		var/turf/aim = V.special_windup(H)
+		if(!aim || V.gripping)
 			return
-		//This line ensures there's always a reasonable chance of grabbing, while still
-		//Factoring in health
-		if(!V.gripping && (V.cloaked || prob(V.health + ((V.maxhealth - V.health) * 2))))
-			if(H.evade_grapple(V))
-				return
-			V.gripping = H
-			V.cloaked = 0
-			V.update_icon()
-			H.Weaken(1)
-			H.Stun(1)
-			H.visible_message(SPAN_DANGER("\the [holder] latches onto \the [H], pulsating!"))
-			V.forceMove(V.gripping.loc)
+		V.creature_strike(aim, V.get_natural_weapon())
+		if(H.loc != aim || H.evade_grapple(V))
+			return
+		V.gripping = H
+		V.cloaked = 0
+		V.update_icon()
+		H.Weaken(1)
+		H.Stun(1)
+		H.visible_message(SPAN_DANGER("\the [holder] latches onto \the [H], pulsating!"))
+		V.forceMove(V.gripping.loc)
 
 /mob/living/simple_animal/hostile/vagrant/Process_Spacemove()
 	return 1

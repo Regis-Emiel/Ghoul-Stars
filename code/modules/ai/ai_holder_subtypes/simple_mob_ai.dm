@@ -193,3 +193,32 @@
 		holder.face_atom(A)
 	else
 		..()
+
+/datum/ai_holder/simple_animal/territorial
+	returns_home = TRUE
+	max_home_distance = 1
+	wander = FALSE
+	cooperative = FALSE
+	var/patrol_radius = 4
+
+/datum/ai_holder/simple_animal/territorial/should_go_home()
+	return !leader && home_turf && home_turf.z == holder.z && ..()
+
+/datum/ai_holder/simple_animal/territorial/can_pursue(atom/movable/candidate)
+	var/atom/post = leader || home_turf
+	if(!post || post.z != holder.z || !candidate || !..())
+		return FALSE
+	var/mob/living/simple_animal/S = holder
+	return get_dist(post, candidate) <= patrol_radius + (S.projectiletype ? vision_range : 1)
+
+/datum/ai_holder/simple_animal/territorial/walk_path(atom/A, get_to = 1)
+	var/atom/post = leader || home_turf
+	if(!post || post.z != holder.z || (A != post && get_dist(holder, post) >= patrol_radius && get_dist(post, A) > patrol_radius))
+		remove_target()
+		return
+	return ..()
+
+/datum/ai_holder/simple_animal/territorial/find_target(list/possible_targets, has_targets_list = FALSE)
+	if(destination == home_turf && !search_until && stance == STANCE_MOVE)
+		return
+	return ..()

@@ -25,9 +25,9 @@
 	return melee_swipe(site, style)
 
 /obj/item/natural_weapon/melee_swipe_style()
-	if(istype(src, /obj/item/natural_weapon/bite) || istype(src, /obj/item/natural_weapon/fly_bites) || istype(src, /obj/item/natural_weapon/daemon/infestor))
+	if(istype(src, /obj/item/natural_weapon/bite) || istype(src, /obj/item/natural_weapon/fly_bites) || istype(src, /obj/item/natural_weapon/daemon/infestor) || istype(src, /obj/item/natural_weapon/daemon/zygote/worm))
 		return "bite"
-	if(istype(src, /obj/item/natural_weapon/daemon/plaguesword) || istype(src, /obj/item/natural_weapon/daemon/warp_blade))
+	if(istype(src, /obj/item/natural_weapon/daemon/plaguesword) || istype(src, /obj/item/natural_weapon/daemon/warp_blade) || istype(src, /obj/item/natural_weapon/daemon/champion))
 		return "cut"
 	if(istype(src, /obj/item/natural_weapon/daemon/hulk))
 		return "blunt"
@@ -129,6 +129,24 @@
 /mob/living/simple_animal/hostile/drake
 	attack_sound = 'sound/voice/creatures/dragon.ogg'
 
+/mob/living/simple_animal/hostile/daemon/warp_beak
+	attack_sound = 'sound/voice/shriek1.ogg'
+
+/mob/living/simple_animal/hostile/daemon/large
+	attack_sound = 'sound/voice/creatures/gator.ogg'
+
+/mob/living/simple_animal/hostile/daemon/minion
+	attack_sound = 'sound/voice/creatures/mimic.ogg'
+
+/mob/living/simple_animal/hostile/daemon/champion
+	attack_sound = 'sound/effects/quotes/cults/demon/demon_spawn3.ogg'
+
+/mob/living/simple_animal/hostile/daemon/headcrab/infestor
+	attack_sound = 'sound/voice/creatures/spider.ogg'
+
+/mob/living/simple_animal/hostile/daemon/zygote/worm
+	attack_sound = 'sound/voice/zygote/gurgle2.ogg'
+
 /mob/living/simple_animal/hostile/daemon/hulk
 	attack_sound = 'sound/voice/creatures/dragon.ogg'
 
@@ -211,7 +229,7 @@
 	attack_sound = 'sound/voice/creatures/ghost.ogg'
 
 /mob/living/simple_animal/hostile/daemon/zygote
-	attack_sound = 'sound/voice/creatures/zombie.ogg'
+	attack_sound = 'sound/voice/zygote/rasp2.ogg'
 
 /mob/living/simple_animal/passive/snake
 	attack_sound = 'sound/voice/hiss1.ogg'
@@ -258,5 +276,5 @@
 /mob/living/simple_animal/hostile/russian
 	attack_sound = 'sound/effects/clothingskit.ogg'
 
-/mob/living/simple_animal/hostile/nurgling
-	attack_sound = 'sound/voice/creatures/rousabomination.ogg'
+/mob/living/simple_animal/hostile/shadow
+	attack_sound = 'sound/hallucinations/growl1.ogg'

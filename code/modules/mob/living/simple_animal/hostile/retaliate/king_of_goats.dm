@@ -32,6 +32,7 @@
 		BURN = /obj/item/natural_weapon/goatking/fire,
 		ELECTROCUTE = /obj/item/natural_weapon/goatking/lightning
 	)
+	special_warning = "lowers its horns!"
 	var/stun_chance = 5 //chance per attack to Weaken target
 
 	ai_holder = /datum/ai_holder/simple_animal/goat/king
@@ -40,11 +41,18 @@
 /datum/ai_holder/simple_animal/goat/king
 
 /datum/ai_holder/simple_animal/goat/king/engage_target()
+	set waitfor = FALSE
 	. = ..()
 	var/mob/living/simple_animal/hostile/retaliate/goat/king/G = holder
 	if(isliving(target))
 		var/mob/living/L = target
-		if(prob(G.stun_chance) && !L.evade_hazard(G))
+		if(prob(G.stun_chance))
+			var/turf/aim = G.special_windup(L)
+			if(!aim)
+				return
+			G.creature_strike(aim, G.get_natural_weapon())
+			if(L.loc != aim || L.evade_hazard(G))
+				return
 			L.Weaken(0.5)
 			L.mod_confused(1)
 			G.visible_message(SPAN_WARNING("\The [L] is bowled over by the impact of [G]'s attack!"))
@@ -128,7 +136,7 @@
 /obj/item/natural_weapon/goatking
 	name = "giant horns"
 	attack_verb = list("brutalized", "impaled", "stabbed")
-	force = 40
+	force = 36
 	sharp = TRUE
 	show_in_message = TRUE
 
@@ -166,13 +174,13 @@
 	var/special_attacks = 0
 
 /obj/item/natural_weapon/goatking/unleashed
-	force = 55
+	force = 49
 
 /obj/item/natural_weapon/goatking/lightning/unleashed
-	force = 55
+	force = 49
 
 /obj/item/natural_weapon/goatking/fire/unleashed
-	force = 55
+	force = 49
 
 /mob/living/simple_animal/hostile/retaliate/goat/king/phase2/Initialize()
 	. = ..()

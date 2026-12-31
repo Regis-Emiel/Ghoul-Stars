@@ -1,7 +1,7 @@
 // Frost spiders inject cryotoxin, slowing people down (which is very bad if trying to run from spiders).
 
 /mob/living/simple_animal/hostile/giant_spider/frost
-	desc = "Icy and blue, it makes you shudder to look at it. This one has brilliant blue eyes."
+	desc = "An icy blue spider with brilliant blue eyes."
 
 	icon_state = "frost"
 	icon_living = "frost"

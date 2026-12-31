@@ -39,11 +39,8 @@
 	speak_chance = 0
 	wander = TRUE
 
-/datum/ai_holder/simple_animal/melee/skeleton/find_target(list/possible_targets, has_targets_list)
-	. = ..()
-	if (.)
-		holder.custom_emote(1, "rattles its bones at [.]!")
-		playsound(holder.loc, 'sound/effects/bonerattle.ogg', 50, 1)
+/datum/ai_holder/simple_animal/melee/skeleton/warning_emote()
+	holder.custom_emote(1, "rattles its bones at [target]!")
 
 /obj/decal/cleanable/remains
 	name = "bones"

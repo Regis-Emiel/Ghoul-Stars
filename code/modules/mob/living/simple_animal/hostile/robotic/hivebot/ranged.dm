@@ -55,6 +55,7 @@
 
 // Also beefy, but tries to stay at their 'home', ideal for base defense.
 /mob/living/simple_animal/hostile/hivebot/ranged_damage/strong/guard
+	ai_holder = /datum/ai_holder/simple_animal/territorial/hivebot
 	name = "guard hivebot"
 	desc = "A robot that seems to be guarding something."
 
@@ -102,3 +103,9 @@
 /obj/random/single/hivebot/tank/spawn_choices()
 	. = ..()
 	return typesof(/mob/living/simple_animal/hostile/hivebot/tank)
+
+/datum/ai_holder/simple_animal/territorial/hivebot
+	aggression_range = 7
+	threaten_delay = 2 SECONDS
+	threaten_timeout = 30 SECONDS
+	patrol_radius = 3

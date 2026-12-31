@@ -94,7 +94,20 @@
 /datum/psi_complexus/proc/aura_opacity()
 	return clamp((suppressed ? 0 : 64) + 22 * (rating - PSI_RANK_IOTA), 0, 255)
 
+/datum/psi_complexus/var/next_blank_pain = 0
+
+/datum/psi_complexus/proc/feel_blank_pressure()
+	if(rating < PSI_RANK_IOTA || world.time < next_blank_pain || !ishuman(owner) || owner.stat != CONSCIOUS)
+		return
+	var/mob/living/carbon/human/H = owner
+	var/pressure = H.blank_pressure()
+	if(!pressure || H.InStasis())
+		return
+	next_blank_pain = world.time + 5 SECONDS
+	H.custom_pain("My head aches.", pressure * 2)
+
 /datum/psi_complexus/Process()
+	feel_blank_pressure()
 	if(projection)
 		check_projection()
 	if(!ui)

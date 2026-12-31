@@ -684,8 +684,8 @@
 	var/volume = 50
 	if (silenced)
 		volume = 10
-	else if(sound && isliving(user))
-		SSai.record_noise(get_turf(user), user, TRUE)
+	else if(sound)
+		SSai.record_noise(get_turf(user || src), isliving(user) ? user : null, TRUE)
 	playsound(src, sound, volume, fire_sound_vary)
 
 

@@ -174,7 +174,11 @@
 	last_move = get_dir(origin, src)
 	last_successful_step = world.time
 	voluntary_step = voluntary
-	if(client && voluntary && world.time >= next_running_noise && move_intent && MOVING_QUICKLY(src) && !lying && !buckled && isliving(src))
+	if(client && voluntary && world.time >= next_running_noise && isliving(src))
+		record_running_noise()
+
+/mob/proc/record_running_noise()
+	if(move_intent && MOVING_QUICKLY(src) && !lying && !buckled && !stat)
 		next_running_noise = world.time + 1 SECOND
 		SSai.record_noise(get_turf(src), src)
 

@@ -31,7 +31,7 @@
 	range = 1
 
 	summon_amt = 1
-	summon_type = list(/mob/living/simple_animal/hostile/scarybat)
+	summon_type = list(/mob/living/simple_animal/hostile/scarybat/summoned)
 
 	hud_state = "wiz_bats"
 
