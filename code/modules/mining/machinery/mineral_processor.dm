@@ -185,3 +185,214 @@
 #undef ORE_SMELT
 #undef ORE_COMPRESS
 #undef ORE_ALLOY
+
+/obj/machinery/field_refiner
+	name = "field ore refiner"
+	desc = "A cell-powered furnace with a folding casting tray."
+	icon = 'icons/map_project/port/field_refiner.dmi'
+	icon_state = "kiln"
+	density = TRUE
+	anchored = FALSE
+	interact_offline = TRUE
+	init_flags = 0
+	use_power = POWER_USE_OFF
+	construct_state = null
+	uncreated_component_parts = null
+	var/obj/item/cell/battery
+	var/obj/structure/refiner_tray/tray
+	var/running = FALSE
+	var/const/charge_per_batch = 10
+	var/const/hopper_limit = 50
+	var/list/hopper = list()
+
+/obj/structure/refiner_tray
+	name = "refiner output tray"
+	desc = "A ribbed steel cooling bed for newly cast sheets."
+	icon = 'icons/map_project/port/field_refiner.dmi'
+	icon_state = "tray"
+	anchored = TRUE
+	density = TRUE
+	layer = TABLE_LAYER
+	var/obj/machinery/field_refiner/furnace
+
+/obj/structure/refiner_tray/Destroy()
+	if(furnace && furnace.tray == src)
+		furnace.tray = null
+		furnace.anchored = FALSE
+		furnace.set_running(FALSE)
+	furnace = null
+	return ..()
+
+/obj/machinery/field_refiner/Initialize()
+	. = ..()
+	battery = new /obj/item/cell/standard(src)
+	if(anchored)
+		deploy(get_step(src, EAST))
+
+/obj/machinery/field_refiner/Destroy()
+	QDEL_NULL(tray)
+	QDEL_NULL(battery)
+	hopper.Cut()
+	return ..()
+
+/obj/machinery/field_refiner/get_cell()
+	return battery
+
+/obj/machinery/field_refiner/proc/deploy(turf/T)
+	if(!T || T.density || isspace(T) || tray)
+		anchored = FALSE
+		return FALSE
+	for(var/atom/movable/A in T)
+		if(A.density)
+			anchored = FALSE
+			return FALSE
+	tray = new(T)
+	tray.furnace = src
+	anchored = TRUE
+	return TRUE
+
+/obj/machinery/field_refiner/examine(mob/user)
+	. = ..()
+	if(!tray)
+		to_chat(user, SPAN_NOTICE("Use a wrench with a clear tile to the east to unfold the tray."))
+		return
+	to_chat(user, SPAN_NOTICE("Charge: [battery ? "[round(battery.percent())]%" : "no cell"]. Ore: [length(hopper)]/[hopper_limit]."))
+	to_chat(user, SPAN_NOTICE("Feed ore or drag an ore box onto the furnace, then click to start or stop it. Pair hematite with graphite for steel. Plasma and diamonds need two lumps per sheet."))
+	to_chat(user, SPAN_NOTICE("Use a screwdriver to release the cell, a crowbar to empty the hopper or a wrench to fold the tray."))
+
+/obj/machinery/field_refiner/proc/accepts(obj/item/ore/O)
+	var/material/M = O.material
+	return M && (M.ore_smelts_to || M.ore_compresses_to) && O.matter[M.name] >= M.units_per_sheet
+
+/obj/machinery/field_refiner/MouseDrop_T(atom/movable/target, mob/user)
+	if(!istype(target, /obj/structure/ore_box))
+		return ..()
+	var/obj/structure/ore_box/B = target
+	if(!CanMouseDrop(B, user) || !Adjacent(B) || !tray || running || !user.IsAdvancedToolUser())
+		return
+	var/count = 0
+	for(var/obj/item/ore/O in B)
+		if(length(hopper) >= hopper_limit)
+			break
+		if(!accepts(O))
+			continue
+		O.forceMove(src)
+		hopper += O
+		count++
+	B.update_ore_count()
+	to_chat(user, SPAN_NOTICE("You load [count] piece\s of ore."))
+
+/obj/machinery/field_refiner/use_tool(obj/item/tool, mob/living/user, list/click_params)
+	if(running)
+		to_chat(user, SPAN_WARNING("Stop the refiner first."))
+		return TRUE
+	if(isWrench(tool))
+		if(tray)
+			QDEL_NULL(tray)
+			anchored = FALSE
+			to_chat(user, SPAN_NOTICE("You fold the tray for transport."))
+		else if(!isturf(loc) || isspace(loc) || !deploy(get_step(src, EAST)))
+			to_chat(user, SPAN_WARNING("Leave a clear floor tile to the east."))
+		else
+			to_chat(user, SPAN_NOTICE("You secure the refiner and unfold its tray."))
+		return TRUE
+	if(isScrewdriver(tool))
+		if(battery)
+			battery.dropInto(loc)
+			battery = null
+		return TRUE
+	if(istype(tool, /obj/item/cell))
+		if(battery)
+			to_chat(user, SPAN_WARNING("Use a screwdriver to remove the old cell."))
+		else if(user.unEquip(tool, src))
+			battery = tool
+		return TRUE
+	if(isCrowbar(tool))
+		for(var/obj/item/ore/O in hopper)
+			O.dropInto(loc)
+		hopper.Cut()
+		return TRUE
+	if(istype(tool, /obj/item/ore))
+		if(!tray || length(hopper) >= hopper_limit || !accepts(tool))
+			to_chat(user, SPAN_WARNING("Check the ore, hopper space and tray before loading."))
+		else if(user.unEquip(tool, src))
+			hopper += tool
+			to_chat(user, SPAN_NOTICE("You load \the [tool]. Click the furnace to start it."))
+		return TRUE
+	return ..()
+
+/obj/machinery/field_refiner/physical_attack_hand(mob/user)
+	if(running)
+		set_running(FALSE)
+	else if(!tray || get_dist(src, tray) != 1 || z != tray.z)
+		to_chat(user, SPAN_WARNING("Use a wrench to set up the tray on a clear tile to the east."))
+	else if(!battery || !battery.check_charge(charge_per_batch))
+		to_chat(user, SPAN_WARNING("Fit a charged power cell. A screwdriver releases the old one."))
+	else if(!length(hopper))
+		to_chat(user, SPAN_NOTICE("Load loose ore or drag an ore box onto the furnace."))
+	else
+		set_running(TRUE)
+	return TRUE
+
+/obj/machinery/field_refiner/proc/set_running(state)
+	running = state
+	if(running)
+		START_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
+	else
+		STOP_PROCESSING_MACHINE(src, MACHINERY_PROCESS_SELF)
+	icon_state = running ? "kiln_on" : "kiln"
+	if(tray)
+		tray.icon_state = running ? "tray_on" : "tray"
+
+/obj/machinery/field_refiner/Process()
+	if(!running || !anchored || !tray || tray.z != z || get_dist(src, tray) != 1 || reason_broken || !battery || !battery.check_charge(charge_per_batch))
+		set_running(FALSE)
+		return
+	if(!length(hopper))
+		set_running(FALSE)
+		return
+	var/obj/item/ore/first
+	var/obj/item/ore/second
+	var/material/product
+	var/obj/item/ore/iron/iron = locate() in hopper
+	var/obj/item/ore/coal/carbon = locate() in hopper
+	if(iron && carbon)
+		first = iron
+		second = carbon
+		product = SSmaterials.get_material_by_name(MATERIAL_STEEL)
+	else
+		for(var/obj/item/ore/O in hopper)
+			var/material/M = O.material
+			if(M.ore_smelts_to)
+				product = SSmaterials.get_material_by_name(M.ore_smelts_to)
+			else
+				for(var/obj/item/ore/other in hopper)
+					if(other != O && other.material == M)
+						second = other
+						break
+				if(!second)
+					continue
+				product = SSmaterials.get_material_by_name(M.ore_compresses_to)
+			first = O
+			break
+	if(!product?.stack_type || first.loc != src || (second && second.loc != src))
+		visible_message(SPAN_NOTICE("\The [src] stops with unpaired ore in its hopper."))
+		set_running(FALSE)
+		return
+	var/turf/output = get_turf(tray)
+	var/stacked = FALSE
+	for(var/obj/item/stack/material/S in output)
+		if(S.material == product && S.add(1))
+			stacked = TRUE
+			break
+	if(!stacked && !product.place_sheet(output))
+		set_running(FALSE)
+		return
+	battery.use(charge_per_batch)
+	hopper -= first
+	qdel(first)
+	if(second)
+		hopper -= second
+		qdel(second)
+	if(!length(hopper))
+		set_running(FALSE)

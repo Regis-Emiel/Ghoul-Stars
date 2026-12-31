@@ -53,7 +53,6 @@
 		/obj/item/stock_parts/circuitboard/microwave = 4,
 		/obj/item/stock_parts/circuitboard/mineral_processing = 1,
 		/obj/item/stock_parts/circuitboard/miningdrill = 1,
-		/obj/item/stock_parts/circuitboard/miningdrillbrace = 4,
 		/obj/item/stock_parts/circuitboard/modular_computer = 4,
 		/obj/item/stock_parts/circuitboard/nav = 1,
 		/obj/item/stock_parts/circuitboard/nav/tele = 1,
@@ -642,8 +641,8 @@ Sells devices, odds and ends, and medical stuff
 		/obj/item/stack/material/steel/fifty = 6,
 		/obj/item/stack/material/uranium/ten = 4,
 		/obj/machinery/floodlight = 4,
-		/obj/machinery/mining/brace = 2,
-		/obj/machinery/mining/drill = 1
+		/obj/machinery/mining/drill = 1,
+		/obj/machinery/field_refiner = 1
 	)
 	name = "Rock'n'Drill Mining Inc"
 	origin = "Automated Smelter AH-532"
@@ -672,7 +671,7 @@ Sells devices, odds and ends, and medical stuff
 								/obj/item/ore/slag = TRADER_BLACKLIST)
 
 	possible_trading_items = list(/obj/machinery/mining/drill = TRADER_THIS_TYPE,
-								  /obj/machinery/mining/brace = TRADER_THIS_TYPE,
+								  /obj/machinery/field_refiner = TRADER_THIS_TYPE,
 								  /obj/machinery/floodlight = TRADER_THIS_TYPE,
 								  /obj/machinery/floodlight = TRADER_THIS_TYPE,
 								  /obj/item/storage/box/greenglowsticks = TRADER_THIS_TYPE,

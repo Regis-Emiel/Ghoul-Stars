@@ -226,8 +226,8 @@
 		/obj/item/clothing/suit/space/void/engineering/salvage/prepared = 2700,
 		/obj/item/storage/box/greenglowsticks = 95,
 		/obj/machinery/floodlight = 350,
-		/obj/machinery/mining/brace = 750,
 		/obj/machinery/mining/drill = 1700,
+		/obj/machinery/field_refiner = 400,
 
 		// Fauna
 		/mob/living/simple_animal/hostile/bear = 1200,

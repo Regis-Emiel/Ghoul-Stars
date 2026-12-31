@@ -771,7 +771,6 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bluespaceriver/ship)
 "cv" = (
-/obj/machinery/mining/brace,
 /turf/simulated/floor/exoplanet/snow{
 	temperature = 240
 	},
@@ -848,6 +847,14 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bluespaceriver/ship)
 
+"ZZ" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/exoplanet/snow{
+	temperature = 240
+	},
+/area/bluespaceriver/ground)
 (1,1,1) = {"
 aa
 aa
@@ -2435,7 +2442,7 @@ ac
 ac
 ac
 ac
-cv
+ZZ
 ac
 ac
 ac

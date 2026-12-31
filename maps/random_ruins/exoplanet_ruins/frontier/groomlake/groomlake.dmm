@@ -3635,19 +3635,16 @@
 /turf/unsimulated/floor/groomlake/mine,
 /area/groomlake)
 "id" = (
-/obj/machinery/mining/brace{
-	dir = 4
+/obj/machinery/field_refiner{
+	anchored = 1
 	},
 /turf/unsimulated/floor/groomlake/mine,
 /area/groomlake)
 "if" = (
-/obj/machinery/mining/brace{
-	dir = 8
-	},
+/obj/machinery/mining/drill,
 /turf/unsimulated/floor/groomlake/mine,
 /area/groomlake)
 "ig" = (
-/obj/machinery/mining/drill,
 /turf/unsimulated/floor/groomlake/mine,
 /area/groomlake)
 "ih" = (
@@ -5867,6 +5864,10 @@
 	},
 /area/groomlake)
 
+"bQ" = (
+/obj/structure/ore_box,
+/turf/unsimulated/floor/groomlake/mine,
+/area/groomlake)
 (1,1,1) = {"
 ZZ
 ZZ
@@ -14880,7 +14881,7 @@ aa
 dx
 cQ
 cQ
-ig
+bQ
 dX
 aa
 aa

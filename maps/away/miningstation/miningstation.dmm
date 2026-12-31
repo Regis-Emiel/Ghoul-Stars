@@ -599,7 +599,6 @@
 /turf/simulated/floor/tiled/monotile,
 /area/miningstation/hangar)
 "bw" = (
-/obj/machinery/mining/brace,
 /turf/simulated/floor/tiled/monotile,
 /area/miningstation/hangar)
 "bx" = (
@@ -8609,6 +8608,16 @@
 /turf/simulated/floor/tiled/white,
 /area/miningstation/cryo)
 
+"ac" = (
+/obj/structure/catwalk,
+/turf/simulated/floor/tiled/monotile,
+/area/miningstation/hangar)
+"ZZ" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/tiled/monotile,
+/area/miningstation/hangar)
 (1,1,1) = {"
 aa
 aa
@@ -20231,7 +20240,7 @@ ap
 aG
 bi
 bw
-bw
+ZZ
 bP
 cb
 bS
@@ -20687,7 +20696,7 @@ ag
 ag
 bj
 ag
-bC
+ac
 bN
 bm
 bn

@@ -6080,8 +6080,8 @@
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/hydroponics)
 "mZ" = (
-/obj/machinery/mining/brace{
-	dir = 4
+/obj/machinery/field_refiner{
+	anchored = 1
 	},
 /turf/simulated/floor/exoplanet/concrete,
 /area/template_noop)
@@ -6207,7 +6207,6 @@
 /turf/simulated/floor/lino,
 /area/map_template/chaoscolony)
 "nm" = (
-/obj/machinery/mining/drill,
 /turf/simulated/floor/exoplanet/concrete,
 /area/template_noop)
 "no" = (
@@ -6220,9 +6219,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/jail)
 "nq" = (
-/obj/machinery/mining/brace{
-	dir = 8
-	},
+/obj/machinery/mining/drill,
 /turf/simulated/floor/exoplanet/concrete,
 /area/template_noop)
 "nr" = (

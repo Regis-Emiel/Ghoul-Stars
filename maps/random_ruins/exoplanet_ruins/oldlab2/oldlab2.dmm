@@ -251,9 +251,6 @@
 /turf/simulated/floor/tiled/white,
 /area/map_template/oldlab2/mess)
 "bM" = (
-/obj/machinery/mining/brace{
-	dir = 8
-	},
 /turf/simulated/floor/tiled/techfloor,
 /area/map_template/oldlab2/engineerhall)
 "bO" = (
@@ -1037,7 +1034,9 @@
 /turf/simulated/floor/tiled/white,
 /area/map_template/oldlab2/mess)
 "ft" = (
-/obj/machinery/mining/drill,
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
 /turf/simulated/floor/tiled/techfloor,
 /area/map_template/oldlab2/engineerhall)
 "fv" = (
@@ -5689,11 +5688,9 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/map_template/oldlab2/server)
 "DT" = (
+/obj/machinery/mining/drill,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
-	},
-/obj/machinery/mining/brace{
-	dir = 4
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/map_template/oldlab2/engineerhall)

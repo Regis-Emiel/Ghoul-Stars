@@ -4051,6 +4051,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/teleporter/seconddeck)
 "jY" = (
+/obj/machinery/mining/drill,
 /obj/structure/disposalpipe/segment,
 /obj/floor_decal/techfloor{
 	dir = 9
@@ -17787,6 +17788,12 @@
 /turf/simulated/floor/warhammer/metal/east,
 /area/engineering/engineering_bay)
 
+"ZY" = (
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/engineering/engineering_bay)
 (1,1,1) = {"
 aa
 aa
@@ -39494,7 +39501,7 @@ iL
 iN
 ho
 mE
-mE
+ZY
 ti
 hU
 iN
