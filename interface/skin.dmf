@@ -472,33 +472,6 @@ macro "hotkeymode"
 		name = "Delete"
 		command = "delete-key-pressed"
 	elem
-		name = "1"
-		command = "a-intent help"
-	elem
-		name = "CTRL+1"
-		command = "a-intent help"
-	elem
-		name = "2"
-		command = "a-intent disarm"
-	elem
-		name = "CTRL+2"
-		command = "a-intent disarm"
-	elem
-		name = "3"
-		command = "a-intent grab"
-	elem
-		name = "CTRL+3"
-		command = "a-intent grab"
-	elem
-		name = "4"
-		command = "a-intent harm"
-	elem
-		name = "CTRL+4"
-		command = "a-intent harm"
-	elem
-		name = "5"
-		command = ".me"
-	elem
 		name = "A+REP"
 		command = ".move-key A"
 	elem
@@ -511,47 +484,23 @@ macro "hotkeymode"
 		name = "CTRL+D+REP"
 		command = ".move-key D"
 	elem
-		name = "C"
-		command = "CombatModeToggle"
-	elem
-		name = "E"
-		command = "quick-equip"
-	elem
 		name = "CTRL+E"
 		command = "quick-equip"
-	elem
-		name = "F"
-		command = "a-intent left"
 	elem
 		name = "CTRL+F"
 		command = "a-intent left"
 	elem
-		name = "G"
-		command = "a-intent right"
-	elem
 		name = "CTRL+G"
 		command = "a-intent right"
-	elem
-		name = "H"
-		command = "holster"
 	elem
 		name = "CTRL+H"
 		command = "holster"
 	elem
-		name = "J"
-		command = "toggle-gun-mode"
-	elem
 		name = "CTRL+J"
 		command = "toggle-gun-mode"
 	elem
-		name = "Q"
-		command = ".northwest"
-	elem
 		name = "CTRL+Q"
 		command = ".northwest"
-	elem
-		name = "R"
-		command = ".southwest"
 	elem
 		name = "CTRL+R"
 		command = ".southwest"
@@ -561,9 +510,6 @@ macro "hotkeymode"
 	elem
 		name = "CTRL+S+REP"
 		command = ".move-key S"
-	elem
-		name = "T"
-		command = ".say"
 	elem "w_key"
 		name = "W+REP"
 		command = ".move-key W"
@@ -571,19 +517,10 @@ macro "hotkeymode"
 		name = "CTRL+W+REP"
 		command = ".move-key W"
 	elem
-		name = "X"
-		command = ".northeast"
-	elem
 		name = "CTRL+X"
 		command = ".northeast"
 	elem
-		name = "Y"
-		command = "Activate-Held-Object"
-	elem
 		name = "CTRL+Y"
-		command = "Activate-Held-Object"
-	elem
-		name = "Z"
 		command = "Activate-Held-Object"
 	elem
 		name = "CTRL+Z"

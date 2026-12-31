@@ -21,8 +21,11 @@
 	pref.ooccolor = R.read("ooccolor")
 	pref.clientfps = R.read("clientfps")
 	pref.speech_volume = sanitize_integer(R.read("speech_volume"), 0, 100, initial(pref.speech_volume))
+	pref.hotkey_overrides = validated_hotkeys(R.read("hotkeys"))
 	if(pref.client_ckey)
 		var/client/C = GLOB.ckey_directory[pref.client_ckey]
+		if(C?.hotkeys_installed && C.prefs == pref)
+			C.install_hotkeys()
 		if(C?.chatOutput?.loaded && C.prefs == pref)
 			C.chatOutput.sync_speech_volume()
 
@@ -34,6 +37,7 @@
 	W.write("ooccolor", pref.ooccolor)
 	W.write("clientfps", pref.clientfps)
 	W.write("speech_volume", pref.speech_volume)
+	W.write("hotkeys", pref.hotkey_overrides)
 
 
 /datum/category_item/player_setup_item/player_global/ui/sanitize_preferences()

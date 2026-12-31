@@ -59,7 +59,8 @@
 \tF7 = admin-pm
 \tF8 = Invisimin"})
 
-	var/hotkey_mode = SPAN_COLOR("purple", {"Hotkey-Mode: (hotkey-mode must be on)
+	var/hotkey_mode = SPAN_COLOR("purple", {"Hotkey mode defaults (Preferences > Keybind Manager)
+\tShift+1 to Shift+7 = select a known psychic discipline
 \tTAB = toggle hotkey-mode
 \ta = left
 \ts = down

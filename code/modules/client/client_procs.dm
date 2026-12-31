@@ -81,6 +81,7 @@
 	switch(href_list["_src_"])
 		if("holder")	hsrc = holder
 		if("usr")		hsrc = mob
+		if("keybinds")	return edit_hotkeys(href_list)
 		if("prefs")		return prefs.process_link(usr,href_list)
 		if("vars")		return view_var_Topic(href,href_list,hsrc)
 		if("chat")		return chatOutput.Topic(href, href_list)
@@ -179,9 +180,16 @@
 	fonts.send(src)
 
 	. = ..()	//calls mob.Login()
+	var/start_layout = isrobot(mob) ? "borgmacro" : "macro"
 #ifdef SMOOTH_MOVEMENT
-	install_movement_releases()
+	for(var/layout in list("macro", "borgmacro", "borghotkeymode", "hotkeymode"))
+		winset(src, "mainwindow", "macro=[layout]")
+		install_movement_releases(layout)
+#else
+	winset(src, "mainwindow", "macro=hotkeymode")
 #endif
+	install_hotkeys()
+	winset(src, "mainwindow", "macro=[start_layout]")
 
 	GLOB.using_map.map_info(src)
 

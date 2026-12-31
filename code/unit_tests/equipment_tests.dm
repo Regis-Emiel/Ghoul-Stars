@@ -5815,3 +5815,63 @@
 	else
 		pass("Passed.")
 	return TRUE
+
+/datum/unit_test/hotkey_layout
+	name = "CLIENT - Hotkeys and discipline selection"
+
+/datum/unit_test/hotkey_layout/start_test()
+	var/list/errors = list()
+	var/list/actions = hotkey_actions()
+	var/list/custom = list("biomancy" = "CTRL+1", "help_alt" = "SHIFT+1")
+	var/datum/preferences/settings = new
+	settings.player_setup = new(settings)
+	settings.hotkey_overrides = custom
+	var/datum/pref_record_writer/json_list/W = new(1)
+	settings.player_setup.save_preferences(W)
+	settings.hotkey_overrides = list()
+	var/datum/pref_record_reader/json_list/R = new(json_decode(json_encode(W.data)))
+	settings.player_setup.load_preferences(R)
+	var/list/restored = settings.hotkey_overrides
+	qdel(settings.player_setup)
+	qdel(settings)
+	if(restored["biomancy"] != "CTRL+1" || restored["help_alt"] != "SHIFT+1")
+		errors += "custom keys failed to reload"
+	for(var/invalid in list("W", "CTRL+A", "CTRL+Q", "SHIFT+2", "CTRL+1", "B;command=.me", 42))
+		if(length(validated_hotkeys(list("biomancy" = invalid))))
+			errors += "accepted [invalid]"
+	var/mob/living/carbon/human/H = new(null, SPECIES_HUMAN)
+	H.psi = new(H)
+	H.psi.active_disciplines = GLOB.imperial_disciplines + list(PSI_TZEENTCH, PSI_NURGLE)
+	var/obj/screen/psi/hub/bar = new(H)
+	H.psi.ui = bar
+	var/i = 0
+	for(var/school in H.psi.active_disciplines)
+		i++
+		var/list/action = actions[lowertext(school)]
+		if(action[2] != "SHIFT+[i]" || action[3] != ".psi-school [school]")
+			errors += "wrong binding for [school]"
+		bar.choosing = TRUE
+		if(!bar.select_discipline(school) || bar.discipline != school || bar.choosing || !bar.expanded)
+			errors += "failed to select [school]"
+	H.psi.active_disciplines = list(PSI_BIOMANCY, PSI_PYROMANCY)
+	bar.select_discipline(PSI_BIOMANCY)
+	H.GetClickHandler()
+	H.click_handlers.Insert(1, new /datum/click_handler/psi_target(H))
+	if(bar.select_discipline(PSI_NURGLE) || !istype(H.GetClickHandler(), /datum/click_handler/psi_target))
+		errors += "unavailable school interrupted targeting"
+	H.iron_shell = TRUE
+	if(bar.select_discipline(PSI_PYROMANCY))
+		errors += "changed school inside Iron Shell"
+	H.iron_shell = FALSE
+	H.warp_time_until = world.time + 10
+	if(bar.select_discipline(PSI_PYROMANCY))
+		errors += "changed school during Warp Time"
+	H.warp_time_until = null
+	if(!bar.select_discipline(PSI_PYROMANCY) || istype(H.GetClickHandler(), /datum/click_handler/psi_target))
+		errors += "targeting survived a switch"
+	qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Bindings matched.")
+	return TRUE

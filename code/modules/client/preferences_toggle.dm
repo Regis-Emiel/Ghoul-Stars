@@ -39,6 +39,7 @@ var/global/list/client_preference_stats_
 		new /stat_preference_command(null, "HUD", "Toggle hotkey buttons", /mob/living/carbon/human/verb/toggle_hotkey_verbs),
 		new /stat_preference_command(null, "Audio", "Music Player", /client/verb/music_player),
 		new /stat_preference_command(null, "Audio", "Stop All Sounds", /client/verb/stop_sounds),
+		new /stat_preference_command(null, "Controls", "Keybind Manager", /client/verb/keybind_manager),
 		new /stat_preference_command(null, "Settings", "Toggle Preference", /client/verb/toggle_preference_verb)
 	)
 	for(var/stat_preference_command/command in commands)
