@@ -247,3 +247,23 @@
 			if(href_list["cast"] == "\ref[power]")
 				use_power(power)
 				return
+
+/client/verb/psi_school(school as text)
+	set name = ".psi-school"
+	set hidden = TRUE
+	if(!isliving(mob))
+		return
+	var/mob/living/L = mob
+	var/obj/screen/psi/hub/hub = L.psi?.ui
+	if(hub?.usable())
+		hub.select_discipline(school)
+
+/obj/screen/psi/hub/proc/select_discipline(school)
+	if(!owner?.psi || owner.psi.ui != src || owner.warp_time_until || owner.iron_shell || !(school in owner.psi.active_disciplines))
+		return FALSE
+	owner.RemoveClickHandler(/datum/click_handler/psi_target)
+	discipline = school
+	expanded = TRUE
+	choosing = FALSE
+	rebuild()
+	return TRUE

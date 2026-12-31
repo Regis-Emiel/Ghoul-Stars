@@ -48,15 +48,14 @@
 /client
 	var/datum/movement_input/movement_input
 
-/client/proc/install_movement_releases()
+/client/proc/install_movement_releases(layout)
 	var/list/keys = list("North", "South", "East", "West", "CTRL+W", "CTRL+S", "CTRL+D", "CTRL+A")
 	var/list/hotkeys = keys + list("W", "S", "D", "A")
-	for(var/layout in list("macro", "borgmacro", "hotkeymode", "borghotkeymode"))
-		var/list/bindings = (layout == "hotkeymode" || layout == "borghotkeymode") ? hotkeys : keys
-		for(var/i = 1 to length(bindings))
-			var/key_name = bindings[i]
-			var/binding = replacetext(key_name, "CTRL+", "")
-			winset(src, "move-release-[layout]-[i]", "parent=[layout];name=[key_name]+UP;command=\".release-move [binding]\"")
+	var/list/bindings = (layout == "hotkeymode" || layout == "borghotkeymode") ? hotkeys : keys
+	for(var/i = 1 to length(bindings))
+		var/key_name = bindings[i]
+		var/binding = replacetext(key_name, "CTRL+", "")
+		winset(src, "move-release-[layout]-[i]", "parent=[layout];name=[key_name]+UP;command=\".release-move [binding]\"")
 
 /client/verb/release_movement_key(binding as text)
 	set name = ".release-move"

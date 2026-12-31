@@ -73,11 +73,7 @@
 		bar.use_power(spell)
 		return
 	if(choice)
-		if(!(choice in owner.psi.active_disciplines))
-			return
-		bar.discipline = choice
-		bar.choosing = FALSE
-		bar.rebuild()
+		bar.select_discipline(choice)
 		return
 	switch(action)
 		if("school", "empty")
