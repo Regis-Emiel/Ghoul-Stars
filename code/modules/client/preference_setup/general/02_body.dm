@@ -1,10 +1,21 @@
 var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")
 
+var/global/list/character_speech_choices = list(
+	"Trumpet" = "Blurble - Trumpet",
+	"Bassoon" = "Blurble - Bassoon",
+	"Mandolin" = "Blurble - Mandolin",
+	"Flute" = "Blurble - Flute",
+	"Accordion" = "Blurble - Accordion",
+	"Celesta" = "Blurble - Celesta",
+	"Off" = "Off"
+)
+
 /datum/preferences
 	var/species = SPECIES_HUMAN
 	var/gender = MALE					//gender of character (well duh)
 	var/pronouns = PRONOUNS_THEY_THEM
-	var/speech_style = "Automatic"
+	var/speech_style = "Blurble - Trumpet"
+	var/speech_pitch = 0
 	var/b_type = "A+"					//blood type (not-chooseable)
 	var/head_hair_style = "Bald"				//Hair type
 	var/head_hair_color = "#000000"
@@ -36,6 +47,7 @@ var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O
 	pref.age = R.read("age")
 	pref.gender = R.read("gender")
 	pref.speech_style = R.read("speech_style")
+	pref.speech_pitch = R.read("speech_pitch")
 	pref.pronouns = R.read("pronouns")
 	if(R.get_version() < 3 && !(pref.pronouns))
 		switch (pref.gender)
@@ -73,6 +85,7 @@ var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O
 	W.write("species", pref.species)
 	W.write("gender", pref.gender)
 	W.write("speech_style", pref.speech_style)
+	W.write("speech_pitch", pref.speech_pitch)
 	W.write("pronouns", pref.pronouns)
 	W.write("age", pref.age)
 	W.write("head_hair_color", pref.head_hair_color)
@@ -92,7 +105,9 @@ var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O
 
 
 /datum/category_item/player_setup_item/physical/body/sanitize_character()
-	pref.speech_style = sanitize_inlist(pref.speech_style, speech_styles, initial(pref.speech_style))
+	if(!pref.speech_label())
+		pref.speech_style = initial(pref.speech_style)
+	pref.speech_pitch = sanitize_integer(pref.speech_pitch, -SPEECH_PITCH_LIMIT, SPEECH_PITCH_LIMIT)
 	pref.head_hair_color = sanitize_hexcolor(pref.head_hair_color)
 	pref.facial_hair_color = sanitize_hexcolor(pref.facial_hair_color)
 	pref.eye_color = sanitize_hexcolor(pref.eye_color)
@@ -142,6 +157,11 @@ var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O
 					pref.body_descriptors[entry] = clamp(last_descriptors[entry], 1, LAZYLEN(descriptor.standalone_value_descriptors))
 
 
+/datum/preferences/proc/speech_label()
+	for(var/label in character_speech_choices)
+		if(character_speech_choices[label] == speech_style)
+			return label
+
 /datum/category_item/player_setup_item/physical/body/content(mob/user)
 	. = list()
 	var/datum/species/mob_species = all_species[pref.species]
@@ -150,9 +170,13 @@ var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O
 	. += "<h2>Appearance</h2>[BTN("random", "Randomize")]"
 	. += "<br />[TBTN("gender", pref.gender, "Bodytype")]"
 	. += "<br />[TBTN("pronouns", pref.pronouns, "Pronouns")]"
-	. += "<br />[TBTN("speech_style", pref.speech_style, "Speech sound")]"
-	if(pref.speech_style != "Off")
-		. += " [BTN("preview_speech", "Preview")]"
+	if(can_choose_speech(pref.species))
+		. += "<br />[TBTN("speech_style", pref.speech_label(), "Speech Sound")]"
+		if(pref.speech_style != "Off")
+			. += " [BTN("preview_speech", "Preview")]"
+			. += {"<br /><label class='speech-pitch'>Pitch
+				<input type='range' data-source='\ref[src]' min='[-SPEECH_PITCH_LIMIT]' max='[SPEECH_PITCH_LIMIT]' step='1' value='[pref.speech_pitch]'>
+				<output>[pref.speech_pitch]%</output></label>"}
 	. += "<br />[TBTN("age", pref.age, "Age")]"
 	. += "<br />[TBTN("blood_type", pref.b_type, "Blood Type")]"
 	. += "<br />[VTBTN("disabilities", NEARSIGHTED, pref.disabilities & NEARSIGHTED ? "Compliance" : "No", "Glasses")]"
@@ -269,16 +293,20 @@ var/global/list/valid_bloodtypes = list("A+", "A-", "B+", "B-", "AB+", "AB-", "O
 				ResetFacialHair()
 		return TOPIC_REFRESH_UPDATE_PREVIEW
 
-	else if(href_list["speech_style"])
-		var/style = character_choice(user, speech_styles, "Choose your speech sound. Automatic follows your bodytype.", CHARACTER_PREFERENCE_INPUT_TITLE, pref.speech_style)
-		if(CanUseTopic(user) && (style in speech_styles))
-			pref.speech_style = style
+	else if(href_list["speech_style"] && can_choose_speech(pref.species))
+		var/style = character_choice(user, character_speech_choices, "Choose an instrument or select Off.", "Speech Sound", pref.speech_label())
+		if(CanUseTopic(user) && can_choose_speech(pref.species) && (style in character_speech_choices))
+			pref.speech_style = character_speech_choices[style]
 		return TOPIC_REFRESH
 
-	else if(href_list["preview_speech"])
+	else if(!isnull(href_list["speech_pitch"]) && can_choose_speech(pref.species) && pref.speech_style != "Off")
+		pref.speech_pitch = sanitize_integer(text2num(href_list["speech_pitch"]), -SPEECH_PITCH_LIMIT, SPEECH_PITCH_LIMIT, pref.speech_pitch)
+		return TOPIC_HANDLED
+
+	else if(href_list["preview_speech"] && can_choose_speech(pref.species))
 		var/clip = speech_clip(pref.speech_style, pref.gender, 40)
 		if(clip)
-			sound_to(user, sound(clip, volume = 20))
+			user.play_private_speech(speech_sound_at_pitch(clip, pref.speech_pitch))
 		return TOPIC_HANDLED
 
 	else if(href_list["age"])

@@ -544,6 +544,9 @@ function ehjaxCallback(data) {
 		}
 		data = dataJ;
 
+		if (typeof data.speechVolume === 'number') {
+			displaySpeechVolume(data.speechVolume);
+		}
 		if (data.clientData) {
 			if (opts.restarting) {
 				opts.restarting = false;
@@ -588,7 +591,18 @@ function toggleWasd(state) {
 	opts.wasd = (state == 'on' ? true : false);
 }
 
+var lastSpeechVolume = 50;
+function displaySpeechVolume(level) {
+	if (level) lastSpeechVolume = level;
+	$('#speechVolume').val(level);
+	$('#speechPercent').text(level + '%');
+	$('#muteSpeech').html(level ? '<i class="fas fa-volume-mute"></i>Mute' : 'Unmute');
+	$('#previewSpeech').prop('disabled', !level);
+	$('#toggleAudio i').toggleClass('fa-volume-up', !!level).toggleClass('fa-volume-mute', !level);
+}
+
 function subSlideUp() {
+	if (this.id === 'subAudio') $('#toggleAudio').attr('aria-expanded', 'false');
 	$(this).removeClass('scroll');
 	$(this).css('height', '');
 }
@@ -619,7 +633,7 @@ function handleToggleClick($sub, $toggle) {
 			var toggleHeight = $toggle.outerHeight();
 			var priorSubHeight = $selectedSub.outerHeight();
 			var newSubHeight = windowHeight - toggleHeight;
-			$(this).height(newSubHeight);
+			$(this).height(Math.min(priorSubHeight, newSubHeight));
 			if (priorSubHeight > (windowHeight - toggleHeight)) {
 				$(this).addClass('scroll');
 			}
@@ -790,7 +804,7 @@ $(function() {
 			return false;
 		}
 
-		if ($target.is('a') || $target.parent('a').length || $target.is('input') || $target.is('textarea')) {
+		if ($target.closest('#audioPanel').length || $target.is('a') || $target.parent('a').length || $target.is('input') || $target.is('textarea')) {
 			opts.preventFocus = true;
 		} else {
 			opts.preventFocus = false;
@@ -830,7 +844,7 @@ $(function() {
 
 	//Fuck everything about this event. Will look into alternatives.
 	$('body').on('keydown', function(e) {
-		if (e.target.nodeName == 'INPUT' || e.target.nodeName == 'TEXTAREA') {
+		if ($(e.target).closest('#audioPanel').length || e.target.nodeName == 'INPUT' || e.target.nodeName == 'TEXTAREA') {
 			return;
 		}
 
@@ -919,6 +933,30 @@ $(function() {
 		$('#newMessages').remove();
 		runByond('byond://winset?mapwindow.map.focus=true');
 	});
+
+	var $audio = $('#subAudio');
+	$('#toggleAudio').click(function(e) {
+		e.preventDefault();
+		$(this).attr('aria-expanded', $audio.is(':visible') ? 'false' : 'true');
+		handleToggleClick($audio, $(this));
+	});
+
+	var volumeTimer;
+	function sendVolume(preview) {
+		clearTimeout(volumeTimer);
+		runByond('?_src_=chat&proc=speechVolume&level=' + $('#speechVolume').val() + (preview ? '&preview=1' : ''));
+	}
+	$('#speechVolume').on('input change', function(e) {
+		displaySpeechVolume(Number(this.value));
+		clearTimeout(volumeTimer);
+		if (e.type === 'change') sendVolume(false);
+		else volumeTimer = setTimeout(function() { sendVolume(false); }, 120);
+	});
+	$('#muteSpeech').click(function() {
+		displaySpeechVolume(Number($('#speechVolume').val()) ? 0 : lastSpeechVolume);
+		sendVolume(false);
+	});
+	$('#previewSpeech').click(function() { sendVolume(true); });
 
 	$('#toggleOptions').click(function(e) {
 		handleToggleClick($subOptions, $(this));

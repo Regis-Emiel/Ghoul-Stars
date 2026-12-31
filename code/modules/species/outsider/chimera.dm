@@ -450,7 +450,7 @@
 		if(listener.shipmate(prey))
 			LAZYSET(listener.mind.known_voices, identity, prey.real_name)
 	voices[prey.real_name] = identity
-	voice_styles[identity] = list(prey.speech_style, prey.gender)
+	voice_styles[identity] = list("style" = prey.speech_style, "gender" = prey.gender, "pitch" = prey.speech_pitch)
 	to_chat(body, SPAN_NOTICE("You can now mimic [prey.real_name]. Use Mimic Voice to change your voice."))
 
 /datum/chimera/proc/choose_voice()

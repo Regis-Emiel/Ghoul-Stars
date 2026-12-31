@@ -244,7 +244,7 @@
 	character.fully_replace_character_name(real_name)
 
 	character.gender = gender
-	character.speech_style = speech_style
+	character.set_character_speech(speech_style, speech_pitch)
 	character.pronouns = pronouns
 	character.age = age
 	character.b_type = b_type

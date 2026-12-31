@@ -126,6 +126,122 @@
 		pass("Identities and aliases verified.")
 	return TRUE
 
+/datum/unit_test/blurble
+	name = "Speech - instrumental voices"
+
+/datum/unit_test/blurble/start_test()
+	var/list/errors = list()
+	var/datum/preferences/P = new
+	P.player_setup = new(P)
+	var/datum/category_item/player_setup_item/physical/body/body = new(P.player_setup.categories_by_name["Physical"])
+	var/mob/living/carbon/human/H = new(get_safe_turf(), SPECIES_HUMAN)
+	var/datum/category_item/player_setup_item/player_global/ui/ui = new(P.player_setup.categories_by_name["Global"])
+	if(P.speech_level(20) != 10 || P.speech_level(15) != 7.5)
+		errors += "default volume [P.speech_volume]"
+	for(var/level in list(0, 1, 50, 100, -1, 101))
+		P.speech_volume = level
+		var/datum/pref_record_writer/json_list/settings = new(3)
+		ui.save_preferences(settings)
+		P.speech_volume = 42
+		var/datum/pref_record_reader/json_list/saved = new(settings.data)
+		ui.load_preferences(saved)
+		var/expected_level = (level < 0 || level > 100) ? 50 : level
+		if(P.speech_volume != expected_level || P.speech_level(20) != 20 * expected_level / 100 || P.speech_level(15) != 15 * expected_level / 100)
+			errors += "volume [level] loaded as [P.speech_volume]"
+		qdel(settings)
+		qdel(saved)
+	qdel(ui)
+	var/line = "a"
+	while(length(line) < 200)
+		line += line
+	body.OnTopic(null, list("speech_pitch" = "6"), H)
+	body.OnTopic(null, list("speech_pitch" = "99"), H)
+	if(P.speech_pitch != 6 || speech_frequency(null) != 1 || speech_frequency(-99) != 1)
+		errors += "pitch bounds [P.speech_pitch]"
+	if(length(character_speech_choices) != 7 || character_speech_choices["Off"] != "Off")
+		errors += "speech menu [english_list(character_speech_choices)]"
+	for(var/old_style in list("Automatic", "Male", "Female", "Male blip"))
+		P.speech_style = old_style
+		body.sanitize_character()
+		if(P.speech_label() != "Trumpet")
+			errors += "legacy choice [old_style] became [P.speech_label()]"
+	for(var/instrument in list("Trumpet", "Bassoon", "Mandolin", "Flute", "Accordion", "Celesta"))
+		var/style = "Blurble - [instrument]"
+		P.speech_style = character_speech_choices[instrument]
+		var/datum/pref_record_writer/json_list/W = new(3)
+		body.save_character(W)
+		P.speech_style = "Off"
+		P.speech_pitch = 0
+		var/datum/pref_record_reader/json_list/R = new(W.data)
+		body.load_character(R)
+		body.sanitize_character()
+		var/form = body.content(H)
+		if(!findtextEx(form, "Speech Sound") || findtext(form, "Blurble") || !findtextEx(form, ">[instrument]</a>"))
+			errors += "speech label [instrument]"
+		if(P.speech_style != style || P.speech_pitch != 6)
+			errors += "[style] loaded as [P.speech_style] at [P.speech_pitch]"
+		H.set_character_speech(P.speech_style, P.speech_pitch)
+		for(var/size in list(1, 19, 20, 39, 40, 59, 60, 79, 80, 200))
+			var/tier = 1 + (size >= 20) + (size >= 40) + (size >= 60) + (size >= 80)
+			var/expected = "sound/voice/speech/blurble/[lowertext(instrument)][tier].ogg"
+			var/list/local_clip = H.handle_speech_sound(copytext(line, 1, size + 1), H.voice_key())
+			if("[local_clip[1]]" != expected || local_clip[1] != H.character_speech_clip(size) || local_clip[1] != speech_clip(style, H.gender, size))
+				errors += "[style], [size] characters gave [local_clip[1]]"
+		qdel(R)
+		qdel(W)
+	if(speech_clip("Off", MALE, 40) || speech_clip("Automatic", MALE, 40) != speech_clip("Male", MALE, 40))
+		errors += "Off or Automatic changed"
+	for(var/kind in list(SPECIES_HUMAN, SPECIES_TAU, SPECIES_KROOT, SPECIES_ASTARTES, SPECIES_ORK, SPECIES_OGRYN))
+		P.species = kind
+		P.speech_pitch = 0
+		body.OnTopic(null, list("speech_pitch" = "-6"), H)
+		var/page = body.content(H)
+		var/allowed = kind == SPECIES_HUMAN || kind == SPECIES_TAU
+		if(!!findtext(page, "speech_style=") != allowed || !!findtext(page, "speech-pitch") != allowed || P.speech_pitch != (allowed ? -6 : 0))
+			errors += "[kind] controls or pitch [P.speech_pitch]"
+	var/mob/living/carbon/human/tau = new(H.loc, SPECIES_TAU)
+	tau.set_character_speech("Blurble - Flute", -6)
+	var/sound/preview = speech_sound_at_pitch(tau.character_speech_clip(40), -6)
+	if(tau.character_speech_clip(40) != speech_clip("Blurble - Flute", MALE, 40) || abs(tau.character_speech_frequency() - 0.94) > 0.001 || preview.frequency != tau.character_speech_frequency())
+		errors += "Tau voice or preview [preview.frequency]"
+	if(abs(H.character_speech_frequency() - 1.06) > 0.001 || H.character_speech_frequency("synthetic") != 1)
+		errors += "Human or synthetic pitch"
+	var/sound/host_voice = H.possession_speech(tau, "Test", FALSE)
+	var/sound/daemon_voice = H.possession_speech(tau, "Test", TRUE)
+	if(host_voice?.frequency != H.character_speech_frequency() || daemon_voice?.frequency != 1 || daemon_voice?.file != speech_clip("Plural", H.gender, 4))
+		errors += "possession pitch or daemon voice"
+	H.copy_warp_aspect(tau, "Voice", PSI_RANK_EPSILON)
+	if(H.character_speech_frequency() != tau.character_speech_frequency() || H.character_speech_clip(40) != tau.character_speech_clip(40))
+		errors += "disguised voice"
+	var/list/fixed = list(SPECIES_KROOT = "kroot", SPECIES_ASTARTES = "astartes", SPECIES_ORK = "ork", SPECIES_OGRYN = "ogryn")
+	for(var/kind in fixed)
+		tau.set_species(kind)
+		if(tau.speech_style != kind || tau.speech_pitch)
+			errors += "[kind] transition gave [tau.speech_style], [tau.speech_pitch]"
+		var/mob/living/carbon/human/speaker = new(H.loc, kind)
+		if(speaker.speech_style != kind)
+			errors += "[kind] spawned with [speaker.speech_style]"
+		speaker.set_character_speech("Blurble - Flute", 6)
+		for(var/tier in 1 to 5)
+			var/size = 1 + (tier - 1) * 20
+			var/list/local_clip = speaker.handle_speech_sound(copytext(line, 1, size + 1), speaker.voice_key())
+			if("[local_clip[1]]" != "sound/voice/speech/blurble/[fixed[kind]][tier].ogg" || local_clip[1] != speaker.character_speech_clip(size) || speaker.character_speech_frequency() != 1)
+				errors += "[kind] tier [tier] gave [local_clip[1]], pitch [speaker.speech_pitch]"
+		qdel(speaker)
+	tau.set_species(SPECIES_TAU)
+	if(tau.character_speech_clip(40))
+		errors += "Tau retained [tau.speech_style]"
+	qdel(tau)
+	qdel(body)
+	qdel(P.player_setup)
+	qdel(P)
+	qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Voices verified.")
+	return TRUE
+
 /datum/unit_test/gothic_speech
 	name = "Speech - Gothic vocabulary"
 

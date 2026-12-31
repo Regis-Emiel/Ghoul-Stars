@@ -136,9 +136,10 @@
 /mob/living/carbon/human/proc/possession_speech(mob/other, message, daemon_speaking)
 	var/clip = speech_clip(daemon_speaking ? "Plural" : speech_style, gender, length_char(message))
 	if(clip)
-		sound_to(src, sound(clip, volume = 20))
-		sound_to(other, sound(clip, volume = 20))
-	return clip
+		var/sound/voice = speech_sound_at_pitch(clip, daemon_speaking ? 0 : speech_pitch)
+		play_private_speech(voice)
+		other?.play_private_speech(voice)
+		return voice
 
 /mob/living/simple_animal/borer/proc/contest_message(message, clip)
 	var/formatted = SPAN_DANGER(FONT_LARGE(message))
@@ -148,7 +149,7 @@
 		if(is_witness(G))
 			to_chat(G, formatted)
 			if(clip)
-				sound_to(G, sound(clip, volume = 20))
+				G.play_private_speech(clip)
 
 /mob/living/simple_animal/borer/proc/contest_say(mob/speaker, message)
 	if(!speaker.client || (speaker.client.prefs.muted & MUTE_IC))

@@ -57,6 +57,7 @@
 			grant["name"] = model.GetVoice()
 			grant["identity"] = model.voice_key()
 			grant["style"] = model.speech_style
+			grant["pitch"] = model.speech_pitch
 			grant["gender"] = model.gender
 		if("Appearance", "Clothing")
 			grant["layers"] = model.copy_warp_layers(aspect == "Appearance")

@@ -1386,7 +1386,9 @@
 	var/list/previous_traits = species?.traits
 	var/previous_skillset = species?.fixed_skillset
 	var/update_lang = length(species?.bonus_languages)
+	var/previous_voice = species?.fixed_speech_style ? "Off" : speech_style
 	species = all_species[new_species]
+	set_character_speech(previous_voice, speech_pitch)
 	refresh_species_conditioning(previous_traits)
 	if(mind?.genestealer)
 		genestealer_update_speed()

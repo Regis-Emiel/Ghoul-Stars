@@ -1,3 +1,13 @@
+/datum/preferences/proc/speech_level(base_volume)
+	return base_volume * speech_volume / 100
+
+/mob/proc/play_private_speech(sound/voice)
+	if(!client?.prefs?.speech_volume)
+		return
+	var/sound/personal = sound(voice.file, volume = client.prefs.speech_level(voice.volume))
+	personal.frequency = voice.frequency
+	sound_to(src, personal)
+
 // Vox reaches headset listeners before the same line is heard locally.
 /mob/var/tmp/last_vox_speech
 
@@ -62,8 +72,10 @@
 
 	if (speech_sound && in_view && last_vox_speech != "\ref[speaker]-[world.time]")
 		var/turf/sound_turf = speaker ? get_turf(speaker) : turf
-		if (sound_turf)
-			playsound_local(sound_turf, speech_sound, sound_vol)
+		if(istype(human) && !(human.species.speech_sounds && identity == weakref(human)))
+			sound_vol = client.prefs.speech_level(sound_vol)
+		if (sound_turf && sound_vol > 0)
+			playsound_local(sound_turf, speech_sound, sound_vol, frequency = istype(human) ? human.character_speech_frequency(identity) : null)
 
 	var/display_message = message
 
@@ -266,7 +278,8 @@
 		var/line = "\ref[speaker]-[world.time]"
 		if(clip && last_vox_speech != line)
 			last_vox_speech = line
-			playsound_local(null, clip, 15)
+			if(client?.prefs?.speech_volume)
+				playsound_local(null, clip, client.prefs.speech_level(15), frequency = talker.character_speech_frequency(identity))
 	on_hear_radio(part_a, speaker_name, track, part_b, part_c, formatted)
 
 /proc/say_timestamp()
