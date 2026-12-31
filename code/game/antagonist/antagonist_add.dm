@@ -90,9 +90,7 @@
 	to_chat(player.current, SPAN_DANGER(FONT_LARGE("You are no longer a [role_text]!")))
 	current_antagonists -= player
 	faction_members -= player
-	var/datum/antagonist/remaining = player_is_antag(player, ignore = GLOB.provocateurs, include_pending = FALSE)
-	if(!remaining && GLOB.provocateurs.is_antagonist(player))
-		remaining = GLOB.provocateurs
+	var/datum/antagonist/remaining = player_is_antag(player, include_pending = FALSE)
 	player.special_role = remaining ? remaining.role_text : null
 	update_icons_removed(player)
 

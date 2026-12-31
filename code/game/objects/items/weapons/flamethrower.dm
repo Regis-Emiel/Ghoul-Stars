@@ -1,6 +1,6 @@
 /obj/item/flamethrower
 	name = "Promethium Flamer"
-	desc = "You are a firestarter!"
+	desc = "A flamer that projects a stream of burning promethium."
 	icon = 'icons/obj/weapons/flamethrower.dmi'
 	icon_state = "flamethrowerbase"
 	item_state = "flamethrower_0"

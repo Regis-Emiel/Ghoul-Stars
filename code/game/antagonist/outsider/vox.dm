@@ -298,7 +298,7 @@ GLOBAL_LIST_EMPTY(vox_artifact_spawners)
 						if(!isnum(I))
 							new I(get_turf(src))
 				else
-					to_chat(user, SPAN_WARNING("\The [src.name] doesn't respond, maybe you should be less greedy next time?"))
+					to_chat(user, SPAN_WARNING("\The [src.name] doesn't respond."))
 		else
 			to_chat(user, SPAN_WARNING("\The [src.name] is used by someone!"))
 	else

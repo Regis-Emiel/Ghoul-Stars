@@ -81,7 +81,6 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	outfit_type = /singleton/hierarchy/outfit/job/firewarriorleader
 	info = "The ship is on a survey of the Ghoul Stars. The Kor'vattra requires a chart of the local shipping lanes and a record of vessels encountered."
 	skill_points = 4
-	is_semi_antagonist = TRUE
 
 /datum/job/submap/tauscoutship_leader/New(datum/submap/_owner, abstract_job = FALSE)
 	..()
@@ -166,10 +165,10 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	var/obj/screen/text/role_intro/intro = new
 	var/message
 	if(alt_title == "Water Caste Merchant")
-		message = "You are a Por'el of the Water Caste.<br><br>For all their professed hatred of your kind, the Gue'la are remarkably agreeable when there's profit to be made.<br><br>Establish trade relations with the inhabitants of the Ghoul Stars and further the interests of the Empire."
+		message = "You are a Por'el of the Water Caste.<br><br>For all their professed hatred of your kind, the Gue'la are remarkably agreeable when there's profit to be made.<br><br>You negotiate trade and passage with the captains you meet in the Ghoul Stars."
 	else
-		message = "You are a Shas'ui of the Fire Caste.<br><br>The Ethereals have expressed an interest in the Ghoul Stars. Unfortunately, so too have the Gue'la.<br><br>Survey these worlds, ascertain the extent of the Imperial presence and safeguard the lives of your warriors."
-	intro.maptext = "<span style='font-family:Consolas;font-size:12px;color:#ffffff;text-align:left;text-shadow:1px 1px #000'><b>[message]<br><br>For the Greater Good.</b></span>"
+		message = "You are a Shas'ui of the Fire Caste.<br><br>The Ethereals have expressed an interest in the Ghoul Stars. Unfortunately, so too have the Gue'la.<br><br>You command the Fire Warriors aboard a survey vessel sent to chart these worlds and assess the Imperial presence."
+	intro.maptext = "<span style='font-family:Consolas;font-size:12px;color:#ffffff;text-align:left;text-shadow:1px 1px #000'><b>[message]</b></span>"
 	intro.start_y = -240
 	intro.duration = 20 SECONDS
 	intro.attach(person.client.screen, person.client)
@@ -186,7 +185,6 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	outfit_type = /singleton/hierarchy/outfit/job/firewarriorscout
 	info = "The ship is on a survey of the Ghoul Stars. The Kor'vattra requires a chart of the local shipping lanes and a record of vessels encountered."
 	skill_points = 3
-	is_semi_antagonist = TRUE
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_FORENSICS = SKILL_TRAINED,
@@ -234,7 +232,6 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	outfit_type = /singleton/hierarchy/outfit/job/firewarrior
 	info = "The ship is on a survey of the Ghoul Stars. The Kor'vattra requires a chart of the local shipping lanes and a record of vessels encountered."
 	skill_points = 4
-	is_semi_antagonist = TRUE
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_TRAINED,
@@ -284,7 +281,6 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	allowed_branches = list(/datum/mil_branch/tau_fleet)
 	allowed_ranks = list(/datum/mil_rank/tau_fleet)
 	skill_points = 20
-	is_semi_antagonist = TRUE
 	alt_titles = list(
 		"Fire Caste Scout" = /singleton/hierarchy/outfit/job/firewarriorscout,
 		"Fire Caste Breacher" = /singleton/hierarchy/outfit/job/firewarriorbreacher,

@@ -208,7 +208,7 @@
 /obj/structure/mattress/dirty
 	name = "dirty mattress"
 	icon_state = "dirty_mattress"
-	desc = "A dirty, smelly mattress covered in body fluids. You wouldn't want to touch this."
+	desc = "A foul-smelling mattress stained with bodily fluids."
 
 /obj/structure/bed/warhammer/on_update_icon()
 	icon_state = "[icon_state]"

@@ -298,7 +298,7 @@
 							 /datum/computer_file/program/camera_monitor)
 
 /datum/job/bondsman/get_description_blurb()
-	return "You are lifebonded to the Magos Explorator and thereby in service to the Tech-Priests of the Adeptus Mechanicus. Your life belongs to the priesthood of Mars."
+	return "You are lifebonded to the Magos Explorator and thereby in service to the Tech-Priests of the Adeptus Mechanicus."
 
 /datum/job/bondsman/equip(mob/living/carbon/human/H)
 	..()

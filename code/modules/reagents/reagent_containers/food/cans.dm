@@ -79,7 +79,7 @@
 
 /obj/item/reagent_containers/food/drinks/cans/lemon_lime
 	name = "lemon-lime"
-	desc = "You wanted ORANGE. It gave you Lemon Lime."
+	desc = "A can of lemon and lime soft drink."
 	icon_state = "lemon-lime"
 	center_of_mass = "x=16;y=10"
 

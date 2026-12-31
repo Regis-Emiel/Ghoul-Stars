@@ -294,7 +294,7 @@
 /obj/item/clothing/head/helmet/pilgrimcap/medicae
 	name = "surgeon's cap"
 	default_quality = QUALITY_AVERAGE
-	desc = "Wouldn't want your hair to get messy now would we."
+	desc = "A close-fitting cap that covers the hair during surgery."
 	icon_state = "prac_cap"
 	item_state = "prac_cap"
 	flags_inv = BLOCKHEADHAIR

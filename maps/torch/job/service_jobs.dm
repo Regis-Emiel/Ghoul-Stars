@@ -216,7 +216,7 @@
 	..()
 	H.voice_in_head(pick(GLOB.lone_thoughts))
 	to_chat(H,"<span class='danger'><b><font size=4>THE ADMINISTRATUM ORDINATE</font></b></span>")
-	to_chat(H, SPAN_NOTICE("[get_description_blurb()]<br>Your old mentor, Prefectus Cornelius Decker, used to say, 'We do not traffic in the treachery of speech, Scribe! Only bonds! Bonds! Chains of ink and parchment, unbreakable... We shackle the Imperium of Man to its glorious purpose. Purity through procedure.'"))
+	to_chat(H, SPAN_NOTICE(get_description_blurb()))
 	H.equip_to_slot_or_store_or_drop(new /obj/item/card/id/key/grand/ordinate, slot_in_backpack)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/book/manual/law(H), slot_in_backpack)
 

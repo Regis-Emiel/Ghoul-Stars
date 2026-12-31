@@ -238,7 +238,7 @@
 
 /turf/simulated/floor/warhammer/stone
 	name = "temple floor"
-	desc = "You can only imagine what once took place in these halls."
+	desc = "The temple floor is the colour of old gold."
 	icon = 'icons/turf/flooring/cult.dmi'
 	icon_state = "cult_g"
 	color = "#c9ae5e"

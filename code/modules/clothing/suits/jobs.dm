@@ -292,7 +292,7 @@
 
 /obj/item/clothing/suit/armor/grim/storage/security_chest_rig
 	name = "chest-rig"
-	desc = "A grey chest-rig with black pouches. For when you wish you had more hands."
+	desc = "A grey chest rig with black pouches."
 	icon_state = "chest-rig"
 	blood_overlay_type = "armor"
 	allowed = list(

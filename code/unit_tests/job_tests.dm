@@ -384,6 +384,36 @@
 		pass("Origins assigned.")
 	return TRUE
 
+/datum/unit_test/guard_id_titles
+	name = "Guard command ID titles"
+
+/datum/unit_test/guard_id_titles/start_test()
+	var/datum/job/J = SSjobs.get_by_path(/datum/job/guard_captain)
+	if(!J)
+		skip("No Guard captain.")
+		return TRUE
+	var/list/errors = list()
+	for(var/role in list(J.title) + J.alt_titles)
+		var/mob/living/carbon/human/H = new(get_safe_turf(), SPECIES_HUMAN)
+		H.mind = new
+		H.mind.current = H
+		H.mind.assigned_job = J
+		H.mind.assigned_role = J.title
+		H.mind.role_alt_title = role
+		J.equip(H, role, H.char_branch, H.char_rank)
+		J.post_equip_rank(H, role)
+		if(H.mind.special_role || player_is_antag(H.mind) || H.mind.assigned_job != J || H.mind.role_alt_title != role)
+			errors += "[role] became [H.mind.special_role] with title [H.mind.role_alt_title]"
+		var/obj/item/card/id/card = H.wear_id
+		if(!istype(card) || card.assignment != role || card.rank != J.title || !findtext(card.get_display_name(), role) || !findtext(card.dat(), role))
+			errors += "[role] got [card?.assignment] with rank [card?.rank]"
+		qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Command IDs matched.")
+	return TRUE
+
 /datum/unit_test/household
 	name = "JOBS: Trader household"
 

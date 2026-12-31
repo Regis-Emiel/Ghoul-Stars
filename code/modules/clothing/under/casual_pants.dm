@@ -10,7 +10,7 @@
 
 /obj/item/clothing/under/casual_pants/classicjeans
 	name = "classic jeans"
-	desc = "You feel cooler already."
+	desc = "A pair of denim jeans."
 	icon_state = "jeansclassic"
 
 /obj/item/clothing/under/casual_pants/mustangjeans
@@ -68,7 +68,7 @@
 
 /obj/item/clothing/under/casual_pants/baggy/classicjeans
 	name = "baggy classic jeans"
-	desc = "You feel cooler already."
+	desc = "A loose pair of denim jeans."
 	icon_state = "baggy_jeansclassic"
 
 /obj/item/clothing/under/casual_pants/baggy/mustangjeans

@@ -19,7 +19,7 @@
 
 /obj/item/clothing/head/caphat/cap
 	name = "captain's cap"
-	desc = "You fear to wear it for the negligence it brings."
+	desc = "A peaked cap worn by a ship's captain."
 	icon_state = "capcap"
 
 /obj/item/clothing/head/caphat/formal

@@ -463,7 +463,7 @@
 
 /obj/structure/bed/chair/warhammer/throne
 	name = "\the rogue throne"
-	desc = "Fit for baron, count, or even duke. Surely fit for your sorry rear end."
+	desc = "A throne for the Rogue Trader."
 	icon = 'icons/map_project/furniture_and_decor.dmi'
 	base_icon = "cave_throne"
 	icon_state = "cave_throne"

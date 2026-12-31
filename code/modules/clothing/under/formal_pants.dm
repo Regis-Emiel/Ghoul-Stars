@@ -15,7 +15,7 @@
 
 /obj/item/clothing/under/formal_pants/black
 	name = "black pants"
-	desc = "These pants are dark, like your soul."
+	desc = "A pair of black trousers."
 	color = "#1f1f1f"
 
 /obj/item/clothing/under/formal_pants/tan
@@ -42,7 +42,7 @@
 
 /obj/item/clothing/under/formal_pants/baggy/black
 	name = "baggy black pants"
-	desc = "These pants are dark, like your soul."
+	desc = "A loose pair of black trousers."
 	color = "#262626"
 
 /obj/item/clothing/under/formal_pants/baggy/tan

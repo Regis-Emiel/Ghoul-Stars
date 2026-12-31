@@ -103,7 +103,7 @@
 
 /obj/item/storage/backpack/cultpack
 	name = "trophy rack"
-	desc = "It's useful for both carrying extra gear, and proudly declaring your dedication to your chosen malevolent deity."
+	desc = "A rack worn on the back for carrying trophies and equipment."
 	icon_state = "cultpack"
 
 /obj/item/storage/backpack/clown
@@ -922,7 +922,7 @@
 	if(!can_toggle)
 		to_chat(usr,"This tool cannot be toggled!")
 	else
-		to_chat(usr,"You pull out giant power axe from under your robes and activate it! For the omnissiah!.")
+		to_chat(usr,"You draw a power axe from beneath your robes and activate it.")
 		usr.put_in_hands(new /obj/item/melee/omnissiah_axe(usr))
 
 /obj/item/storage/backpack/satchel/warfare/techpriest/techmarine
@@ -937,7 +937,7 @@
 	if(!can_toggle)
 		to_chat(usr,"This tool cannot be toggled!")
 	else
-		to_chat(usr,"You pull out giant power axe from under your robes and activate it! For the Emperor!")
+		to_chat(usr,"You draw a power axe from beneath your robes and activate it.")
 		usr.put_in_hands(new /obj/item/melee/omnissiah_axe/astartes(usr))
 
 

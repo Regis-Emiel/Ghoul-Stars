@@ -17,6 +17,30 @@
 	A.enable_recognition()
 	B.enable_recognition()
 	var/list/errors = list()
+	A.real_name = "Marcus O'Brien"
+	for(var/phrase in list("My name is Marcus O'Brien", "you can call me marcus o'brien!"))
+		var/offered = A.spoken_introduction(A.format_say_message(phrase))
+		if(offered != A.real_name)
+			errors += "missed [phrase]"
+	for(var/phrase in list("My Name is Citizen Fluffington", "You can call me Citizen Fluffington!"))
+		if(A.spoken_introduction(A.format_say_message(phrase)) != "Citizen Fluffington")
+			errors += "missed alias [phrase]"
+	for(var/phrase in list("My name is jbrjeidjwksoofn", "My name is Jbrjeidjwksoofn", "My name is not for your concern", "My name is Fox and I know you.", "He said my name is Marcus O'Brien.", "You can call me Marcus O'Brien?", "My name is ****.", "I am Fox."))
+		if(A.spoken_introduction(A.format_say_message(phrase)))
+			errors += "accepted [phrase]"
+	A.real_name = "Marcus"
+	if(A.spoken_introduction("My name is Fox.", "Fox") != "Fox" || A.spoken_introduction("My name is ***.", "Fox"))
+		errors += "explicit alias"
+	listener.learn_introduction(A, A.spoken_introduction("My name is Marcus."))
+	if(listener.recognised_face(A) != "Marcus")
+		errors += "spoken introduction"
+	if(A.spoken_introduction("You can call me Fox.", null, listener.recognised_face(A)))
+		errors += "automatic alias after recognition"
+	M.reset()
+	listener.learn_introduction(A, A.spoken_introduction("You can call me Fox."))
+	if(listener.recognised_face(A) != "Fox" || A.spoken_introduction("My name is Marcus.", null, listener.recognised_face(A)))
+		errors += "first spoken alias"
+	M.reset()
 	listener.blinded = 1
 	listener.learn_introduction(B, "Invisible")
 	if(M.introduced_names)

@@ -50,7 +50,7 @@
 	else
 		current_title = title // use default title
 	to_chat(H,"<span class='danger'><b><font size=4>THE MERCENARY</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>You left military service to guard a salvage crew. Your contract bears the signature of the Gantry's late captain. Best find out who means to honour it.</font></b></span>")
+	to_chat(H, "<span class='notice'><b><font size=2>You left military service to guard a salvage crew. Your contract bears the signature of the Gantry's late captain.</font></b></span>")
 	H.equip_to_slot_or_store_or_drop(new /obj/item/material/twohanded/ravenor/knife/bowie, slot_in_backpack)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/clothing/under/tactical, slot_w_uniform)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/storage/backpack/satchel/leather, slot_back)
@@ -119,7 +119,7 @@
 	else
 		current_title = title // use default title
 	to_chat(H,"<span class='danger'><b><font size=4>THE BOUNTY HUNTER</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>Your last client died aboard the Gantry owing you money. When the hands settle on a new captain, you'll want a word about the dead man's effects.</font></b></span>")
+	to_chat(H, "<span class='notice'><b><font size=2>Your last client died aboard the Gantry owing you money.</font></b></span>")
 	H.equip_to_slot_or_store_or_drop(new /obj/item/material/twohanded/ravenor/knife, slot_in_backpack)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/clothing/suit/armor/grim/bountyhunter, slot_wear_suit)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/clothing/head/helmet/pilgrimhelm/bountyhead, slot_head)
@@ -264,7 +264,7 @@
 	else
 		current_title = title // use default title
 	to_chat(H,"<span class='danger'><b><font size=4>THE HERETEK</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>The Mechanicus cast you out for the theories you put before your fellow Magi. The physicians give you a few months to live. There's still time to see some of that work through.</font></b></span>")
+	to_chat(H, "<span class='notice'><b><font size=2>The Mechanicus cast you out for the theories you put before your fellow Magi. The physicians give you a few months to live.</font></b></span>")
 	H.install_priest_augments(/obj/item/organ/internal/augment/armor/skin/heretek, /obj/item/organ/internal/augment/spine/heretek)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/material/twohanded/ravenor/knife, slot_in_backpack)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/clothing/mask/gas/techpriest, slot_wear_mask)
@@ -322,7 +322,7 @@
 	else
 		current_title = title // use default title
 	to_chat(H,"<span class='danger'><b><font size=4>THE BARD</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>The hands aboard the Gantry know all the choruses to your songs. A few have heard about your time as a mercenary. How you made a living swindling people before that is a tale you seldom tell.</font></b></span>")
+	to_chat(H, "<span class='notice'><b><font size=2>The hands aboard the Gantry know all the choruses to your songs. A few have heard about your time as a mercenary. Before that, you made a living as a swindler.</font></b></span>")
 	H.equip_to_slot_or_store_or_drop(new /obj/item/material/twohanded/ravenor/knife, slot_in_backpack)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/storage/backpack/satchel/warfare/heavy, slot_back)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/clothing/suit/armor/grim/pilgrim/musician, slot_wear_suit)
@@ -344,7 +344,6 @@
 	supervisors = "The trust of your fellow crew."
 	info = "You are an Engineer aboard your meagre Salvage team. Keep your rig in functional order, upgrade what systems you can, and don't space yourself. \
 	Your weapons are limited; trade, salvage, but avoid conflict as a matter of course."
-	is_semi_antagonist = TRUE
 	min_skill = list( // 16 points
 		SKILL_VIGOR = SKILL_BASIC, // 1 point
 		SKILL_COMPUTER = SKILL_BASIC, // 1 point

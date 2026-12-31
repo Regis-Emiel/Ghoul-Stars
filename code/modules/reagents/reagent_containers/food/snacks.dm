@@ -898,7 +898,7 @@
 
 /obj/item/reagent_containers/food/snacks/plump_pie
 	name = "plump pie"
-	desc = "I bet you love stuff made out of plump helmets!"
+	desc = "A savoury pie filled with plump helmet mushrooms."
 	icon_state = "plump_pie"
 	filling_color = "#b8279b"
 	center_of_mass = "x=17;y=9"
@@ -1977,7 +1977,7 @@
 
 /obj/item/reagent_containers/food/snacks/jellysandwich
 	name = "jelly sandwich"
-	desc = "You wish you had some peanut butter to go with this..."
+	desc = "Two slices of bread with a layer of jelly between them."
 	icon_state = "jellysandwich"
 	trash = /obj/item/trash/plate
 	filling_color = "#9e3a78"

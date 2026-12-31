@@ -7737,7 +7737,6 @@
 	},
 /obj/structure/table/steel,
 /obj/item/storage/box/handcuffs,
-/obj/item/storage/box/handcuffs,
 /turf/simulated/floor/warhammer/metal/east,
 /area/security/storage)
 "aKA" = (
@@ -8475,6 +8474,10 @@
 /obj/item/shield/riot/metal,
 /obj/item/shield/riot,
 /obj/item/shield/riot,
+/obj/item/storage/box/handcuffs{
+	pixel_x = 6;
+	pixel_y = -5
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/security/armoury)
 "aPv" = (
@@ -14362,6 +14365,7 @@
 "htb" = (
 /obj/structure/sign/solgov,
 /obj/structure/statue/verina{
+	bound_width = 32;
 	pixel_y = 32;
 	pixel_x = -13
 	},
@@ -16040,6 +16044,7 @@
 "kbb" = (
 /obj/structure/sign/solgov,
 /obj/structure/statue/verina{
+	bound_width = 32;
 	pixel_y = -17;
 	pixel_x = -13
 	},
@@ -20563,6 +20568,18 @@
 /obj/machinery/mech_recharger,
 /obj/item/gun/projectile/shotgun/pump/voxlegis/magrave,
 /obj/item/gun/projectile/shotgun/pump/combat,
+/obj/item/ammo_magazine/shotholder/stun{
+	pixel_x = -8;
+	pixel_y = 7
+	},
+/obj/item/ammo_magazine/shotholder/rubber{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/ammo_magazine/shotholder/rubber{
+	pixel_x = 7;
+	pixel_y = -7
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/security/armoury)
 "rcb" = (

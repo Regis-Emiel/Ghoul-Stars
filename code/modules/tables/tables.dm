@@ -2,7 +2,7 @@
 	name = "table frame"
 	icon = 'icons/obj/structures/tables.dmi'
 	icon_state = "frame"
-	desc = "It's a table, for putting things on. Or standing on, if you really want to."
+	desc = "A sturdy frame built to support a tabletop."
 	density = TRUE
 	anchored = TRUE
 	atom_flags = ATOM_FLAG_NO_TEMP_CHANGE | ATOM_FLAG_CLIMBABLE

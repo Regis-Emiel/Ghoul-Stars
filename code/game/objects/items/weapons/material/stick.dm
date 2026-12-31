@@ -1,6 +1,6 @@
 /obj/item/material/stick
 	name = "stick"
-	desc = "You feel the urge to poke someone with this."
+	desc = "A thin stick that snaps easily."
 	icon = 'icons/obj/weapons/melee_physical.dmi'
 	icon_state = "stick"
 	item_state = "stickmat"

@@ -49,18 +49,15 @@
 		return antag.current_antagonists
 	return list()
 
-// Ordinary crew can already have the job's Deuteragonist marker.
 /datum/mind/proc/has_conversion_conflict()
-	if(special_role && special_role != GLOB.provocateurs.role_text)
-		return TRUE
-	return !!player_is_antag(src, ignore = GLOB.provocateurs)
+	return !!special_role || !!player_is_antag(src)
 
-/proc/player_is_antag(datum/mind/player, only_offstation_roles = 0, datum/antagonist/ignore, include_pending = TRUE)
+/proc/player_is_antag(datum/mind/player, only_offstation_roles = 0, include_pending = TRUE)
 	RETURN_TYPE(/datum/antagonist)
 	var/list/all_antag_types = GLOB.all_antag_types_
 	for(var/antag_type in all_antag_types)
 		var/datum/antagonist/antag = all_antag_types[antag_type]
-		if(antag == ignore || (only_offstation_roles && !(antag.flags & ANTAG_OVERRIDE_JOB)))
+		if(only_offstation_roles && !(antag.flags & ANTAG_OVERRIDE_JOB))
 			continue
 		if(player in antag.current_antagonists)
 			return antag

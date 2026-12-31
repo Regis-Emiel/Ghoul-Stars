@@ -1209,7 +1209,7 @@
 	name = "Grand Room Key";
 	access = list("ACCESS_TAVERN1")
 	},
-/obj/machinery/door/unpowered/necron_door1{
+/obj/machinery/door/unpowered/xenos{
 	req_access = list()
 	},
 /obj/item/fluff_items/necron4,
@@ -2886,7 +2886,6 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/crew_quarters/laundry)
 "nW" = (
-/obj/item/clothing/shoes/eldar/ranger,
 /obj/structure/closet/crate/warhammer/secure{
 	req_access = list("ACCESS_TAVERN1");
 	name = "suite crate"
@@ -7257,7 +7256,6 @@
 /turf/simulated/floor/warhammer/brothel,
 /area/shuttle/escape_pod8/station)
 "Hs" = (
-/obj/item/clothing/shoes/eldar/druhkari,
 /obj/structure/closet/crate/warhammer/secure{
 	req_access = list("ACCESS_TAVERN1");
 	name = "suite crate"

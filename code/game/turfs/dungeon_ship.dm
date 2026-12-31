@@ -35,7 +35,7 @@
 
 /turf/unsimulated/oldship // As someone who's done dungeons on an stalker server & Fallout, not making a wall like this means peep will take tools and rush into the loot without doing the dungeon, here's the fix
 	name = "Ancient Wall"
-	desc = "The wall of this ship is something you've never seen before in your life."
+	desc = "An ancient wall aboard the ship."
 	icon = 'icons/map_project/ship/ref_walls.dmi'
 	icon_state = "rwall0"
 	opacity = 1

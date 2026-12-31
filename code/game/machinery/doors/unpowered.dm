@@ -65,6 +65,12 @@ var/global/const/access_tavernback = "ACCESS_TAVERNBACK"
 	name = "Bookcase"
 	icon = 'icons/obj/doors/bookdoor.dmi'
 
+/obj/machinery/door/unpowered/xenos
+	name = "xenos door"
+	desc = "Two panels of blue-green metal meet along an angular seam."
+	icon = 'icons/obj/doors/door3.dmi'
+	color = "#70dacb"
+
 /obj/machinery/door/unpowered/necron_door1
 	icon = 'icons/obj/doors/necron_door.dmi'
 	name = "necron door"

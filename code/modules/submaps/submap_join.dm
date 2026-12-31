@@ -38,10 +38,6 @@
 		to_chat(joining, SPAN_WARNING("You are banned from playing offstation roles."))
 		return FALSE
 
-	if(job.is_semi_antagonist && jobban_isbanned(joining, MODE_MISC_AGITATOR))
-		to_chat(joining, SPAN_WARNING("You are banned from playing semi-antagonist roles."))
-		return FALSE
-
 	if(job.is_restricted(joining.client.prefs, joining))
 		return FALSE
 

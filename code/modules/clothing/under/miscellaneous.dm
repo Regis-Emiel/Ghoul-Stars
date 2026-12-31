@@ -682,7 +682,7 @@
 
 /obj/item/clothing/under/wetsuit
 	name = "tactical wetsuit"
-	desc = "For when you want to scuba dive your way into an enemy base but still want to show off a little skin."
+	desc = "A sleeveless wetsuit cut short at the hips."
 	icon_state = "wetsuit"
 	item_state = "wetsuit"
 	worn_state = "wetsuit"

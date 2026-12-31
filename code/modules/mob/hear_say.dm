@@ -97,9 +97,12 @@
 
 	if(istype(human) && !non_verbal && !(language?.flags & INNATE))
 		identity = identity || human.voice_key()
-		if(visible && introduced_as && understood && !do_stars && findtext(display_message, "My name is [introduced_as]."))
-			learn_introduction(human, introduced_as)
 		var/label = visible ? recognised_face(human) : null
+		if(visible && distance <= 3 && understood && !do_stars && human.uses_recognition && !(language?.flags & HIVEMIND))
+			var/offered_name = human.spoken_introduction(display_message, introduced_as, label)
+			if(offered_name)
+				learn_introduction(human, offered_name)
+				label = recognised_face(human)
 		display_name = recognised_voice(human, identity, label)
 		if(visible && human.uses_recognition && mind?.unfamiliar_voices?[identity] == display_name && !label)
 			display_name = "[human.name] ([display_name])"

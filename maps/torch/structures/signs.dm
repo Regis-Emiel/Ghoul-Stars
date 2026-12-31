@@ -31,7 +31,7 @@
 
 /obj/structure/sign/memorial
 	name = "memorial rock"
-	desc = "A large stone slab, engraved with the names of uniformed personnel who gave their lives for scientific progress. Not a list you'd want to make. Add the dog tags of the fallen to the monument to memorialize them."
+	desc = "A large stone slab engraved with the names of fallen personnel."
 	icon = 'maps/torch/icons/obj/solgov-64x.dmi'
 	icon_state = "memorial"
 	density = TRUE
@@ -69,6 +69,7 @@
 
 /obj/structure/sign/memorial/examine(mob/user, distance)
 	. = ..()
+	to_chat(user, SPAN_NOTICE("Add the dog tags of fallen [english_list(accepted_branches, and_text = " or ")] personnel to record their names."))
 	if (distance <= 2 && length(fallen))
 		to_chat(user, "<b>The fallen:</b> [jointext(fallen, "<br>")]")
 
