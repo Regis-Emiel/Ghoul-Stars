@@ -36,6 +36,8 @@ GLOBAL_DATUM_INIT(bloodpact, /datum/antagonist/bloodpact, new)
 		oath.patron = src
 		oath.starting_cultist = !converted
 		oath.favour = converted ? 0 : (magir ? 40 : 15)
+		if(!converted && istype(player.assigned_job, /datum/job/submap/bloodpactsoldier/heretek))
+			oath.favour = 5
 		if(isliving(player.current))
 			oath.apply_favour(player.current)
 

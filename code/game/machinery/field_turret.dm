@@ -140,6 +140,7 @@
 	var/firing = FALSE
 	var/armed = FALSE
 	var/setting = SENTRY_IMPERIAL
+	var/spare_cultists = FALSE
 	var/free_aim = FALSE
 	var/arc_dir
 	var/turning = FALSE
@@ -366,6 +367,8 @@
 	return forward > 0 && abs(dx * fy - dy * fx) <= 2.414214 * forward
 
 /obj/machinery/field_turret/proc/eligible(mob/living/M)
+	if(spare_cultists && M?.mind?.chaos_oath)
+		return FALSE
 	if(QDELETED(M) || !isturf(M.loc) || M.stat == DEAD || M.invisibility || istype(M, /mob/living/astral_form) || isbrain(M) || !in_arc(M.loc))
 		return FALSE
 	switch(setting)
@@ -598,6 +601,25 @@
 		pack.forceMove(get_turf(src))
 		pack = null
 	return TOPIC_REFRESH
+
+/obj/landmark/chaos_bridge_sentry
+	name = "Blood Pact sentry pod"
+	icon = 'icons/map_project/port/turret_pods.dmi'
+	icon_state = "longlas"
+
+/obj/landmark/chaos_bridge_sentry/Initialize()
+	. = ..()
+	var/turf/site = get_turf(src)
+	var/obj/machinery/field_turret/S = mount_field_gun(site, new /obj/item/gun/energy/lasgun/kantrael/bloodpact(site), dir)
+	S.icon = icon
+	S.layer = ABOVE_WINDOW_LAYER
+	S.pixel_x = pixel_x
+	S.pixel_y = pixel_y
+	S.atom_flags |= ATOM_FLAG_ADJACENT_EXCEPTION
+	S.setting = SENTRY_MOTION
+	S.spare_cultists = TRUE
+	S.arm()
+	return INITIALIZE_HINT_QDEL
 
 #undef SENTRY_RANGE
 #undef SENTRY_SCENT

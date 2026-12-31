@@ -3,10 +3,16 @@
 /turf/template_noop,
 /area/template_noop)
 "ab" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/template_noop)
 "ac" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
 /area/map_template/chaoscolony/command)
 "ad" = (
 /obj/machinery/door/firedoor,
@@ -15,7 +21,10 @@
 /turf/simulated/floor/plating,
 /area/map_template/chaoscolony/command)
 "ae" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/tcomms)
 "af" = (
 /obj/structure/grille,
@@ -88,10 +97,16 @@
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/tcomms)
 "at" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
 /area/map_template/chaoscolony/dorms)
 "au" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/medbay)
 "av" = (
 /obj/structure/table/steel_reinforced,
@@ -111,7 +126,10 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/command)
 "aw" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/surgery)
 "ax" = (
 /obj/structure/filingcabinet/chestdrawer,
@@ -141,7 +159,10 @@
 /area/map_template/chaoscolony/command)
 "aB" = (
 /obj/structure/sign/double/map/left,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/medbay)
 "aC" = (
 /obj/item/gun/energy/lasgun/laspistol/grim,
@@ -191,7 +212,10 @@
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/tcomms)
 "aF" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/atmospherics)
 "aH" = (
 /obj/structure/closet/crate,
@@ -243,7 +267,10 @@
 /turf/simulated/floor/plating,
 /area/map_template/chaoscolony)
 "aK" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/messhall)
 "aL" = (
 /obj/machinery/door/firedoor,
@@ -261,23 +288,41 @@
 /turf/simulated/floor/exoplanet/concrete,
 /area/template_noop)
 "aN" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/engineering)
 "aO" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/jail)
 "aP" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/bathroom)
 "aQ" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/commons)
 "aS" = (
 /obj/structure/sign/double/map/right,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/medbay)
 "aU" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
 /area/map_template/chaoscolony/armory)
 "aW" = (
 /obj/structure/bed/chair/comfy/brown{
@@ -312,7 +357,10 @@
 /turf/simulated/floor/exoplanet/concrete,
 /area/template_noop)
 "ba" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/hydroponics)
 "bc" = (
 /obj/machinery/power/tracker,
@@ -356,7 +404,10 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/command)
 "bh" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/airlock)
 "bi" = (
 /obj/structure/closet/crate/warhammer/freezer/rations/scavenged,
@@ -593,7 +644,10 @@
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging{
 	dir = 4
 	},
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/atmospherics)
 "bK" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -774,7 +828,10 @@
 /area/map_template/chaoscolony/medbay)
 "cd" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/commons)
 "ce" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging,
@@ -1255,11 +1312,6 @@
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/plating,
 /area/map_template/chaoscolony/messhall)
-"dp" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "dq" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -1294,15 +1346,6 @@
 /obj/item/device/uplink_service/fake_command_report,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/dorms)
-"dt" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "du" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -1412,14 +1455,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/engineering)
-"dI" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/floor_decal/techfloor{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "dJ" = (
 /obj/machinery/atmospherics/unary/freezer{
 	icon_state = "freezer"
@@ -1449,17 +1484,6 @@
 /obj/item/clothing/accessory/stethoscope,
 /turf/simulated/floor/warhammer/coldroom,
 /area/map_template/chaoscolony/surgery)
-"dO" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "dP" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 4
@@ -1529,17 +1553,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/engineering)
-"ea" = (
-/obj/structure/table/steel_reinforced,
-/obj/item/storage/box/syringes,
-/obj/item/storage/box/autoinjectors,
-/obj/item/storage/box/autoinjectors,
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1;
-	level = 2
-	},
-/turf/simulated/floor/warhammer/coldroom,
-/area/map_template/chaoscolony/medbay)
 "eb" = (
 /obj/structure/iv_stand,
 /obj/structure/hygiene/sink{
@@ -1638,18 +1651,6 @@
 /obj/item/storage/box/freezer,
 /turf/simulated/floor/warhammer/coldroom,
 /area/map_template/chaoscolony/surgery)
-"ek" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/obj/floor_decal/techfloor{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "el" = (
 /obj/structure/catwalk,
 /obj/structure/cable{
@@ -1705,7 +1706,10 @@
 /area/template_noop)
 "ep" = (
 /obj/machinery/atmospherics/pipe/cap/hidden,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/template_noop)
 "eq" = (
 /obj/submap_landmark/spawnpoint/chaos3_spawn,
@@ -1732,28 +1736,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/atmospherics)
-"et" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "eu" = (
 /obj/machinery/atmospherics/pipe/simple/visible/yellow{
 	dir = 4
@@ -1837,23 +1819,6 @@
 /obj/structure/table/marble,
 /turf/simulated/floor/lino,
 /area/map_template/chaoscolony/messhall)
-"eD" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/obj/machinery/button/blast_door{
-	id_tag = "colsen3";
-	name = "Hard Equipment Storage";
-	pixel_y = 32;
-	pixel_x = 22
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "eF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -2090,13 +2055,6 @@
 /area/map_template/chaoscolony/medbay)
 "fa" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"fb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
 /turf/simulated/floor/warhammer/plating,
@@ -2491,39 +2449,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/atmospherics)
-"fR" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/floor_decal/techfloor{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"fS" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "fT" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -2533,49 +2458,6 @@
 	},
 /obj/floor_decal/techfloor{
 	dir = 1
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"fU" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"fV" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/obj/floor_decal/techfloor{
-	dir = 5
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"fW" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
-	},
-/obj/floor_decal/techfloor{
-	dir = 8
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony)
@@ -2620,15 +2502,6 @@
 	d1 = 2;
 	d2 = 8;
 	icon_state = "2-8"
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"ga" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 1
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony)
@@ -2708,22 +2581,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/engineering)
-"gg" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "gh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
@@ -3058,7 +2915,10 @@
 /area/map_template/chaoscolony/atmospherics)
 "gP" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/bathroom)
 "gQ" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -3209,23 +3069,6 @@
 /obj/floor_decal/techfloor/hole/right,
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony)
-"hg" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/floor_decal/techfloor{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "hh" = (
 /obj/floor_decal/techfloor,
 /obj/structure/cable{
@@ -3315,7 +3158,10 @@
 /turf/simulated/floor/exoplanet/concrete,
 /area/map_template/chaoscolony/atmospherics)
 "hr" = (
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony)
 "hs" = (
 /obj/structure/bed/chair/warhammer/stoolw/wood,
@@ -4282,20 +4128,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony)
-"jq" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
-	},
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "jr" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -4506,22 +4338,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony)
-"jN" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "jO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/floor_decal/techfloor{
@@ -4675,7 +4491,10 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 8
 	},
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/hydroponics)
 "kf" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -5219,10 +5038,6 @@
 	},
 /turf/simulated/floor/warhammer/oldsmoothdirt,
 /area/map_template/chaoscolony/hydroponics)
-"lp" = (
-/obj/structure/hygiene/drain,
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "lq" = (
 /obj/wallframe_spawn/reinforced,
 /obj/machinery/door/firedoor,
@@ -5274,7 +5089,10 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden{
 	dir = 8
 	},
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/airlock)
 "lx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -6043,23 +5861,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony)
-"mV" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/floor_decal/techfloor,
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
-"mW" = (
-/obj/structure/cable{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/floor_decal/techfloor{
-	dir = 6
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony)
 "mX" = (
 /obj/floor_decal/techfloor{
 	dir = 4
@@ -6242,12 +6043,6 @@
 	},
 /turf/simulated/floor/warhammer/oldsmoothdirt,
 /area/map_template/chaoscolony/hydroponics)
-"nt" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/turf/simulated/wall/r_titanium,
-/area/map_template/chaoscolony/airlock)
 "nv" = (
 /obj/structure/table/steel_reinforced,
 /obj/machinery/recharger,
@@ -6277,7 +6072,10 @@
 /obj/structure/sign/warning/moving_parts{
 	dir = 4
 	},
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/jail)
 "ny" = (
 /obj/structure/grille,
@@ -6519,12 +6317,6 @@
 	power_rating = 25000
 	},
 /turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony/airlock)
-"nV" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 9
-	},
-/turf/simulated/wall/r_titanium,
 /area/map_template/chaoscolony/airlock)
 "nW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden,
@@ -6839,18 +6631,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/airlock)
-"oy" = (
-/obj/structure/catwalk,
-/obj/structure/cable{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony/mineralprocessing)
 "oz" = (
 /obj/floor_decal/industrial/warning/dust{
 	dir = 5
@@ -6859,19 +6639,6 @@
 /area/map_template/chaoscolony/mineralprocessing)
 "oA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/structure/catwalk,
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony/mineralprocessing)
-"oB" = (
-/obj/floor_decal/industrial/warning/dust{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/plating,
-/area/map_template/chaoscolony/mineralprocessing)
-"oC" = (
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 5
-	},
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/plating,
 /area/map_template/chaoscolony/mineralprocessing)
@@ -6957,11 +6724,17 @@
 /area/template_noop)
 "ry" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
 /area/map_template/chaoscolony/armory)
 "sS" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/airlock)
 "tq" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -7006,7 +6779,10 @@
 /area/map_template/chaoscolony/hydroponics)
 "tS" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
 /area/map_template/chaoscolony/command)
 "ux" = (
 /obj/structure/torchwall{
@@ -7027,7 +6803,10 @@
 /area/map_template/chaoscolony/hydroponics)
 "vE" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony)
 "vJ" = (
 /obj/floor_decal/techfloor{
@@ -7039,7 +6818,10 @@
 /area/map_template/chaoscolony/hydroponics)
 "wH" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/atmospherics)
 "yE" = (
 /obj/floor_decal/techfloor{
@@ -7066,7 +6848,10 @@
 /area/map_template/chaoscolony)
 "zj" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
 /area/map_template/chaoscolony/dorms)
 "Bc" = (
 /obj/structure/reagent_dispensers/watertank,
@@ -7074,7 +6859,10 @@
 /area/map_template/chaoscolony/hydroponics)
 "Ce" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/engineering)
 "Dj" = (
 /obj/structure/closet/cabinet,
@@ -7110,7 +6898,10 @@
 /area/map_template/chaoscolony/hydroponics)
 "Gr" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/messhall)
 "GU" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -7241,11 +7032,17 @@
 /area/map_template/chaoscolony/bathroom)
 "Pt" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
 /area/map_template/chaoscolony/medbay)
 "Rt" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/template_noop)
 "RR" = (
 /obj/floor_decal/techfloor{
@@ -7255,14 +7052,20 @@
 /area/map_template/chaoscolony/hydroponics)
 "Sn" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/jail)
 "SR" = (
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/chaoscolony/command)
 "Vc" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/hydroponics)
 "Vk" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -7272,7 +7075,10 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/r_titanium,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#a44842";
+	stripe_color = "#603538"
+	},
 /area/map_template/chaoscolony/hydroponics)
 "Xh" = (
 /obj/floor_decal/techfloor{
@@ -7325,6 +7131,579 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/exoplanet/concrete,
 /area/template_noop)
+"Ab" = (
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/airlock)
+"Ad" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony)
+"Af" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/hydroponics)
+"Ag" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/dorms)
+"Ah" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/command)
+"Aj" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/engineering)
+"Al" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/medbay)
+"An" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/surgery)
+"Ap" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/commons)
+"Ar" = (
+/obj/structure/sign/chaos,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/jail)
+"As" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/dorms)
+"At" = (
+/obj/structure/torchwall,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/engineering)
+"Au" = (
+/obj/structure/torchwall,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/dorms)
+"Av" = (
+/obj/structure/torchwall,
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/medbay)
+"Aw" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony)
+"Ax" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/hydroponics)
+"Ay" = (
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/airlock)
+"Az" = (
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 9
+	},
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/airlock)
+"AA" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/commons)
+"AB" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/bathroom)
+"AC" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#59545a";
+	stripe_color = "#be4944"
+	},
+/area/map_template/chaoscolony/command)
+"AD" = (
+/turf/simulated/wall/r_titanium{
+	paint_color = "#903938";
+	stripe_color = "#bc9354"
+	},
+/area/map_template/chaoscolony/tcomms)
+"AE" = (
+/obj/submap_landmark/spawnpoint/bloodpact_heretek,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/map_template/chaoscolony/engineering)
+"AF" = (
+/obj/floor_decal/industrial/warning/dust,
+/obj/item/stack/sandbag{
+	amount = 8;
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony/mineralprocessing)
+"AG" = (
+/obj/floor_decal/industrial/warning/dust,
+/obj/item/stack/sandbag{
+	amount = 8;
+	pixel_x = 3;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony/mineralprocessing)
+"AH" = (
+/obj/floor_decal/industrial/warning/dust{
+	dir = 4
+	},
+/obj/item/stack/sandbag{
+	amount = 8;
+	pixel_x = 1;
+	pixel_y = -3
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony/mineralprocessing)
+"AI" = (
+/obj/structure/catwalk,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 1
+	},
+/obj/item/stack/sandbag{
+	amount = 8;
+	pixel_x = -2;
+	pixel_y = 3
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony/mineralprocessing)
+"AJ" = (
+/obj/item/stack/barbwire{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony/mineralprocessing)
+"AK" = (
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 5
+	},
+/obj/structure/catwalk,
+/obj/item/stack/barbwire{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony/mineralprocessing)
+"AL" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/floor_decal/techfloor,
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AM" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/techfloor{
+	dir = 6
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AN" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 1
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AO" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AP" = (
+/obj/structure/hygiene/drain,
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AQ" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AR" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AS" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AT" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AU" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AV" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AW" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/floor_decal/techfloor{
+	dir = 1
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AX" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/floor_decal/techfloor{
+	dir = 5
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AY" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/floor_decal/techfloor{
+	dir = 8
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"AZ" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Ba" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/floor_decal/techfloor{
+	dir = 8
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Bb" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Bd" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/floor_decal/techfloor{
+	dir = 8
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Be" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Bf" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/floor_decal/techfloor{
+	dir = 8
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Bg" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"Bh" = (
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/techfloor{
+	dir = 4
+	},
+/obj/machinery/button/blast_door{
+	id_tag = "colsen3";
+	name = "Hard Equipment Storage";
+	pixel_y = 32;
+	pixel_x = 22
+	},
+/obj/floor_decal/industrial/outline/red{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/map_template/chaoscolony)
+"ZZ" = (
+/obj/machinery/door/firedoor,
+/obj/wallframe_spawn/reinforced_phoron,
+/obj/structure/barricade/spike,
+/obj/landmark/chaos_bridge_sentry{
+	dir = 1;
+	pixel_x = 5;
+	pixel_y = 9
+	},
+/turf/simulated/floor/plating,
+/area/map_template/chaoscolony/command)
 
 (1,1,1) = {"
 aq
@@ -7598,7 +7977,7 @@ aF
 aO
 iz
 Sn
-aO
+Ar
 aO
 aO
 aO
@@ -7807,7 +8186,7 @@ jA
 lf
 lP
 mA
-hr
+Aw
 hU
 la
 la
@@ -7855,7 +8234,7 @@ ln
 lA
 lS
 la
-lv
+AF
 ol
 aj
 "}
@@ -7868,10 +8247,10 @@ aZ
 aZ
 aZ
 bI
-Ce
+At
 aN
 aN
-aN
+Aj
 aF
 aF
 aF
@@ -7930,14 +8309,14 @@ aO
 lj
 gD
 ho
-hr
+Aw
 mP
 la
 lu
 lC
 lU
 la
-lv
+AG
 on
 aj
 "}
@@ -7953,7 +8332,7 @@ bI
 aL
 bt
 bO
-dX
+AE
 cw
 dX
 dX
@@ -7977,7 +8356,7 @@ la
 lv
 lD
 lV
-la
+AJ
 oi
 nA
 gq
@@ -8018,7 +8397,7 @@ gR
 lX
 na
 oz
-oB
+AH
 oj
 nP
 aj
@@ -8053,13 +8432,13 @@ aP
 gP
 iC
 kb
-hr
-nt
+Aw
+Ay
 bh
 bh
-oy
+AI
 oA
-oC
+AK
 mv
 nR
 cK
@@ -8114,6 +8493,8 @@ aZ
 aZ
 aZ
 ci
+As
+As
 at
 at
 at
@@ -8121,13 +8502,11 @@ at
 at
 at
 at
-at
-at
-at
+As
 at
 fT
 hf
-aP
+AB
 aP
 aP
 jI
@@ -8138,8 +8517,8 @@ dw
 kI
 kq
 ky
-nV
-nt
+Az
+Ab
 lh
 ow
 sS
@@ -8152,7 +8531,7 @@ ad
 ad
 ac
 ac
-ac
+AC
 hr
 hr
 at
@@ -8165,7 +8544,7 @@ at
 Dj
 XO
 dB
-at
+As
 fX
 hp
 aP
@@ -8247,7 +8626,7 @@ fj
 Ek
 ds
 kH
-at
+Ag
 gn
 ht
 aP
@@ -8291,7 +8670,7 @@ at
 at
 gp
 hv
-aP
+AB
 aP
 aP
 jn
@@ -8302,7 +8681,7 @@ iF
 kg
 go
 nk
-hr
+Aw
 bh
 mh
 mu
@@ -8311,12 +8690,12 @@ bh
 os
 "}
 (25,1,1) = {"
-ad
-ag
+ZZ
+ap
 ap
 bn
 bD
-ac
+Ah
 hr
 cC
 at
@@ -8329,7 +8708,7 @@ at
 fM
 ux
 dB
-at
+As
 gE
 gB
 jR
@@ -8360,8 +8739,8 @@ bE
 ac
 bx
 cF
-zj
-at
+Au
+As
 at
 at
 at
@@ -8369,7 +8748,7 @@ eW
 at
 at
 at
-at
+As
 zj
 hc
 fa
@@ -8381,10 +8760,10 @@ lk
 ao
 du
 lr
-hr
+Ad
 kB
 lb
-hr
+Aw
 lR
 ms
 oa
@@ -8402,26 +8781,26 @@ ck
 da
 bK
 dx
-dI
-ek
-dI
+AY
+Bd
+AY
 fv
-fR
-ek
-fW
-dI
-dI
+Bf
+Bd
+Ba
+AY
+AY
 gx
-hg
-fb
+AW
+AV
 hW
-dt
-dp
-jq
+AU
+AT
+AR
 ao
-lp
-ga
-mV
+AP
+AN
+AL
 mB
 iM
 iQ
@@ -8436,33 +8815,33 @@ os
 (28,1,1) = {"
 ad
 aD
-SR
+ag
 bk
 bC
-ac
+Ah
 dc
 bV
 dE
-eD
-et
-dO
+Bh
+AO
+AQ
 fx
-fS
-fU
-fY
-gg
-dO
+Bg
+Be
+Bb
+AZ
+AQ
 gy
-fV
-dO
+AX
+AQ
 fY
-et
-dO
-jN
+AO
+AQ
+AS
 yN
-dO
-et
-mW
+AQ
+AO
+AM
 mj
 kC
 kS
@@ -8480,10 +8859,10 @@ ac
 aY
 bk
 ac
-ac
+AC
 hr
 az
-au
+Al
 cc
 ec
 cc
@@ -8500,18 +8879,18 @@ aQ
 ig
 aQ
 lq
-aQ
+Ap
 ba
 jU
 ba
+Af
 ba
 ba
-ba
-ba
+Ax
 Vc
 ba
 ba
-ba
+Ax
 ab
 os
 "}
@@ -8623,7 +9002,7 @@ hy
 im
 iP
 hT
-aQ
+AA
 kl
 mG
 ke
@@ -8688,7 +9067,7 @@ YD
 ae
 dn
 fo
-Pt
+Av
 au
 ex
 Pt
@@ -8808,7 +9187,7 @@ ae
 ae
 ae
 ae
-ae
+AD
 hr
 ak
 aw
@@ -8852,7 +9231,7 @@ aa
 pB
 eh
 aj
-aw
+An
 aw
 aw
 aw

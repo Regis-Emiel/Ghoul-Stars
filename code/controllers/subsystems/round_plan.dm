@@ -303,7 +303,8 @@
 					continue
 				var/slots = SSticker.template_slot_count(template)
 				if(slots)
-					options["[template.name] ([slots] slots)"] = archetype
+					var/label = archetype == /singleton/submap_archetype/chaoscolony ? "6 slots, [slots] points" : "[slots] slots"
+					options["[template.name] ([label])"] = archetype
 			if(!length(options) && !length(dungeons))
 				break
 			var/site_name = input(admin, "Optional sites. A selected dungeon bypasses its spawn roll on the first planet with room. Cancel or select Done to finish.", "Set Next Round") as null|anything in (list("Done") + options + dungeons)

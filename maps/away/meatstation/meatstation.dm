@@ -285,6 +285,7 @@
 //mobs
 
 /mob/living/simple_animal/hostile/meatstation
+	skillset = /datum/skillset/combat_animal/shambler
 	attack_sound = 'sound/voice/creatures/rousabomination.ogg'
 	name = "Relic Station creature"
 	desc = "it's meaty!"
@@ -359,6 +360,7 @@
 	attack_verb = list("whacked")
 
 /mob/living/simple_animal/hostile/meatstation/wormguard
+	skillset = /datum/skillset/combat_animal/undead
 	name = "infested guard"
 	desc = "An armed guard infested with some sort of parasitic worms. It looks like their hands have melded with their weapon."
 	icon_state = "wormguard"
@@ -379,6 +381,7 @@
 	attack_verb = list("slammed")
 
 /mob/living/simple_animal/hostile/meatstation/meatmound
+	skillset = /datum/skillset/combat_animal/brute
 	name = "meat horror"
 	desc = "A gnashing mound of flesh and teeth."
 	icon_state = "meatmound"
@@ -468,6 +471,7 @@
 	return suit
 
 /mob/living/simple_animal/hostile/meatstation/servitor
+	skillset = /datum/skillset/combat_animal/automaton
 	attack_sound = 'sound/warhammer/machinery/servoskull_whir.ogg'
 	name = "cargo servitor"
 	desc = "A loading claw replaces its right hand."
@@ -575,6 +579,7 @@
 	spawn_object = /mob/living/simple_animal/hostile/meatstation/wormscientist
 
 /datum/ai_holder/simple_animal/melee/meatstation
+	cooperative = FALSE
 
 /datum/say_list/meatstation/meatworm
 	emote_see = list("gnashes", "thrashes about", "chomps the air")

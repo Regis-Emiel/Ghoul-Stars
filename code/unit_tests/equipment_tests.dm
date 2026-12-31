@@ -3400,6 +3400,18 @@
 	if(!S.eligible(H))
 		errors += "dropped slate"
 	S.setting = "All Movement"
+	H.mind = new
+	H.mind.current = H
+	S.spare_cultists = TRUE
+	for(var/path in list(/datum/blood_oath, /datum/chaos_oath/nurgle, /datum/chaos_oath/tzeentch, /datum/chaos_oath/slaanesh))
+		H.mind.chaos_oath = new path
+		if(S.eligible(H))
+			errors += "colony sentry targeted [path]"
+		QDEL_NULL(H.mind.chaos_oath)
+	if(!S.eligible(H))
+		errors += "colony sentry ignored non-cultist"
+	S.spare_cultists = FALSE
+	QDEL_NULL(H.mind)
 	S.free_aim = TRUE
 	if(S.arm() || S.eligible(H))
 		errors += "unrestricted movement fire"

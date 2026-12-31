@@ -32,6 +32,7 @@
 //This is ported from /vg/ and isn't entirely functional. If it sees a threat, it moves towards it, and then activates it's animation.
 //At that point while it sees threats, it will remain in it's attack stage. It's a bug, but I figured it nerfs it enough to not be impossible to deal with
 /mob/living/simple_animal/hostile/hive_alien/defender
+	skillset = /datum/skillset/combat_animal/veteran
 	attack_sound = 'sound/voice/creatures/bogbug.ogg'
 	name = "hive defender"
 	desc = "A terrifying monster resembling a massive, bloated tick in shape. Hundreds of blades are hidden underneath its rough shell."
@@ -81,7 +82,7 @@
 /obj/item/natural_weapon/defender_blades
 	name = "blades"
 	attack_verb = list("eviscerated")
-	force = 30
+	force = 29
 	edge = TRUE
 	hitsound = 'sound/weapons/slash.ogg'
 

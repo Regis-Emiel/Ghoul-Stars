@@ -105,10 +105,10 @@
 #undef ORGAN_STYLE
 
 
-/obj/item/organ/internal/augment/proc/can_install_on(mob/living/carbon/human/target, mob/user)
-	return can_fit_augment(target, user, type, src)
+/obj/item/organ/internal/augment/proc/can_install_on(mob/living/carbon/human/target, mob/user, roundstart = FALSE)
+	return can_fit_augment(target, user, type, src, roundstart)
 
-/proc/can_fit_augment(mob/living/carbon/human/target, mob/user, augment_type, obj/item/organ/internal/augment/implant)
+/proc/can_fit_augment(mob/living/carbon/human/target, mob/user, augment_type, obj/item/organ/internal/augment/implant, roundstart = FALSE)
 	if(!istype(target))
 		return FALSE
 	var/count = 0
@@ -124,7 +124,8 @@
 			to_chat(user, SPAN_WARNING("\The [target] already has an augment of this type."))
 			return FALSE
 		count++
-	if(istype(target.species, /datum/species/human) && !istype(target.species, /datum/species/human/techpriest) && !target.imperial_origin?.unlimited_augments && count >= 3)
+	var/starting_heretek = roundstart && istype(target.mind?.assigned_job, /datum/job/submap/bloodpactsoldier/heretek)
+	if(count >= 3 && !starting_heretek && istype(target.species, /datum/species/human) && !istype(target.species, /datum/species/human/techpriest) && !target.imperial_origin?.unlimited_augments)
 		to_chat(user, SPAN_WARNING("\The [target] cannot support any more augments."))
 		return FALSE
 	return TRUE
@@ -176,7 +177,7 @@
 	if(!istype(target))
 		return FALSE
 	var/obj/item/organ/internal/occupied = target.internal_organs_by_name[organ_tag]
-	if((occupied && occupied != src) || !can_install_on(target, target))
+	if((occupied && occupied != src) || !can_install_on(target, target, roundstart))
 		forceMove(get_turf(target))
 		return FALSE
 	if(..(target, affected) && istype(owner))

@@ -149,9 +149,9 @@
 	spine_type = /obj/item/organ/internal/augment/spine/biologis
 	has_mechadendrites = TRUE
 
-/datum/species/human/techpriest/senior/handle_limbs_setup(mob/living/carbon/human/H)
+/datum/species/human/techpriest/senior/handle_limbs_setup(mob/living/carbon/human/H, list/implants = limb_augments)
 	..()
-	if(!limb_augments)
+	if(!implants)
 		return
 	// Character preferences can reset prosthetics after species creation.
 	for(var/tag in list(BP_L_ARM, BP_R_ARM, BP_L_LEG, BP_R_LEG))
@@ -159,17 +159,20 @@
 		if(limb && !limb.is_stump())
 			limb.robotize(keep_organs = TRUE)
 			limb.fit_prosthesis(/singleton/prosthesis/mechanicus)
-	for(var/tag in limb_augments)
+	for(var/tag in implants)
 		var/obj/item/organ/external/limb = H.get_organ(tag)
 		if(!limb || H.internal_organs_by_name["[tag]_aug"])
 			continue
-		var/path = limb_augments[tag]
+		var/path = implants[tag]
 		var/obj/item/organ/internal/augment/A = new path(H)
 		if(A.surgery_configure(H, H, limb) || !A.replaced(H, limb, TRUE))
 			qdel(A)
 
 /datum/species/human/techpriest/senior/handle_post_spawn(mob/living/carbon/human/H)
 	..()
+	fit_las_emitter(H)
+
+/datum/species/human/techpriest/senior/proc/fit_las_emitter(mob/living/carbon/human/H)
 	var/obj/item/organ/external/head = H.get_organ(BP_HEAD)
 	if(!head)
 		return

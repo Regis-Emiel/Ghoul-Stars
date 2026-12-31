@@ -271,6 +271,20 @@
 		errors += "Pact budgets [soldier.training_budget()]/[commando.training_budget()] vs [cost] for two secondary skills"
 	if(commando.min_skill[SKILL_COMBAT] <= soldier.min_skill[SKILL_COMBAT] || magir.min_skill[SKILL_PILOT] <= soldier.min_skill[SKILL_PILOT])
 		errors += "Death Brigade melee or Magir piloting"
+	var/list/attributes = list(SKILL_STRENGTH, SKILL_VIGOR, SKILL_GUNS, SKILL_COMBAT, SKILL_DEXTERITY, SKILL_WILLPOWER)
+	var/list/profiles = list()
+	profiles[soldier] = list(14, 18, 18, 14, 10, 10)
+	profiles[commando] = list(18, 22, 22, 18, 14, 14)
+	profiles[magir] = list(14, 18, 14, 18, 10, 18)
+	for(var/datum/job/J in profiles)
+		H.skillset.obtain_from_job(J)
+		var/list/expected = profiles[J]
+		for(var/i = 1 to length(attributes))
+			var/score = H.get_attribute(attributes[i])
+			if(score != expected[i])
+				errors += "[J.title] [attributes[i]] started at [score], expected [expected[i]]"
+	if(magir.training_budget() != 12)
+		errors += "Magir budget [magir.training_budget()], expected 12"
 	if(settler.training_budget() != crew.training_budget() || settler.min_skill[SKILL_ELECTRICAL] != SKILL_TRAINED || settler.training_budget() <= soldier.training_budget())
 		errors += "Colonist budget [settler.training_budget()], electrical [settler.min_skill[SKILL_ELECTRICAL]]"
 	for(var/path in list(SKILL_DEVICES, SKILL_ENGINES, SKILL_ATMOS, SKILL_COMPUTER, SKILL_ELECTRICAL, SKILL_CONSTRUCTION))
