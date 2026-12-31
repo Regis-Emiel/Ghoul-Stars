@@ -311,6 +311,7 @@
 	var/list/errors = list()
 	var/list/expected = subtypesof(/obj/item/organ/internal/augment/active/item/weapon)
 	expected += list(
+		/obj/item/organ/internal/augment/active/item/injector,
 		/obj/item/organ/internal/augment/active/item/armblade,
 		/obj/item/organ/internal/augment/active/item/wrist_blade,
 		/obj/item/organ/internal/augment/active/item/wolverine,
@@ -349,8 +350,12 @@
 		if(!istype(A, D.build_path))
 			errors += "[D.id] incorrect product"
 			continue
-		var/mob/living/carbon/human/H = new(site, SPECIES_TECHPRIEST)
+		var/mechanical = (A.type in list(/obj/item/organ/internal/augment/active/item/injector,
+			/obj/item/organ/internal/augment/active/item/weapon/rotary, /obj/item/organ/internal/augment/active/item/weapon/forearm))
+		var/mob/living/carbon/human/H = new(site, mechanical ? SPECIES_HUMAN : SPECIES_TECHPRIEST)
 		var/obj/item/organ/external/arm = H.get_organ(BP_L_ARM)
+		if(mechanical && (A.get_valid_parent_organ(H) || !A.surgery_configure(H, H, arm)))
+			errors += "[D.id] accepted a flesh arm"
 		arm.robotize(keep_organs = TRUE)
 		var/obj/item/organ/external/parent = A.get_valid_parent_organ(H)
 		if(!parent || A.surgery_configure(H, H, parent) || !A.replaced(H, parent, TRUE))
@@ -364,7 +369,25 @@
 			var/obj/item/gun/flamer/F = I.item
 			if(istype(F) && F.fuel)
 				errors += "[D.id] issued fuel"
-			if(!I.item || I.item.canremove || !I.deploy(FALSE) || !H.IsHolding(I.item) || !I.retract(FALSE) || I.item?.loc != I)
+			var/obj/item/gun/mounted = I.item
+			var/heavy = (I.type in list(/obj/item/organ/internal/augment/active/item/weapon/bolter,
+				/obj/item/organ/internal/augment/active/item/weapon/flamer, /obj/item/organ/internal/augment/active/item/weapon/cannon,
+				/obj/item/organ/internal/augment/active/item/weapon/plasma))
+			if(heavy)
+				if(I.deploy(FALSE) || mounted.special_check(H))
+					errors += "[D.id] usable without power armour"
+				H.equip_to_slot(new /obj/item/clothing/suit/armor/ancientpowerarmor(site), slot_wear_suit)
+				H.update_power_armour()
+				if(!mounted.has_armour_support(H))
+					errors += "[D.id] refused active armour"
+			if(!I.item || I.item.canremove || !I.deploy(FALSE) || !H.IsHolding(I.item))
+				errors += "[D.id] deployment"
+			if(heavy)
+				H.drop_from_inventory(H.wear_suit)
+				H.update_power_armour()
+				if(mounted.special_check(H))
+					errors += "[D.id] fired after armour removal"
+			if(!I.retract(FALSE) || I.item?.loc != I)
 				errors += "[D.id] deployment or retraction"
 		qdel(H)
 	qdel(R)
@@ -753,6 +776,34 @@
 	else
 		pass("Grades verified.")
 
+/datum/unit_test/skitarii_equipment
+	name = "EQUIPMENT: Skitarii respirator and armour"
+
+/datum/unit_test/skitarii_equipment/start_test()
+	var/list/errors = list()
+	var/mob/living/carbon/human/H = new(get_safe_turf(), SPECIES_HUMAN)
+	var/obj/item/clothing/mask/gas/techpriest/skitarius/mask = new(H)
+	H.equip_to_slot_if_possible(mask, slot_wear_mask)
+	var/image/face = mask.get_mob_overlay(H, slot_wear_mask_str)
+	if(H.wear_mask != mask || !mask.canremove || !(face.icon_state in icon_states(face.icon)))
+		errors += "respirator [face.icon_state] on [face.icon]"
+	for(var/path in list(/obj/item/clothing/suit/armor/grim/storage/hooded/skitarii, /obj/item/clothing/suit/armor/grim/storage/hooded/stalker, /obj/item/clothing/suit/armor/grim/storage/hooded/vanguard))
+		var/obj/item/clothing/suit/armor/grim/storage/hooded/suit = new path(H)
+		H.equip_to_slot_if_possible(suit, slot_wear_suit)
+		suit.ToggleHood()
+		if(!H.head || H.head != suit.hood || !(suit.icon_state in icon_states(suit.icon)))
+			errors += "[path] raised [suit.icon_state], head [H.head]"
+		suit.ToggleHood()
+		if(H.head || suit.icon_state != initial(suit.icon_state) || !H.unEquip(suit))
+			errors += "[path] lowered [suit.icon_state], head [H.head]"
+		qdel(suit)
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Checked.")
+	return TRUE
+
 /datum/unit_test/equipment_patterns
 	name = "EQUIPMENT: Pattern and workmanship"
 
@@ -1002,6 +1053,36 @@
 		pass("Recharge rate stayed fixed.")
 	else
 		fail("Rounds [ammo], jam [jam], selector [selector], recharge [recharge].")
+	return TRUE
+
+/datum/unit_test/rubber_slugs
+	name = "EQUIPMENT - Rubber slugs"
+
+/datum/unit_test/rubber_slugs/start_test()
+	var/turf/site = get_safe_turf()
+	var/list/errors = list()
+	var/datum/design/item/weapon/ammunition/rounds/shot_rubber/rounds = new
+	var/datum/design/item/weapon/ammunition/magazine/shot_rubber/pouch = new
+	var/obj/item/ammo_magazine/handful/stack = rounds.finish_product(site, null, 1)
+	var/obj/item/ammo_magazine/shotholder/rubber/holder = pouch.finish_product(site, null, 1)
+	if(!(rounds.build_type & PROTOLATHE) || !(pouch.build_type & PROTOLATHE) || length(stack.stored_ammo) != 20 || length(holder.stored_ammo) || stack.transfer_rounds(holder) != 8)
+		errors += "printed [length(stack.stored_ammo)] loose and [length(holder.stored_ammo)] held"
+	var/datum/trader/ship/ammoshop/supplier = new
+	if(!(holder.type in supplier.possible_trading_items) || !supplier.stock_remaining[holder.type] || !merchant_retail_price(holder.type))
+		errors += "missing merchant supply"
+	var/obj/item/ammo_casing/shotgun/rubber/C = stack.stored_ammo[1]
+	var/obj/item/projectile/bullet/shotgun/rubber/P = C.BB
+	if(!istype(P) || P.embed || P.rupture_artery || (P.damage_flags & DAMAGE_FLAG_SHARP) || !(P.damage_flags & DAMAGE_FLAG_BULLET) || P.armor_penetration > 10 || P.damage <= 30 || !P.agony)
+		errors += "unexpected rubber slug impact"
+	qdel(supplier)
+	qdel(stack)
+	qdel(holder)
+	qdel(rounds)
+	qdel(pouch)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Rubber slugs matched.")
 	return TRUE
 
 /datum/unit_test/forge_ammunition
@@ -5874,4 +5955,75 @@
 		fail(english_list(errors))
 	else
 		pass("Bindings matched.")
+	return TRUE
+
+/datum/unit_test/mechadendrite_hand
+	name = "EQUIPMENT - Mechadendrite grip"
+
+/datum/unit_test/mechadendrite_hand/start_test()
+	var/list/errors = list()
+	var/turf/site = get_safe_turf()
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	var/obj/item/organ/internal/augment/mechadendrites/M = new(H)
+	M.replaced(H, H.get_organ(BP_CHEST), TRUE)
+	if(H.can_use_mech_hand())
+		errors += "Grip accepted flesh arms"
+	var/obj/item/organ/external/arm = H.get_organ(BP_L_ARM)
+	arm.robotize(keep_organs = TRUE)
+	H.put_in_l_hand(new /obj/item/crowbar(site))
+	H.put_in_r_hand(new /obj/item/crowbar(site))
+	var/obj/item/I = new /obj/item/gun/projectile/automatic/autogun(site)
+	H.handle_actions()
+	M.attack_self(H)
+	if(!H.mech_selected || !M.action)
+		errors += "Grip unavailable"
+	I.w_class = ITEM_SIZE_HUGE
+	if(H.put_in_active_hand(I))
+		errors += "Accepted huge item"
+	I.w_class = ITEM_SIZE_LARGE
+	I.haul_weight = 100
+	I.slowdown_general = 10
+	var/before = H.movement_delay()
+	if(!H.put_in_active_hand(I) || H.get_active_hand() != I || length(H.GetAllHeld()) != 3 || !H.IsHolding(I))
+		errors += "Failed third pickup"
+	if(H.movement_delay() != before)
+		errors += "Movement delay [before] to [H.movement_delay()]"
+	if(H.unEquip(I) || H.drop_item() || H.drop_from_inventory(I) || H.remove_from_mob(I) || I.loc != H || I.canremove)
+		errors += "Conscious release"
+	var/obj/item/storage/backpack/bag = new(site)
+	bag.handle_item_insertion(I, TRUE)
+	I.forceMove(bag)
+	if(I.loc != H || !I.screen_loc)
+		errors += "Storage transfer or missing hand display"
+	qdel(bag)
+	H.swap_hand()
+	if(H.get_active_hand() == I || H.mech_hand != I)
+		errors += "Grip lost on swap"
+	H.install_dice()
+	H.handle_actions()
+	if(M.action?.owner != H)
+		errors += "Dice hid grip control"
+	M.standby = TRUE
+	M.update_assistance()
+	H.toggle_mech_hand()
+	if(H.mech_selected || H.mech_hand != I || H.unEquip(I))
+		errors += "Standby unlocked grip or allowed activation"
+	M.standby = FALSE
+	M.update_assistance()
+	H.set_stat(UNCONSCIOUS)
+	if(H.mech_hand || !I.canremove || I.loc != site || I.screen_loc)
+		errors += "Unconscious release"
+	H.set_stat(CONSCIOUS)
+	H.toggle_mech_hand()
+	if(!H.put_in_active_hand(I))
+		errors += "Failed second pickup"
+	H.set_stat(DEAD)
+	if(H.mech_hand || H.mech_selected || !I.canremove || I.loc != site)
+		errors += "Death release"
+	qdel(I)
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Grip checked.")
 	return TRUE

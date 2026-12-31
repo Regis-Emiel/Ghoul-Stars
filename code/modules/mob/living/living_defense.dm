@@ -241,7 +241,10 @@
 	return margin
 
 /mob/living/proc/stun_effect_act(stun_amount, agony_amount, def_zone, used_weapon=null)
-	flash_pain()
+	if(istype(used_weapon, /obj/item/melee/baton/shockmaul) || istype(used_weapon, /obj/item/material/twohanded/ravenor/powermaul))
+		flash_pain(100)
+	else
+		flash_pain()
 
 	if (stun_amount)
 		Stun(stun_amount)
@@ -512,7 +515,7 @@
 	for(var/obj/item/I in src)
 		if(I.action_button_name)
 			var/obj/item/organ/internal/augment/A = I
-			if(istype(A) && A.dice_controlled && A.owner == src && A.owner.get_dice())
+			if(istype(A) && A.dice_controlled && A.owner == src && A.owner.get_dice() && !istype(A, /obj/item/organ/internal/augment/mechadendrites))
 				if(A.action?.owner == src)
 					A.action.Remove(src)
 				continue

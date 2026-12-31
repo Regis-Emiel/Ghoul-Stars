@@ -173,7 +173,7 @@
 	animate(shade, alpha = thrust ? 36 : 16, transform = matrix().Scale(thrust ? 1 : 1.025), time = 8, easing = SINE_EASING)
 
 /obj/screen/fullscreen/pain
-	alpha = 128
+	alpha = 96
 	icon_state = "blank"
 	screen_loc = "WEST,SOUTH to EAST,NORTH"
 

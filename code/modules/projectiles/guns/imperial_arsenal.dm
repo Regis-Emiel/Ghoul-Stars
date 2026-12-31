@@ -433,6 +433,7 @@
 	fire_delay = 8
 
 /obj/item/gun/energy/lasercannon/augmetic
+	requires_power_armour = TRUE
 	name = "augmetic lascannon"
 	default_quality = QUALITY_AVERAGE
 	desc = "A heavy laser assembly with a reinforced shoulder mounting."
@@ -447,6 +448,7 @@
 	slot_flags = 0
 
 /obj/item/gun/energy/plasma/augmetic
+	requires_power_armour = TRUE
 	name = "augmetic plasma rifle"
 	default_quality = QUALITY_AVERAGE
 	desc = "A plasma rifle with a heavy shoulder bracket. Firing while overheated risks an explosion."
@@ -484,11 +486,13 @@
 	projectile_type = /obj/item/projectile/beam/stun/lightning/strong
 
 /obj/item/gun/flamer/astartes/mounted
+	requires_power_armour = TRUE
 	name = "mounted heavy flamer"
 	default_quality = QUALITY_AVERAGE
 	desc = "A twin-feed flamer with a mounting collar in place of the stock."
 
 /obj/item/gun/projectile/automatic/boltrifle/belt/mounted
+	requires_power_armour = TRUE
 	name = "mounted heavy bolter"
 	default_quality = QUALITY_AVERAGE
 	desc = "A belt-fed heavy bolter with a braced mounting plate beneath the receiver."
@@ -640,3 +644,26 @@
 	armor_penetration = 35
 	chemical_dc = 11
 	agony = 20
+
+/obj/item/gun/projectile/automatic/autogun/rotary
+	name = "rotary stubber"
+	desc = "A cluster of short rotating barrels set into a mechanical forearm. It takes standard autogun magazines."
+	default_quality = QUALITY_AVERAGE
+	slot_flags = 0
+	one_hand_penalty = 0
+	burst = 6
+	burst_delay = 1
+	fire_delay = 9
+	burst_accuracy = list(0, -1, -1, -2, -2, -3)
+	firemodes = null
+
+/obj/item/gun/energy/lasercannon/forearm
+	name = "forearm lascannon"
+	desc = "A short lascannon with a capacitor bank built into the forearm."
+	slot_flags = 0
+	w_class = ITEM_SIZE_LARGE
+	one_hand_penalty = 0
+	accuracy = 0
+	charge_cost = 80
+	max_shots = 3
+	fire_delay = 24

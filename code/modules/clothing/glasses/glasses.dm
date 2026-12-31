@@ -380,7 +380,7 @@
 	icon_state = "nvg_avi_on"
 	off_state = "avi_off"
 	item_state = "nvg_avi_on"
-	darkness_view = 2
+	darkness_view = 1
 
 /obj/item/clothing/glasses/night/aviators/catachan
 	name = "tech aviators"
@@ -438,57 +438,6 @@
 	sales_price = 20
 	flash_protection = FLASH_PROTECTION_MODERATE
 
-
-/obj/item/clothing/glasses/science/magos
-	name = "Magos goggles"
-	desc = "A pair of heavy goggles set in a Magos' ornate frames."
-	hud = /obj/item/clothing/glasses/hud/health
-	icon_state = "thermoncle"
-	item_state = "thermoncle"
-	action_button_name = "Toggle Goggles"
-	toggleable = 1
-	electric = 1
-	see_invisible = SEE_INVISIBLE_NOLIGHTING
-	vision_flags = SEE_MOBS|SEE_TURFS
-	flash_protection = FLASH_PROTECTION_MODERATE
-	canremove = 0
-	unacidable = 1
-	darkness_view = 13
-
-/obj/item/clothing/glasses/science/rat
-	name = "rat goggles"
-	desc = "Close-fitting goggles with small round lenses."
-	hud = /obj/item/clothing/glasses/hud/health
-	icon_state = "thermoncle"
-	item_state = "thermoncle"
-	action_button_name = "Toggle Goggles"
-	toggleable = 1
-	electric = 1
-	vision_flags = SEE_MOBS|SEE_TURFS
-	canremove = 0
-	unacidable = 1
-	darkness_view = 2
-
-/obj/item/clothing/glasses/science/techpriest
-	name = "priest goggles"
-	desc = "Dark lenses in the deep metal rims favoured by the priesthood of Mars."
-	hud = /obj/item/clothing/glasses/hud/health
-	action_button_name = "Toggle Goggles"
-	toggleable = 1
-	electric = 1
-	vision_flags = SEE_TURFS
-	canremove = 0
-	unacidable = 1
-	flash_protection = FLASH_PROTECTION_MINOR
-	darkness_view = 2
-
-/obj/item/clothing/glasses/blacksun/skitarii
-	name = "Skitarii optics"
-	darkness_view = 13
-	see_invisible = SEE_INVISIBLE_NOLIGHTING
-	desc = "A set of mechanical eyes fitted to the facial mounts of a Skitarius."
-	canremove = 0
-	flash_protection = FLASH_PROTECTION_MAJOR
 
 // SPESS MUHREEN STUFF
 

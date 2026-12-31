@@ -555,3 +555,24 @@
 	materials = list(MATERIAL_ADAMANTIUM = 2000, MATERIAL_GOLD = 4000, MATERIAL_DIAMOND = 4000, MATERIAL_PHORON = 4000)
 	build_path = /obj/item/cell/archeotech
 	sort_string = "DAAAG"
+
+/datum/design/item/imperial/augment/weapon/injector
+	id = "rt_augment_injector"
+	finish_difficulty = 45
+	req_tech = list(TECH_BIO = 7, TECH_ENGINEERING = 5)
+	materials = list(MATERIAL_CERAMITE_PLASTEEL = 2000, MATERIAL_GLASS = 2000)
+	build_path = /obj/item/organ/internal/augment/active/item/injector
+
+/datum/design/item/imperial/augment/weapon/rotary
+	id = "rt_augment_rotary"
+	finish_difficulty = 60
+	req_tech = list(TECH_BIO = 9, TECH_COMBAT = 8, TECH_ENGINEERING = 8)
+	materials = list(MATERIAL_CERAMITE_PLASTEEL = 5000, MATERIAL_GOLD = 2000)
+	build_path = /obj/item/organ/internal/augment/active/item/weapon/rotary
+
+/datum/design/item/imperial/augment/weapon/forearm
+	id = "rt_augment_forearm"
+	finish_difficulty = 70
+	req_tech = list(TECH_BIO = 11, TECH_COMBAT = 10, TECH_POWER = 11, TECH_ENGINEERING = 9)
+	materials = list(MATERIAL_CERAMITE_PLASTEEL = 4000, MATERIAL_GLASS = 4000, MATERIAL_GOLD = 3000, MATERIAL_DIAMOND = 2000)
+	build_path = /obj/item/organ/internal/augment/active/item/weapon/forearm

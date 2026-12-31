@@ -885,10 +885,9 @@
 
 /obj/item/clothing/head/hardhat/techpriest
 	armor_repair_type = /singleton/armor_repair/cloth
-	name = "augmented head" // Do not use this with the new tech priest armors.
-	desc = "An augmented skull half concealed beneath the hood of a Tech-Priest."
-	icon_state = "techpriestnew"
-	item_state = "techpriestnew"
+	abstract_type = /obj/item/clothing/head/hardhat/techpriest
+	name = "Magos hood"
+	desc = "A heavy cowl with a lamp set into the brow."
 	heat_protection = 0
 	max_pressure_protection = null
 	slowdown_general = 0.004
@@ -942,6 +941,7 @@
 	slowdown_general = 0.08
 	armor = list(melee = 1, bullet = 1, laser = 1)
 /obj/item/clothing/head/hardhat/techpriest/magos
+	name = "Explorator hood"
 	icon_state = "magoshelm"
 	item_state = "magoshelm"
 	slowdown_general = 0.004
@@ -1070,6 +1070,10 @@
 		)
 	action_button_name = "Toggle Hood"
 	hoodtype = /obj/item/clothing/head/vanhelm
+
+/obj/item/clothing/suit/armor/grim/storage/hooded/vanguard/on_update_icon()
+	return
+
 /obj/item/clothing/head/vanhelm
 	armor_repair_type = /singleton/armor_repair/carapace
 	name = "vanguard helmet"

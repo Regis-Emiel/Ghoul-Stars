@@ -34,16 +34,20 @@ This saves us from having to call add_fingerprint() any time something is put in
 
 //Puts the item into our active hand if possible. returns 1 on success.
 /mob/living/carbon/human/put_in_active_hand(obj/item/W)
+	if(mech_selected)
+		return grip_with_mech_hand(W)
 	return (hand ? put_in_l_hand(W) : put_in_r_hand(W))
 
 //Puts the item into our inactive hand if possible. returns 1 on success.
 /mob/living/carbon/human/put_in_inactive_hand(obj/item/W)
+	if(mech_selected)
+		return hand ? put_in_l_hand(W) : put_in_r_hand(W)
 	return (hand ? put_in_r_hand(W) : put_in_l_hand(W))
 
 /mob/living/carbon/human/put_in_hands(obj/item/W)
 	if(!W)
 		return 0
-	if(put_in_active_hand(W) || put_in_inactive_hand(W))
+	if(put_in_active_hand(W) || put_in_inactive_hand(W) || (mech_selected && (hand ? put_in_r_hand(W) : put_in_l_hand(W))))
 		W.update_held_icon()
 		return 1
 	return ..()
@@ -62,7 +66,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 	return TRUE
 
 /mob/living/carbon/human/put_in_l_hand(obj/item/W)
-	if(!..() || l_hand || !can_handle_equipment(W))
+	if(!..() || W == mech_hand || l_hand || !can_handle_equipment(W))
 		return 0
 	var/obj/item/organ/external/hand = organs_by_name["l_hand"]
 	if(!hand || !hand.is_usable())
@@ -72,7 +76,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 	return 1
 
 /mob/living/carbon/human/put_in_r_hand(obj/item/W)
-	if(!..() || r_hand || !can_handle_equipment(W))
+	if(!..() || W == mech_hand || r_hand || !can_handle_equipment(W))
 		return 0
 	var/obj/item/organ/external/hand = organs_by_name["r_hand"]
 	if(!hand || !hand.is_usable())
@@ -83,6 +87,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 	return 1
 
 /mob/living/carbon/human/has_free_hand()
+	if(mech_selected && !mech_hand)
+		return TRUE
 	if (!l_hand)
 		var/obj/item/organ/external/hand = organs_by_name["l_hand"]
 		if (!hand || !hand.is_usable())
@@ -159,6 +165,8 @@ This saves us from having to call add_fingerprint() any time something is put in
 	set_attribute_modifier("worn_armour", penalty ? list(SKILL_DEXTERITY = -penalty) : null)
 
 /mob/living/carbon/human/u_equip(obj/W as obj)
+	if(W && W == mech_hand)
+		return FALSE
 	if(!W)	return 0
 
 	if (W == wear_suit)
@@ -286,7 +294,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 /mob/living/carbon/human/equip_to_slot(obj/item/W as obj, slot, redraw_mob = 1)
 
 	if(!slot) return
-	if(!istype(W)) return
+	if(!istype(W) || W == mech_hand) return
 	if(xv25_blocks_equip(W, slot) || !daemon_can_equip(W, slot) || (chimera && !chimera.can_equip(W, slot))) return
 	if(!has_organ_for_slot(slot)) return
 	if(!species || !species.hud || !(slot in species.hud.equip_slots)) return
@@ -482,6 +490,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 		if(slot_l_store)    return l_store
 		if(slot_r_store)    return r_store
 		if(slot_wear_mask)  return wear_mask
+		if(slot_mech_hand)  return mech_hand
 		if(slot_l_hand)     return l_hand
 		if(slot_r_hand)     return r_hand
 		if(slot_wear_id)    return wear_id
@@ -511,6 +520,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 	if(w_uniform) . += w_uniform
 
 	if(include_carried)
+		if(mech_hand)  . += mech_hand
 		if(l_store)    . += l_store
 		if(r_store)    . += r_store
 		if(handcuffed) . += handcuffed
@@ -521,3 +531,133 @@ This saves us from having to call add_fingerprint() any time something is put in
 	var/obj/item/organ/external/O = get_organ(zone)
 	if(O)
 		return get_covering_equipped_item(O.body_part)
+
+/mob/living/carbon/human
+	var/obj/item/mech_hand
+	var/mech_selected = FALSE
+
+/mob/living/carbon/human/proc/mech_array()
+	RETURN_TYPE(/obj/item/organ/internal/augment/mechadendrites)
+	return internal_organs_by_name["[BP_CHEST]_aug_mechadendrites"]
+
+/mob/living/carbon/human/proc/can_use_mech_hand()
+	var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()
+	if(incapacitated() || restrained() || lying || !M?.servos_online())
+		return FALSE
+	for(var/tag in list(BP_L_ARM, BP_R_ARM))
+		var/obj/item/organ/external/arm = get_organ(tag)
+		if((arm?.status & ORGAN_ROBOTIC) && !arm.is_stump())
+			return TRUE
+	return FALSE
+
+/mob/living/carbon/human/proc/toggle_mech_hand()
+	if(mech_selected)
+		swap_hand()
+		return
+	if(!can_use_mech_hand())
+		to_chat(src, SPAN_WARNING("You need a mechanical arm and working mechadendrites."))
+		return
+	mech_selected = TRUE
+	if(hud_used?.l_hand_hud_object && hud_used.r_hand_hud_object)
+		hud_used.l_hand_hud_object.icon_state = "l_hand_inactive"
+		hud_used.r_hand_hud_object.icon_state = "r_hand_inactive"
+	var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()
+	M.refresh_action_button()
+	if(mech_hand)
+		mech_hand.on_active_hand(src)
+	else
+		to_chat(src, SPAN_NOTICE("The mechadendrite will lock around the next item you pick up until you lose consciousness."))
+
+/mob/living/carbon/human/swap_hand()
+	if(mech_selected)
+		mech_selected = FALSE
+		hand = !hand
+		var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()
+		M?.refresh_action_button()
+	return ..()
+
+/mob/living/carbon/human/activate_hand(selhand)
+	if(mech_selected)
+		swap_hand()
+	return ..()
+
+/mob/living/carbon/human/get_active_hand()
+	if(mech_selected)
+		return mech_hand
+	return ..()
+
+/mob/living/carbon/human/get_inactive_hand()
+	if(mech_selected)
+		return hand ? l_hand : r_hand
+	return ..()
+
+/mob/living/carbon/human/proc/grip_with_mech_hand(obj/item/I)
+	if(!mech_selected || mech_hand || !can_use_mech_hand() || !istype(I) || I.anchored || !I.canremove || istype(I, /obj/item/grab))
+		return FALSE
+	if(I.w_class >= ITEM_SIZE_HUGE)
+		to_chat(src, SPAN_WARNING("\The [I] is too large for the mechadendrite."))
+		return FALSE
+	if(!can_handle_equipment(I) || !daemon_can_equip(I, slot_l_hand) || xv25_blocks_equip(I, slot_l_hand) || isEquipped(I))
+		return FALSE
+	I.forceMove(src)
+	if(I.loc != src)
+		return FALSE
+	mech_hand = I
+	I.canremove = FALSE
+	I.equipped(src, slot_mech_hand)
+	I.screen_loc = "WEST,SOUTH"
+	I.add_fingerprint(src)
+	I.on_active_hand(src)
+	var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()
+	M?.refresh_action_button()
+	return TRUE
+
+/mob/living/carbon/human/proc/release_mech_hand()
+	if(mech_selected)
+		swap_hand()
+	var/obj/item/I = mech_hand
+	mech_hand = null
+	if(I)
+		I.canremove = TRUE
+		if(I.loc == src && !QDELING(I))
+			drop_from_inventory(I)
+	var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()
+	M?.refresh_action_button()
+
+/mob/living/carbon/human/drop_item(atom/Target)
+	if(mech_selected)
+		return FALSE
+	return ..()
+
+/mob/living/carbon/human/drop_from_inventory(obj/item/W, atom/target)
+	if(W && W == mech_hand)
+		if(!QDELING(W))
+			return FALSE
+		release_mech_hand()
+	return ..()
+
+/mob/living/carbon/human/remove_from_mob(obj/O, atom/target)
+	if(O && O == mech_hand)
+		return FALSE
+	return ..()
+
+/mob/living/carbon/human/get_inventory_slot(obj/item/I)
+	if(I && I == mech_hand)
+		return slot_mech_hand
+	return ..()
+
+/mob/living/carbon/human/IsHolding(obj/item/item)
+	if(mech_hand && (item == mech_hand || (ispath(item, /obj/item) && istype(mech_hand, item))))
+		return mech_hand
+	return ..()
+
+/mob/living/carbon/human/GetAllHeld(item_path)
+	. = ..()
+	if(mech_hand && (!item_path || istype(mech_hand, item_path)))
+		. += mech_hand
+
+/mob/living/carbon/human/HandsEmpty()
+	return !mech_hand && ..()
+
+/mob/living/carbon/human/HasFreeHand()
+	return (mech_selected && !mech_hand) || ..()

@@ -90,6 +90,7 @@
 #define slot_legs        21
 #define slot_tie         22
 #define slot_last        22
+#define slot_mech_hand   23
 
 // Inventory slot strings.
 // since numbers cannot be used as associative list keys.

@@ -60,6 +60,12 @@
 	projectile_type = /obj/item/projectile/bullet/shotgun/practice
 	matter = list(MATERIAL_STEEL = 60)
 
+/obj/item/ammo_casing/shotgun/rubber
+	name = "16mm rubber slug"
+	desc = "A solid rubber slug in a 16mm cartridge. A close hit can break bones or kill."
+	projectile_type = /obj/item/projectile/bullet/shotgun/rubber
+	matter = list(MATERIAL_STEEL = 80, MATERIAL_PLASTIC = 60)
+
 /obj/item/ammo_casing/shotgun/beanbag
 	name = "beanbag shell"
 	desc = "A shell containing a fabric bag of shot."

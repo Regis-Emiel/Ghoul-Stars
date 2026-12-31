@@ -108,6 +108,79 @@
 	..()
 	robotize()
 
+/obj/item/organ/internal/eyes/robot/mechanicus
+	name = "priest optics"
+	desc = "A pair of augmetic eyes with a survey scanner and a medical readout."
+	install_time = 1 MINUTE
+	action_button_name = "Toggle Optics"
+	default_action_type = /datum/action/item_action/organ/augment
+	innate_flash_protection = FLASH_PROTECTION_MINOR
+	var/online = TRUE
+	var/sight_flags = SEE_TURFS
+	var/night_sight = 2
+	var/ignore_lighting = FALSE
+	var/hud_modes = HUD_SCIENCE|HUD_MEDICAL
+
+/obj/item/organ/internal/eyes/robot/mechanicus/magos
+	name = "Magos optics"
+	desc = "An array of augmetic lenses with thermal, medical and survey scanners."
+	innate_flash_protection = FLASH_PROTECTION_MODERATE
+	sight_flags = SEE_TURFS|SEE_MOBS
+	night_sight = 13
+	ignore_lighting = TRUE
+
+/obj/item/organ/internal/eyes/robot/mechanicus/skitarii
+	name = "Skitarii optics"
+	desc = "A pair of light-amplifying eyes with armoured shutters."
+	innate_flash_protection = FLASH_PROTECTION_MAJOR
+	sight_flags = 0
+	night_sight = 13
+	ignore_lighting = TRUE
+	hud_modes = 0
+
+/obj/item/organ/internal/eyes/robot/mechanicus/New()
+	..()
+	if(!owner)
+		action_button_name = null
+
+/obj/item/organ/internal/eyes/robot/mechanicus/robotize()
+	if(/obj/item/organ/internal/eyes/proc/change_eye_color in verbs)
+		return
+	..()
+	SetName(initial(name))
+
+/obj/item/organ/internal/eyes/robot/mechanicus/mechassist()
+	return
+
+/obj/item/organ/internal/eyes/robot/mechanicus/refresh_action_button()
+	. = ..()
+	if(action)
+		action.button_icon_state = "eye"
+		action.button?.UpdateIcon()
+
+/obj/item/organ/internal/eyes/robot/mechanicus/get_total_protection(flash_protection)
+	return online ? ..() : flash_protection
+
+/obj/item/organ/internal/eyes/robot/mechanicus/emp_act(severity)
+	if(owner && online)
+		online = FALSE
+		owner.eye_blind = max(owner.eye_blind, 2)
+		owner.eye_blurry = max(owner.eye_blurry, 4)
+		owner.handle_vision()
+	..()
+
+/obj/item/organ/internal/eyes/robot/mechanicus/attack_self(mob/user)
+	if(!..() || owner.incapacitated() || !is_usable() || owner.internal_organs_by_name[BP_EYES] != src)
+		return
+	online = !online
+	owner.handle_vision()
+	to_chat(owner, SPAN_NOTICE("You switch your optics [online ? "on" : "off"]."))
+
+/mob/living/carbon/human/proc/active_optics()
+	var/obj/item/organ/internal/eyes/robot/mechanicus/optics = internal_organs_by_name[BP_EYES]
+	if(istype(optics) && optics.owner == src && optics.online && optics.is_usable())
+		return optics
+
 /obj/item/organ/internal/eyes/robotize()
 	..()
 	name = "optical sensor"

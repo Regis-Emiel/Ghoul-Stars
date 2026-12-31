@@ -30,6 +30,7 @@
 
 /obj/item/organ/internal/augment/active/item/injector
 	name = "integrated injector"
+	augment_flags = AUGMENT_MECHANICAL | AUGMENT_SCANNABLE | AUGMENT_INSPECTABLE
 	desc = "A retractable hypospray with a socket for a standard medical vial."
 	icon_state = "leukosuite"
 	augment_slots = AUGMENT_ARM

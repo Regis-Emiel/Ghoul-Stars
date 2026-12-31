@@ -68,6 +68,16 @@
 				equipment_vision_flags |= SEE_MOBS
 				equipment_see_invis = SEE_INVISIBLE_NOLIGHTING
 				equipment_overlays |= GLOB.global_hud.thermal
+		var/obj/item/organ/internal/eyes/robot/mechanicus/optics = active_optics()
+		if(optics)
+			apply_night_sight(optics.night_sight)
+			equipment_vision_flags |= optics.sight_flags
+			if(optics.ignore_lighting)
+				equipment_see_invis = SEE_INVISIBLE_NOLIGHTING
+			if(optics.hud_modes & HUD_SCIENCE)
+				equipment_overlays |= GLOB.global_hud.science
+			if(optics.hud_modes & HUD_MEDICAL)
+				process_med_hud(src, 1)
 		if(istype(src.head, /obj/item/clothing/head))
 			add_clothing_protection(head)
 		if(istype(src.glasses, /obj/item/clothing/glasses))

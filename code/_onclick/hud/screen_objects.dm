@@ -378,14 +378,14 @@
 		if("r_hand")
 			if(iscarbon(usr))
 				var/mob/living/carbon/C = usr
-				if(C.hand)
+				if(C.hand || (ishuman(C) && C:mech_selected))
 					C.activate_hand("r")
 				else
 					C.attack_empty_hand(BP_R_HAND)
 		if("l_hand")
 			if(iscarbon(usr))
 				var/mob/living/carbon/C = usr
-				if(!C.hand)
+				if(!C.hand || (ishuman(C) && C:mech_selected))
 					C.activate_hand("l")
 				else
 					C.attack_empty_hand(BP_L_HAND)

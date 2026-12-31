@@ -128,6 +128,7 @@
 		/obj/item/ammo_magazine/shotholder = 8,
 		/obj/item/ammo_magazine/shotholder/ap = 5,
 		/obj/item/ammo_magazine/shotholder/beanbag = 6,
+		/obj/item/ammo_magazine/shotholder/rubber = 6,
 		/obj/item/ammo_magazine/shotholder/empty = 4,
 		/obj/item/ammo_magazine/shotholder/flash = 4,
 		/obj/item/ammo_magazine/shotholder/flechette = 5,

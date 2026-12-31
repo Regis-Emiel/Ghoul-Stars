@@ -5,6 +5,12 @@
 	augment_slots = AUGMENT_ARM
 	augment_flags = AUGMENT_MECHANICAL | AUGMENT_BIOLOGICAL | AUGMENT_SCANNABLE | AUGMENT_INSPECTABLE
 
+/obj/item/organ/internal/augment/active/item/weapon/deploy(as_owner = TRUE)
+	var/obj/item/gun/G = item
+	if(istype(G) && !G.has_armour_support(owner))
+		return FALSE
+	return ..()
+
 /obj/item/organ/internal/augment/active/item/weapon/striker
 	name = "augmetic las-striker implant"
 	action_button_name = "Deploy augmetic las-striker"
@@ -89,3 +95,15 @@
 
 /obj/item/gun/projectile/shotgun/popout/check_accidents(mob/living/user, message, skill_path, fail_chance, no_more_fail, factor)
 	return FALSE // Ignore the effects of weapons training for this, since it's special
+
+/obj/item/organ/internal/augment/active/item/weapon/rotary
+	name = "rotary stubber implant"
+	augment_flags = AUGMENT_MECHANICAL | AUGMENT_SCANNABLE | AUGMENT_INSPECTABLE
+	action_button_name = "Deploy rotary stubber"
+	item = /obj/item/gun/projectile/automatic/autogun/rotary
+
+/obj/item/organ/internal/augment/active/item/weapon/forearm
+	name = "forearm lascannon implant"
+	augment_flags = AUGMENT_MECHANICAL | AUGMENT_SCANNABLE | AUGMENT_INSPECTABLE
+	action_button_name = "Deploy forearm lascannon"
+	item = /obj/item/gun/energy/lasercannon/forearm

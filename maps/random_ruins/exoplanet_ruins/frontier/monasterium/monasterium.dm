@@ -194,6 +194,7 @@
 
 /obj/random/loot/monasterium/vault/spawn_choices()
 	return list(
+		/obj/random/loot/augmetic/weapon = 4,
 		/obj/item/material/twohanded/ravenor/chainsword/consecrated = 6,
 		/obj/item/material/twohanded/ravenor/powermaul/ecclesiarchy = 3,
 		/obj/item/material/twohanded/ravenor/sword/broadsword/adamantine/martyr = 5,

@@ -90,6 +90,7 @@
 		E.status |= ORGAN_MUTATED
 
 /datum/species/human/techpriest
+	override_organ_types = list(BP_EYES = /obj/item/organ/internal/eyes/robot/mechanicus)
 	name = SPECIES_TECHPRIEST
 	bonus_languages = list(LANGUAGE_MECHANICUS)
 	name_plural = "Tech-Priests"
@@ -118,6 +119,7 @@
 	siemens_coefficient = 1.2
 
 /datum/species/human/techpriest/senior/explorator
+	override_organ_types = list(BP_EYES = /obj/item/organ/internal/eyes/robot/mechanicus/magos)
 	limb_augments = list(
 		BP_L_HAND = /obj/item/organ/internal/augment/active/polytool/engineer/standard,
 		BP_L_ARM = /obj/item/organ/internal/augment/active/item/weapon/blade,
@@ -133,6 +135,7 @@
 	has_mechadendrites = TRUE
 
 /datum/species/human/techpriest/senior/biologis
+	override_organ_types = list(BP_EYES = /obj/item/organ/internal/eyes/robot/mechanicus/magos)
 	limb_augments = list(
 		BP_L_HAND = /obj/item/organ/internal/augment/active/polytool/surgical,
 		BP_R_HAND = /obj/item/organ/internal/augment/active/polytool/engineer/standard,

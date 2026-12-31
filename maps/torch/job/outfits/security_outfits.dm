@@ -28,7 +28,7 @@
 	name = OUTFIT_JOB_NAME("Enforcer")
 	head = /obj/item/clothing/head/helmet/enforcer
 	mask = /obj/item/clothing/mask/gas/half/cadianrespirator
-	glasses = /obj/item/clothing/glasses/night/aviators
+	glasses = /obj/item/clothing/glasses/tacgoggles
 	belt = /obj/item/material/twohanded/ravenor/sword/chopper/heavy
 	suit = /obj/item/clothing/suit/armor/enforcer2
 	shoes = /obj/item/clothing/shoes/jackboots/cadian

@@ -360,6 +360,114 @@
 		pass("Prostheses checked.")
 	return TRUE
 
+/datum/unit_test/mechanicus_optics
+	name = "Mechanicus optics and Skitarii implants"
+
+/datum/unit_test/mechanicus_optics/start_test()
+	var/list/errors = list()
+	var/turf/site = get_safe_turf()
+	for(var/race in list(SPECIES_TECHPRIEST, SPECIES_DATASMITH, SPECIES_MAGOS_EXPLORATOR, SPECIES_MAGOS_BIOLOGIS))
+		var/mob/living/carbon/human/priest = new(site, race)
+		var/obj/item/organ/internal/eyes/robot/mechanicus/eyes = priest.active_optics()
+		var/magos = (race == SPECIES_MAGOS_EXPLORATOR || race == SPECIES_MAGOS_BIOLOGIS)
+		if(!eyes || !priest.get_dice() || (race != SPECIES_TECHPRIEST && !istype(priest.internal_organs_by_name["head_aug"], /obj/item/organ/internal/augment/active/las_emitter)))
+			errors += "[race] missing optics, CID or emitter"
+			qdel(priest)
+			continue
+		var/break_point = eyes.min_broken_damage
+		eyes.robotize()
+		if(eyes.min_broken_damage != break_point)
+			errors += "[race] repeated mechanical preference"
+		priest.handle_actions()
+		if(eyes.action?.owner != priest)
+			errors += "[race] missing toggle"
+		eyes.mechassist()
+		priest.update_equipment_vision()
+		if(!BP_IS_ROBOTIC(eyes) || priest.equipment_vision_flags != (magos ? SEE_TURFS|SEE_MOBS : SEE_TURFS) || priest.equipment_night_sight != (magos ? 13 : 2))
+			errors += "[race] sight [priest.equipment_vision_flags], night [priest.equipment_night_sight]"
+		if(!hasHUD(priest, HUD_SCIENCE) || !hasHUD(priest, HUD_MEDICAL) || hasHUD(priest, HUD_SECURITY))
+			errors += "[race] HUD modes"
+		var/obj/item/clothing/glasses/night/G = new(priest)
+		priest.equip_to_slot_if_possible(G, slot_glasses)
+		priest.update_equipment_vision()
+		if(priest.glasses != G || priest.equipment_night_sight != (magos ? 13 : 2))
+			errors += "[race] stacked eyewear"
+		eyes.attack_self(priest)
+		priest.update_equipment_vision()
+		if(priest.active_optics() || hasHUD(priest, HUD_MEDICAL) || hasHUD(priest, HUD_SCIENCE) || priest.equipment_vision_flags || priest.equipment_night_sight != 2)
+			errors += "[race] optics offline"
+		eyes.attack_self(priest)
+		eyes.damage = eyes.min_broken_damage
+		if(priest.active_optics())
+			errors += "[race] broken optics"
+		eyes.damage = 0
+		eyes.removed(priest)
+		if(priest.active_optics() || hasHUD(priest, HUD_SCIENCE) || !priest.get_dice())
+			errors += "[race] detached optics"
+		qdel(eyes)
+		qdel(priest)
+
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	var/datum/job/submap/imperial/enginseer/colonial = new
+	var/mob/living/carbon/human/colonist = new(site, SPECIES_HUMAN)
+	colonial.equip(colonist)
+	if(!colonist.active_optics() || colonist.glasses || !colonist.has_mechanicus_grip() || colonist.get_dice())
+		errors += "colonial equipment"
+	qdel(colonist)
+	qdel(colonial)
+	var/obj/item/organ/internal/eyes/old_eyes = H.internal_organs_by_name[BP_EYES]
+	var/obj/item/organ/internal/eyes/robot/mechanicus/skitarii/S = new(site)
+	var/obj/item/organ/external/head = H.get_organ(BP_HEAD)
+	if(H.active_optics() || S.can_attach_to(H, head))
+		errors += "occupied eye socket"
+	old_eyes.removed(H)
+	qdel(old_eyes)
+	S.replaced(H, head)
+	H.update_equipment_vision()
+	if(H.active_optics() != S || H.equipment_night_sight != 13 || H.eyecheck() != FLASH_PROTECTION_MAJOR || H.equipment_vision_flags || hasHUD(H, HUD_MEDICAL) || hasHUD(H, HUD_SCIENCE))
+		errors += "Skitarii vision [H.equipment_night_sight], flash [H.eyecheck()]"
+	var/obj/item/organ/internal/augment/armor/skin/skitarii/skin = new(site)
+	if(!skin.replaced(H, H.get_organ(BP_CHEST), TRUE) || H.get_iron_flesh() != skin || H.w_uniform)
+		errors += "Skitarii plating"
+	skin.removed(H)
+	qdel(skin)
+	var/obj/item/clothing/suit/test_suit = new(H)
+	test_suit.body_parts_covered = FULL_BODY & ~FEET
+	test_suit.min_pressure_protection = 0
+	H.equip_to_slot_if_possible(test_suit, slot_wear_suit)
+	var/singleton/surgery_step/limb/mechanize/step = GET_SINGLETON(/singleton/surgery_step/limb/mechanize)
+	for(var/path in list(/obj/item/robot_parts/augmetic/skitarii_foot/left, /obj/item/robot_parts/augmetic/skitarii_foot/right))
+		var/obj/item/robot_parts/augmetic/kit = new path(site)
+		var/tag = kit.bp_tag
+		if(kit.fits_patient(H, H, tag))
+			errors += "occupied [tag]"
+		var/obj/item/organ/external/foot = H.get_organ(tag)
+		foot.removed(H)
+		qdel(foot)
+		if(!kit.fits_patient(H, H, tag) || kit.fits_patient(H, H, tag == BP_L_FOOT ? BP_R_FOOT : BP_L_FOOT))
+			errors += "fit [tag]"
+		step.end_step(H, H, tag, kit)
+		foot = H.get_organ(tag)
+		if(!istype(foot?.prosthesis, /singleton/prosthesis/mechanicus/skitarii))
+			errors += "prosthesis [tag]"
+	if((H.get_heat_protection_flags(1500) & FEET) != FEET || (H.get_cold_protection_flags(5) & FEET) != FEET || (H.get_heat_protection_flags(1700) & FEET))
+		errors += "Skitarii foot temperature limits"
+	if(!H.Check_Shoegrip() || H.shoes)
+		errors += "Skitarii traction"
+	if(H.get_pressure_weakness(0))
+		errors += "unsealed feet"
+	var/obj/item/organ/external/left = H.get_organ(BP_L_FOOT)
+	left.removed(H)
+	if((H.get_heat_protection_flags(1500) & FEET) != FOOT_RIGHT || H.Check_Shoegrip() || !H.get_pressure_weakness(0))
+		errors += "detached foot still protects"
+	qdel(left)
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Checked.")
+	return TRUE
+
 /datum/unit_test/magos_equipment
 	name = "EQUIPMENT - Magos implants"
 

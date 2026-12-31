@@ -146,6 +146,6 @@
 	safety_icon = "safety"
 	origin_tech = list(TECH_COMBAT = 2, TECH_MATERIAL = 2, TECH_POWER = 2)
 	w_class = ITEM_SIZE_SMALL
-	max_shots = 4
+	charge_cost = 100
 	projectile_type = /obj/item/projectile/beam/confuseray
 	combustion = 0

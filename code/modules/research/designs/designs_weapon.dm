@@ -539,6 +539,14 @@
 	build_path = /obj/item/ammo_magazine/shotholder
 	sort_string = "TATA008"
 
+/datum/design/item/weapon/ammunition/magazine/shot_rubber
+	name = "16mm rubber slug holder"
+	id = "mag_shot_rubber"
+	req_tech = list(TECH_MATERIAL = 2, TECH_ENGINEERING = 2, TECH_COMBAT = 2)
+	materials = list(MATERIAL_STEEL = 500)
+	build_path = /obj/item/ammo_magazine/shotholder/rubber
+	sort_string = "TATA008R"
+
 /datum/design/item/weapon/ammunition/magazine/clip
 	name = "xenos rod clip"
 	id = "mag_clip"
@@ -838,6 +846,14 @@
 	materials = list(MATERIAL_STEEL = 3200)
 	build_path = /obj/item/ammo_casing/shotgun
 	sort_string = "TATB038"
+
+/datum/design/item/weapon/ammunition/rounds/shot_rubber
+	name = "16mm rubber slugs"
+	id = "rounds_shot_rubber"
+	req_tech = list(TECH_MATERIAL = 2, TECH_ENGINEERING = 2, TECH_COMBAT = 3)
+	materials = list(MATERIAL_STEEL = 1600, MATERIAL_PLASTIC = 1200)
+	build_path = /obj/item/ammo_casing/shotgun/rubber
+	sort_string = "TATB038R"
 
 /datum/design/item/weapon/ammunition/rounds/shot_ap
 	name = "16mm AP slugs"

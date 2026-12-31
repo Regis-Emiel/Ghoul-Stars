@@ -267,6 +267,16 @@
 	damage = 70
 	armor_penetration = 24
 
+/obj/item/projectile/bullet/shotgun/rubber
+	name = "rubber slug"
+	damage = 38
+	agony = 32
+	armor_penetration = 6
+	damage_flags = DAMAGE_FLAG_BULLET
+	embed = FALSE
+	rupture_artery = 0
+	distance_falloff = 5
+
 /obj/item/projectile/bullet/shotgun/beanbag
 	name = "beanbag"
 	damage = 25

@@ -129,16 +129,6 @@
 	worn_state = "scoutoutfit"
 	cold_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
 
-/obj/item/clothing/under/rank/skitarii
-	desc = "An extensively augmented body fitted for service in the legions of the Mechanicus."
-	name = "Skitarii body"
-	icon_state = "skit"
-	item_state = "skit"
-	worn_state = "skit"
-	canremove = 0
-	unacidable = 1
-	cold_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS | HANDS
-
 /obj/item/clothing/under/rank/ork // only using this one atm
 	species_restricted = list(SPECIES_ORK)
 	desc = "A patchwork of rags, stiff with dirt and old blood."
