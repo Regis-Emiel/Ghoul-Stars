@@ -4,6 +4,7 @@
 #include "personnel.dm"
 #include "signal_stone.dm"
 #include "research.dm"
+#include "spawn.dm"
 
 /datum/map_template/ruin/exoplanet/zygote_medical
 	name = "Zygote medical hab"

@@ -122,6 +122,21 @@ GLOBAL_DATUM_INIT(chimera, /datum/antagonist/chimera, new)
 	var/started_at
 	var/obj/screen/fullscreen/blackout/background
 
+/mob/proc/show_role_intro(message, blackout = FALSE)
+	if(!client)
+		return
+	var/obj/screen/text/role_intro/intro = new
+	intro.play_short(client.screen, client, message, blackout)
+
+/obj/screen/text/role_intro/proc/play_short(list/screen_items, client/viewer, message, blackout)
+	if(blackout)
+		add_blackout()
+	maptext = "<span style='font-family:Consolas;font-size:12px;color:#ffffff;text-align:left;text-shadow:1px 1px #000'><b>[message]</b></span>"
+	start_y = -240
+	duration = 20 SECONDS
+	attach(screen_items, viewer)
+	QDEL_IN(src, duration)
+
 /obj/screen/text/role_intro/proc/add_blackout()
 	background = new
 	background.plane = HUD_PLANE

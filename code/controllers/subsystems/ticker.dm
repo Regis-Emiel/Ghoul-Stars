@@ -36,12 +36,7 @@ SUBSYSTEM_DEF(ticker)
 
 	var/skip_requirement_checks = FALSE
 
-	// Set to 0 to restore normal population and Exploration Gamemode selection.
-#ifdef UNIT_TEST
 	var/round_test_population = 0
-#else
-	var/round_test_population = 31
-#endif
 
 	var/static/list/mode_tags = list()
 
@@ -68,6 +63,14 @@ SUBSYSTEM_DEF(ticker)
 		item?.sanitize_character()
 #ifndef UNIT_TEST
 	load_round_plan()
+	if(!round_sites_generated && !Master.current_runlevel)
+		var/datum/game_mode/planned
+		if(round_plan?["kind"] == "Manual")
+			planned = pick_mode(round_plan["mode"])
+		if(planned?.round_plan_enabled && !(planned.config_tag in config.disallowed_modes))
+			prepare_round_sites(planned, TRUE)
+		else
+			GLOB.using_map.prepare_planet_surfaces()
 #endif
 	to_world(SPAN_INFO("<B>Welcome aboard the Dauntless.</B>"))
 	to_world("Prepare your character and select Ready. The round begins in [round(pregame_timeleft/10)] seconds.")
@@ -149,6 +152,10 @@ SUBSYSTEM_DEF(ticker)
 	if(pregame_timeleft <= 0)
 		Master.SetRunLevel(RUNLEVEL_SETUP)
 		return
+#ifndef UNIT_TEST
+	if(can_prepare_lobby_sites() && length(lobby_players()))
+		prepare_lobby_sites()
+#endif
 
 
 /datum/controller/subsystem/ticker/proc/return_to_lobby(delay)
@@ -160,6 +167,12 @@ SUBSYSTEM_DEF(ticker)
 
 
 /datum/controller/subsystem/ticker/proc/setup_tick()
+	if(lobby_sites_failed)
+		round_progressing = FALSE
+		return_to_lobby(30 SECONDS)
+		return
+	if(loading_lobby_sites)
+		return
 #ifndef UNIT_TEST
 	if (!start_ASAP)
 		if(!length(lobby_players()))
@@ -169,6 +182,7 @@ SUBSYSTEM_DEF(ticker)
 			return
 #endif
 
+	var/started = Uptime()
 	switch(choose_gamemode())
 		if(CHOOSE_GAMEMODE_SILENT_REDO)
 			log_debug("Silently re-rolling game mode...")
@@ -190,6 +204,7 @@ SUBSYSTEM_DEF(ticker)
 			world.Reboot("Failure to select gamemode. Tried [english_list(bad_modes)].")
 			return
 	// This means we succeeded in picking a game mode.
+	var/assigned = Uptime()
 	GLOB.using_map.setup_economy()
 	last_playtime_tick = world.time
 	load_ship_research()
@@ -206,6 +221,7 @@ SUBSYSTEM_DEF(ticker)
 
 	callHook("roundstart")
 	consume_round_plan()
+	log_world("Round setup: mode, sites and draft took [(assigned - started) / 10]s. Economy, characters and roundstart hooks took [(Uptime() - assigned) / 10]s.")
 
 	spawn(0)//Forking here so we dont have to wait for this to finish
 		mode.post_setup() // Drafts antags who don't override jobs.
@@ -346,6 +362,11 @@ SUBSYSTEM_DEF(ticker)
 	playable_submaps = SSticker.playable_submaps
 	preferred_site_templates = SSticker.preferred_site_templates
 	round_sites_generated = SSticker.round_sites_generated
+	loading_lobby_sites = SSticker.loading_lobby_sites
+	lobby_sites_failed = SSticker.lobby_sites_failed
+	lobby_estimate = SSticker.lobby_estimate
+	lobby_mode_tag = SSticker.lobby_mode_tag
+	lobby_mode_choices = SSticker.lobby_mode_choices
 	round_population = SSticker.round_population
 	round_playable_budget = SSticker.round_playable_budget
 	round_budget_spent = SSticker.round_budget_spent
@@ -354,7 +375,7 @@ SUBSYSTEM_DEF(ticker)
 Helpers
 */
 
-/datum/controller/subsystem/ticker/proc/choose_gamemode()
+/datum/controller/subsystem/ticker/proc/choose_gamemode(preload = FALSE)
 	var/list/lobby = lobby_players()
 	var/population = length(lobby)
 	var/plan_kind = round_plan?["kind"]
@@ -366,13 +387,17 @@ Helpers
 		population = round_plan["population"]
 	var/auto_plan = !plan_kind || plan_kind == "Auto"
 	if(auto_plan)
+		if(preload)
+			lobby_estimate = estimate_auto_turnout(population)
+			log_world("Round setup: Auto counted [population] connections and planned for [lobby_estimate].")
 		population = max(11, population)
-		round_playable_budget = 3 + round((population - 11) / 2)
+		round_playable_budget = auto_budget_for(max(population, lobby_estimate))
 	else
 		round_playable_budget = away_budget_for(population)
 	round_population = population
 
 	var/datum/game_mode/candidate
+	var/list/planned_sites
 	if(plan_kind == "Manual")
 		candidate = pick_mode(round_plan["mode"])
 		if(!candidate?.round_plan_enabled || (candidate.config_tag in blocked_modes))
@@ -403,14 +428,28 @@ Helpers
 			if(mode_probabilities[tag] > 0)
 				eligible[tag] = mode_probabilities[tag]
 		if(length(eligible))
-			candidate = pick_mode(pickweight(share_mode_weights(eligible)))
+			if(lobby_mode_tag && eligible[lobby_mode_tag] && !length(eligible - lobby_mode_choices))
+				candidate = pick_mode(lobby_mode_tag)
+			else
+				candidate = pick_mode(pickweight(share_mode_weights(eligible)))
 		else if(fallback)
 			candidate = fallback
-		else if(!map_supported)
+		else if(!map_supported && !preload)
 			round_progressing = FALSE
 			message_admins("No enabled mode has its required sites. Check the plan and map configuration, then restart to regenerate the map.")
 			bad_modes.Cut()
 			return CHOOSE_GAMEMODE_RETRY
+		if(preload)
+			if(candidate && prepare_round_sites(candidate, TRUE))
+				lobby_mode_tag = candidate.config_tag
+				lobby_mode_choices = eligible
+			return
+		if(lobby_mode_tag)
+			if(candidate?.config_tag == lobby_mode_tag)
+				planned_sites = preferred_site_templates
+			log_world("Round setup: Auto closed with [length(lobby)] connections and [round_playable_budget] playable points.")
+			lobby_mode_choices = null
+			lobby_mode_tag = null
 	if(!candidate)
 		if(round_test_population)
 			message_admins("No eligible mode for [population] simulated players. Exploration Gamemode is disabled. Check ready volunteers and mode requirements.")
@@ -418,7 +457,7 @@ Helpers
 		return CHOOSE_GAMEMODE_RETRY
 
 	var/failure
-	if(prepare_round_sites(candidate))
+	if(prepare_round_sites(candidate, FALSE, planned_sites))
 		SSjobs.reset_occupations()
 		candidate.create_antagonists()
 		failure = candidate.pre_setup()

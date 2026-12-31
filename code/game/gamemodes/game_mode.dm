@@ -288,6 +288,7 @@ var/global/list/additional_antag_types = list()
 	return 0
 
 /datum/game_mode/proc/cleanup()	//This is called when the round has ended but not the game, if any cleanup would be necessary in that case.
+	QDEL_NULL(zygote_slot)
 	return
 
 /datum/game_mode/proc/declare_completion()

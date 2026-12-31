@@ -121,6 +121,9 @@ var/global/list/ghost_traps
 /datum/ghosttrap/proc/transfer_personality(mob/candidate, mob/target)
 	if(!assess_candidate(candidate, target))
 		return FALSE
+	return assign_occupant(candidate, target)
+
+/datum/ghosttrap/proc/assign_occupant(mob/candidate, mob/target)
 	target.ckey = candidate.ckey
 	if(target.mind)
 		target.mind.reset()

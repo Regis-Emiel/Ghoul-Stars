@@ -14,6 +14,7 @@
 	var/totalPlayersReady = 0
 	var/datum/browser/panel
 	var/show_invalid_jobs = 1
+	var/show_special_roles = FALSE
 
 
 /mob/new_player/Destroy()
@@ -52,6 +53,12 @@
 		output += "<strong>Round setup in progress...</strong>"
 	else if (GAME_STATE == RUNLEVEL_GAME)
 		output += "<a class='character-primary' href='byond://?src=\ref[src];late_join=1'>Join As Selected</a>"
+		output += "<a href='byond://?src=\ref[src];special_menu=1'>Join Special Role</a>"
+		if(show_special_roles)
+			output += "</div><div class='character-actions'>"
+			output += special_link("human", "Human Special")
+			output += special_link("monster", "Monster Special")
+			output += "<a href='byond://?src=\ref[src];refresh=1'>Refresh</a>"
 	else if (GAME_STATE <= RUNLEVEL_LOBBY)
 		output += "<a class='character-primary[ready ? " linkOn" : ""]' href='byond://?src=\ref[src];ready=[!ready]'>Round Start Join</a>"
 	output += "</div></section><section class='character-section lobby-briefing'><h2>Ship briefing</h2>"
@@ -170,6 +177,15 @@
 
 			return 1
 
+	if(href_list["special_menu"] && GAME_STATE == RUNLEVEL_GAME)
+		show_special_roles = !show_special_roles
+		new_player_panel()
+		return
+	if(href_list["special_join"])
+		if(show_special_roles && GAME_STATE == RUNLEVEL_GAME)
+			join_special(href_list["special_join"])
+		return
+
 	if(href_list["late_join"])
 		if(GAME_STATE != RUNLEVEL_GAME)
 			if(GAME_STATE == RUNLEVEL_SETUP)
@@ -211,6 +227,88 @@
 
 	else if(!href_list["late_join"])
 		new_player_panel()
+
+/mob/new_player/proc/can_join_special()
+	if(QDELETED(src) || !client?.prefs || client.mob != src || spawning || !mind || mind.current != src || mind.assigned_role || mind.special_role || mind.assigned_job)
+		return FALSE
+	if(GAME_STATE != RUNLEVEL_GAME || !SSticker.mode || !config.enter_allowed || SSticker.mode.explosion_in_progress)
+		return FALSE
+	return client.holder || !respawned_time || world.time >= respawned_time + config.respawn_menu_delay MINUTES
+
+/mob/new_player/proc/special_offers(category)
+	var/list/offers = list()
+	if(category != "monster" || !can_join_special())
+		return offers
+	var/datum/zygote_slot/slot = SSticker.mode.zygote_slot
+	if(slot?.available(src))
+		offers += slot
+	var/datum/game_mode/genestealer/mode = SSticker.mode
+	if(istype(mode) && mode.replacement_open && !mode.recruitment && !mode.reservation && !mode.purestrain_spawned && mode.eligible_reserve(src))
+		offers += mode
+	if(GLOB.borers.eligible_volunteer(src))
+		if(GLOB.borers.lobby_host())
+			offers += GLOB.borers
+		var/datum/ghosttrap/cradle_daemon/trap = get_ghost_trap("daemon of Nurgle")
+		if(!jobban_isbanned(src, MODE_NURGLE) && trap.assess_whitelist(src))
+			for(var/mob/living/simple_animal/hostile/daemon/D in trap.request_timeouts)
+				if(trap.available(D))
+					offers += D
+	if(config.ghosts_can_possess_zombies && !jobban_isbanned(src, "Animal"))
+		for(var/mob/living/carbon/human/H in GLOB.alive_mobs)
+			if(H.available_special_zombie())
+				offers += H
+	return offers
+
+/mob/living/carbon/human/proc/available_special_zombie()
+	return !QDELETED(src) && stat == CONSCIOUS && !key && !client && !mind?.key && isturf(loc) && is_zombie()
+
+/mob/new_player/proc/special_link(category, label)
+	var/available = length(special_offers(category))
+	var/colour = available ? "#ffda55" : "#ff6464"
+	var/status = available ? "Available" : "Unavailable"
+	return "<a href='byond://?src=\ref[src];special_join=[category]' style='color:[colour];border-color:[colour]' title='[status]'>[label]</a>"
+
+/mob/new_player/proc/join_special(category)
+	if(!length(special_offers(category)))
+		new_player_panel()
+		return
+	var/client/joiner = client
+	if(alert(src, "Join a special role? You can't choose which one.", "Join Special Role", "Cancel", "Join") != "Join")
+		return
+	if(QDELETED(src) || client != joiner)
+		return
+	var/list/offers = special_offers(category)
+	if(!length(offers))
+		new_player_panel()
+		return
+	var/datum/offer = pick(offers)
+	if(istype(offer, /datum/zygote_slot))
+		var/datum/zygote_slot/slot = offer
+		slot.open_picker(src)
+		return
+	if(istype(offer, /datum/game_mode/genestealer))
+		var/datum/game_mode/genestealer/mode = offer
+		mode.open_picker(src)
+		return
+	spawning = TRUE
+	close_spawn_windows()
+	sound_to(src, sound(null, channel = GLOB.lobby_sound_channel))
+	if(offer == GLOB.borers)
+		if(!GLOB.borers.claim_lobby_host(src))
+			spawning = FALSE
+			if(client)
+				new_player_panel()
+				client.playtitlemusic()
+			return
+	else if(istype(offer, /mob/living/simple_animal/hostile/daemon))
+		var/datum/ghosttrap/cradle_daemon/trap = get_ghost_trap("daemon of Nurgle")
+		trap.assign_occupant(src, offer)
+	else
+		var/mob/living/carbon/human/zombie = offer
+		zombie.finish_possession(src)
+		return
+	log_admin("[key_name(joiner)] joined a special role through the lobby ([offer.type]).")
+	qdel(src)
 
 /mob/new_player/proc/AttemptLateSpawn(datum/job/job, spawning_at)
 
@@ -558,7 +656,7 @@
 
 /mob/new_player/proc/close_spawn_windows()
 	close_browser(src, "window=latechoices") //closes late choices window
-	panel.close()
+	panel?.close()
 
 /mob/new_player/proc/check_species_allowed(datum/species/S, show_alert=1)
 	if(!S.is_available_for_join() && !has_admin_rights())

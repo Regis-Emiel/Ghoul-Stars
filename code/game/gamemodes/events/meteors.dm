@@ -328,7 +328,7 @@ var/global/list/meteors_cataclysm = list(\
 /obj/meteor/tunguska
 	name = "tunguska meteor"
 	icon_state = "flaming"
-	desc = "Your life briefly passes before your eyes the moment you lay them on this monstrosity."
+	desc = "A huge, blazing meteor capable of punching through a ship's hull."
 	hits = 10
 	hitpwr = EX_ACT_DEVASTATING
 	heavy = 1

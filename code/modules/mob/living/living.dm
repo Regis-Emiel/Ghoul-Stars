@@ -809,9 +809,11 @@
 		return 0
 
 	var/ask = alert(possessor, "Are you sure you want to possess [src.name]?", "Possess mob?", "Compliance", "No")
-	if (ask != "Compliance")
+	if (ask != "Compliance" || ckey || client || QDELETED(src) || !possessor?.client)
 		return 0
+	return finish_possession(possessor)
 
+/mob/living/proc/finish_possession(mob/possessor)
 	message_admins(SPAN_CLASS("adminnotice", "[key_name_admin(possessor)] has taken control of \the [src]."))
 	log_admin("[key_name(possessor)] took control of \the [src].")
 	src.ckey = possessor.ckey

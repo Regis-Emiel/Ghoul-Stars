@@ -15,6 +15,7 @@
 	var/datum/mind/purestrain
 	var/mob/observer/infestation/reservation
 	var/purestrain_spawned = FALSE
+	var/replacement_open = FALSE
 	var/list/expired_pickers = list()
 	var/datum/purestrain_recruitment/recruitment
 	var/turf/infestation_start
@@ -117,18 +118,22 @@
 /datum/game_mode/genestealer/proc/open_picker(mob/candidate)
 	if(reservation || purestrain_spawned || !candidate?.client || SSticker.mode != src)
 		return
+	replacement_open = FALSE
+	reservation = new(infestation_start, spawn_area)
+	reservation.round_mode = src
+	reservation.begin_selection(candidate, src, PROC_REF(check_picker))
+	purestrain = null
+
+/mob/observer/infestation/proc/begin_selection(mob/candidate, datum/owner, check_proc)
 	var/mob/new_player/lobby = candidate
 	if(istype(lobby))
 		lobby.spawning = TRUE
 		lobby.close_spawn_windows()
 		sound_to(lobby, sound(null, channel = GLOB.lobby_sound_channel))
-	reservation = new(infestation_start, spawn_area)
-	reservation.round_mode = src
-	reservation.reserved_key = candidate.ckey
-	reservation.deadline = world.time + 3 MINUTES
-	addtimer(new Callback(src, PROC_REF(check_picker), reservation.reserved_key), 150 SECONDS)
-	reservation.key = candidate.key
-	purestrain = null
+	reserved_key = candidate.ckey
+	deadline = world.time + 3 MINUTES
+	addtimer(new Callback(owner, check_proc, reserved_key), 150 SECONDS)
+	key = candidate.key
 	qdel(candidate)
 
 /datum/game_mode/genestealer/proc/check_picker(reserved_key)
@@ -141,17 +146,21 @@
 		return
 	if(picker.reserved_key != reserved_key)
 		return
-	var/remaining = picker.deadline - world.time
+	if(!picker.extend_selection(src, PROC_REF(check_picker)))
+		expire_picker(picker)
+
+/mob/observer/infestation/proc/extend_selection(datum/owner, check_proc)
+	var/remaining = deadline - world.time
 	if(remaining > 0)
-		to_chat(picker, SPAN_WARNING("Select a spawn tile within [ceil(remaining / 10)] seconds or the slot will be reassigned."))
-		addtimer(new Callback(src, PROC_REF(check_picker), reserved_key), remaining)
-		return
-	if(!picker.client && !picker.grace_used)
-		picker.grace_used = TRUE
-		picker.deadline = world.time + 30 SECONDS
-		addtimer(new Callback(src, PROC_REF(check_picker), reserved_key), 30 SECONDS)
-		return
-	expire_picker(picker)
+		to_chat(src, SPAN_WARNING("Select a spawn tile within [ceil(remaining / 10)] seconds or the slot will be reassigned."))
+	else if(!client && !grace_used)
+		grace_used = TRUE
+		remaining = 30 SECONDS
+		deadline = world.time + remaining
+	else
+		return FALSE
+	addtimer(new Callback(owner, check_proc, reserved_key), remaining)
+	return TRUE
 
 /datum/game_mode/genestealer/proc/expire_picker(mob/observer/infestation/picker)
 	if(!picker || reservation != picker || purestrain_spawned)
@@ -159,12 +168,15 @@
 	reservation = null
 	expired_pickers |= picker.reserved_key
 	log_admin("Genestealer: spawn reservation for [picker.reserved_key] expired or failed.")
-	if(picker.client)
-		var/mob/observer/ghost/observer = new(get_turf(picker))
-		observer.key = picker.key
-		to_chat(observer, SPAN_WARNING("Your spawn reservation ended."))
-	qdel(picker)
+	picker.return_to_ghost()
 	recruit_replacement()
+
+/mob/observer/infestation/proc/return_to_ghost()
+	if(client)
+		var/mob/observer/ghost/observer = new(get_turf(src))
+		observer.key = key
+		to_chat(observer, SPAN_WARNING("Your spawn reservation ended."))
+	qdel(src)
 
 /datum/game_mode/genestealer/proc/eligible_reserve(mob/M)
 	if(!M?.client || (M.ckey in expired_pickers) || !M.client.wishes_to_be_role(MODE_GENESTEALER) || jobban_isbanned(M, MODE_GENESTEALER))
@@ -181,9 +193,10 @@
 	set waitfor = FALSE
 	if(recruitment || reservation || purestrain_spawned || SSticker.mode != src || GAME_STATE != RUNLEVEL_GAME)
 		return
+	replacement_open = FALSE
 	var/datum/purestrain_recruitment/poll = new
 	recruitment = poll
-	for(var/mob/M in GLOB.player_list)
+	for(var/mob/observer/ghost/M in GLOB.player_list)
 		if(eligible_reserve(M))
 			poll.invite(M)
 	sleep(poll.time_left())
@@ -201,9 +214,11 @@
 			log_admin("Genestealer: replacement Purestrain [key_name(M)] selected.")
 			open_picker(M)
 			return
+	replacement_open = TRUE
 	message_admins("No replacement Purestrain volunteered. The spawn slot is vacant.")
 
 /datum/game_mode/genestealer/cleanup()
+	replacement_open = FALSE
 	QDEL_NULL(recruitment)
 	return ..()
 
@@ -212,6 +227,8 @@
 	return ..()
 
 /datum/purestrain_recruitment
+	var/role_name = "Purestrain Genestealer"
+	var/window_id = "purestrain_reserve"
 	var/deadline
 	var/list/pending = list()
 	var/list/volunteers = list()
@@ -225,23 +242,23 @@
 
 /datum/purestrain_recruitment/proc/invite(mob/M)
 	pending[M.client] = M
-	var/content = "<h3>Purestrain Genestealer</h3><p>Volunteer for the vacant slot? Selection takes place in 30 seconds.</p>"
+	var/content = "<h3>[role_name]</h3><p>Volunteer for the vacant slot? Selection takes place in 30 seconds.</p>"
 	content += "<a href='byond://?src=\ref[src];volunteer=yes'>Volunteer</a> &nbsp; <a href='byond://?src=\ref[src];volunteer=no'>Decline</a>"
-	show_browser(M, content, "window=purestrain_reserve;size=370x175;focus=0")
+	show_browser(M, content, "window=[window_id];size=370x175;focus=0")
 
 /datum/purestrain_recruitment/Topic(href, href_list)
 	var/client/C = usr?.client
 	if(!C || pending[C] != usr)
 		return
 	pending -= C
-	close_browser(C, "window=purestrain_reserve")
+	close_browser(C, "window=[window_id]")
 	if(href_list["volunteer"] == "yes" && time_left())
 		volunteers[usr] = C
 
 /datum/purestrain_recruitment/Destroy()
 	// Close the original client's window even if they have changed bodies.
 	for(var/client/C in pending)
-		close_browser(C, "window=purestrain_reserve")
+		close_browser(C, "window=[window_id]")
 	pending.Cut()
 	volunteers.Cut()
 	return ..()
@@ -264,6 +281,7 @@
 	see_invisible = 0
 	sight = SEE_TURFS | SEE_OBJS | SEE_SELF
 	ghost_image_flag = GHOST_IMAGE_NONE
+	var/role_name = "Purestrain Genestealer"
 	var/datum/game_mode/genestealer/round_mode
 	var/reserved_key
 	var/deadline
@@ -288,7 +306,7 @@
 		spawn_guide.maptext_height = 64
 	client.screen |= spawn_guide
 	show_spawn_guide()
-	to_chat(src, SPAN_NOTICE("<b>You are the Purestrain Genestealer.</b> Use movement keys to pan. You have three minutes. Click an empty floor tile, then choose Spawn to enter the round or Cancel to keep looking."))
+	to_chat(src, SPAN_NOTICE("<b>You are the [role_name].</b> Use movement keys to pan. You have three minutes. Click an empty floor tile, then choose Spawn to enter the round or Cancel to keep looking."))
 
 /mob/observer/infestation/Destroy()
 	QDEL_NULL(spawn_guide)
@@ -296,7 +314,7 @@
 	return ..()
 
 /mob/observer/infestation/proc/show_spawn_guide(warning)
-	var/heading = warning ? warning : "PURESTRAIN  |  Choose a spawn tile"
+	var/heading = warning ? warning : "[uppertext(role_name)]  |  Choose a spawn tile"
 	if(warning)
 		to_chat(src, SPAN_WARNING(warning))
 	var/heading_color = warning ? "#ffae89" : "#dbc1ff"
@@ -312,20 +330,39 @@
 		return TRUE
 
 /mob/observer/infestation/proc/valid_spawn(turf/T)
-	if(!in_spawn_area(T) || !(T in view(src)) || !istype(T, /turf/simulated/floor) || T.density || is_open_space(T))
+	return in_spawn_area(T) && (T in view(src)) && safe_infestation_tile(T) && allowed_floor(T)
+
+/proc/safe_infestation_tile(turf/T)
+	if(!istype(T, /turf/simulated/floor) || T.density || is_open_space(T))
 		return FALSE
 	if(T.turf_fire || T.hotspot || SSradiation.get_rads_at_turf(T) > 0)
 		return FALSE
 	var/datum/gas_mixture/air = T.return_air()
 	if(air && air.temperature >= /datum/species/genestealer::heat_level_1)
 		return FALSE
+	if(!not_turf_contains_dense_objects(T) || (locate(/mob/living) in T))
+		return FALSE
+	return secluded_spawn(T)
+
+/proc/secluded_spawn(turf/T)
+	for(var/mob/living/L in GLOB.living_players)
+		if(L.stat == DEAD || !L.client)
+			continue
+		var/turf/other = get_turf(L)
+		if(other && other.z == T.z && get_dist(T, other) <= 7)
+			if(ishuman(L) && L.mind?.genestealer && L.mind.current == L && !L.is_purestrain())
+				continue
+			return FALSE
+	return TRUE
+
+/mob/observer/infestation/proc/allowed_floor(turf/T)
 	for(var/title in round_mode.infested_site.jobs)
 		var/datum/job/submap/job = round_mode.infested_site.jobs[title]
 		if(job.total_positions > 0)
 			for(var/obj/submap_landmark/spawnpoint/point in job.spawnpoints)
 				if(get_turf(point) == T)
 					return FALSE
-	return not_turf_contains_dense_objects(T) && !(locate(/mob/living) in T)
+	return TRUE
 
 /mob/observer/infestation/proc/switch_deck()
 	set name = "Switch Deck"
@@ -350,11 +387,11 @@
 		return
 	var/turf/T = get_turf(A)
 	if(!valid_spawn(T))
-		show_spawn_guide("Tile unavailable. Choose another floor tile.")
+		show_spawn_guide("Choose an empty tile more than seven tiles from other players. Hybrids are exempt.")
 		return
 	show_spawn_guide()
 	choosing = TRUE
-	var/choice = alert(src, "Spawn here in [get_area(T)]?", "Purestrain", "Spawn", "Cancel")
+	var/choice = alert(src, "Spawn here in [get_area(T)]?", role_name, "Spawn", "Cancel")
 	if(choice != "Spawn" || QDELETED(src) || !reserved())
 		choosing = FALSE
 		return
@@ -362,6 +399,9 @@
 		show_spawn_guide("That tile is no longer available. Choose another.")
 		choosing = FALSE
 		return
+	commit_spawn(T)
+
+/mob/observer/infestation/proc/commit_spawn(turf/T)
 	if(jobban_isbanned(src, MODE_GENESTEALER))
 		round_mode.expire_picker(src)
 		return
@@ -376,5 +416,6 @@
 	round_mode.purestrain_spawned = TRUE
 	round_mode.reservation = null
 	round_mode.purestrain = null
+	body.show_role_intro("You are a Purestrain Genestealer.<br><br>Far beyond these stars, the Great Devourer hungers.<br><br>Seek out suitable hosts and implant them with your genetic material. Through them, your brood will grow, spreading unseen throughout the ranks of mankind.<br><br>In time, you may ascend to become a Patriarch.", blackout = TRUE)
 	log_admin("Genestealer: [key_name(body)] spawned as the reserved Purestrain at [get_area(body)].")
 	qdel(src)

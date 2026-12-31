@@ -101,6 +101,11 @@ GLOBAL_VAR(planet_repopulation_disabled)
 		if (T.ruin_tags_blacklist)
 			ruin_tags_blacklist |= T.ruin_tags_blacklist
 
+	select_features(paired_sites)
+	..()
+
+/obj/overmap/visitable/sector/exoplanet/proc/select_features(list/paired_sites)
+	possible_features.Cut()
 	for(var/template_name in SSmapping.exoplanet_ruins_templates)
 		var/datum/map_template/ruin/exoplanet/ruin = SSmapping.exoplanet_ruins_templates[template_name]
 		if((ruin.template_flags & TEMPLATE_FLAG_RUIN_STARTS_DISALLOWED) && !paired_sites?[ruin.type])
@@ -110,7 +115,6 @@ GLOBAL_VAR(planet_repopulation_disabled)
 		if(ruin_tags_blacklist & ruin.ruin_tags)
 			continue
 		possible_features += ruin
-	..()
 
 /obj/overmap/visitable/sector/exoplanet/find_z_levels()
 	// Two neighbouring stretches of ground. Do not register a vertical stack.
@@ -119,6 +123,11 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	map_z += world.maxz
 
 /obj/overmap/visitable/sector/exoplanet/proc/build_level(datum/map_template/ruin/forced_dungeon)
+	prepare_surface()
+	finish_surface(forced_dungeon)
+
+/obj/overmap/visitable/sector/exoplanet/proc/prepare_surface()
+	var/started = Uptime()
 	generate_atmosphere()
 	for (var/datum/exoplanet_theme/T in themes)
 		T.adjust_atmosphere(src)
@@ -138,9 +147,14 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	generate_flora()
 	generate_map()
 	var/datum/exoplanet_theme/ruined_city/city = locate() in themes
-	var/fixed_landings = city && maxx >= 220 && maxy >= 220
-	if(fixed_landings)
+	if(city && maxx >= 220 && maxy >= 220)
 		city.place_districts(src)
+	log_world("Round setup: [type] terrain and districts took [(Uptime() - started) / 10]s.")
+
+/obj/overmap/visitable/sector/exoplanet/proc/finish_surface(datum/map_template/ruin/forced_dungeon)
+	var/started = Uptime()
+	var/datum/exoplanet_theme/ruined_city/city = locate() in themes
+	var/fixed_landings = city && maxx >= 220 && maxy >= 220
 	generate_features(forced_dungeon)
 	for (var/datum/exoplanet_theme/T in themes)
 		T.after_map_generation(src)
@@ -160,6 +174,7 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	generate_daycycle()
 	generate_planet_image()
 	START_PROCESSING(SSobj, src)
+	log_world("Round setup: [type] sites, landings and environment took [(Uptime() - started) / 10]s.")
 
 //attempt at more consistent history generation for xenoarch finds.
 /obj/overmap/visitable/sector/exoplanet/proc/get_engravings()
