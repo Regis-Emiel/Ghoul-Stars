@@ -19,9 +19,9 @@
 
 	var/venom_charge = 16
 
-	ai_holder = /datum/ai_holder/simple_animal/spider/spitter
+	ai_holder = /datum/ai_holder/simple_animal/ranged/kiting/spitter
 
-/datum/ai_holder/simple_animal/spider/spitter/post_ranged_attack(atom/A)
+/datum/ai_holder/simple_animal/ranged/kiting/spitter/post_ranged_attack(atom/A)
 	. = ..()
 	var/mob/living/simple_animal/hostile/giant_spider/spitter/S = holder
 	S.venom_charge--
@@ -36,3 +36,12 @@
 			venom_charge++
 			if(venom_charge >= 8)
 				ranged = TRUE
+
+/datum/ai_holder/simple_animal/ranged/kiting/spitter
+	pointblank = FALSE
+	run_if_this_close = 3
+
+/datum/ai_holder/simple_animal/ranged/kiting/spitter/on_engagement(atom/A)
+	var/mob/living/simple_animal/hostile/giant_spider/spitter/S = holder
+	if(S.venom_charge > 0 && get_dist(holder, A) > 1)
+		..()

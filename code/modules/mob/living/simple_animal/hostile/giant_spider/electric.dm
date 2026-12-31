@@ -1,7 +1,7 @@
 // Electric spiders fire taser-like beams at their enemies.
 
 /mob/living/simple_animal/hostile/giant_spider/electric
-	desc = "Spined and yellow, it makes you shudder to look at it. This one has flickering gold eyes."
+	desc = "A yellow spider with spines along its body and flickering gold eyes."
 
 	icon_state = "spark"
 	icon_living = "spark"

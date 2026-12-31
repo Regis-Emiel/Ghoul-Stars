@@ -1,10 +1,20 @@
-// Natural weapon force already accounts for the creature's size. Keep the
-// previous Experienced baseline and scale by two percent per rank either way.
+#include "combat_profiles.dm"
+
 /mob/proc/simple_melee_multiplier()
 	return 1 + 0.02 * (melee_training() - SKILL_EXPERIENCED)
 
 /mob/living/simple_animal/melee_force_multiplier(obj/item/weapon)
+	if(uses_combat_attributes())
+		return ..()
 	return EXPERIENCED_MELEE_FORCE * simple_melee_multiplier()
+
+/mob/living/simple_animal/proc/uses_combat_attributes()
+	return istype(skillset, /datum/skillset/combat_animal) || istype(skillset, /datum/skillset/creature/daemon/wild)
+
+/mob/living/simple_animal/attack_skill(weapon_skill)
+	if(weapon_skill == SKILL_COMBAT && uses_combat_attributes())
+		return (get_scaled_skill(SKILL_COMBAT) + get_scaled_skill(SKILL_DEXTERITY)) / 2
+	return ..()
 
 // Does a melee attack.
 /mob/living/simple_animal/proc/attack_target(atom/A)
@@ -196,28 +206,36 @@
 /mob/living/simple_animal/proc/should_special_attack(atom/A)
 	return TRUE
 
-// Special attacks, like grenades or blinding spit or whatever.
-// Don't override this, override do_special_attack() for your blinding spit/etc.
-/mob/living/simple_animal/proc/special_attack_target(atom/A)
-	set waitfor = FALSE
-	if(poise_interrupted() || is_AI_busy() || !can_special_attack(A))
-		return ATTACK_ON_COOLDOWN
-	var/break_serial = poise_break_serial
-	var/turf/start = get_turf(src)
+/mob/living/simple_animal/proc/special_windup(atom/A)
+	if(poise_interrupted() || is_AI_busy() || !isturf(loc) || QDELETED(A))
+		return
+	var/turf/start = loc
 	var/turf/aim = get_turf(A)
+	var/break_serial = poise_break_serial
 	face_atom(A)
 	new /obj/temp_visual/combat_alert(src)
 	creature_call()
 	if(special_attack_delay)
 		special_pre_animation(A)
 		handle_attack_delay(A, special_attack_delay)
-		if(QDELETED(src) || !ai_holder || ai_holder.target != A || ai_holder.stance != STANCE_FIGHT || (key && !ai_holder.autopilot))
-			return FALSE
-		if(break_serial != poise_break_serial || poise_interrupted() || ai_holder.is_disabled() || loc != start)
-			return FALSE
-		if(QDELETED(A) || !ai_holder.can_attack(A) || !can_special_attack(A) || !should_special_attack(A))
-			return FALSE
+		if(QDELETED(src) || QDELETED(A) || !ai_holder || ai_holder.target != A || (key && !ai_holder.autopilot))
+			return
+		if(ai_holder.stance != STANCE_FIGHT && ai_holder.stance != STANCE_APPROACH)
+			return
+		if(break_serial != poise_break_serial || poise_interrupted() || loc != start || ai_holder.is_disabled() || !ai_holder.can_attack(A))
+			return
+	return aim
 
+/mob/living/simple_animal/proc/special_aim_valid(atom/A, turf/aim)
+	return can_special_attack(A) && should_special_attack(A)
+
+/mob/living/simple_animal/proc/special_attack_target(atom/A)
+	set waitfor = FALSE
+	if(!can_special_attack(A))
+		return ATTACK_ON_COOLDOWN
+	var/turf/aim = special_windup(A)
+	if(!aim || !special_aim_valid(A, aim))
+		return FALSE
 	last_special_attack = world.time
 	if(do_special_attack(A, aim))
 		if(special_attack_charges)

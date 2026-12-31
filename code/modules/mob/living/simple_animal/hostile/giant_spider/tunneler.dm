@@ -5,7 +5,7 @@
 // If the tunneler hits a solid wall, the tunneler will suffer a stun.
 
 /mob/living/simple_animal/hostile/giant_spider/tunneler
-	desc = "Sandy and brown, it makes you shudder to look at it. This one has glittering yellow eyes."
+	desc = "A sandy brown spider with glittering yellow eyes."
 
 	icon_state = "tunneler"
 	icon_living = "tunneler"

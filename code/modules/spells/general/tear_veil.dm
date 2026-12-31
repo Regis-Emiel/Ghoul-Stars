@@ -12,9 +12,9 @@
 	hud_state = "const_floor"
 	cast_sound = 'sound/effects/meteorimpact.ogg'
 	var/list/possible_spawns = list(
-		/mob/living/simple_animal/hostile/daemon,
-		/mob/living/simple_animal/hostile/daemon/hulk,
-		/mob/living/simple_animal/hostile/daemon/zygote/worm
+		/mob/living/simple_animal/hostile/daemon/summoned,
+		/mob/living/simple_animal/hostile/daemon/hulk/summoned,
+		/mob/living/simple_animal/hostile/daemon/zygote/worm/summoned
 		)
 
 /spell/tear_veil/choose_targets()

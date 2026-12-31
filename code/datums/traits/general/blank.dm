@@ -33,8 +33,23 @@ GLOBAL_LIST_EMPTY(warp_interference_sources)
 	. = ..()
 	refresh_warp_interference(TRUE)
 
+/mob/living/proc/blank_pressure()
+	if(!length(GLOB.warp_interference_sources))
+		return 0
+	var/turf/here = get_turf(src)
+	if(!here)
+		return 0
+	var/nearest = 6
+	for(var/mob/living/carbon/human/blank as anything in GLOB.warp_interference_sources)
+		if(blank == src || blank.stat == DEAD || !blank.HasTrait(/singleton/trait/general/blank))
+			continue
+		var/turf/there = get_turf(blank)
+		if(there && there.z == here.z)
+			nearest = min(nearest, get_dist(here, there))
+	return 6 - nearest
+
 /// Use the strongest field at either end of a power. Never roll for each source.
-/proc/warp_interference(atom/source, atom/target, against_daemon = FALSE)
+/proc/warp_interference(atom/source, atom/target, against_daemon = FALSE, ignore_innate = FALSE)
 	var/turf/source_turf = get_turf(source)
 	var/turf/target_turf = get_turf(target)
 	if(!source_turf && !target_turf)
@@ -44,7 +59,7 @@ GLOBAL_LIST_EMPTY(warp_interference_sources)
 	for(var/mob/living/carbon/human/blank as anything in GLOB.warp_interference_sources)
 		if(blank.stat == DEAD)
 			continue
-		var/innate = blank.HasTrait(/singleton/trait/general/blank)
+		var/innate = !ignore_innate && blank.HasTrait(/singleton/trait/general/blank)
 		if(!innate)
 			if(strength)
 				continue
@@ -71,11 +86,12 @@ GLOBAL_LIST_EMPTY(warp_interference_sources)
 /mob
 	var/next_blank_power_warning
 
-/mob/proc/blank_blocks_power(atom/target, against_daemon = FALSE)
+/mob/proc/blank_blocks_power(atom/target, against_daemon = FALSE, psychic_cast = TRUE)
 	var/mob/living/L = src
 	if(against_daemon && istype(L) && L.absolution_until > world.time)
 		return TRUE
-	var/strength = warp_interference(src, target, against_daemon)
+	var/weakened = psychic_cast && !against_daemon && istype(L) && L.psi && L.blank_pressure()
+	var/strength = warp_interference(src, target, against_daemon, weakened)
 	if(!prob(strength))
 		return FALSE
 	var/mob/living/carbon/human/H = target

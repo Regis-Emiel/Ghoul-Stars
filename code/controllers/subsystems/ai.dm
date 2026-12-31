@@ -12,11 +12,8 @@ SUBSYSTEM_DEF(ai)
 	/// The set of all ai_holders currently being updated
 	var/static/list/datum/ai_holder/ai_holders = list()
 
-	/// The current queue of ai_holder instances to update
-	var/static/list/datum/ai_holder/queue = list()
-
-	/// If the queue was not finished, the index to read from on the next run
-	var/static/saved_index
+	var/datum/ai_queue/work = new
+	var/list/help_levels = list()
 
 
 /datum/controller/subsystem/ai/UpdateStat(time)
@@ -29,25 +26,49 @@ SUBSYSTEM_DEF(ai)
 
 
 /datum/controller/subsystem/ai/fire(resumed, no_mc_tick)
-	if (!resumed)
-		queue = ai_holders.Copy()
-		snapshot_awareness()
-		saved_index = 1
+	process_ai_queue(work, ai_holders, resumed, no_mc_tick, tactical = FALSE)
+	help_levels.Cut()
+
+/datum/ai_queue
+	var/list/holders
+	var/saved_index
+	var/next_pass
+	var/slice_tick
+	var/used = 0
+
+/datum/controller/subsystem/proc/process_ai_queue(datum/ai_queue/work, list/active, resumed, no_mc_tick, tactical)
+	var/start = world.tick_usage
+	if(work.slice_tick != world.time)
+		work.slice_tick = world.time
+		work.used = 0
+	var/limit = start + 35 - work.used
+	if(!resumed && !work.holders)
+		work.next_pass = (queued_time || world.time) + initial(wait)
+		work.holders = active.Copy()
+		work.saved_index = 1
+		if(!tactical)
+			SSai.snapshot_awareness()
+	var/list/queue = work.holders
 	var/queue_length = length(queue)
-	if (!queue_length)
-		return
-	var/datum/ai_holder/ai
-	for (var/i = saved_index to queue_length)
-		ai = queue[i]
-		if (QDELETED(ai) || ai.busy || !ai.holder)
-			continue
-		if (!config.run_empty_levels && !SSpresence.population(get_z(ai.holder)))
-			continue
-		if (ai.stance != STANCE_IDLE || !ai.creature_ai || process_idle(ai))
-			ai.handle_strategicals()
-		if (no_mc_tick)
+	for(var/i = work.saved_index to queue_length)
+		var/datum/ai_holder/ai = queue[i]
+		if(!QDELETED(ai) && !ai.busy && ai.holder && ai.validate_level())
+			if(tactical)
+				var/old_z = ai.holder.z
+				ai.handle_tactics()
+				if(ai.holder && ai.holder.z != old_z)
+					ai.validate_level()
+			else if(ai.stance != STANCE_IDLE || !ai.creature_ai || SSai.process_idle(ai))
+				ai.handle_strategicals()
+		if(no_mc_tick)
 			CHECK_TICK
-		else if (MC_TICK_CHECK)
-			saved_index = i + 1
+		else if(i < queue_length && world.tick_usage >= limit)
+			work.saved_index = i + 1
+			wait = world.tick_lag
 			return
-	queue.Cut()
+		else if(MC_TICK_CHECK)
+			work.used += world.tick_usage - start
+			work.saved_index = i + 1
+			return
+	work.holders = null
+	wait = max(world.tick_lag, work.next_pass - (queued_time || world.time))

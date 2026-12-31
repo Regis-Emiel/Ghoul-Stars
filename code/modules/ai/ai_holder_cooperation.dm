@@ -18,7 +18,7 @@
 
 /datum/ai_holder/Destroy()
 	if (length(faction_friends)) //This list is shared amongst the faction
-		faction_friends -= src
+		faction_friends -= holder
 	return ..()
 
 /* Handles everything about that list.
@@ -28,7 +28,7 @@
 	ai_log("build_faction_friends() : Entering.", AI_LOG_DEBUG)
 	if (length(faction_friends)) // Already have a list.
 		// Assume we're moving to a new faction.
-		faction_friends -= src   // Get us out of the current list shared by everyone else.
+		faction_friends -= holder
 		faction_friends = list() // Then make our list empty and unshared in case we become a loner.
 
 	// Find another AI-controlled mob in the same faction if possible.
@@ -46,6 +46,22 @@
 		ai_log("build_faction_friends() : Founding new faction.", AI_LOG_DEBUG)
 		faction_friends |= holder
 
+/datum/controller/subsystem/ai/proc/local_friends(list/friends, level)
+	if(state != SS_RUNNING || length(friends) < 24)
+		return friends
+	var/list/levels = help_levels[friends]
+	if(!levels)
+		levels = list()
+		help_levels[friends] = levels
+		for(var/mob/living/L in friends)
+			var/key = "[L.z]"
+			var/list/group = levels[key]
+			if(!group)
+				group = list()
+				levels[key] = group
+			group += L
+	return levels["[level]"]
+
 /// Requests help in combat from other mobs possessing ai_holders.
 /datum/ai_holder/proc/request_help()
 	ai_log("request_help() : Entering.", AI_LOG_DEBUG)
@@ -56,7 +72,8 @@
 	next_sent_help_request  = world.time + 10 SECONDS
 	if (!length(faction_friends))
 		build_faction_friends()
-	for (var/mob/living/L in faction_friends)
+	var/list/nearby = SSai.local_friends(faction_friends, holder.z)
+	for (var/mob/living/L in nearby)
 		if (L == holder) // Lets not call ourselves.
 			continue
 		if (holder.z != L.z) // On seperate z-level.
@@ -64,9 +81,12 @@
 		if (get_dist(L, holder) > call_distance) // Too far to 'hear' the call for help.
 			continue
 
-		if (holder.IIsAlly(L) && L.ai_holder)
+		var/datum/ai_holder/ally = L.ai_holder
+		if (!ally?.cooperative || ally.stance == STANCE_SLEEP || (ally.stance in STANCES_COMBAT))
+			continue
+		if (holder.IIsAlly(L))
 			ai_log("request_help() : Asking [L] (AI) for help.", AI_LOG_INFO)
-			L.ai_holder.help_requested(holder)
+			ally.help_requested(holder)
 
 	ai_log("request_help() : Exiting.", AI_LOG_DEBUG)
 

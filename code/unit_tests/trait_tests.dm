@@ -236,7 +236,7 @@
 	var/obj/item/material/twohanded/ritual_staff/seer/seer = new(site)
 	var/obj/item/clothing/head/helmet/space/psi_amp/helm = new(site)
 	var/datum/chaos_oath/oath = new
-	var/mob/living/simple_animal/hostile/nurgling/daemon = new(site)
+	var/mob/living/simple_animal/hostile/daemon/minion/daemon = new(site)
 	var/singleton/psionic_power/power = GET_SINGLETON(/singleton/psionic_power/focused/bolt_change)
 	var/mental = H.psi_resistance_chance(PSI_RANK_IOTA, mental = TRUE)
 	var/physical = H.psi_resistance_chance(PSI_RANK_IOTA, physical = TRUE)

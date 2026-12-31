@@ -40,7 +40,8 @@
 
 /datum/ai_holder/simple_animal/humanoid/hostile/infardi
 	threaten_delay = 2 SECOND
-	threaten_timeout = 300 SECONDS
+	aggression_range = 5
+	threaten_timeout = 15 SECONDS
 	violent_breakthrough = TRUE // smashes objects in the way
 	speak_chance = 5
 	base_wander_delay = 4
@@ -91,6 +92,7 @@
 	return amount
 
 /mob/living/simple_animal/hostile/human/heretic/berserker
+	ai_holder = /datum/ai_holder/simple_animal/humanoid/hostile/infardi/berserker
 	natural_weapon = /obj/item/material/twohanded/ravenor/sword/chopper/heavy
 	weapon1 = /obj/item/material/twohanded/ravenor/sword/chopper/heavy
 	weapon2 = null
@@ -101,6 +103,7 @@
 	maxhealth = 150
 
 /mob/living/simple_animal/hostile/human/heretic/trooper
+	ai_holder = /datum/ai_holder/simple_animal/humanoid/hostile/infardi/trooper
 	min_gas = null
 	max_gas = null
 	minbodytemp = 0
@@ -139,6 +142,7 @@
 	return 1
 
 /mob/living/simple_animal/hostile/human/heretic/bloodpact
+	ai_holder = /datum/ai_holder/simple_animal/humanoid/hostile/infardi/bloodpact
 	ranged = 1
 	rapid = 1
 	projectile_accuracy = 0
@@ -177,6 +181,7 @@
 	return 1
 
 /mob/living/simple_animal/hostile/human/heretic/bloodpact/commando
+	ai_holder = /datum/ai_holder/simple_animal/humanoid/hostile/infardi/bloodpact/commando
 	icon_state = "merc_leader"
 	icon_living = "merc_leader"
 	icon_dead = "merc_leaderd"
@@ -205,6 +210,7 @@
 		)
 
 /mob/living/simple_animal/hostile/viscerator
+	ai_holder = /datum/ai_holder/simple_animal/melee/viscerator
 	name = "viscerator"
 	desc = "A small, twin-bladed machine capable of inflicting very deadly lacerations."
 	icon = 'icons/mob/simple_animal/critter.dmi'
@@ -239,3 +245,28 @@
 
 /mob/living/simple_animal/hostile/viscerator/hive
 	faction = "hivebot"
+
+/datum/ai_holder/simple_animal/humanoid/hostile/infardi/berserker
+	aggression_range = 6
+	threaten_delay = 0.75 SECONDS
+	pursue_warning = TRUE
+
+/datum/ai_holder/simple_animal/humanoid/hostile/infardi/trooper
+	aggression_range = 7
+
+/datum/ai_holder/simple_animal/humanoid/hostile/infardi/bloodpact
+	aggression_range = 7
+	threaten_delay = 1.5 SECONDS
+	intelligence_level = AI_SMART
+
+/datum/ai_holder/simple_animal/humanoid/hostile/infardi/bloodpact/commando
+	threaten_delay = 1 SECOND
+	pursue_warning = TRUE
+
+/datum/ai_holder/simple_animal/melee/viscerator
+	aggression_range = 6
+	threaten_delay = 0.5 SECONDS
+	run_hearing = 0
+	shot_hearing = 8
+	call_distance = 5
+	pursue_warning = TRUE

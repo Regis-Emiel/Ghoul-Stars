@@ -70,6 +70,7 @@
 	empowered_attack = FALSE
 
 /mob/living/simple_animal/hostile/drake/ash
+	ai_holder = /datum/ai_holder/simple_animal/ash_drake
 	name = "ash drake"
 	desc = "A heat-scarred reptile. Its throat glows before it vents burning gas across the ground within two paces."
 	special_attack_delay = 0 // The throat glow already gives two seconds of warning.
@@ -107,3 +108,11 @@
 	icon_dead = "bluespace_dragon_dead"
 	faction = "bluespace"
 	bleed_colour = "#71faff"
+
+/datum/ai_holder/simple_animal/ash_drake
+	aggression_range = 7
+	threaten_delay = 2 SECONDS
+	pursue_warning = TRUE
+	run_hearing = 4
+	shot_hearing = 20
+	cooperative = FALSE

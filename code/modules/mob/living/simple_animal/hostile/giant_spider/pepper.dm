@@ -1,7 +1,7 @@
 // Pepper spiders inject condensed capsaicin into their victims.
 
 /mob/living/simple_animal/hostile/giant_spider/pepper
-	desc = "Red and brown, it makes you shudder to look at it. This one has glinting red eyes."
+	desc = "A red and brown spider with glinting red eyes."
 
 	icon_state = "pepper"
 	icon_living = "pepper"

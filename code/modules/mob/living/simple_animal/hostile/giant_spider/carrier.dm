@@ -1,7 +1,7 @@
 // Carriers are not too dangerous on their own, but they create more spiders when dying.
 
 /mob/living/simple_animal/hostile/giant_spider/carrier
-	desc = "Furry, beige, and red, it makes you shudder to look at it. This one has luminous green eyes."
+	desc = "A furry beige and red spider with luminous green eyes."
 	icon_state = "carrier"
 	icon_living = "carrier"
 	icon_dead = "carrier_dead"
@@ -55,8 +55,7 @@
 
 
 /mob/living/simple_animal/hostile/giant_spider/carrier/recursive
-	desc = "Furry, beige, and red, it makes you shudder to look at it. This one has luminous green eyes. \
-	You have a distinctly <span style='font-family: comic sans ms'>bad</span> feeling about this."
+	desc = "A furry beige and red spider with luminous green eyes. Its young can carry broods of their own."
 
 	swarmling_type = /mob/living/simple_animal/hostile/giant_spider/carrier/recursive
 

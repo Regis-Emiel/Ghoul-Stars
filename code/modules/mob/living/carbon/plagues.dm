@@ -41,10 +41,12 @@ GLOBAL_LIST_EMPTY(tear_turns)
 		return FALSE
 	if(REALTIMEOFDAY < plague_protection_until)
 		return FALSE
-	if(istype(species, /datum/species/human/astartes) || istype(species, /datum/species/kroot) || is_purestrain())
+	if(istype(species, /datum/species/human/astartes) || is_purestrain())
 		return FALSE
-	if(kind == /datum/plague/tears && species.name != SPECIES_TAU && !(species.name in HUMAN_SPECIES))
-		return FALSE
+	if(istype(species, /datum/species/kroot))
+		return species.name == SPECIES_KROOT && (kind == /datum/plague/rot || kind == /datum/plague/blight || kind == /datum/plague/tears)
+	if(kind == /datum/plague/tears)
+		return species.name == SPECIES_TAU || species.name == SPECIES_OGRYN || (species.name in HUMAN_SPECIES)
 	return TRUE
 
 /mob/living/carbon/human/proc/try_plague(datum/plague/kind, roll = rand(1, 100))

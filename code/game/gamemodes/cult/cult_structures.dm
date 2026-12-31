@@ -75,17 +75,17 @@
 	light_range=5
 	light_color="#ff0000"
 	spawnable=list(
-		/mob/living/simple_animal/hostile/daemon,
-		/mob/living/simple_animal/hostile/daemon/hulk,
-		/mob/living/simple_animal/hostile/daemon/zygote/worm
+		/mob/living/simple_animal/hostile/daemon/summoned,
+		/mob/living/simple_animal/hostile/daemon/hulk/summoned,
+		/mob/living/simple_animal/hostile/daemon/zygote/worm/summoned
 	)
 
 /obj/gateway/active/cult
 	light_color="#ff0000"
 	spawnable=list(
-		/mob/living/simple_animal/hostile/daemon,
-		/mob/living/simple_animal/hostile/daemon/hulk,
-		/mob/living/simple_animal/hostile/daemon/zygote/worm
+		/mob/living/simple_animal/hostile/daemon/summoned,
+		/mob/living/simple_animal/hostile/daemon/hulk/summoned,
+		/mob/living/simple_animal/hostile/daemon/zygote/worm/summoned
 	)
 
 /obj/gateway/active/New()

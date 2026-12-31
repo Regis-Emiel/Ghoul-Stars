@@ -203,7 +203,7 @@ GLOBAL_LIST_EMPTY(astral_eyes)
 	var/next_refresh
 
 /mob/living/astral_form/proc/daemonic(mob/M)
-	if(istype(M, /mob/living/simple_animal/hostile/daemon) || istype(M, /mob/living/simple_animal/hostile/nurgling) || istype(M, /mob/living/simple_animal/familiar/horror) || istype(M, /mob/living/simple_animal/borer))
+	if(istype(M, /mob/living/simple_animal/hostile/daemon) || istype(M, /mob/living/simple_animal/familiar/horror) || istype(M, /mob/living/simple_animal/borer))
 		return TRUE
 	var/mob/living/simple_animal/borer/D = M?.get_daemon()
 	return D?.controlling

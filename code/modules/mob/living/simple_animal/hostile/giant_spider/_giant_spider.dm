@@ -10,7 +10,7 @@ GLOBAL_VAR_INIT(SPIDER_COUNT, 0)
 // The base spider, in the 'walking tank' family.
 /mob/living/simple_animal/hostile/giant_spider
 	name = "giant spider"
-	desc = "Furry and brown, it makes you shudder to look at it. This has light grey eyes."
+	desc = "A furry brown spider with pale grey eyes."
 
 	icon = 'icons/mob/simple_animal/spider.dmi'
 	icon_state = "generic"
@@ -47,7 +47,7 @@ GLOBAL_VAR_INIT(SPIDER_COUNT, 0)
 	speak_emote = list("chitters")
 
 	say_list_type = /datum/say_list/spider
-	ai_holder = /datum/ai_holder/simple_animal/melee
+	ai_holder = /datum/ai_holder/simple_animal/melee/spider
 
 	var/poison_type = /datum/reagent/toxin/venom	// The reagent that gets injected when it attacks.
 	/// Chance for injection to occur.
@@ -68,8 +68,11 @@ GLOBAL_VAR_INIT(SPIDER_COUNT, 0)
 	skin_amount =   5
 
 /datum/ai_holder/simple_animal/melee/spider
-	// intelligence_level = AI_SMART
-	// use_astar = FALSE
+	parent_type = /datum/ai_holder/simple_animal/territorial
+	aggression_range = 5
+	threaten_delay = 1.5 SECONDS
+	patrol_radius = 5
+	wander = TRUE
 
 /obj/item/natural_weapon/bite/spider
 	force = 15

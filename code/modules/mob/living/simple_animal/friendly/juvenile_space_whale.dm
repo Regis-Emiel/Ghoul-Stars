@@ -51,13 +51,15 @@
 	if(!.)
 		return FALSE
 	if(parent && parent.stat != DEAD)
-		if(parent.stance == STANCE_IDLE && (pulledby || length(grabbed_by)))
-			var/enemies = pulledby ? list(pulledby) : grabbed_by
-			parent.ai_holder.attackers += enemies
+		if(parent.ai_holder?.stance == STANCE_IDLE)
+			if(pulledby)
+				parent.ai_holder.add_attacker(pulledby)
+			for(var/obj/item/grab/G in grabbed_by)
+				parent.ai_holder.add_attacker(G.assailant)
 		if(health < (maxhealth - 5))
 			walk_to(src, parent, 1, 1 SECONDS)
-			if(parent.stance == STANCE_IDLE && length(ai_holder.attackers))
-				parent.ai_holder.react_to_attack(pick(ai_holder.attackers))
+			if(parent.ai_holder?.stance == STANCE_IDLE && ai_holder?.check_attacker(ai_holder.target))
+				parent.ai_holder.react_to_attack(ai_holder.target)
 		else if(get_dist(src.loc, parent.loc) > 5)
 			walk_to(src, parent, 4, 3 SECONDS)
 

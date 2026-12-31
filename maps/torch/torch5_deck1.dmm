@@ -3116,7 +3116,7 @@
 /area/thruster/d1starboard)
 "ahC" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/mob/living/simple_animal/hostile/meatstation/meatball,
+/mob/living/simple_animal/hostile/meatstation/meatball/ship,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/firstdeck)
 "ahD" = (
@@ -14233,7 +14233,7 @@
 /area/hallway/primary/firstdeck/center)
 "hhB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/mob/living/simple_animal/hostile/meatstation/wormscientist,
+/mob/living/simple_animal/hostile/meatstation/wormscientist/ship,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/firstdeck)
 "hib" = (
@@ -20809,7 +20809,7 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/rnd/misc_lab)
 "ruz" = (
-/mob/living/simple_animal/hostile/meatstation/wormguard,
+/mob/living/simple_animal/hostile/meatstation/wormguard/ship,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/firstdeck)
 "ruS" = (

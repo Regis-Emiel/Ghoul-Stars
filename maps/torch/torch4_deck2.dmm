@@ -2606,7 +2606,7 @@
 /turf/simulated/floor/warhammer/metal/south,
 /area/engineering/engineering_bay)
 "fZ" = (
-/mob/living/simple_animal/hostile/meat/strippedhuman,
+/mob/living/simple_animal/hostile/meat/strippedhuman/ship,
 /obj/structure/sign/chaos{
 	icon = 'icons/map_project/eldritch/Zizo_Rite.dmi';
 	icon_state = "18";
@@ -11738,7 +11738,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/fuelbay)
 "Fp" = (
-/mob/living/simple_animal/hostile/meat/abomination,
+/mob/living/simple_animal/hostile/meat/abomination/ship,
 /turf/simulated/floor/seolite,
 /area/vacant/chapel)
 "Fq" = (
@@ -12435,7 +12435,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/aftstarboard)
 "Hz" = (
-/mob/living/simple_animal/hostile/meat/humansecurity,
+/mob/living/simple_animal/hostile/meat/humansecurity/ship,
 /turf/simulated/floor/seolite,
 /area/vacant/chapel)
 "HB" = (

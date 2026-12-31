@@ -2208,6 +2208,50 @@
 		pass("Drains matched.")
 	return TRUE
 
+/datum/unit_test/blank_casting
+	name = "Blank proximity and cast strength"
+
+/datum/unit_test/blank_casting/start_test()
+	var/list/errors = list()
+	var/turf/site = get_safe_turf()
+	var/direction = site.x > 6 ? -1 : 1
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	var/mob/living/carbon/human/B = new(site, SPECIES_HUMAN)
+	var/blank = /singleton/trait/general/blank
+	H.RevokeTrait(blank, "birth")
+	B.GrantTrait(blank, TRAIT_LEVEL_EXISTS, "test")
+	H.psi = new(H)
+	H.psi.disciplines |= PSI_PYROMANCY
+	H.psi.disciplines |= PSI_ELECTROMANCY
+	H.psi.set_grade(PSI_RANK_ALPHA)
+	var/singleton/psionic_power/focused/firebolt/bolt = GET_SINGLETON(/singleton/psionic_power/focused/firebolt)
+	var/singleton/psionic_power/focused/field/lightning_jaunt/jaunt = GET_SINGLETON(/singleton/psionic_power/focused/field/lightning_jaunt)
+	for(var/distance = 1 to 6)
+		B.forceMove(locate(site.x + direction * distance, site.y, site.z))
+		var/expected = distance <= 5 ? PSI_RANK_ALPHA - 4 : PSI_RANK_ALPHA
+		if(H.blank_pressure() != 6 - distance || bolt.casting_grade(H.psi) != expected || H.psi.unlock_grade(PSI_PYROMANCY) != PSI_RANK_ALPHA)
+			errors += "distance [distance], pressure [H.blank_pressure()], strength [bolt.casting_grade(H.psi)]"
+		if(!jaunt.available_to(H.psi) || jaunt.cast_reach(H.psi) < 5 || jaunt.casting_grade(H.psi) < jaunt.min_rank)
+			errors += "lost Lightning Jaunt at [distance]"
+	B.forceMove(site)
+	if(warp_interference(H, B, TRUE) != 75 || warp_interference(H, B, FALSE, TRUE))
+		errors += "daemon or psychic interference"
+	if(H.blank_blocks_power(B))
+		errors += "Blank blocked a psychic cast"
+	var/before = H.getHalLoss()
+	H.psi.feel_blank_pressure()
+	var/after = H.getHalLoss()
+	H.psi.feel_blank_pressure()
+	if(after <= before || H.getHalLoss() != after)
+		errors += "pain [before] -> [after] -> [H.getHalLoss()]"
+	qdel(B)
+	qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Strength, access and pain matched.")
+	return TRUE
+
 /datum/unit_test/psyker_grades
 	name = "PSI - Power, casting modes and amplification"
 
@@ -4234,7 +4278,7 @@
 	if(D.get_attribute(SKILL_STRENGTH) != 40)
 		errors += "hulk ceiling [D.get_attribute(SKILL_STRENGTH)]"
 	D.set_attribute_modifier("wound", list(SKILL_STRENGTH = -3))
-	if(D.get_attribute(SKILL_STRENGTH) != 37 || D.melee_force_multiplier() <= base || D.melee_force_multiplier() > 1.85)
+	if(D.get_attribute(SKILL_STRENGTH) != 37 || abs(base - 2.12) > 0.001 || abs(D.melee_force_multiplier() - 2.27) > 0.001)
 		errors += "hulk [D.get_attribute(SKILL_STRENGTH)] force [D.melee_force_multiplier()]"
 	D.remove_attribute_modifier("gift")
 	if(D.get_attribute(SKILL_STRENGTH) != 29)
@@ -4244,6 +4288,57 @@
 		fail(english_list(errors))
 	else
 		pass("Body scores matched.")
+	return TRUE
+
+/datum/unit_test/creature_attributes
+	name = "Creatures - combat profiles and melee scaling"
+
+/datum/unit_test/creature_attributes/start_test()
+	var/list/errors = list()
+	var/turf/site = get_safe_turf()
+	var/mob/living/simple_animal/hostile/daemon/hulk/H = new(site)
+	var/mob/living/simple_animal/hostile/daemon/champion/C = new(site)
+	var/mob/living/simple_animal/hostile/bear/B = new(site)
+	var/mob/living/simple_animal/passive/chicken/P = new(site)
+	var/obj/item/weapon = H.get_natural_weapon()
+	var/power = weapon.melee_force() * H.melee_force_multiplier(weapon) * H.get_melee_size_damage_multiplier()
+	if(abs(power - 116.6) > 0.01 || H.health != 550 || C.health != 350)
+		errors += "hulk force [power], health [H.health]/[C.health]"
+	if(H.attack_skill(SKILL_COMBAT) != 3.5 || C.attack_skill(SKILL_COMBAT) != 6.25)
+		errors += "accuracy [H.attack_skill(SKILL_COMBAT)]/[C.attack_skill(SKILL_COMBAT)]"
+	var/penalty = C.melee_accuracy_penalty(B, B.get_natural_weapon())
+	var/force = B.melee_force_multiplier()
+	B.set_attribute_modifier("test", list(SKILL_DEXTERITY = 8))
+	if(abs(penalty - C.melee_accuracy_penalty(B, B.get_natural_weapon()) - 3) > 0.001 || force != B.melee_force_multiplier())
+		errors += "bear Dexterity [B.get_attribute(SKILL_DEXTERITY)] penalty [penalty]"
+	B.set_attribute_modifier("test", list(SKILL_STRENGTH = -8))
+	if(B.melee_force_multiplier() >= force || C.melee_accuracy_penalty(B, B.get_natural_weapon()) != penalty)
+		errors += "bear Strength [B.get_attribute(SKILL_STRENGTH)] force [B.melee_force_multiplier()]"
+	if(P.uses_combat_attributes() || P.melee_force_multiplier() != EXPERIENCED_MELEE_FORCE)
+		errors += "chicken force [P.melee_force_multiplier()]"
+	var/list/summons = list(
+		/mob/living/simple_animal/hostile/daemon/summoned = list(150, 35),
+		/mob/living/simple_animal/hostile/daemon/hulk/summoned = list(700, 55),
+		/mob/living/simple_animal/hostile/daemon/zygote/worm/summoned = list(255, 35),
+		/mob/living/simple_animal/hostile/daemon/hulk/nurgle = list(400, 45),
+		/mob/living/simple_animal/hostile/daemon/plaguebearer/cradle = list(150, 35),
+		/mob/living/simple_animal/hostile/daemon/plaguebearer/cradle/lesser = list(85, 35),
+		/mob/living/simple_animal/hostile/daemon/warp_beak = list(95, 27)
+	)
+	for(var/path in summons)
+		var/mob/living/simple_animal/S = new path(site)
+		var/obj/item/W = S.get_natural_weapon()
+		if(S.uses_combat_attributes() || S.get_attribute(SKILL_DEXTERITY) != 2 || S.health != summons[path][1] || W.force != summons[path][2])
+			errors += "[path] health [S.health], force [W.force], Dexterity [S.get_attribute(SKILL_DEXTERITY)]"
+		qdel(S)
+	qdel(P)
+	qdel(B)
+	qdel(C)
+	qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Matched.")
 	return TRUE
 
 /datum/unit_test/numeric_training
@@ -5831,10 +5926,20 @@
 			errors += "[animal] needs a creature sound"
 		if(!isfile(get_sfx(initial(animal.attack_sound))) || !isfile(get_sfx(initial(animal.strike_sound))) || !(initial(animal.strike_style) in styles))
 			errors += "[animal] lacks a call, swing sound or swipe"
+	var/list/daemons = typesof(/mob/living/simple_animal/hostile/daemon, /mob/living/simple_animal/hostile/shadow)
+	for(var/mob/living/simple_animal/hostile/D as anything in daemons)
+		var/list/states = icon_states(initial(D.icon))
+		if(!(initial(D.icon_living) in states) || !(initial(D.icon_dead) in states))
+			errors += "[D] missing living or dead state in [initial(D.icon)]"
 	var/list/expected = list(
 		/obj/item/natural_weapon/claws = "claw",
 		/obj/item/natural_weapon/bite = "bite",
 		/obj/item/natural_weapon/daemon/plaguesword = "cut",
+		/obj/item/natural_weapon/daemon/champion = "cut",
+		/obj/item/natural_weapon/daemon/hulk = "blunt",
+		/obj/item/natural_weapon/daemon/beast = "claw",
+		/obj/item/natural_weapon/daemon/infestor = "bite",
+		/obj/item/natural_weapon/daemon/zygote/worm = "bite",
 		/obj/item/natural_weapon/beak = "thrust",
 		/obj/item/natural_weapon/punch = "blunt"
 	)
@@ -5850,6 +5955,43 @@
 		pass("Covered.")
 	return TRUE
 
+/datum/unit_test/wild_daemon_ai
+	name = "Combat - Wild daemon pursuit and host selection"
+
+/datum/unit_test/wild_daemon_ai/start_test()
+	var/turf/site = get_safe_turf()
+	var/list/errors = list()
+	var/mob/living/simple_animal/hostile/daemon/headcrab/infestor/I = new(site)
+	var/mob/living/carbon/human/nearby = new(site, SPECIES_HUMAN)
+	var/mob/living/carbon/human/host = new(get_step(site, EAST), SPECIES_HUMAN)
+	var/list/candidates = list(nearby, host)
+	var/datum/ai_holder/A = I.ai_holder
+	nearby.equip_to_slot_or_del(new /obj/item/clothing/head/helmet(nearby), slot_head)
+	if(I.viable_host(nearby) || !I.viable_host(host))
+		errors += "helmet [nearby.head], exposed host [I.viable_host(host)]"
+	if(A.pick_target(candidates) != host)
+		errors += "ignored available host"
+	host.do_unique_target_user = I
+	if(A.pick_target(candidates) != nearby)
+		errors += "no nearest fallback"
+	host.do_unique_target_user = null
+	A.on_attacked(nearby)
+	if(A.pick_target(candidates) != nearby)
+		errors += "ignored attacker"
+	if(A.wander || A.violent_breakthrough || A.aggression_range != I.special_attack_max_range)
+		errors += "ambush range [A.aggression_range], wander [A.wander], breach [A.violent_breakthrough]"
+	for(var/mob/living/simple_animal/hostile/daemon/D as anything in list(/mob/living/simple_animal/hostile/daemon/summoned, /mob/living/simple_animal/hostile/daemon/hulk/summoned, /mob/living/simple_animal/hostile/daemon/zygote/worm/summoned))
+		if(initial(D.ai_holder) != /datum/ai_holder/simple_animal/melee/daemon)
+			errors += "[D] uses [initial(D.ai_holder)]"
+	qdel(I)
+	qdel(nearby)
+	qdel(host)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Passed.")
+	return TRUE
+
 /datum/unit_test/creature_awareness
 	name = "Combat - Creature warnings and retaliation"
 
@@ -5860,7 +6002,7 @@
 	var/datum/ai_holder/A = B.ai_holder
 	var/list/errors = list()
 	A.give_target(H)
-	if(A.stance != STANCE_ALERT || !A.last_threaten_time || !(locate(/obj/temp_visual/combat_alert) in B.vis_contents))
+	if(A.stance != STANCE_ALERT || isnull(A.last_threaten_time) || !(locate(/obj/temp_visual/combat_alert) in B.vis_contents))
 		errors += "missing warning in [A.stance]"
 	H.alpha = 0
 	A.threaten_target()

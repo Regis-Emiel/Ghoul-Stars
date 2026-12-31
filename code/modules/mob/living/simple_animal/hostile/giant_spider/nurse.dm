@@ -3,7 +3,7 @@
 
 
 /mob/living/simple_animal/hostile/giant_spider/nurse
-	desc = "Furry and beige, it makes you shudder to look at it. This one has brilliant green eyes."
+	desc = "A furry beige spider with bright green eyes."
 
 	icon_state = "nurse"
 	icon_living = "nurse"
@@ -199,6 +199,8 @@
 	if(paired_guard)
 		if(paired_guard.paired_nurse)
 			paired_guard.paired_nurse = null
+			if(paired_guard.ai_holder?.leader == src)
+				paired_guard.ai_holder.lose_follow()
 	paired_guard = null
 
 // Variant that 'blocks' light (by being a negative light source).

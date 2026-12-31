@@ -41,11 +41,8 @@
 		effective_force *= 2
 	return ..(O, user, effective_force, hit_zone, impact)
 
-/datum/ai_holder/simple_animal/melee/tree/find_target(list/possible_targets, has_targets_list)
-	. = ..()
-
-	if(.)
-		holder.audible_emote("growls at [.]")
+/datum/ai_holder/simple_animal/melee/tree/warning_emote()
+	holder.audible_emote("growls at [target]")
 
 /datum/ai_holder/simple_animal/melee/tree/engage_target()
 	. = ..()

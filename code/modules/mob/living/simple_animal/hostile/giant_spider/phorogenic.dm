@@ -2,7 +2,7 @@
 // You really shouldn't melee them.
 
 /mob/living/simple_animal/hostile/giant_spider/phorogenic
-	desc = "Crystalline and purple, it makes you shudder to look at it. This one has haunting purple eyes."
+	desc = "A purple spider with a crystalline shell and deep purple eyes."
 
 	icon_state = "phoron"
 	icon_living = "phoron"
@@ -65,4 +65,4 @@
 		qdel(src)
 
 /obj/item/natural_weapon/bite/spider/phorogenic
-	force = 30
+	force = 27

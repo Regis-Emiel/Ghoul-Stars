@@ -1,6 +1,6 @@
 // Webslingers do what their name implies, shoot web at enemies to slow them down.
 /mob/living/simple_animal/hostile/giant_spider/webslinger
-	desc = "Furry and green, it makes you shudder to look at it. This one has brilliant green eyes, and a cloak of web."
+	desc = "A furry green spider with bright green eyes and a cloak of webbing."
 
 	icon_state = "webslinger"
 	icon_living = "webslinger"
@@ -19,7 +19,7 @@
 
 	poison_per_bite = 2
 	poison_type = /datum/reagent/drugs/psilocybin
-	ai_holder = /datum/ai_holder/simple_animal/ranged
+	ai_holder = /datum/ai_holder/simple_animal/territorial/webslinger
 
 // Check if we should bola, or just shoot the pain ball
 /mob/living/simple_animal/hostile/giant_spider/webslinger/should_special_attack(atom/A)
@@ -177,3 +177,7 @@
 	for (var/obj/aura/web/W in auras)
 		var/tally = W.stacks * 2
 		return . + tally
+
+/datum/ai_holder/simple_animal/territorial/webslinger
+	aggression_range = 6
+	patrol_radius = 3

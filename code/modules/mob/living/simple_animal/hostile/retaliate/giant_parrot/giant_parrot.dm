@@ -83,7 +83,7 @@
 	desc = "A huge bird with a hooked beak. It spreads its wings before snatching headgear or knocking its quarry flat."
 	special_attack_min_range = 1
 	special_attack_max_range = 1
-	special_attack_delay = 1 SECOND
+	special_warning = "spreads its wings!"
 	special_attack_cooldown = 15 SECONDS
 	get_subspecies_name = FALSE
 	health = 350

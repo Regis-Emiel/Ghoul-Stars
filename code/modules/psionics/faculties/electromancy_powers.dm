@@ -99,7 +99,7 @@
 	use_description = "Flash to an empty tile in sight, shocking everyone in your path. Range 5/7/9/11 tiles."
 
 /singleton/psionic_power/focused/field/lightning_jaunt/cast_reach(datum/psi_complexus/psi)
-	return 5 + 2 * (psi.cast_grade(faculty) - min_rank)
+	return 5 + 2 * (casting_grade(psi) - min_rank)
 
 /singleton/psionic_power/focused/field/lightning_jaunt/valid_target(mob/living/caster, atom/target)
 	if(!..() || caster.anchored || caster.buckled || caster.controlled_by_grab())

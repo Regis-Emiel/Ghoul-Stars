@@ -711,6 +711,10 @@
 			return
 
 /mob/living/proc/resist_grab()
+	for(var/obj/stop/infested_grip/grip in loc)
+		if(grip.victim == src && attribute_check(SKILL_STRENGTH, 12))
+			visible_message(SPAN_NOTICE("\The [src] breaks free of \the [grip.host]!"))
+			qdel(grip)
 	var/resisting = 0
 	for(var/obj/item/grab/G in grabbed_by)
 		resisting++

@@ -208,7 +208,12 @@
 
 
 
-/datum/ai_holder/simple_animal/ranged/pointblank/malf_drone/speak_chance = 5
+/datum/ai_holder/simple_animal/ranged/pointblank/malf_drone
+	speak_chance = 5
+	aggression_range = 7
+	threaten_delay = 1.5 SECONDS
+	run_hearing = 4
+	shot_hearing = 12
 
 
 /datum/ai_holder/simple_animal/ranged/pointblank/malf_drone/list_targets()

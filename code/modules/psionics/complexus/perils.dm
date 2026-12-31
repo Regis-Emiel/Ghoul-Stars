@@ -37,7 +37,12 @@
 		return min(PSI_RANK_ALPHA, strength + 1)
 	return min(PSI_RANK_MAX, strength + 1)
 
-/datum/psi_complexus/proc/cast_grade(faculty)
+/datum/psi_complexus/proc/cast_grade(faculty, minimum = PSI_RANK_IOTA)
+	. = amplified_grade(faculty)
+	if(. > minimum && owner?.blank_pressure())
+		. = max(minimum, . - 4)
+
+/datum/psi_complexus/proc/amplified_grade(faculty)
 	var/actual = unprojected_grade(faculty)
 	. = actual - (projection ? 3 : 0)
 	if(. < PSI_RANK_IOTA || actual >= PSI_RANK_ALPHA || !ishuman(owner))

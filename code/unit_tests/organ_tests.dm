@@ -1642,10 +1642,24 @@
 	GLOB.tear_sanctuaries = list()
 	GLOB.tear_epoch = null
 	var/mob/living/carbon/human/H = new(T, SPECIES_HUMAN)
-	var/mob/living/carbon/human/K = new(T, SPECIES_KROOT)
 	H.plague_carrier = FALSE
-	if(K.contract_plague(/datum/plague/tears) || K.contract_plague(/datum/plague/rot) || K.contract_plague(/datum/plague/blight))
-		errors += "Kroot eligibility"
+	for(var/race in list(SPECIES_HUMAN, SPECIES_TAU, SPECIES_OGRYN, SPECIES_KROOT, SPECIES_ASTARTES))
+		var/mob/living/carbon/human/patient = new(T, race)
+		patient.plague_carrier = FALSE
+		if(patient.species.name != race)
+			errors += "[race] spawned as [patient.species.name]"
+		if(race == SPECIES_KROOT && patient.can_contract_plague(/datum/plague/cold))
+			errors += "Kroot cold immunity"
+		for(var/kind in list(/datum/plague/rot, /datum/plague/blight, /datum/plague/tears))
+			if(patient.try_plague(kind, 100))
+				errors += "[race] failed a guaranteed save against [kind]"
+			var/infected = patient.try_plague(kind, 1)
+			patient.handle_viruses()
+			if(infected != (race != SPECIES_ASTARTES) || infected != istype(patient.plague, kind))
+				errors += "[race] exposure to [kind] gave [infected], retained [patient.plague]"
+			patient.clear_plague()
+		qdel(patient)
+	GLOB.tear_epoch = null
 	if(!H.contract_plague(/datum/plague/cold))
 		errors += "cold"
 	var/datum/reagent/spaceacillin/R = new(H.reagents)
@@ -1766,7 +1780,9 @@
 		if(!trail?.dry_at || trail.count != 1)
 			errors += "moving trail [trail?.count]"
 		if(trail)
-			trail.attack_hand(K)
+			var/mob/living/carbon/human/picker = new(T, SPECIES_KROOT)
+			trail.attack_hand(picker)
+			qdel(picker)
 			if(QDELETED(trail) || trail.count || !trail.dry_at)
 				errors += "missing puddle after pickup"
 			else
@@ -1799,7 +1815,6 @@
 		if(Z.health || !W?.dry_at || W.count != 3 || (locate(/obj/decal/cleanable/plague_slime) in T))
 			errors += "death effects"
 		qdel(Z)
-	qdel(K)
 	var/mob/living/carbon/human/tau = new(T, SPECIES_TAU)
 	tau.plague_carrier = FALSE
 	if(!tau.contract_plague(/datum/plague/tears))

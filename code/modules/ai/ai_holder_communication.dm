@@ -5,6 +5,8 @@
 	var/threaten_delay = 3 SECONDS		// How long a 'threat' lasts, until actual fighting starts. If null, the mob never starts the fight but still does the threat.
 	var/threaten_timeout = 1 MINUTE		// If the mob threatens someone, they leave, and then come back before this timeout period, the mob escalates to fighting immediately.
 	var/last_conflict_time = null		// Last occurance of fighting being used, in world.time.
+	var/last_warned
+	var/warn_on_hunt = FALSE
 	var/last_threaten_time = null		// Ditto but only for threats.
 	var/last_target_time = null			// Ditto for when we last switched targets, used to stop retaliate from gimping mobs
 
@@ -12,7 +14,7 @@
 
 
 /datum/ai_holder/proc/should_threaten()
-	if (!threaten || !hostile)
+	if (!threaten || (!hostile && !warn_on_hunt))
 		return FALSE // We don't negotiate.
 	if (check_attacker(target))
 		return FALSE // They (or someone like them) attacked us before, escalate immediately.
@@ -20,11 +22,9 @@
 		return FALSE // Pointless to threaten an animal, a mindless drone, or an object.
 	if (stance in STANCES_COMBAT)
 		return FALSE // We're probably already fighting or recently fought if not in these stances.
-	if (last_threaten_time && last_warned == target.name && threaten_delay && last_threaten_time + threaten_timeout > world.time)
+	if (!isnull(last_threaten_time) && last_warned == target.name && threaten_delay && last_threaten_time + threaten_timeout > world.time)
 		return FALSE
 	return TRUE
-
-/datum/ai_holder/var/last_warned
 
 /datum/ai_holder/proc/warn_target()
 	holder.face_atom(target)
@@ -38,10 +38,13 @@
 			playsound(holder, holder.say_list.threaten_sound, 50, TRUE)
 			return
 	else if(creature_ai)
-		holder.visible_message(SPAN_WARNING("\The [holder] turns towards \the [target]!"))
+		warning_emote()
 	if(creature_ai)
 		var/mob/living/simple_animal/S = holder
 		S.creature_call()
+
+/datum/ai_holder/proc/warning_emote()
+	holder.visible_message(SPAN_WARNING("\The [holder] turns towards \the [target]!"))
 
 /datum/ai_holder/proc/threaten_target()
 	if(!target || !can_pursue(target))

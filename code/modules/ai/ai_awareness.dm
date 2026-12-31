@@ -12,6 +12,7 @@
 	var/idle_phase = 0
 	var/aggression_range
 	var/pursue_warning = FALSE
+	var/investigate_from_home = FALSE
 	var/run_hearing = 9
 	var/shot_hearing = 14
 	var/search_until = 0
@@ -26,7 +27,7 @@
 
 // One report per source and level. A footstep can't drown out a shot.
 /datum/controller/subsystem/ai/proc/record_noise(turf/site, mob/living/source, loud = FALSE)
-	if(!site)
+	if(!site || (source?.status_flags & NOTARGET))
 		return
 	var/level = "[site.z]"
 	var/list/events = pending_noise[level]
@@ -84,7 +85,7 @@
 		return TRUE
 	var/level = "[L.z]"
 	var/list/reports = heard_noise[level]
-	if(length(reports) && ai.hostile && !ai.stand_ground && !ai.returns_home && !L.anchored)
+	if(length(reports) && ai.hostile && !ai.stand_ground && (!ai.returns_home || ai.investigate_from_home) && !L.anchored)
 		var/datum/ai_noise/report = ai.heard_noise(reports)
 		if(report && !ai.is_disabled())
 			ai.investigate(report.site, report)
@@ -94,8 +95,9 @@
 	if(ai.idle_phase == idle_phase)
 		return TRUE
 	var/list/sites = observers[level]
+	var/nearby = max(12, ai.vision_range + 3)
 	for(var/turf/T as anything in sites)
-		if(get_dist(L, T) <= max(12, ai.vision_range + 3))
+		if(get_dist(L, T) <= nearby)
 			return TRUE
 	return FALSE
 
@@ -109,7 +111,7 @@
 		var/reach = N.loud ? shot_hearing : run_hearing
 		if(distance <= 1 || distance > reach || reach - distance + 1 <= best)
 			continue
-		if(N.source && (N.source == holder || holder.IIsAlly(N.source) || (N.source.status_flags & NOTARGET)))
+		if(N.source && (N.source == holder || holder.IIsAlly(N.source)))
 			continue
 		best = reach - distance + 1
 		goal = N
@@ -118,3 +120,11 @@
 /datum/ai_holder/proc/investigate(turf/site, datum/ai_noise/report)
 	give_destination(site)
 	search_until = world.time + 15 SECONDS
+
+/datum/ai_holder/proc/validate_level()
+	var/level = holder.z || get_z(holder)
+	if(creature_ai && (target || search_until || lose_target_time))
+		if((target && (target.z || get_z(target)) != level) || (destination && destination.z != level) || (lose_target_time && target_last_seen_turf && target_last_seen_turf.z != level))
+			remove_target()
+			return FALSE
+	return config.run_empty_levels || SSpresence.population(level)

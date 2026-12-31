@@ -3,7 +3,7 @@
 // The AI would've followed up after a successful leap with dragging the downed victim away, but the dragging code was too janky.
 
 /mob/living/simple_animal/hostile/giant_spider/hunter
-	desc = "Furry and black, it makes you shudder to look at it. This one has sparkling purple eyes."
+	desc = "A furry black spider with sparkling purple eyes."
 
 	icon_state = "hunter"
 	icon_living = "hunter"
@@ -44,7 +44,7 @@
 	// Do the actual leap.
 	status_flags |= LEAPING // Lets us pass over everything.
 	visible_message(SPAN_DANGER("\The [src] leaps at \the [A]!"))
-	throw_at(get_step(aim, get_turf(src)), special_attack_max_range+1, 1, src)
+	throw_at(aim, special_attack_max_range+1, 1, src)
 	playsound(src, leap_sound, 75, 1)
 
 	sleep(5) // For the throw to complete. It won't hold up the AI ticker due to waitfor being false.
@@ -79,4 +79,7 @@
 	set_AI_busy(FALSE)
 
 /datum/ai_holder/simple_animal/melee/evasive/hunter_spider
-	can_flee = TRUE
+	aggression_range = 6
+	threaten_delay = 1 SECOND
+	run_hearing = 13
+	pursue_warning = TRUE
