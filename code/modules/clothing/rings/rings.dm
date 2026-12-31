@@ -159,7 +159,7 @@
 
 /obj/item/clothing/ring/seal/signet
 	name = "signet ring"
-	desc = "A signet ring, for when you're too sophisticated to sign letters."
+	desc = "A ring with a seal cut into its face."
 	icon = 'icons/map_project/port/eipharius_rings.dmi'
 	icon_state = "ring_meister"
 	item_state = "seal-signet"
@@ -173,4 +173,4 @@
 	nameset = 1
 	to_chat(user, SPAN_NOTICE("You claim the [src] as your own!"))
 	name = "[user]'s signet ring"
-	desc = "A signet ring belonging to [user], for when you're too sophisticated to sign letters."
+	desc = "A signet ring belonging to [user]."

@@ -204,6 +204,28 @@
 		return
 	say("My name is [label].", language, introduced_as = label)
 
+/mob/living/carbon/human/proc/spoken_introduction(message, introduced_as, known_name)
+	if(introduced_as)
+		return findtext(html_decode(message), "My name is [introduced_as].") ? introduced_as : null
+	if(known_name)
+		return
+	var/label
+	if(findtext(message, "My name is ") == 1)
+		label = copytext(message, length("My name is ") + 1)
+	else if(findtext(message, "You can call me ") == 1)
+		label = copytext(message, length("You can call me ") + 1)
+	else
+		return
+	if(copytext(label, -1) in list(".", "!"))
+		label = copytext(label, 1, -1)
+	label = trimtext(html_decode(label))
+	if(real_name && cmptext(label, real_name))
+		return real_name
+	var/static/regex/name_words = regex(@"^[A-Z][A-Za-z]*(?:(?: [A-Z]|['-][A-Za-z])[A-Za-z]*)*$")
+	var/static/regex/consonant_run = regex(@"[bcdfghjklmnpqrstvwxz]{5}", "i")
+	if(label && label == sanitizeName(label) && name_words.Find(label) && !consonant_run.Find(label))
+		return label
+
 /mob/proc/learn_introduction(mob/living/carbon/human/H, label)
 	if(is_deaf() || get_sound_volume_multiplier() < 0.2 || !can_study_face(H, 3))
 		return

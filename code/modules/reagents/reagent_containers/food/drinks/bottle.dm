@@ -391,7 +391,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/pwine
 	name = "Warlock's Velvet"
-	desc = "What a delightful packaging for a surely high quality wine! The vintage must be amazing!"
+	desc = "An ornate bottle labelled 'Warlock's Velvet'."
 	icon_state = "pwinebottle"
 	center_of_mass = "x=16;y=4"
 
@@ -645,7 +645,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/premiumwine
 	name = "Uve De Amasec"
-	desc = "You feel pretentious just looking at it."
+	desc = "A bottle of amasec distilled from white grapes."
 	icon_state = "whitewinebottle"
 	center_of_mass = "x=16;y=4"
 
@@ -692,7 +692,7 @@
 
 /obj/item/reagent_containers/food/drinks/bottle/cream
 	name = "Milk Cream"
-	desc = "It's cream. Made from milk. What else did you think you'd find in there?"
+	desc = "Thick dairy cream."
 	icon_state = "cream"
 	item_state = "carton"
 	center_of_mass = "x=16;y=8"

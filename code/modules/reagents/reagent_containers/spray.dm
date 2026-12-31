@@ -234,7 +234,7 @@
 
 /obj/item/reagent_containers/spray/cleaner/deodorant
 	name = "deodorant"
-	desc = "A can of Gold Standard spray deodorant - for when you're too lazy to shower."
+	desc = "A can of Gold Standard spray deodorant."
 	gender = PLURAL
 	volume = 35
 	icon = 'icons/obj/lavatory.dmi'

@@ -1,7 +1,7 @@
 /obj/item/gun/projectile/revolver
 	name = "revolver"
 	default_quality = QUALITY_AVERAGE
-	desc = "The al-Maliki & Mosley Magnum Double Action is a choice revolver for when you absolutely, positively need to put a hole in the other guy. You feelin' lucky punk?"
+	desc = "An al-Maliki & Mosley Magnum double-action revolver."
 	icon = 'icons/obj/guns/revolvers.dmi'
 	icon_state = "revolver"
 	item_state = "revolver"
@@ -28,7 +28,7 @@
 
 /obj/item/gun/projectile/revolver/verb/spin_cylinder()
 	set name = "Spin cylinder"
-	set desc = "Fun when you're bored out of your skull."
+	set desc = "Spin the cylinder. The next chamber may be empty."
 	set category = "Actions"
 
 	chamber_offset = 0

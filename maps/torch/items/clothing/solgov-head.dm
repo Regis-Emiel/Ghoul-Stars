@@ -355,7 +355,7 @@
 /obj/item/clothing/head/helmet/solgov/pilot
 	name = "pilot's helmet"
 	default_quality = QUALITY_AVERAGE
-	desc = "A pilot's helmet for operating the cockpit in style. For when you want to protect your noggin AND look stylish."
+	desc = "A protective helmet for pilots."
 	icon_state = "pilotgov"
 	accessories = null
 

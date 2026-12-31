@@ -51,7 +51,7 @@
 							 /datum/computer_file/program/deck_management)
 /datum/job/rogue_trader/get_description_blurb(alt_title)
 	if(alt_title == "Suzerain")
-		return "You're the Grand Suzerain of one of the Great Houses of Hive Tarsus on Scintilla. Your House made its fortune in the trade that passes through the desert hive. As its head you hold a seat in the Landsraad and an Imperial Warrant of Trade.<br><br>Your family and its creditors have put a great deal of money into the Dauntless. In the Eminent Domain you may trade with xenos, establish colonies and claim whole worlds in the Emperor's name. What share of the proceeds finds its way back to Tarsus is largely up to you."
+		return "You're the Grand Suzerain of one of the Great Houses of Hive Tarsus on Scintilla. Your House made its fortune in the trade that passes through the desert hive. As its head you hold a seat in the Landsraad and an Imperial Warrant of Trade.<br><br>Your family and its creditors have put a great deal of money into the Dauntless. In the Eminent Domain you may trade with xenos, establish colonies and claim whole worlds in the Emperor's name."
 	return "You are a Rogue Trader and member of the Landsraad, commanding the heavy corvette Dauntless on an expedition into the Ghoul Stars. Your House and its benefactors have vested considerable wealth in the exploration and exploitation of the Eminent Domain, a region of largely unclaimed space on the fringes of a new Tau colonial conquest. By the authority afforded to you through your Warrant of Trade, you are free to establish colonies, conduct trade with xenos and lay claim to entire worlds in the Emperor's name."
 
 /datum/job/rogue_trader/proc/household_decree(trader_name, alt_title)
@@ -77,6 +77,7 @@
 		if(crew.client && (crew.mind?.assigned_job in SSjobs.primary_job_datums))
 			to_chat(crew, decree)
 	to_chat(H, SPAN_NOTICE("<b>[style]</b><br>[get_description_blurb(alt_title)]"))
+	H.show_role_intro("You are a [style], bearer of an Imperial Warrant of Trade.<br><br>Your House has invested a considerable fortune in this expedition. Beyond the borders of the Imperium lie countless worlds, their wealth yet to be claimed.")
 
 /datum/job/seneschal
 	title = "Seneschal" // HOP/ Supply and Bridge Crew in one.
@@ -258,7 +259,7 @@
 
 /datum/job/mercenary/get_description_blurb(alt_title)
 	if(alt_title == "Ogryn Bodyguard")
-		return "You're an Ogryn in the personal service of the Rogue Trader. Keep the boss safe."
+		return "You're an Ogryn serving as the Rogue Trader's personal bodyguard."
 	return "You are a Kroot mercenary employed by the Rogue Trader as a tracker and personal bodyguard."
 
 /datum/job/mercenary/equip(mob/living/carbon/human/H, alt_title, datum/mil_branch/branch, datum/mil_rank/grade)
@@ -307,7 +308,7 @@
 		SKILL_GUNS = SKILL_EXPERIENCED, SKILL_WILLPOWER = SKILL_MASTER)
 
 /datum/job/household/knight/get_description_blurb(alt_title)
-	return "You're a Household Knight of Hive Tarsus. Your family holds its lands on Scintilla on the condition that one of its children serve in the Grand Suzerain's Household. Your parents chose you. You were raised at court and taught the sword by the same masters who instructed the heirs of the House.<br><br>You've accompanied the Grand Suzerain into the Ghoul Stars as their personal guard. The Household Retainer serves under you."
+	return "You're a Household Knight of Hive Tarsus. Your family holds its lands on Scintilla on the condition that one of its children serve in the Grand Suzerain's Household. Your parents chose you. At court, you studied swordsmanship under the same masters as the heirs of the House.<br><br>You've accompanied the Grand Suzerain into the Ghoul Stars as their personal guard. The Household Retainer serves under you."
 
 /datum/job/household/retainer
 	title = "Household Retainer"
@@ -319,7 +320,7 @@
 		SKILL_GUNS = SKILL_EXPERIENCED, SKILL_WILLPOWER = SKILL_MASTER)
 
 /datum/job/household/retainer/get_description_blurb(alt_title)
-	return "You're a professional soldier from Hive Tarsus. Few commoners in the service of the Great Houses of Scintilla earn a place in the personal retinue of a Grand Suzerain. Your skill with a blade earned you yours.<br><br>Aboard the Dauntless you guard the Suzerain's quarters and accompany them at the direction of the Household Knight."
+	return "You're a professional soldier from Hive Tarsus. Your swordsmanship earned you a place in the Grand Suzerain's personal retinue.<br><br>Aboard the Dauntless you guard the Suzerain's quarters and accompany them at the direction of the Household Knight."
 
 // DONT USE THESE JOBS
 

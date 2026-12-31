@@ -222,8 +222,10 @@ var/global/const/NO_EMAG_ACT = -50
 	if(job_access_type)
 		var/datum/job/j = SSjobs.get_by_path(job_access_type)
 		if(j)
-			rank = j.title
-			assignment = rank
+			if(!rank)
+				rank = j.title
+			if(!assignment)
+				assignment = rank
 			access |= j.get_access()
 			if(!detail_color)
 				detail_color = j.selection_color

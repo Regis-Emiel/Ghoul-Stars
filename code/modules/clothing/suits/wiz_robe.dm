@@ -25,7 +25,7 @@
 
 /obj/item/clothing/head/wizard/marisa
 	name = "witch hat"
-	desc = "Strange-looking hat-wear, makes you want to cast fireballs."
+	desc = "A pointed witch's hat."
 	icon_state = "marisa"
 	siemens_coefficient = 0.8
 
@@ -114,7 +114,7 @@
 
 /obj/item/clothing/head/wizard/marisa/fake
 	name = "witch hat"
-	desc = "Strange-looking hat-wear, makes you want to cast fireballs."
+	desc = "A pointed witch's hat."
 	icon_state = "marisa"
 	armor = null
 	siemens_coefficient = 1.0

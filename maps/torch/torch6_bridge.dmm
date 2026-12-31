@@ -3215,10 +3215,6 @@
 /turf/simulated/floor/warhammer/fancyfloor/carpet,
 /area/bridge/meeting_room)
 "lm" = (
-/obj/item/device/targeting_device{
-	pixel_x = 8;
-	pixel_y = -6
-	},
 /obj/machinery/button/blast_door{
 	id_tag = "bridge blast";
 	name = "Bridge Window Lockdown Control";
@@ -3228,11 +3224,8 @@
 	dir = 8
 	},
 /obj/structure/table/steel_reinforced,
-/obj/item/paper_bin{
-	icon = 'icons/map_project/fluff_items.dmi';
-	icon_state = "paperwork";
-	pixel_y = 4;
-	layer = 3
+/obj/machinery/computer/ship/sensors{
+	dir = 4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
@@ -5249,8 +5242,11 @@
 /turf/simulated/wall/r_wall/prepainted,
 /area/crew_quarters/safe_room/bridge)
 "tj" = (
-/obj/machinery/computer/ship/sensors{
-	dir = 4
+/obj/item/paper_bin{
+	icon = 'icons/map_project/fluff_items.dmi';
+	icon_state = "paperwork";
+	pixel_y = 4;
+	layer = 3
 	},
 /obj/structure/table/steel_reinforced,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -7187,7 +7183,14 @@
 	icon_state = "1-2"
 	},
 /obj/structure/table/steel_reinforced,
-/obj/item/reagent_containers/food/drinks/glass2/coffeecup/black,
+/obj/item/device/targeting_device{
+	pixel_x = 8;
+	pixel_y = -6
+	},
+/obj/item/reagent_containers/food/drinks/glass2/coffeecup/black{
+	pixel_x = -6;
+	pixel_y = 4
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "BG" = (

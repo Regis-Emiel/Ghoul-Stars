@@ -210,7 +210,7 @@
 /obj/item/clothing/head/panama
 	name = "panama hat"
 	icon_state = "panama"
-	desc = "A hat that makes you want to smuggle drugs."
+	desc = "A brimmed hat woven from straw."
 
 
 /obj/item/clothing/head/feathertrilby
@@ -221,7 +221,7 @@
 /obj/item/clothing/head/fez
 	name = "fez"
 	icon_state = "fez"
-	desc = "You should wear a fez. Fezzes are cool."
+	desc = "A cylindrical hat with a flat top."
 
 //end bs12 hats
 

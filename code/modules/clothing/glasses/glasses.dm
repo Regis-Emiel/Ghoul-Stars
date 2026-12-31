@@ -114,13 +114,13 @@
 
 /obj/item/clothing/glasses/ballistic/fake
 	name = "budget ballistic goggles"
-	desc = "A pair of goggles that probably won't protect the wearer's eyes from shrapnel. At least they make you feel more tacticool."
+	desc = "A pair of cheap goggles with little protection against shrapnel."
 	origin_tech = null
 	armor = null
 
 /obj/item/clothing/glasses/ballistic/fake/prescription
 	name = "budget ballistic goggles"
-	desc = "A pair of goggles that probably won't protect the wearer's eyes from shrapnel. At least they make you feel more tacticool. This set has corrective lenses."
+	desc = "A pair of cheap goggles with corrective lenses and little protection against shrapnel."
 	origin_tech = null
 	armor = null
 	prescription = 5

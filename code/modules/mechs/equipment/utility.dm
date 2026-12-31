@@ -719,7 +719,7 @@
 	charge_cost = 13
 	name = "rotatory plasma cutter"
 	default_quality = QUALITY_AVERAGE
-	desc = "A state of the art rotating, variable intensity, sequential-cascade plasma cutter. Resist the urge to aim this at your coworkers."
+	desc = "A rotary plasma cutter with single-shot and automatic settings. The beam can cause severe injuries."
 	max_shots = 15
 	firemodes = list(
 		list(mode_name="single shot",	can_autofire=0, burst=1, fire_delay=6,  dispersion = list(0.0)),

@@ -8,7 +8,6 @@
 	although staying on base is tempting. Plenty of nitrogen, and not much hazards to worry about."
 	whitelisted_species = list(SPECIES_VOX)
 	blacklisted_species = null
-	is_semi_antagonist = TRUE
 	max_skill = list(
 		SKILL_BUREAUCRACY = SKILL_MAX,
 		SKILL_FINANCE = SKILL_MAX,

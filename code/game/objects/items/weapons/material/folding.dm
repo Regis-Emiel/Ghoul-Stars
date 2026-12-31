@@ -131,7 +131,7 @@
 /obj/item/material/knife/folding/combat/switchblade
 	name = "switchblade"
 	default_quality = QUALITY_AVERAGE
-	desc = "A classic switchblade with gold engraving. Just holding it makes you feel like a gangster."
+	desc = "A classic switchblade with gold engraving."
 	hardware_closed = "switch_hardware_closed"
 	hardware_open = "switch_hardware"
 	handle_icon = "switch_handle"

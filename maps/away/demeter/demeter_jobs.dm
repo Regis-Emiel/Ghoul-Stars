@@ -80,7 +80,7 @@ else if(current_title == "Bounty Hunter")
 	else
 		current_title = title // use default title
 	to_chat(H,"<span class='danger'><b><font size=4>THE KASRKIN</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>You served in the Kasrkin, Cadia's elite storm troops. With the Demeter adrift and her captain missing, it might be worth finding out who else aboard has ever stood a sentry's watch.</font></b></span>")
+	to_chat(H, "<span class='notice'><b><font size=2>You served in the Kasrkin, Cadia's elite storm troops. The Demeter is adrift and her captain is missing.</font></b></span>")
 	H.fully_replace_character_name("Lieutenant [current_name]")
 	H.GrantTrait(/singleton/trait/general/toughness, TRAIT_LEVEL_MINOR, type)
 	H.GrantTrait(/singleton/trait/general/fast, TRAIT_LEVEL_MAJOR, type)
@@ -200,7 +200,7 @@ else if(current_title == "Bounty Hunter")
 	else
 		current_title = title // use default title
 	to_chat(H,"<span class='danger'><b><font size=4>THE MERCHANT</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>You paid for passage on the Demeter to trade in the Ghoul Stars. With the ship adrift, the first customer you're likely to see is the captain of the first ship to come alongside.</font></b></span>")
+	to_chat(H, "<span class='notice'><b><font size=2>You paid for passage on the Demeter to trade in the Ghoul Stars.</font></b></span>")
 	H.equip_to_slot_or_store_or_drop(new /obj/item/material/twohanded/ravenor/knife, slot_in_backpack)
 	H.replace_job_backpack(new /obj/item/storage/backpack/satchel/warfare/heavy)
 	H.equip_to_slot_or_store_or_drop(new /obj/item/clothing/suit/armor/grim/pilgrim/merchant, slot_wear_suit)

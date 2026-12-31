@@ -35,7 +35,6 @@
 	var/minimum_character_age			  // List of species = age, if species is not here, it's auto-pass
 	var/ideal_character_age = 30
 	var/create_record = 1                 // Do we announce/make records for people who spawn on this job?
-	var/is_semi_antagonist = TRUE        // Whether or not this job is given semi-antagonist status.
 	var/receives_vending_income = FALSE
 	var/account_allowed = 1               // Does this job type come with a station account?
 	var/starting_money = 750              // Personal account balance before character and map modifiers.
@@ -137,7 +136,10 @@
 			adjustments = OUTFIT_ADJUSTMENT_SKIP_ID_PDA
 		else if(GLOB.using_map.vox_group && !istype(src, /datum/job/submap))
 			adjustments = OUTFIT_ADJUSTMENT_SHIP_ID
-		. = outfit.equip(H, title, alt_title, adjustments)
+		var/assignment = alt_title
+		if((adjustments & OUTFIT_ADJUSTMENT_SHIP_ID) && H.mind?.assigned_job == src && (H.mind.role_alt_title in alt_titles))
+			assignment = H.mind.role_alt_title
+		. = outfit.equip(H, title, assignment, adjustments)
 	if(faction)
 		H.faction = faction
 		H.last_faction = faction
@@ -475,8 +477,6 @@
 	var/list/reasons = list()
 	if(jobban_isbanned(caller, title))
 		reasons["You are jobbanned."] = TRUE
-	if(is_semi_antagonist && jobban_isbanned(caller, MODE_MISC_AGITATOR))
-		reasons["You are semi-antagonist banned."] = TRUE
 	if(!player_old_enough(caller))
 		reasons["Your player age is too low."] = TRUE
 	if(!is_gender_allowed(caller.prefs))
@@ -508,8 +508,6 @@
 	if(!is_position_available())
 		return FALSE
 	if(jobban_isbanned(caller, title))
-		return FALSE
-	if(is_semi_antagonist && jobban_isbanned(caller, MODE_MISC_AGITATOR))
 		return FALSE
 	if(!player_old_enough(caller))
 		return FALSE
@@ -603,8 +601,7 @@
 	return spawnpos
 
 /datum/job/proc/post_equip_rank(mob/person, alt_title)
-	if(is_semi_antagonist && person.mind && !person.mind.chaos_oath)
-		GLOB.provocateurs.add_antagonist(person.mind)
+	return
 
 /datum/job/proc/get_alt_title_for(client/C)
 	return C.prefs.GetPlayerAltTitle(src)

@@ -1,6 +1,6 @@
 /proc/admin_antagonists()
 	var/list/roles = list()
-	for(var/datum/antagonist/A in list(GLOB.chimera, GLOB.genestealers, GLOB.borers, GLOB.bloodpact, GLOB.tzeentch_cult, GLOB.nurgle_cult, GLOB.slaanesh_cult, GLOB.thralls, GLOB.provocateurs))
+	for(var/datum/antagonist/A in list(GLOB.chimera, GLOB.genestealers, GLOB.borers, GLOB.bloodpact, GLOB.tzeentch_cult, GLOB.nurgle_cult, GLOB.slaanesh_cult, GLOB.thralls))
 		roles[A.id] = A
 	return roles
 

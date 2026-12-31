@@ -833,7 +833,7 @@
 /obj/structure/sign/library/places
 	name = "\improper Places Section"
 	icon = 'icons/map_project/furniture_and_decor.dmi'
-	desc = "A library section with books about planets and places you'll never be able to go, peasant."
+	desc = "Books on the geography of distant worlds."
 	icon_state = "places"
 
 /obj/structure/sign/library/learn
@@ -875,7 +875,7 @@
 /obj/structure/sign/library/weird
 	name = "\improper Unknown Section"
 	icon = 'icons/map_project/furniture_and_decor.dmi'
-	desc = "This section seems to be missing the words.. the books seem to be very old and covered in odd leathers and materials you've never seen, best not to touch any here."
+	desc = "The lettering is missing. The old books here are bound in a variety of unusual hides."
 	icon_state = "weird"
 
 /obj/structure/sign/circus

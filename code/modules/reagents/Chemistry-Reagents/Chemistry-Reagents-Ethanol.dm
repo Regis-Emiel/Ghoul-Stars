@@ -601,13 +601,13 @@
 
 /datum/reagent/ethanol/bloody_mary
 	name = "Bloody Mary"
-	description = "A strange yet pleasurable mixture made of vodka, tomato and lime juice. Or at least you THINK the red stuff is tomato juice."
+	description = "Vodka with tomato juice and a dash of lime."
 	taste_description = "tomatoes with a hint of lime"
 	color = "#b40000"
 	strength = 15
 
 	glass_name = "Bloody Mary"
-	glass_desc = "Tomato juice, mixed with Vodka and a lil' bit of lime. Tastes like liquid murder."
+	glass_desc = "Vodka with tomato juice and a dash of lime."
 
 /datum/reagent/ethanol/bogus
 	name = "Bogus"
@@ -880,14 +880,14 @@
 
 /datum/reagent/ethanol/hooch
 	name = "Hooch"
-	description = "Either someone's failure at cocktail making or attempt in alchohol production. In any case, do you really want to drink that?"
+	description = "A rough, toxic homemade spirit."
 	taste_description = "pure resignation"
 	color = "#4c3100"
 	strength = 25
 	toxicity = 2
 
 	glass_name = "Hooch"
-	glass_desc = "You've really hit rock bottom now... your liver packed its bags and left last night."
+	glass_desc = "A rough, toxic homemade spirit."
 
 /datum/reagent/ethanol/iced_beer
 	name = "Iced Gothic Ale"
@@ -1079,14 +1079,14 @@
 
 /datum/reagent/ethanol/moonshine
 	name = "Rotgut"
-	description = "You've really hit rock bottom now... your liver packed its bags and left last night."
+	description = "A bitter blue moonshine."
 	taste_description = "bitterness"
 	taste_mult = 2.5
 	color = "#0064c8"
 	strength = 12
 
 	glass_name = "moonshine"
-	glass_desc = "You've really hit rock bottom now... your liver packed its bags and left last night."
+	glass_desc = "A bitter blue moonshine."
 
 /datum/reagent/ethanol/oldfashioned
 	name = "Old Fashioned"
@@ -1149,7 +1149,7 @@
 
 /datum/reagent/ethanol/pwine
 	name = "Poison Amasec"
-	description = "Is this even wine? Toxic! Hallucinogenic! Probably consumed in boatloads by your superiors!"
+	description = "A toxic, hallucinogenic amasec."
 	taste_description = "purified alcoholic death"
 	color = "#000000"
 	strength = 10
@@ -1157,7 +1157,7 @@
 	halluci = 10
 
 	glass_name = "???"
-	glass_desc = "A black ichor with an oily purple sheer on top. Are you sure you should drink this?"
+	glass_desc = "An oily purple film floats on the black liquid. Drinking it can cause hallucinations and poisoning."
 
 /datum/reagent/ethanol/pwine/affect_ingest(mob/living/carbon/M, removed)
 	..()
@@ -1444,13 +1444,13 @@
 
 /datum/reagent/ethanol/jagerbomb
 	name = "Jagerbomb"
-	description = "A mix of energy drink and alcohol. Guaranteed to make you feel like an underage drinker again."
+	description = "A mixture of alcohol and energy drink."
 	taste_description = "a pick-me-up and put-me-down"
 	color = "#996862"
 	strength = 10
 
 	glass_name = "jagerbomb"
-	glass_desc = "A mix of energy drink and alcohol. Guaranteed to make you feel like an underage drinker again."
+	glass_desc = "A mixture of alcohol and energy drink."
 
 /datum/reagent/ethanol/jagermeister
 	name = "Jagermeister"

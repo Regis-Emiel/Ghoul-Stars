@@ -230,12 +230,18 @@
 	crew.mind = N
 	N.current = crew
 	training = crew.skillset
-	var/marker = GLOB.provocateurs.add_antagonist_mind(N, TRUE)
-	N.special_role = GLOB.provocateurs.role_text
-	var/allowed = marker && !N.has_conversion_conflict() && !crew.admin_body_locked() && !GLOB.bloodpact.admin_can_remove(N)
+	var/datum/job/job = SSjobs.get_by_path(/datum/job/deck_scum)
+	N.assigned_job = job
+	N.assigned_role = job.title
+	N.role_alt_title = "Ganger"
+	job.post_equip_rank(crew, N.role_alt_title)
+	var/allowed = !N.special_role && !player_is_antag(N) && !N.has_conversion_conflict() && !crew.admin_body_locked() && !GLOB.bloodpact.admin_can_remove(N)
+	GLOB.bloodpact.pending_antagonists |= N
+	allowed = allowed && N.has_conversion_conflict() && !player_is_antag(N, include_pending = FALSE)
+	GLOB.bloodpact.pending_antagonists -= N
 	var/inducted = GLOB.bloodpact.induct(crew, "Test")
 	var/removable = inducted && N.has_conversion_conflict() && GLOB.bloodpact.admin_can_remove(N) && GLOB.bloodpact.remove_antagonist(N)
-	removable = removable && !N.chaos_oath && !N.has_conversion_conflict() && N.special_role == GLOB.provocateurs.role_text && crew.skillset == training
+	removable = removable && !N.chaos_oath && !N.has_conversion_conflict() && !N.special_role && N.assigned_job == job && N.assigned_role == job.title && N.role_alt_title == "Ganger" && crew.skillset == training
 	var/datum/antagonist/chaos_follower/cult = GLOB.tzeentch_cult
 	removable = removable && cult.induct(crew) && cult.admin_can_remove(N) && cult.remove_antagonist(N) && !N.chaos_oath && crew.skillset == training
 	N.genestealer = new

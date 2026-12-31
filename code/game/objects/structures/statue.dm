@@ -206,7 +206,7 @@
 
 /obj/structure/hivedecor
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A towering statue."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "angel_cool"
 	anchored = 1
@@ -245,49 +245,49 @@
 
 /obj/structure/hivedecor/bookcase
 	name = "Bookcase"
-	desc = "An small antique bookcase full of books The sheer amount makes you not want to even bother taking one."
+	desc = "A small antique bookcase packed with books."
 	icon = 'icons/map_project/furniture_and_decor.dmi'
 	icon_state = "bookcase_small"
 
 /obj/structure/hivedecor/bookcase/huge
 	name = "Bookcase"
-	desc = "An antique bookcase full of books The sheer amount makes you not want to even bother taking one."
+	desc = "A large antique bookcase packed with books."
 	icon = 'icons/map_project/furniture_and_decor.dmi'
 	icon_state = "bookcase_huge"
 
 /obj/structure/hivedecor/statue1
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A towering statue of a figure in an open helm."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "openhelmet_guy"
 
 /obj/structure/hivedecor/statue2
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A towering statue."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "creepy"
 
 /obj/structure/hivedecor/statue3
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A towering statue of an angel."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "AngelRight"
 
 /obj/structure/hivedecor/statue4
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A towering statue of an angel."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "AngelLeft"
 
 /obj/structure/hivedecor/statue5
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A tall pillar."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "pilar1"
 
 /obj/structure/hivedecor/statue6
 	name = "Statue"
-	desc = "A towering statue that just makes you feel more scared the more you gaze at it..Who the hell built these ?"
+	desc = "A tall pillar."
 	icon = 'icons/map_project/spookystatues.dmi'
 	icon_state = "pilar2"
 
@@ -323,7 +323,7 @@
 
 /obj/structure/hivedecor/forge
 	name = "Stone forge"
-	desc = "An stone forge, sadly it requires tongs to work. It does make you want to make a dozen iron daggers to become an skilled weaponsmith."
+	desc = "A stone forge. It requires tongs to work the metal."
 	icon = 'icons/map_project/furniture_and_decor.dmi'
 	icon_state = "smelter1"
 

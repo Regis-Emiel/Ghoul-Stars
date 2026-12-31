@@ -1151,21 +1151,21 @@
 
 /datum/reagent/drink/tea/icetea
 	name = "Iced Black Tea"
-	description = "It's the black tea you know and love, but now it's cold."
+	description = "Chilled black tea."
 	taste_description = "cold black tea"
 	adj_temp = -5
 
 	glass_name = "iced black tea"
-	glass_desc = "It's the black tea you know and love, but now it's cold."
+	glass_desc = "Chilled black tea."
 	glass_special = list(DRINK_ICE)
 
 /datum/reagent/drink/tea/icetea/sweet
 	name = "Sweet Black Tea"
-	description = "It's the black tea you know and love, but now it's cold. And sweet."
+	description = "Chilled black tea with sugar."
 	taste_description = "sweet tea"
 
 	glass_name = "sweet black tea"
-	glass_desc = "It's the black tea you know and love, but now it's cold. And sweet."
+	glass_desc = "Chilled black tea with sugar."
 
 /datum/reagent/drink/tea/barongrey
 	name = "Baron Grey Tea"
@@ -1221,21 +1221,21 @@
 
 /datum/reagent/drink/tea/icetea/green
 	name = "Iced Green Tea"
-	description = "It's the green tea you know and love, but now it's cold."
+	description = "Chilled green tea."
 	taste_description = "cold green tea"
 	color = "#8bbf49"
 
 	glass_name = "iced green tea"
-	glass_desc = "It's the green tea you know and love, but now it's cold."
+	glass_desc = "Chilled green tea."
 
 /datum/reagent/drink/tea/icetea/green/sweet
 	name = "Sweet Green Tea"
-	description = "It's the green tea you know and love, but now it's cold. And sweet."
+	description = "Chilled green tea with sugar."
 	taste_description = "sweet green tea"
 	color = "#8bbf49"
 
 	glass_name = "sweet green tea"
-	glass_desc = "It's the green tea you know and love, but now it's cold. And sweet."
+	glass_desc = "Chilled green tea with sugar."
 
 /datum/reagent/drink/tea/icetea/green/sweet/mint
 	name = "Maghrebi Tea"
@@ -1256,20 +1256,20 @@
 
 /datum/reagent/drink/tea/icetea/chai
 	name = "Iced Chai Tea"
-	description = "It's the chai tea you know and love, but now it's cold."
+	description = "Chilled chai."
 	taste_description = "cold spiced black tea"
 	color = "#151000"
 
 	glass_name = "iced chai tea"
-	glass_desc = "It's the chai tea you know and love, but now it's cold."
+	glass_desc = "Chilled chai."
 
 /datum/reagent/drink/tea/icetea/chai/sweet
 	name = "Sweet Chai Tea"
-	description = "It's the chai tea you know and love, but now it's cold. And sweet."
+	description = "Chilled chai with sugar."
 	taste_description = "sweet spiced black tea"
 
 	glass_name = "sweet chai tea"
-	glass_desc = "It's the chai tea you know and love, but now it's cold. And sweet."
+	glass_desc = "Chilled chai with sugar."
 
 /datum/reagent/drink/tea/chai/latte
 	name = "Chai Latte"
@@ -1320,20 +1320,20 @@
 
 /datum/reagent/drink/tea/icetea/red
 	name = "Iced Rooibos Tea"
-	description = "It's the red tea you know and love, but now it's cold."
+	description = "Chilled rooibos tea."
 	taste_description = "cold nutty red tea"
 	color = "#ab4c3a"
 
 	glass_name = "iced rooibos tea"
-	glass_desc = "It's the red tea you know and love, but now it's cold."
+	glass_desc = "Chilled rooibos tea."
 
 /datum/reagent/drink/tea/icetea/red/sweet
 	name = "Sweet Rooibos Tea"
-	description = "It's the red tea you know and love, but now it's cold. And sweet."
+	description = "Chilled rooibos tea with sugar."
 	taste_description = "sweet nutty red tea"
 
 	glass_name = "sweet rooibos tea"
-	glass_desc = "It's the red tea you know and love, but now it's cold. And sweet."
+	glass_desc = "Chilled rooibos tea with sugar."
 
 /datum/reagent/drink/syrup_chocolate
 	name = "Chocolate Syrup"
