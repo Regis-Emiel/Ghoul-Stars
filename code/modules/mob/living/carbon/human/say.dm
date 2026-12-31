@@ -220,6 +220,16 @@ var/global/list/speech_styles = list(
 	"Angry female" = list('sound/voice/speech/angeryfemale1.ogg', 'sound/voice/speech/angeryfemale2.ogg', 'sound/voice/speech/angeryfemale3.ogg', 'sound/voice/speech/angeryfemale4.ogg', 'sound/voice/speech/angeryfemale5.ogg'),
 	"Male blip" = list('sound/voice/speech/sfx-blipmale.wav'),
 	"Female / plural blip" = list('sound/voice/speech/sfx-blipfemale.wav'),
+	"Blurble - Trumpet" = list('sound/voice/speech/blurble/trumpet1.ogg', 'sound/voice/speech/blurble/trumpet2.ogg', 'sound/voice/speech/blurble/trumpet3.ogg', 'sound/voice/speech/blurble/trumpet4.ogg', 'sound/voice/speech/blurble/trumpet5.ogg'),
+	"Blurble - Bassoon" = list('sound/voice/speech/blurble/bassoon1.ogg', 'sound/voice/speech/blurble/bassoon2.ogg', 'sound/voice/speech/blurble/bassoon3.ogg', 'sound/voice/speech/blurble/bassoon4.ogg', 'sound/voice/speech/blurble/bassoon5.ogg'),
+	"Blurble - Mandolin" = list('sound/voice/speech/blurble/mandolin1.ogg', 'sound/voice/speech/blurble/mandolin2.ogg', 'sound/voice/speech/blurble/mandolin3.ogg', 'sound/voice/speech/blurble/mandolin4.ogg', 'sound/voice/speech/blurble/mandolin5.ogg'),
+	"Blurble - Flute" = list('sound/voice/speech/blurble/flute1.ogg', 'sound/voice/speech/blurble/flute2.ogg', 'sound/voice/speech/blurble/flute3.ogg', 'sound/voice/speech/blurble/flute4.ogg', 'sound/voice/speech/blurble/flute5.ogg'),
+	"Blurble - Accordion" = list('sound/voice/speech/blurble/accordion1.ogg', 'sound/voice/speech/blurble/accordion2.ogg', 'sound/voice/speech/blurble/accordion3.ogg', 'sound/voice/speech/blurble/accordion4.ogg', 'sound/voice/speech/blurble/accordion5.ogg'),
+	"Blurble - Celesta" = list('sound/voice/speech/blurble/celesta1.ogg', 'sound/voice/speech/blurble/celesta2.ogg', 'sound/voice/speech/blurble/celesta3.ogg', 'sound/voice/speech/blurble/celesta4.ogg', 'sound/voice/speech/blurble/celesta5.ogg'),
+	SPECIES_KROOT = list('sound/voice/speech/blurble/kroot1.ogg', 'sound/voice/speech/blurble/kroot2.ogg', 'sound/voice/speech/blurble/kroot3.ogg', 'sound/voice/speech/blurble/kroot4.ogg', 'sound/voice/speech/blurble/kroot5.ogg'),
+	SPECIES_ASTARTES = list('sound/voice/speech/blurble/astartes1.ogg', 'sound/voice/speech/blurble/astartes2.ogg', 'sound/voice/speech/blurble/astartes3.ogg', 'sound/voice/speech/blurble/astartes4.ogg', 'sound/voice/speech/blurble/astartes5.ogg'),
+	SPECIES_ORK = list('sound/voice/speech/blurble/ork1.ogg', 'sound/voice/speech/blurble/ork2.ogg', 'sound/voice/speech/blurble/ork3.ogg', 'sound/voice/speech/blurble/ork4.ogg', 'sound/voice/speech/blurble/ork5.ogg'),
+	SPECIES_OGRYN = list('sound/voice/speech/blurble/ogryn1.ogg', 'sound/voice/speech/blurble/ogryn2.ogg', 'sound/voice/speech/blurble/ogryn3.ogg', 'sound/voice/speech/blurble/ogryn4.ogg', 'sound/voice/speech/blurble/ogryn5.ogg'),
 	"Off" = null
 )
 
@@ -238,16 +248,51 @@ var/global/list/speech_styles = list(
 	if(length(clips))
 		return clips[clamp(1 + round(message_length / 20), 1, length(clips))]
 
-/mob/living/carbon/human/var/speech_style = "Off"
+/datum/species/var/fixed_speech_style
+/datum/species/kroot/fixed_speech_style = SPECIES_KROOT
+/datum/species/human/astartes/fixed_speech_style = SPECIES_ASTARTES
+/datum/species/ork/fixed_speech_style = SPECIES_ORK
+/datum/species/human/ogryn/fixed_speech_style = SPECIES_OGRYN
 
-/mob/living/carbon/human/proc/character_speech_clip(message_length, identity)
+/proc/can_choose_speech(species_name)
+	return species_name == SPECIES_HUMAN || species_name == SPECIES_TAU
+
+/proc/speech_frequency(pitch)
+	return 1 + sanitize_integer(pitch, -SPEECH_PITCH_LIMIT, SPEECH_PITCH_LIMIT) / 100
+
+/proc/speech_sound_at_pitch(clip, pitch)
+	var/sound/voice = sound(clip, volume = 20)
+	voice.frequency = speech_frequency(pitch)
+	return voice
+
+/mob/living/carbon/human/var/speech_style = "Off"
+/mob/living/carbon/human/var/speech_pitch = 0
+
+/mob/living/carbon/human/proc/set_character_speech(style, pitch)
+	if(can_choose_speech(species.name))
+		speech_style = style
+		speech_pitch = pitch
+	else
+		speech_style = species.fixed_speech_style || "Off"
+		speech_pitch = 0
+
+/mob/living/carbon/human/proc/copied_speech(identity)
 	var/list/voice = warp_disguise?["Voice"]
 	if(voice && (!identity || identity == voice["identity"]))
-		return speech_clip(voice["style"], voice["gender"], message_length)
+		return voice
 	if(chimera?.voice)
-		var/list/style = chimera.voice_styles[identity || voice_key()]
-		if(style)
-			return speech_clip(style[1], style[2], message_length)
+		return chimera.voice_styles[identity || voice_key()]
+
+/mob/living/carbon/human/proc/character_speech_frequency(identity)
+	var/list/voice = copied_speech(identity)
+	if(voice)
+		return speech_frequency(voice["pitch"])
+	return (identity || voice_key()) == weakref(src) ? speech_frequency(speech_pitch) : 1
+
+/mob/living/carbon/human/proc/character_speech_clip(message_length, identity)
+	var/list/voice = copied_speech(identity)
+	if(voice)
+		return speech_clip(voice["style"], voice["gender"], message_length)
 	var/changed = (identity || voice_key()) != weakref(src)
 	if(speech_style == "Off" || (species.speech_sounds && !changed))
 		return

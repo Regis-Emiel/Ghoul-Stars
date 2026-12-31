@@ -28,6 +28,7 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav"))
 
 	/// Has the client loaded the browser output area?
 	var/loaded = FALSE
+	var/next_speech_preview = 0
 
 	/// If they haven't loaded chat, this is where messages will go until they do
 	var/list/messageQueue = list()
@@ -99,6 +100,20 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav"))
 			swaptodarkmode()
 		if ("swaptolightmode")
 			swaptolightmode()
+		if ("speechVolume")
+			var/level = sanitize_integer(text2num(href_list["level"]), 0, 100, null)
+			var/datum/preferences/P = owner.prefs
+			if(!P || isnull(level))
+				return
+			if(P.speech_volume != level)
+				P.speech_volume = level
+				if(!P.is_guest && !P.load_failed)
+					SScharacter_setup.queue_preferences_save(P)
+			if(href_list["preview"] && level && world.time >= next_speech_preview)
+				next_speech_preview = world.time + 1 SECOND
+				var/mob/living/carbon/human/H = owner.mob
+				var/clip = istype(H) ? H.character_speech_clip(40) : null
+				owner.mob.play_private_speech(speech_sound_at_pitch(clip || speech_clip("Blurble - Flute", MALE, 40), clip ? H.speech_pitch : 0))
 		if ("reload")
 			loaded = FALSE
 			start()
@@ -106,8 +121,13 @@ GLOBAL_DATUM_INIT(iconCache, /savefile, new("data/iconCache.sav"))
 		ehjax_send(data = data)
 
 
+/datum/chatOutput/proc/sync_speech_volume()
+	if(owner?.prefs)
+		ehjax_send(data = list("speechVolume" = owner.prefs.speech_volume))
+
 //Called on chat output done-loading by JS.
 /datum/chatOutput/proc/doneLoading()
+	sync_speech_volume()
 	if(loaded)
 		return
 	loaded = TRUE

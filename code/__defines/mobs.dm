@@ -345,6 +345,8 @@
 #define CORPSE_CAN_REENTER 1
 #define CORPSE_CAN_REENTER_AND_RESPAWN 2
 
+#define SPEECH_PITCH_LIMIT 6
+
 #define SPECIES_HUMAN       "Human"
 #define SPECIES_CHIMERA     "Chimera"
 #define SPECIES_PURESTRAIN  "Purestrain Genestealer"

@@ -28,6 +28,18 @@ document.addEventListener('DOMContentLoaded', function () {
 		tick();
 	}
 	const id = document.querySelector('meta[name="character-window"]').content;
+	if (id === 'preferences_browser') {
+		document.addEventListener('input', function (event) {
+			const slider = event.target;
+			if (slider.matches('.speech-pitch input')) slider.nextElementSibling.textContent = slider.value + '%';
+		});
+		document.addEventListener('change', function (event) {
+			const slider = event.target;
+			if (slider.matches('.speech-pitch input')) {
+				window.location.href = 'byond://?src=' + slider.dataset.source + ';speech_pitch=' + slider.value;
+			}
+		});
+	}
 	const header = document.querySelector('.uiTitle');
 	if (!header) return;
 	function setWindow(property, value) {

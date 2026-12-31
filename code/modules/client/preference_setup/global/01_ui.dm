@@ -1,5 +1,6 @@
 /datum/preferences
 	var/clientfps = CLIENT_DEFAULT_FPS
+	var/speech_volume = 50
 	var/ooccolor = "#010000"
 	var/UI_style = "Midnight"
 	var/UI_style_color = "#ffffff"
@@ -19,6 +20,11 @@
 	pref.UI_style_alpha = R.read("UI_style_alpha")
 	pref.ooccolor = R.read("ooccolor")
 	pref.clientfps = R.read("clientfps")
+	pref.speech_volume = sanitize_integer(R.read("speech_volume"), 0, 100, initial(pref.speech_volume))
+	if(pref.client_ckey)
+		var/client/C = GLOB.ckey_directory[pref.client_ckey]
+		if(C?.chatOutput?.loaded && C.prefs == pref)
+			C.chatOutput.sync_speech_volume()
 
 
 /datum/category_item/player_setup_item/player_global/ui/save_preferences(datum/pref_record_writer/W)
@@ -27,6 +33,7 @@
 	W.write("UI_style_alpha", pref.UI_style_alpha)
 	W.write("ooccolor", pref.ooccolor)
 	W.write("clientfps", pref.clientfps)
+	W.write("speech_volume", pref.speech_volume)
 
 
 /datum/category_item/player_setup_item/player_global/ui/sanitize_preferences()

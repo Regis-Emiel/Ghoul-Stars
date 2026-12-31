@@ -9,6 +9,16 @@
 	<link rel="stylesheet" type="text/css" href="spritesheet_chat.css">
 	<script type="text/javascript" src="jquery.min.js"></script>
 	<script type="text/javascript" src="json2.min.js"></script>
+	<style>
+		#userBar #subAudio {width: 225px;}
+		#audioPanel {padding: 13px 14px; font: 13px Verdana, sans-serif; border: 1px solid; box-shadow: 0 5px 14px rgba(0,0,0,.35);}
+		#audioPanel strong {display: block; margin-bottom: 14px;}
+		#speechPercent, #previewSpeech {float: right;}
+		#userBar #speechVolume {position: static; float: none; display: block; width: 100%; padding: 0; margin: 9px 0 13px; cursor: pointer;}
+		#audioPanel button {width: 47%; padding: 6px 0; border: 1px solid; font: 12px Verdana, sans-serif; cursor: pointer;}
+		#userBar #audioPanel i {display: inline-block; width: auto; padding: 0 5px 0 0; float: none; line-height: 1;}
+		#audioPanel button:disabled {opacity: .5; cursor: default;}
+	</style>
 	<title>Chat</title>
 </head>
 <body>
@@ -36,6 +46,16 @@
 		</div>
 		<div id="options">
 			<a href="#" class="subCell toggle" id="toggleOptions" title="Options"><i class="fas fa-cog"></i></a>
+		</div>
+		<a href="#" class="subCell toggle" id="toggleAudio" title="Audio Settings" aria-label="Audio Settings" aria-expanded="false"><i class="fas fa-volume-up"></i></a>
+		<div class="sub" id="subAudio">
+			<div id="audioPanel">
+				<strong>Audio Settings</strong>
+				<div><b id="speechPercent">50%</b><label for="speechVolume">Speech Volume</label></div>
+				<input id="speechVolume" type="range" min="0" max="100" value="50">
+				<button id="muteSpeech"><i class="fas fa-volume-mute"></i>Mute</button>
+				<button id="previewSpeech"><i class="fas fa-play"></i>Preview</button>
+			</div>
 		</div>
 		<div class="sub" id="subTheme">
 			<a href="#" class="subCell topCell" id="setWhiteTheme">

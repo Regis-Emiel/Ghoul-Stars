@@ -43,10 +43,11 @@
 	V.skillset.skill_list[SKILL_WILLPOWER] = SKILL_LEGEND
 	C.learn_skills(V)
 	training = training && H.get_attribute(SKILL_PILOT) == 17 && H.get_attribute(SKILL_MEDICAL) == 14 && H.get_attribute(SKILL_WILLPOWER) == 18
-	V.speech_style = "Male"
+	V.set_character_speech("Blurble - Trumpet", -5)
 	C.learn_voice(V)
 	C.voice = V.real_name
 	var/mimic = H.GetVoice() == V.real_name && H.voice_key() == weakref(V) && H.character_speech_clip(20) == V.character_speech_clip(20)
+	mimic = mimic && H.character_speech_frequency() == V.character_speech_frequency()
 	var/obj/item/card/id/card = new(site)
 	var/obj/item/stack/medical/bruise_pack/aid = new(site)
 	var/tools = !H.put_in_active_hand(aid) && H.put_in_active_hand(card) && !H.can_eat(aid, FALSE) && !H.can_force_feed(V, aid, FALSE)
