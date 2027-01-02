@@ -179,8 +179,68 @@ var/global/list/meteors_cataclysm = list(\
 /obj/meteor/Bump(atom/A)
 	..()
 	if(A && !QDELETED(src))	// Prevents explosions and other effects when we were deleted by whatever we Bumped() - currently used by shields.
-		ram_turf(get_turf(A))
+		var/turf/site = get_turf(A)
+		if(impact_ship(site))
+			return
+		ram_turf(site)
 		get_hit() //should only get hit once per move attempt
+
+/obj/meteor/proc/impact_ship(turf/site)
+	if(ismissile || !site || isspaceturf(site))
+		return FALSE
+
+	var/obj/overmap/visitable/ship/ship
+	if(get_area(site) in SSshuttle.shuttle_areas)
+		for(var/obj/overmap/visitable/ship/landable/craft in SSshuttle.ships)
+			if(craft.check_ownership(site))
+				ship = craft
+				break
+	else
+		ship = map_sectors["[site.z]"]
+	if(!istype(ship) || isspace(get_area(site)))
+		return FALSE
+
+	// Stop at the first obstruction. A second strike can breach the same plate.
+	if(istype(site, /turf/simulated/wall))
+		site.damage_health(ceil(site.get_max_health() / 2))
+		hull_spall(site, ship)
+	if(!istype(ship, /obj/overmap/visitable/ship/torch))
+		for(var/mob/living/crew in range(3, site))
+			if(!crew.buckled && !crew.lying && ship.check_ownership(crew) && prob(10))
+				crew.Weaken(1)
+	make_debris()
+	qdel(src)
+	return TRUE
+
+/obj/meteor/proc/hull_spall(turf/site, obj/overmap/visitable/ship/ship)
+	var/list/inside = list()
+	for(var/turf/simulated/floor/deck in range(1, site))
+		if(deck != site && !deck.density && !isopenspace(deck) && !isspace(get_area(deck)) && ship.check_ownership(deck))
+			inside += deck
+	if(!length(inside))
+		return
+	if(prob(5))
+		var/turf/simulated/floor/hot = pick(inside)
+		if(!hot.turf_fire && hot.air?.total_moles > 0)
+			new /obj/turf_fire(hot, 8)
+	var/count = min(2, length(inside))
+	for(var/i = 1 to count)
+		var/obj/item/projectile/bullet/pellet/fragment/hull/splinter = new(site)
+		splinter.is_fragment = TRUE
+		splinter.shot_from = name
+		splinter.launch(pick_n_take(inside))
+
+/obj/item/projectile/bullet/pellet/fragment/hull
+	damage = 3
+	armor_penetration = 0
+	pellets = 1
+	life_span = 1
+	space_knockback = 0
+	embed = FALSE
+	rupture_artery = 0
+
+/obj/item/projectile/bullet/pellet/fragment/hull/get_structure_damage(atom/target)
+	return 0
 
 /obj/meteor/CanPass(atom/movable/mover, turf/target, height=0, air_group=0)
 	return istype(mover, /obj/meteor) ? 1 : ..()

@@ -154,8 +154,21 @@
 /obj/item/rig/get_cell()
 	return cell
 
+/obj/item/rig/proc/space_rated()
+	if(!airtight || !helmet || !chest || get_pressure_weakness(0) || (chest.can_breach && chest.damage))
+		return FALSE
+	if(!min_cold_protection_temperature || min_cold_protection_temperature > TCMB)
+		return FALSE
+	var/coverage = 0
+	for(var/obj/item/clothing/piece in list(helmet, chest, gloves, boots))
+		coverage |= piece.body_parts_covered & piece.cold_protection
+	var/required = HEAD | FULL_TORSO | FULL_ARMS | FULL_LEGS
+	return (coverage & required) == required
+
 /obj/item/rig/examine(mob/user)
 	. = ..()
+	if(space_rated())
+		to_chat(user, SPAN_NOTICE("Rated for space use when sealed."))
 	if(wearer)
 		for(var/obj/item/piece in list(helmet,gloves,chest,boots))
 			if(!piece || piece.loc != wearer)

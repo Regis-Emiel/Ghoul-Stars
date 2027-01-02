@@ -146,6 +146,27 @@ var/global/const/NETWORK_FIFTH_DECK  = "Fifth Deck"
 	_input_on = TRUE
 	_output_on = TRUE
 
+/obj/machinery/power/smes/buildable/preset/torch/proc/genetorium_housing()
+	var/static/icon/sheet
+	if(!sheet)
+		sheet = icon(icon)
+		var/icon/body = icon(icon, "smes")
+		body.MapColors(0.25,0.16,0.15, 0.31,0.46,0.4, 0.1,0.1,0.23, 0,0,0)
+		sheet.Insert(body, "smes")
+	icon = sheet
+
+/obj/machinery/power/smes/buildable/preset/torch/substation_full/rust/Initialize()
+	genetorium_housing()
+	return ..()
+
+/obj/machinery/power/smes/buildable/preset/torch/engine_empty/Initialize()
+	genetorium_housing()
+	return ..()
+
+/obj/machinery/power/smes/buildable/preset/torch/substation/auxiliary/Initialize()
+	genetorium_housing()
+	return ..()
+
 // Shuttle SMES
 /obj/machinery/power/smes/buildable/preset/torch/shuttle
 	uncreated_component_parts = list(
@@ -166,6 +187,10 @@ var/global/const/NETWORK_FIFTH_DECK  = "Fifth Deck"
 	_input_on = TRUE
 	_output_on = TRUE
 	_fully_charged = TRUE
+
+/obj/machinery/power/smes/buildable/preset/torch/hangar/drive/Initialize()
+	genetorium_housing()
+	return ..()
 
 // Bridge Solars SMES. For those low pop rounds.
 /obj/machinery/power/smes/buildable/preset/torch/bridge_solar

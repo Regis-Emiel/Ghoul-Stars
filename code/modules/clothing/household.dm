@@ -27,6 +27,7 @@
 	heat_protection = UPPER_TORSO
 
 /obj/item/clothing/suit/armor/knight
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "household knight's power armour"
@@ -46,6 +47,7 @@
 	armor = list(melee = 15, bullet = 36, laser = 36, energy = 35, bomb = 35)
 
 /obj/item/clothing/suit/armor/grim/retainer
+	min_pressure_protection = 0
 	name = "flak lamellar suit"
 	default_quality = QUALITY_AVERAGE
 	desc = "A long coat of heavy black cloth, split behind for riding. Overlapping leather guards protect the shoulders and wrists. A pocket inside the breast takes a flak plate."
@@ -65,6 +67,7 @@
 	armor = list(melee = 9, bullet = 28, laser = 28, energy = 10, bomb = 10)
 
 /obj/item/clothing/head/helmet/knight
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "household knight's helm"
@@ -82,6 +85,7 @@
 	armor = list(melee = 14, bullet = 35, laser = 35, energy = 30, bomb = 30)
 
 /obj/item/clothing/head/helmet/retainer
+	min_pressure_protection = 0
 	name = "flak lamellar helm"
 	default_quality = QUALITY_AVERAGE
 	desc = "A black glass visor curves down to meet a small round respirator. A steel pipe runs beneath each cheek."
@@ -98,6 +102,7 @@
 	armor = list(melee = 10, bullet = 28, laser = 28, energy = 10, bomb = 12)
 
 /obj/item/clothing/gloves/knight
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	name = "gilt gauntlets"
 	desc = "Small steel plates overlap across each knuckle. A narrow gilt rim runs round the cuff."
@@ -111,6 +116,7 @@
 	armor = list(melee = 13, bullet = 32, laser = 32, energy = 20, bomb = 20)
 
 /obj/item/clothing/gloves/retainer
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/leather
 	name = "household leather gloves"
 	desc = "Soft black leather gloves with a second skin of rubber inside."
@@ -124,6 +130,7 @@
 	armor = list(melee = 6)
 
 /obj/item/clothing/shoes/knight
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	name = "gilt sabatons"
 	desc = "Articulated steel shoes with brass edging and thick, grooved soles."
@@ -137,6 +144,7 @@
 	armor = list(melee = 14, bullet = 34, laser = 34, energy = 24, bomb = 24)
 
 /obj/item/clothing/shoes/retainer
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/leather
 	name = "household riding boots"
 	desc = "Stiff black riding boots with reinforced toes and a pressure seal inside each cuff."

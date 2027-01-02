@@ -102,11 +102,11 @@
 
 
 /obj/item/storage/box/vox
-	name = "vox survival kit"
-	desc = "A box decorated in warning colors that contains a limited supply of survival tools. The panel and black stripe indicate this one contains nitrogen."
+	name = "Vox survival kit"
+	desc = "A black stripe marks the lid of this emergency oxygen kit."
 	icon_state = "survivalvox"
-	startswith = list(/obj/item/clothing/mask/breath = 1,
-					/obj/item/tank/nitrogen_emergency = 1,
+	startswith = list(/obj/item/clothing/mask/gas/vox = 1,
+					/obj/item/tank/oxygen_emergency_double = 1,
 					/obj/item/reagent_containers/hypospray/autoinjector/pouch_auto/inaprovaline = 1,
 					/obj/item/stack/medical/bruise_pack = 1,
 					/obj/item/device/flashlight/flare/glowstick = 1,

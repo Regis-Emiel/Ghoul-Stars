@@ -23,6 +23,58 @@
 	. = ..()
 	return INITIALIZE_HINT_LATELOAD
 
+/obj/item/material/minihoe/examine(mob/user, distance)
+	. = ..()
+	to_chat(user, SPAN_NOTICE("Use on dirt or grass to till a plot, or on a planted bed to remove weeds."))
+
+/obj/item/material/minihoe/use_before(atom/target, mob/living/user, click_parameters)
+	if(istype(target, /turf/simulated/floor))
+		var/turf/simulated/floor/ground = target
+		return ground.till_soil(src, user)
+	return ..()
+
+/obj/item/shovel
+	var/tilling = FALSE
+
+/obj/item/shovel/attack_self(mob/living/user)
+	tilling = !tilling
+	to_chat(user, SPAN_NOTICE("You ready \the [src] for [tilling ? "tilling" : "digging"]."))
+	return TRUE
+
+/obj/item/shovel/use_before(atom/target, mob/living/user, click_parameters)
+	if(tilling && istype(target, /turf/simulated/floor))
+		var/turf/simulated/floor/ground = target
+		return ground.till_soil(src, user)
+	return ..()
+
+/turf/simulated/floor/proc/can_till(mob/user)
+	var/surface = trench_surface()
+	return (surface == "grass" || surface == "dirt") && !trench && can_entrench(user)
+
+/turf/simulated/floor/proc/till_soil(obj/item/tool, mob/living/user)
+	if(!can_till(user))
+		to_chat(user, SPAN_WARNING("You need a clear patch of dirt or grass."))
+		return TRUE
+	user.visible_message(SPAN_NOTICE("\The [user] starts tilling the ground."))
+	if(do_after(user, 2 SECONDS, src, DO_PUBLIC_UNIQUE) && user.use_sanity_check(src, tool) && user.get_active_hand() == tool && can_till(user))
+		new /obj/machinery/portable_atmospherics/hydroponics/soil/tilled(src)
+	return TRUE
+
+/obj/machinery/portable_atmospherics/hydroponics/soil/tilled
+	name = "tilled soil"
+	waterlevel = 20
+	nutrilevel = 3
+
+/obj/machinery/portable_atmospherics/hydroponics/soil/tilled/use_tool(obj/item/O, mob/living/user, list/click_params)
+	if(!istype(O, /obj/item/shovel))
+		return ..()
+	if(seed)
+		to_chat(user, SPAN_WARNING("There is still a plant growing here."))
+		return TRUE
+	if(do_after(user, 2 SECONDS, src, DO_PUBLIC_UNIQUE) && user.use_sanity_check(src, O) && !seed)
+		qdel(src)
+	return TRUE
+
 // Holder for vine plants.
 // Icons for plants are generated as overlays, so setting it to invisible wouldn't work.
 // Hence using a blank icon.
@@ -35,7 +87,7 @@
 	var/list/connected_zlevels //cached for checking if we someone is obseving us so we should process
 
 /obj/machinery/portable_atmospherics/hydroponics/soil/is_burnable()
-	return ..() && seed.get_trait(TRAIT_HEAT_TOLERANCE) < 1000
+	return seed && ..() && seed.get_trait(TRAIT_HEAT_TOLERANCE) < 1000
 
 /obj/machinery/portable_atmospherics/hydroponics/soil/invisible/New(newloc,datum/seed/newseed, start_mature)
 	..()

@@ -125,13 +125,15 @@
 
 	var/initialized_areas_by_type = list()
 	for (var/mappath in mappaths)
-		var/datum/map_load_metadata/M = GLOB.maploader.load_map(file(mappath), x, y, no_changeturf = no_changeturf, initialized_areas_by_type = initialized_areas_by_type)
+		var/datum/map_load_metadata/M = GLOB.maploader.load_map(file(mappath), x, y, no_changeturf = no_changeturf, initialized_areas_by_type = initialized_areas_by_type, defer_lighting = TRUE)
 		if (M)
 			bounds = extend_bounds_if_needed(bounds, M.bounds)
 			atoms_to_initialise += M.atoms_to_initialise
 		else
 			log_debug("Failed to load map file [mappath] for [src].")
 			restore_shuttle_queue(shuttle_state)
+			for(var/light_z = initial_z to world.maxz)
+				create_lighting_overlays_zlevel(light_z)
 			return FALSE
 
 	var/list/loaded_levels = list()

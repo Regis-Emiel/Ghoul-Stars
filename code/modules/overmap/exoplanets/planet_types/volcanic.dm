@@ -5,20 +5,36 @@
 	planetary_area = /area/exoplanet/volcanic
 	rock_colors = list(COLOR_DARK_GRAY)
 	plant_colors = list("#a23c05","#3f1f0d","#662929","#ba6222","#7a5b3a","#120309")
-	map_generators = list(/datum/random_map/automata/cave_system/mountains/volcanic, /datum/random_map/noise/exoplanet/volcanic, /datum/random_map/noise/ore/filthy_rich)
+	surface_layouts = list(
+		/datum/surface_layout/template/volcanic/summit_pits,
+		/datum/surface_layout/template/volcanic/shield,
+		/datum/surface_layout/template/volcanic/fumaroles,
+		/datum/surface_layout/template/volcanic/crater_floor,
+		/datum/surface_layout/template/volcanic/radial_fissures,
+		/datum/surface_layout/template/volcanic/lava_beds,
+		/datum/surface_layout/template/volcanic/cinder_cones,
+		/datum/surface_layout/template/volcanic/broken_rim
+	)
+	map_generators = list(/datum/random_map/noise/exoplanet/volcanic, /datum/random_map/noise/ore/filthy_rich)
 	surface_color = "#261e19"
 	water_color = "#c74d00"
 	has_trees = FALSE
 	flora_diversity = 4
+
+/obj/overmap/visitable/sector/exoplanet/volcanic/New(nloc, max_x, max_y, list/paired_sites)
+	set_volcanic_fauna()
+	..()
+
+/obj/overmap/visitable/sector/exoplanet/proc/set_volcanic_fauna()
+	megafauna_types = list(/mob/living/simple_animal/planetary/pit_mauler)
 	fauna_types = list(
-		/mob/living/simple_animal/hostile/meat/horrorminer,
-		/mob/living/simple_animal/hostile/meat/abomination,
-		/mob/living/simple_animal/hostile/daemon/headcrab/infestor,
-		/mob/living/simple_animal/hostile/daemon/large,
-		/mob/living/simple_animal/passive/meatbeast,
+		/mob/living/simple_animal/planetary/cinder,
+		/mob/living/simple_animal/planetary/basalt,
+		/mob/living/simple_animal/planetary/ash,
+		/mob/living/simple_animal/planetary/furnace,
+		/mob/living/simple_animal/planetary/hound,
 		/mob/living/simple_animal/hostile/retaliate/beast/shantak/lava
 	)
-	megafauna_types = list(/mob/living/simple_animal/hostile/drake/ash, /mob/living/simple_animal/hostile/daemon/hulk)
 
 /obj/overmap/visitable/sector/exoplanet/volcanic/get_atmosphere_color()
 	var/air_color = ..()
@@ -38,9 +54,46 @@
 	..()
 	A.heat_damage_per_tick = 0 //animals not hot, no burning in lava
 
+/obj/overmap/visitable/sector/exoplanet/volcanic/plant_catalogue()
+	return volcanic_plants()
+
+/obj/overmap/visitable/sector/exoplanet/proc/volcanic_plants()
+	return list(
+		wild_plant("stonecrop", "bush2", "alien4", "#c4c051", list(/datum/reagent/water = list(2), /datum/reagent/nutriment = list(1))),
+		wild_plant("manna lichen", "algae", "algae", "#994069", list(/datum/reagent/nutriment = list(2), /datum/reagent/sugar = list(1))),
+		wild_plant("southernwood", "bush4", "stalk", "#908469", list(/datum/reagent/toxin/irritanttoxin = list(2))),
+		wild_plant("mullein", "stalk3", "flower3", "#edb14e", list(/datum/reagent/kelotane = list(1))),
+		wild_plant("masterwort", "carrot", "carrot2", "#9b7d65", list(/datum/reagent/nutriment = list(2)), growth = "root"),
+		wild_plant("calisaya", "bush6", "stalk", "#b46838", list(/datum/reagent/nutriment/tea = list(1))),
+		wild_plant("cudweed", "grass", "ambrosia", "#aba58e", list(/datum/reagent/bicaridine = list(1))),
+		wild_plant("spurge", "bush3", "resin", "#dccf78", list(/datum/reagent/toxin/irritanttoxin = list(3), /datum/reagent/toxin = list(2)), growth = "shrub"),
+		wild_plant("cayenne", "bush5", "chili", "#e75125", list(/datum/reagent/capsaicin = list(5)), kitchen_tag = "chili"),
+		wild_plant("madder", "carrot2", "carrot", "#b93831", list(/datum/reagent/toxin = list(2)), growth = "root"),
+		wild_plant("chiretta", "carrot", "carrot2", "#963331", list(/datum/reagent/toxin/irritanttoxin = list(1)), growth = "root"),
+		wild_plant("rock tripe", "mushroom3", "mushroom3", "#706055", list(/datum/reagent/nutriment = list(3))),
+		wild_plant("puffball", "mushroom2", "mushroom2", "#d9c8ad", list(/datum/reagent/nutriment = list(2)), kitchen_tag = "mushroom", growth = "fungus"),
+		wild_plant("sulphur tuft", "mushroom4", "mushroom4", "#f3c51d", list(/datum/reagent/toxin = list(5)), growth = "fungus"),
+		wild_plant("earthstar", "mushroom6", "mushroom6", "#be9a62", list(/datum/reagent/toxin = list(2)), growth = "fungus"),
+		wild_plant("fireweed", "flower4", "flower4", "#d48dcb", list(/datum/reagent/nutriment = list(2)))
+	)
+
+/obj/overmap/visitable/sector/exoplanet/volcanic/select_predators()
+	volcanic_predators()
+
+/obj/overmap/visitable/sector/exoplanet/proc/volcanic_predators()
+	add_predators(/mob/living/simple_animal/xenoflora, 65, rand(2, 3), list(
+		/mob/living/simple_animal/xenoflora/heel = list("agave", 30),
+		/mob/living/simple_animal/xenoflora/still = list("caroba", 20),
+		/mob/living/simple_animal/xenoflora/blood = list("senega", 15)
+	))
+	add_predators(/mob/living/simple_animal/xenoflora/spore, 35, rand(1, 2), list(
+		/mob/living/simple_animal/xenoflora/spore/contact = list("boletus", 15),
+		/mob/living/simple_animal/xenoflora/spore/still = list("pyronema", 12),
+		/mob/living/simple_animal/xenoflora/spore/rush = list("calvatia", 8)
+	))
+
 /datum/random_map/noise/exoplanet/volcanic
 	descriptor = "volcanic exoplanet"
-	smoothing_iterations = 5
 	land_type = /turf/simulated/floor/exoplanet/volcanic
 	water_type = /turf/simulated/floor/exoplanet/lava
 	water_level_min = 5
@@ -77,17 +130,16 @@
 	icon_state = "cold"
 	dirt_color = COLOR_GRAY20
 
-/datum/random_map/automata/cave_system/mountains/volcanic
-	iterations = 2
-	descriptor = "space volcanic mountains"
-	wall_type =  /turf/simulated/mineral/volcanic
-	mineral_turf =  /turf/simulated/mineral/random/volcanic
-	rock_color = COLOR_DARK_GRAY
-
-/datum/random_map/automata/cave_system/mountains/volcanic/get_additional_spawns(value, turf/simulated/mineral/T)
-	..()
-	if(use_area && istype(T))
-		T.mined_turf = prob(90) ? use_area.base_turf : /turf/simulated/floor/exoplanet/lava
+/datum/random_map/noise/exoplanet/volcanic/get_additional_spawns(value, turf/T)
+	. = ..()
+	if(layout && istype(T, /turf/simulated/mineral))
+		var/turf/simulated/mineral/rock = T
+		rock.icon = 'icons/map_project/port/planet_ground.dmi'
+		if(rock.color == COLOR_DARK_GRAY)
+			rock.color = "#c7babc"
+		rock.queue_icon_update()
+		if(prob(10))
+			rock.mined_turf = /turf/simulated/floor/exoplanet/lava
 
 /turf/simulated/floor/exoplanet/lava
 	name = "lava"
@@ -157,3 +209,27 @@
 /turf/simulated/mineral/random/high_chance/volcanic
 	name = "volcanic rock"
 	color = COLOR_DARK_GRAY
+
+/datum/surface_layout/template/volcanic/summit_pits
+	terrain_file = 'maps/planets/volcanic/summit_pits.txt'
+
+/datum/surface_layout/template/volcanic/shield
+	terrain_file = 'maps/planets/volcanic/shield.txt'
+
+/datum/surface_layout/template/volcanic/fumaroles
+	terrain_file = 'maps/planets/volcanic/fumaroles.txt'
+
+/datum/surface_layout/template/volcanic/crater_floor
+	terrain_file = 'maps/planets/volcanic/crater_floor.txt'
+
+/datum/surface_layout/template/volcanic/radial_fissures
+	terrain_file = 'maps/planets/volcanic/radial_fissures.txt'
+
+/datum/surface_layout/template/volcanic/lava_beds
+	terrain_file = 'maps/planets/volcanic/lava_beds.txt'
+
+/datum/surface_layout/template/volcanic/cinder_cones
+	terrain_file = 'maps/planets/volcanic/cinder_cones.txt'
+
+/datum/surface_layout/template/volcanic/broken_rim
+	terrain_file = 'maps/planets/volcanic/broken_rim.txt'

@@ -92,6 +92,69 @@
 	return 1
 
 
+/datum/unit_test/tau_fields
+	name = "POWER: Tau drone and gravitic sheath"
+
+/datum/unit_test/tau_fields/start_test()
+	var/list/errors = list()
+	var/turf/site = get_safe_turf()
+	var/obj/machinery/power/shield_generator/ship/tau/projector = new(site)
+	if(projector.running != SHIELD_SPINNING_UP)
+		errors += "Projector started in state [projector.running]"
+	projector.running = SHIELD_RUNNING
+	projector.forceMove(get_step(site, NORTH))
+	if(projector.running != SHIELD_SPINNING_UP || !projector.spinup_counter)
+		errors += "Projector failed to restart after relocation"
+	projector.set_idle(TRUE)
+	projector.forceMove(site)
+	if(projector.running != SHIELD_IDLE)
+		errors += "Idle projector restarted"
+	qdel(projector)
+
+	var/mob/living/carbon/human/wearer = new(site, SPECIES_TAU)
+	var/obj/item/device/personal_shield/mv4/drone = new(site)
+	wearer.put_in_active_hand(drone)
+	drone.turn_on(wearer)
+	var/obj/item/projectile/beam/lasgun/shot = new(site)
+	shot.damage = 10
+	shot.armor_penetration = 0
+	for(var/i = 1 to 3)
+		if(!drone.shield || wearer.aura_check(AURA_TYPE_BULLET, shot, BP_CHEST))
+			errors += "MV4 missed shot [i]"
+	if(drone.shield || drone.power_cell.charge != 750)
+		errors += "Unexpected MV4 reserve [drone.power_cell.charge]"
+	drone.Process(50)
+	shot.damage = 60
+	if(!drone.shield || !wearer.aura_check(AURA_TYPE_BULLET, shot, BP_CHEST) || drone.shield)
+		errors += "Heavy shot failed to overload MV4"
+	var/mob/living/carbon/human/other = new(site, SPECIES_HUMAN)
+	other.skillset.skill_list[SKILL_DEVICES] = SKILL_EXPERIENCED
+	wearer.drop_from_inventory(drone)
+	other.put_in_active_hand(drone)
+	drone.Process(50)
+	if(drone.shield)
+		errors += "MV4 restarted for a new holder"
+	other.skillset.skill_list[SKILL_DEVICES] = SKILL_BASIC
+	drone.turn_on(other)
+	if(drone.shield)
+		errors += "Untrained human deployed MV4"
+	other.skillset.skill_list[SKILL_DEVICES] = SKILL_EXPERIENCED
+	drone.turn_on(other)
+	if(!drone.shield)
+		errors += "Experienced operator could not restart MV4"
+	drone.emp_act(1)
+	if(QDELETED(drone) || drone.shield)
+		errors += "MV4 failed EMP shutdown"
+	qdel(shot)
+	qdel(drone)
+	qdel(other)
+	qdel(wearer)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Fields checked.")
+	return TRUE
+
 /datum/unit_test/void_shield
 	name = "POWER: Void shield interception and recovery"
 

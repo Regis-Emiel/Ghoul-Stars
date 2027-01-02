@@ -32,6 +32,9 @@
 	..()
 
 /turf/simulated/floor/exoplanet/use_tool(obj/item/C, mob/living/user, list/click_params)
+	if((locate(/obj/machinery/portable_atmospherics/hydroponics/soil/tilled) in src) && (istype(C, /obj/item/shovel) || istype(C, /obj/item/stack/tile)))
+		to_chat(user, SPAN_NOTICE("Level the tilled soil first."))
+		return TRUE
 	if(trench && (istype(C, /obj/item/shovel) || istype(C, /obj/item/stack/tile)))
 		to_chat(user, SPAN_NOTICE("Ctrl-click with a shovel to fill the trench first."))
 		return TRUE
@@ -42,7 +45,7 @@
 			return TRUE
 		visible_message(SPAN_NOTICE("\The [user] starts digging \the [src]"))
 		if(do_after(user, 5 SECONDS, src, DO_PUBLIC_UNIQUE))
-			if(!diggable || trench || surface != trench_surface() || !user.use_sanity_check(src, C))
+			if(!diggable || trench || (locate(/obj/machinery/portable_atmospherics/hydroponics/soil/tilled) in src) || surface != trench_surface() || !user.use_sanity_check(src, C))
 				return TRUE
 			to_chat(user,SPAN_NOTICE("You dig a deep pit."))
 			yield_trench_stone(surface)
@@ -58,6 +61,8 @@
 			USE_FEEDBACK_STACK_NOT_ENOUGH(T, 1, "to place a tile.")
 			return TRUE
 		T.use(1)
+		if(istype(src, /turf/simulated/floor/exoplanet/water/acid) && !(locate(/obj/structure/catwalk) in src) && !flooring)
+			user.acid_contact(HANDS|ARMS|FACE|EYES, 5)
 		playsound(src, 'sound/items/Deconstruct.ogg', 80, 1)
 		ChangeTurf(/turf/simulated/floor, FALSE, FALSE, TRUE)
 		return TRUE
@@ -112,6 +117,99 @@
 			turf_to_check.update_icon()
 
 //WAter
+/mob/living/var/tmp/next_acid_burn = 0
+
+/turf/simulated/floor/exoplanet/water/acid
+	name = "acidic water"
+	icon = 'icons/misc/beach.dmi'
+	icon_state = "seashallow"
+	color = "#8dd982"
+	movement_delay = 4
+	footstep_type = /singleton/footsteps/water
+	diggable = FALSE
+
+/turf/simulated/floor/exoplanet/water/acid/use_tool(obj/item/C, mob/living/user, list/click_params)
+	if(!istype(C, /obj/item/stack) || istype(C, /obj/item/stack/tile) || flooring || (locate(/obj/structure/catwalk) in src))
+		return ..()
+	. = ..()
+	if(flooring || (locate(/obj/structure/catwalk) in src))
+		movement_delay = 0
+		user.acid_contact(HANDS|ARMS|FACE|EYES, 5)
+
+/turf/simulated/floor/exoplanet/water/acid/get_fluid_depth()
+	return (flooring || (locate(/obj/structure/catwalk) in src)) ? 0 : FLUID_DEEP
+
+/turf/simulated/floor/exoplanet/water/acid/make_plating(place_product, defer_icon_update)
+	. = ..()
+	movement_delay = get_fluid_depth() ? initial(movement_delay) : 0
+
+/turf/simulated/floor/exoplanet/water/acid/is_flooded(lying_mob, absolute)
+	return !absolute && lying_mob && get_fluid_depth()
+
+/turf/simulated/floor/exoplanet/water/acid/Entered(atom/movable/AM)
+	. = ..()
+	var/mob/living/L = AM
+	if(istype(L) && L.loc == src && L.stat != DEAD)
+		movement_delay = get_fluid_depth() ? initial(movement_delay) : 0
+		START_PROCESSING(SSobj, src)
+		acid_burn(L, TRUE)
+
+/turf/simulated/floor/exoplanet/water/acid/Process()
+	var/occupied = FALSE
+	for(var/mob/living/L in src)
+		if(L.stat == DEAD)
+			continue
+		occupied = TRUE
+		acid_burn(L)
+	if(!occupied)
+		return PROCESS_KILL
+
+/turf/simulated/floor/exoplanet/water/acid/proc/acid_burn(mob/living/L, entering = FALSE)
+	if(world.time < L.next_acid_burn || L.can_overcome_gravity() || !get_fluid_depth())
+		return
+	// Keep the same burn interval when crossing several tiles.
+	L.next_acid_burn = world.time + 1 SECOND
+	if(entering && L.evade_hazard(src, 14))
+		return
+	L.acid_contact(FULL_TORSO|HANDS|LEGS|FEET|(L.lying ? (ARMS|FACE|EYES) : 0), 1)
+
+/mob/living/proc/acid_contact(zones, burn)
+	adjustFireLoss(5)
+
+/mob/living/carbon/human/acid_contact(zones, burn)
+	if(stat == DEAD)
+		return
+	var/covered = 0
+	for(var/obj/item/clothing/C in get_equipped_items())
+		covered |= C.body_parts_covered
+	var/exposed = zones & ~covered
+	var/hurt = FALSE
+	for(var/obj/item/organ/external/part in organs)
+		if(BP_IS_ROBOTIC(part) || part.is_stump())
+			continue
+		var/damage = 0
+		if(part.body_part == HEAD)
+			if(exposed & FACE)
+				damage += 14
+			if(exposed & EYES)
+				damage += 6
+		else if(part.body_part & exposed)
+			damage = burn
+		if(damage)
+			part.take_external_damage(0, damage, damage_scale = 1, defer_health = TRUE)
+			hurt = TRUE
+	if(hurt)
+		updatehealth()
+		if(burn > 1)
+			to_chat(src, SPAN_DANGER("Acid splashes across your exposed skin!"))
+
+/turf/simulated/floor/exoplanet/water/acid/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	return ..()
+
+/turf/simulated/floor/exoplanet/water
+	var/reagent_type
+
 /turf/simulated/floor/exoplanet/water/on_update_icon()
 	return
 
@@ -124,9 +222,9 @@
 	icon_state = "seashallow"
 	movement_delay = 2
 	footstep_type = /singleton/footsteps/water
-	var/reagent_type = /datum/reagent/water
+	reagent_type = /datum/reagent/water
 
-/turf/simulated/floor/exoplanet/water/shallow/use_tool(obj/item/O, mob/living/user, list/click_params)
+/turf/simulated/floor/exoplanet/water/use_tool(obj/item/O, mob/living/user, list/click_params)
 	var/obj/item/reagent_containers/RG = O
 	if (reagent_type && istype(RG) && RG.is_open_container() && RG.reagents)
 		RG.reagents.add_reagent(reagent_type, min(RG.volume - RG.reagents.total_volume, RG.amount_per_transfer_from_this))

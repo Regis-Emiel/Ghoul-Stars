@@ -81,6 +81,9 @@
 	var/spillover = 0
 	var/pure_brute = brute
 	if(!is_damageable(brute + burn))
+		// Overkill is clipped to a single limb's capacity below.
+		if(owner && loc == owner && (organ_tag == BP_HEAD || organ_tag == BP_CHEST) && !owner.isSynthetic() && owner.should_have_organ(BP_HEART) && !(owner.status_flags & GODMODE))
+			owner.critical_progress = 1
 		spillover =  brute_dam + burn_dam + brute - max_damage
 		if(spillover > 0)
 			brute = max(brute - spillover, 0)
@@ -327,10 +330,6 @@
 		pain = 0
 		return
 	var/last_pain = pain
-	if(owner)
-		amount -= (owner.chem_effects[CE_PAINKILLER]/3)
-		if(amount <= 0)
-			return
 	pain = max(0,min(max_damage,pain+amount))
 	if(owner && ((amount > 15 && prob(20)) || (amount > 30 && prob(60))))
 		owner.emote("scream")
@@ -338,7 +337,7 @@
 
 /obj/item/organ/external/proc/stun_act(stun_amount, agony_amount)
 	if(agony_amount && owner && can_feel_pain())
-		agony_amount -= (owner.chem_effects[CE_PAINKILLER]/2)//painkillers does wonders!
+		agony_amount -= owner.chem_effects[CE_PAINKILLER] / 4
 		agony_amount *= owner.felt_pain_multiplier()
 		agony_amount += get_pain()
 		if(agony_amount < 5) return

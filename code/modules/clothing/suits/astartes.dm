@@ -1,4 +1,5 @@
 /obj/item/clothing/suit/armor/astartes //Partial import
+	min_pressure_protection = 0
 	var/list/integrated_qualities
 	armor_repair_type = /singleton/armor_repair/astartes
 	default_quality = QUALITY_MASTERWORK

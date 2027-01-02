@@ -443,7 +443,7 @@ SUBSYSTEM_DEF(jobs)
 
 	var/datum/job/job = get_crew_job(rank)
 	var/list/spawn_in_storage
-	var/unspent_points
+	var/list/unspent_points
 
 	if(job)
 		if(H.client)
@@ -562,7 +562,7 @@ SUBSYSTEM_DEF(jobs)
 
 	job.post_equip_rank(H, alt_title || rank)
 	job.issue_papers(H)
-	if(unspent_points > 0)
+	if(unspent_points)
 		H.skillset.start_job_skill_selection(job, unspent_points)
 
 	return H

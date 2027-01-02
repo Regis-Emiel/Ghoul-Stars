@@ -7,11 +7,16 @@
 	var/last_conflict_time = null		// Last occurance of fighting being used, in world.time.
 	var/last_warned
 	var/warn_on_hunt = FALSE
+	var/planet_wildlife = FALSE
 	var/last_threaten_time = null		// Ditto but only for threats.
 	var/last_target_time = null			// Ditto for when we last switched targets, used to stop retaliate from gimping mobs
 
 	var/speak_chance = 0				// Probability that the mob talks (this is 'X in 200' chance since even 1/100 is pretty noisy)
 
+
+// Confusion and blind swings can bypass normal target selection.
+/datum/ai_holder/proc/wildlife_attack_ready(atom/A)
+	return stance == STANCE_FIGHT && A == target && !isnull(last_threaten_time) && world.time >= last_threaten_time + threaten_delay
 
 /datum/ai_holder/proc/should_threaten()
 	if (!threaten || (!hostile && !warn_on_hunt))
@@ -41,6 +46,8 @@
 		warning_emote()
 	if(creature_ai)
 		var/mob/living/simple_animal/S = holder
+		if(planet_wildlife)
+			S.next_creature_call = 0
 		S.creature_call()
 
 /datum/ai_holder/proc/warning_emote()
@@ -51,7 +58,8 @@
 		remove_target()
 		return
 	var/visible = can_see_target(target)
-	if(!visible || (!pursue_warning && aggression_range && get_dist(holder, target) > aggression_range))
+	var/out_of_range = !pursue_warning && aggression_range && get_dist(holder, target) > aggression_range
+	if(!visible || (out_of_range && !(planet_wildlife && check_attacker(target))))
 		var/turf/site = target_last_seen_turf
 		remove_target()
 		if(pursue_warning && site && site.z == holder.z && !stand_ground && !leader && !returns_home)

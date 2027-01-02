@@ -1,0 +1,48 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"d" = (/obj/decal/pit/wreck,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile2"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "technical_pile3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "trash_pile2"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"h" = (/obj/structure/barricade/barrels/three,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"i" = (/obj/structure/closet/warhammer/metal,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"j" = (/obj/structure/table/steel,/obj/random/loot/planet_parts{pixel_x = 4; pixel_y = 4},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"k" = (/obj/structure/table/steel,/obj/item/screwdriver{pixel_x = -6; pixel_y = 4},/obj/item/wirecutters{pixel_x = 6; pixel_y = 3},/obj/structure/pit_fixture{pixel_y = 32},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"l" = (/obj/structure/table/steel,/obj/decal{icon = 'icons/map_project/port/is12_industrial.dmi'; icon_state = "control_panel"; pixel_y = 3; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"m" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile5"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "trash_pile1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"p" = (/obj/structure/grille/warhammer,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"q" = (/obj/structure/bed/chair/warhammer/stoolw,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"r" = (/obj/structure/hivedecor/scrapper,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"s" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile4"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/decal/pit/rust,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"u" = (/obj/structure/hivedecor/industrial{name = "stripped press"; desc = "The cover is off and the brass die is missing."},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"v" = (/obj/item/remains/robot{pixel_x = -4; pixel_y = 3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"w" = (/obj/decal/cleanable/blood/oil,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"x" = (/obj/item/stack/material/rods{pixel_x = 5; pixel_y = 1},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/floor_decal/field/scrap,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"z" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"A" = (/obj/structure/rubble/house,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"B" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"C" = (/obj/structure/closet/crate/warhammer/is12,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"D" = (/obj/random/loot/planet_scrap,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"E" = (/obj/floor_decal/field/ruts,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"F" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"G" = (/obj/floor_decal/field/timber,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaa
+aaaaabbbbbbbccccbaa
+aaabbdefghbijklbaaa
+aabbmnoooopooqobaaa
+aabrstouvwoooobaaaa
+aaboooooooppoxbaaaa
+aabyzhooooABCDbaaaa
+aaabbbbEEFbbbaaaaaa
+aaaaaaGEEaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaa
+"}

@@ -41,15 +41,21 @@
 	if(src.dna)
 		M.dna = src.dna.Clone()
 
+	if(ishuman(M))
+		var/mob/living/carbon/human/H = M
+		if(subspecies)
+			H.set_species(subspecies)
+		// Keep the donor's identity, but use the replacement body's physiology.
+		H.dna.species = H.species.name
+		H.dna.real_name = H.real_name
+		H.sync_organ_dna()
+		H.fixblood()
+
 	if(mind)
 		mind.transfer_to(M)
 
 	if(key)
 		M.key = key
-
-	if(subspecies && istype(M,/mob/living/carbon/human))
-		var/mob/living/carbon/human/H = M
-		H.set_species(subspecies)
 
 	if(delete_old_mob)
 		QDEL_IN(src, 1)

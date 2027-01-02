@@ -5,6 +5,7 @@
 	var/list/playable_submaps = list()
 	var/list/preferred_site_templates
 	var/round_sites_generated = FALSE
+	var/loading_lobby_planet = FALSE
 	var/loading_lobby_sites = FALSE
 	var/lobby_sites_failed = FALSE
 	var/lobby_estimate = 0
@@ -17,22 +18,46 @@
 /datum/controller/subsystem/ticker/proc/can_prepare_lobby_sites()
 	if(!round_progressing || round_test_population || lobby_estimate || loading_lobby_sites || round_sites_generated || lobby_sites_failed)
 		return FALSE
+	if(pregame_timeleft <= 0)
+		return FALSE
+	if(round_plan?["kind"] == "Fixed")
+		// Check volunteers when terrain is ready. Even an unsuccessful roll sets round_population.
+		return !loading_lobby_planet && !round_population && round_plan["population"] > 0
 	if(round_plan && round_plan["kind"] != "Auto")
 		return FALSE
-	return pregame_timeleft > 0 && pregame_timeleft <= min(2 MINUTES, config.pre_game_time SECONDS * 2 / 3)
+	return pregame_timeleft <= min(2 MINUTES, config.pre_game_time SECONDS * 2 / 3)
 
-/datum/controller/subsystem/ticker/proc/prepare_lobby_sites()
+/datum/controller/subsystem/ticker/proc/prepare_lobby_sites(terrain_only = FALSE)
 	set waitfor = FALSE
-	loading_lobby_sites = TRUE
+	if(loading_lobby_sites || round_sites_generated || lobby_sites_failed)
+		return
+	if(terrain_only)
+		if(loading_lobby_planet || round_plan?["kind"] == "Manual" || !GLOB.using_map.use_overmap || !GLOB.using_map.num_exoplanets || GLOB.using_map.prepared_planets)
+			return
+		loading_lobby_planet = TRUE
+	else
+		loading_lobby_sites = TRUE
+
+	world.sleep_offline = FALSE
+	var/exception/failure
 	try
-		choose_gamemode(TRUE)
+		if(terrain_only)
+			sleep(world.tick_lag)
+			GLOB.using_map.prepare_planet_surfaces()
+		else
+			choose_gamemode(TRUE)
 	catch(var/exception/error)
+		failure = error
 		lobby_sites_failed = TRUE
-		loading_lobby_sites = FALSE
 		round_progressing = FALSE
 		message_admins("Map preparation failed. Restart the server to regenerate the map.")
-		throw error
-	loading_lobby_sites = FALSE
+	if(terrain_only)
+		loading_lobby_planet = FALSE
+	else
+		loading_lobby_sites = FALSE
+	world.sleep_offline = !loading_lobby_planet && !loading_lobby_sites
+	if(failure)
+		throw failure
 
 /datum/controller/subsystem/ticker/proc/auto_budget_for(population)
 	return 3 + round((max(11, population) - 11) / 2)
@@ -44,13 +69,39 @@
 	if(fexists(ROUND_PLAN_FILE))
 		var/savefile/plan_file = new(ROUND_PLAN_FILE)
 		plan_file["plan"] >> round_plan
+		if(plan_file["auto_delay"])
+			round_progressing = FALSE
+			plan_file["auto_delay"] << null
 		// Keep Manual for lobby retries in this world only.
 		if(round_plan?["kind"] == "Manual")
 			plan_file["plan"] << null
 
-/datum/controller/subsystem/ticker/proc/save_round_plan(list/plan)
+/datum/controller/subsystem/ticker/proc/pending_auto_delay()
+	if(!fexists(ROUND_PLAN_FILE))
+		return FALSE
+	var/savefile/plan_file = new(ROUND_PLAN_FILE)
+	return !!plan_file["auto_delay"]
+
+/datum/controller/subsystem/ticker/proc/set_auto_delay(enabled)
+	var/savefile/plan_file = new(ROUND_PLAN_FILE)
+	plan_file["auto_delay"] << enabled
+
+/datum/controller/subsystem/ticker/proc/pending_round_plan()
+	if(!fexists(ROUND_PLAN_FILE))
+		return
+	var/savefile/plan_file = new(ROUND_PLAN_FILE)
+	var/list/pending
+	plan_file["plan"] >> pending
+	return pending
+
+/datum/controller/subsystem/ticker/proc/save_round_plan(list/plan, list/original)
+	// A second admin may have saved or consumed the plan while the prompts were open.
+	var/list/pending = pending_round_plan()
+	if(isnull(pending) != isnull(original) || pending?["saved_at"] != original?["saved_at"])
+		return FALSE
 	var/savefile/plan_file = new(ROUND_PLAN_FILE)
 	plan_file["plan"] << plan
+	return TRUE
 
 /datum/controller/subsystem/ticker/proc/consume_round_plan()
 	if(!round_plan || round_plan["kind"] == "Manual")
@@ -189,6 +240,10 @@
 		preferred_site_templates |= planned_sites
 
 	if(!round_sites_generated)
+		// Auto can reserve the roster on time while terrain is still being laid.
+		UNTIL(!loading_lobby_planet)
+		if(lobby_sites_failed)
+			return FALSE
 		if(!preload)
 			to_world(SPAN_INFO("Preparing the round."))
 		var/started = Uptime()
@@ -266,11 +321,30 @@
 		return
 
 	var/client/admin = usr.client
-	var/selection = input(admin, "How should the next round be selected?", "Set Next Round") as null|anything in list("Auto", "Fixed", "Manual")
-	if(!selection)
+	var/list/original = SSticker.pending_round_plan()
+	var/current = "No plan queued."
+	if(original)
+		current = "Queued for restart: [original["kind"]]"
+		if(original["mode"])
+			current += " ([SSticker.mode_names[original["mode"]] || original["mode"]], [length(original["sites"])] extra sites)"
+		if(original["dungeon"])
+			current += ", [original["dungeon"]]"
+		if(original["population"])
+			current += " ([original["population"]] players)"
+		current += ", [original["planet"] || "random planet"]."
+	var/selection = input(admin, "[current]\nExit or cancel at any step to leave the plan unchanged.", "Set Next Round", "Exit") as null|anything in list("Exit", "Auto", "Fixed", "Manual")
+	if(!selection || selection == "Exit")
 		return
 	var/list/plan = list("kind" = selection)
 	var/list/extra_names = list()
+	if(GLOB.using_map.use_overmap && GLOB.using_map.num_exoplanets)
+		var/list/choices = GLOB.using_map.round_planet_types()
+		var/previous = original?["planet"]
+		var/planet = input(admin, "Choose the first planet for the next restart.", "Set Next Round", (previous && choices[previous]) ? previous : "Random") as null|anything in (list("Random", "Exit") + choices)
+		if(!planet || planet == "Exit")
+			return
+		if(choices[planet])
+			plan["planet"] = planet
 	if(selection == "Fixed")
 		var/expected = input(admin, "How many players do you expect to attend the next round?", "Set Next Round", 35) as null|num
 		if(isnull(expected) || expected < 1)
@@ -282,8 +356,8 @@
 			var/datum/game_mode/candidate = SSticker.mode_cache[tag]
 			if(candidate.round_plan_enabled && !(tag in config.disallowed_modes))
 				modes[candidate.name] = tag
-		var/mode_name = input(admin, "Pick the game mode.", "Set Next Round") as null|anything in modes
-		if(!mode_name)
+		var/mode_name = input(admin, "Pick the game mode.", "Set Next Round") as null|anything in (list("Exit") + modes)
+		if(!mode_name || mode_name == "Exit")
 			return
 		plan["mode"] = modes[mode_name]
 		var/datum/game_mode/chosen = SSticker.mode_cache[plan["mode"]]
@@ -307,8 +381,10 @@
 					options["[template.name] ([label])"] = archetype
 			if(!length(options) && !length(dungeons))
 				break
-			var/site_name = input(admin, "Optional sites. A selected dungeon bypasses its spawn roll on the first planet with room. Cancel or select Done to finish.", "Set Next Round") as null|anything in (list("Done") + options + dungeons)
-			if(!site_name || site_name == "Done")
+			var/site_name = input(admin, "Optional sites. A selected dungeon bypasses its spawn roll on the first planet with room. Select Done to continue or Exit to discard the plan.", "Set Next Round") as null|anything in (list("Done", "Exit") + options + dungeons)
+			if(!site_name || site_name == "Exit")
+				return
+			if(site_name == "Done")
 				break
 			if(dungeons[site_name])
 				plan["dungeon"] = dungeons[site_name]
@@ -329,12 +405,17 @@
 		summary += " ([expected] expected players, up to [away_slots] playable points including the mode cost)"
 	else if(selection == "Manual")
 		summary += " ([SSticker.mode_names[plan["mode"]]]). Extra sites: [length(extra_names) ? english_list(extra_names) : "none"]. Applies to one restart, even if setup fails."
+	if(GLOB.using_map.use_overmap && GLOB.using_map.num_exoplanets)
+		summary += " Planet: [plan["planet"] || "Random"]."
 	if(SSticker.round_test_population)
 		summary += " Test override is active ([SSticker.round_test_population] players, Exploration disabled)."
-	if(alert(admin, "Save the following plan for the next restart? [summary]", "Set Next Round", "Save", "Cancel") != "Save" || !check_rights(R_ADMIN, TRUE, admin))
+	var/confirmation = input(admin, "[current]\n\nSave this plan for the next restart?\n[summary]", "Set Next Round", "Cancel") as null|anything in list("Cancel", "Save")
+	if(confirmation != "Save" || !check_rights(R_ADMIN, TRUE, admin))
 		return
 	plan["saved_at"] = "[world.realtime]-[world.time]-[rand(1, 1000000)]"
-	SSticker.save_round_plan(plan)
+	if(!SSticker.save_round_plan(plan, original))
+		to_chat(admin, SPAN_WARNING("The queued plan changed while you were editing it. Nothing was saved. Reopen Set Round to review the current plan."))
+		return
 	log_and_message_admins("set the next round to [summary].", admin.mob)
 
 #undef ROUND_PLAN_FILE

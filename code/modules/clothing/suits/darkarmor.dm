@@ -2,6 +2,7 @@
 // ASSFARTES
 
 /obj/item/clothing/suit/armor/astartes/scout
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "Astartes Scout carapace" // Note to self. Make astartes under uniform not allow utility slots. Alongside other heavily armored ones to avoid bodyglove stacking.
@@ -701,6 +702,8 @@
 
 // Tau
 /obj/item/clothing/suit/armor/tau
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	power_armour_grade = /singleton/power_armour/tau
 	fixed_systems = TRUE
 	armor_repair_type = /singleton/armor_repair/carapace
@@ -747,6 +750,7 @@
 		)
 
 /obj/item/clothing/suit/armor/tau/scout
+	min_pressure_protection = null
 	name = "fire warrior scout suit"
 	default_quality = QUALITY_GOOD
 	desc = "The impeccable yellow and brown armor of the Tau warrior caste. This one is specially modified for use by recon elements of the Tau warriors."
@@ -811,6 +815,8 @@
 		)
 
 /obj/item/clothing/suit/armor/eldar/corsair
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	name = "corsair armour"
 	default_quality = QUALITY_GOOD
 	desc = "The dark and shadowy armor of a voidscarred Corsair.."

@@ -15,16 +15,18 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 28
+	attribute_points = 48
+	combat_points = 16
+	skill_points = 48
 	min_skill = list( // 9 points
 		SKILL_BUREAUCRACY = SKILL_BASIC, // 1 point
 		SKILL_EVA = SKILL_TRAINED, // 2 points
-		SKILL_SCIENCE = SKILL_TRAINED, // 4 points
+		SKILL_DEVICES = SKILL_TRAINED, // 4 points
 		SKILL_PILOT = SKILL_BASIC // 2 points
 	)
 
 	max_skill = list(   SKILL_PILOT       = SKILL_MAX,
-	                    SKILL_SCIENCE     = SKILL_MAX,
+	                    SKILL_DEVICES     = SKILL_MAX,
 	                    SKILL_COMBAT      = SKILL_EXPERIENCED,
 	                    SKILL_GUNS     = SKILL_EXPERIENCED)
 
@@ -76,7 +78,7 @@
 
 	max_skill = list(
 		SKILL_PILOT = SKILL_MAX,
-		SKILL_SCIENCE = SKILL_MAX
+		SKILL_DEVICES = SKILL_MAX
 	)
 
 /datum/job/explorer
@@ -101,7 +103,7 @@
 	)
 
 	max_skill = list(   SKILL_PILOT       = SKILL_MAX,
-	                    SKILL_SCIENCE     = SKILL_MAX,
+	                    SKILL_DEVICES     = SKILL_MAX,
 	                    SKILL_COMBAT      = SKILL_EXPERIENCED,
 	                    SKILL_GUNS     = SKILL_EXPERIENCED)
 

@@ -89,7 +89,8 @@ GLOBAL_DATUM_INIT(maploader, /dmm_suite, new)
 // cropMap: When true, the map will be cropped to fit the existing world dimensions (Optional).
 // measureOnly: When true, no changes will be made to the world (Optional).
 // no_changeturf: When true, turf/AfterChange won't be called on loaded turfs
-/dmm_suite/proc/load_map(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, clear_contents, lower_crop_x, lower_crop_y, upper_crop_x, upper_crop_y, initialized_areas_by_type)
+// defer_lighting: The template will light the completed levels after its after_load() hook.
+/dmm_suite/proc/load_map(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, clear_contents, lower_crop_x, lower_crop_y, upper_crop_x, upper_crop_y, initialized_areas_by_type, defer_lighting = FALSE)
 	//How I wish for RAII
 	Master.StartLoadingMap()
 	space_key = null
@@ -98,7 +99,7 @@ GLOBAL_DATUM_INIT(maploader, /dmm_suite, new)
 		initialized_areas_by_type[world.area] = locate(world.area)
 	var/initial_stage = SSatoms.atom_init_stage
 	try
-		. = load_map_impl(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, clear_contents, lower_crop_x, upper_crop_x, lower_crop_y, upper_crop_y, initialized_areas_by_type)
+		. = load_map_impl(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, clear_contents, lower_crop_x, upper_crop_x, lower_crop_y, upper_crop_y, initialized_areas_by_type, defer_lighting)
 	catch(var/exception/e)
 		if(SSatoms.atom_init_stage == INITIALIZATION_INSSATOMS_LATE && initial_stage != INITIALIZATION_INSSATOMS_LATE)
 			SSatoms.map_loader_stop()
@@ -109,7 +110,7 @@ GLOBAL_DATUM_INIT(maploader, /dmm_suite, new)
 		return null
 	Master.StopLoadingMap()
 
-/dmm_suite/proc/load_map_impl(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, clear_contents, x_lower = -INFINITY, x_upper = INFINITY, y_lower = -INFINITY, y_upper = INFINITY, initialized_areas_by_type)
+/dmm_suite/proc/load_map_impl(dmm_file, x_offset, y_offset, z_offset, cropMap, measureOnly, no_changeturf, clear_contents, x_lower = -INFINITY, x_upper = INFINITY, y_lower = -INFINITY, y_upper = INFINITY, initialized_areas_by_type, defer_lighting = FALSE)
 	var/tfile = dmm_file//the map file we're creating
 	if(isfile(tfile))
 		tfile = file2text(tfile)
@@ -239,7 +240,7 @@ GLOBAL_DATUM_INIT(maploader, /dmm_suite, new)
 							maxx = max(maxx, xcrd)
 							++xcrd
 					--ycrd
-				if (zexpansion)
+				if (zexpansion && !defer_lighting)
 					create_lighting_overlays_zlevel(zcrd)
 
 			bounds[MAP_MAXX] = clamp(max(bounds[MAP_MAXX], cropMap ? min(maxx, world.maxx) : maxx), x_lower, x_upper)

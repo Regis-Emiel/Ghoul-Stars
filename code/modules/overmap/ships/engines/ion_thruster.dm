@@ -39,7 +39,7 @@
 
 /obj/machinery/ion_engine
 	name = "ion propulsion device"
-	desc = "An advanced ion propulsion device, using energy and minutes amount of gas to generate thrust."
+	desc = "An electric ion drive."
 	icon = 'icons/obj/machines/ship_engine.dmi'
 	icon_state = "nozzle"
 	power_channel = ENVIRON
@@ -52,9 +52,14 @@
 	var/burn_cost = 750
 	var/generated_thrust = 3.5
 
-/obj/machinery/ion_engine/Initialize()
+/obj/machinery/ion_engine/Initialize(mapload)
 	. = ..()
 	controller = new(src)
+	if(!mapload)
+		for(var/obj/overmap/visitable/ship/ship in SSshuttle.ships)
+			if(ship.check_ownership(src))
+				ship.engines |= controller
+				break
 
 /obj/machinery/ion_engine/Destroy()
 	QDEL_NULL(controller)
@@ -63,22 +68,35 @@
 /obj/machinery/ion_engine/proc/get_status()
 	. = list()
 	.+= "Location: [get_area(src)]."
-	if(!powered())
+	if(!is_powered())
 		.+= "Insufficient power to operate."
 
 	. = jointext(.,"<br>")
 
 /obj/machinery/ion_engine/proc/is_on()
-	return on && operable() && powered() && can_use_power_oneoff(burn_cost) <= 0
+	return on && operable() && (power_channel == LOCAL || powered()) && can_use_power_oneoff(burn_cost) <= 0
 
-/obj/machinery/ion_engine/proc/burn()
+/obj/machinery/ion_engine/proc/burn(load = 1, quiet = FALSE)
 	var/thrust = get_thrust()
-	if(!thrust || use_power_oneoff(burn_cost) > 0)
+	if(thrust <= 0 || load < 1 || use_power_oneoff(burn_cost * load) > 0)
 		return 0
 	return thrust
 
 /obj/machinery/ion_engine/proc/get_thrust()
 	return is_on() ? thrust_limit * generated_thrust : 0
+
+// Fixed-route shuttles and escape pods carry their own cells.
+/obj/machinery/ion_engine/pod
+	icon = 'icons/turf/shuttle.dmi'
+	icon_state = "propulsion"
+	density = TRUE
+	opacity = TRUE
+	idle_power_usage = 0
+	power_channel = LOCAL
+	uncreated_component_parts = list(
+		/obj/item/stock_parts/power/battery = 1,
+		/obj/item/cell/standard = 1
+	)
 
 /obj/item/stock_parts/circuitboard/engine/ion
 	name = "circuit board (ion propulsion device)"

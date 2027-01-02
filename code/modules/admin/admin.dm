@@ -633,6 +633,9 @@ var/global/floorIsLava = 0
 		<center><B>Game Panel</B></center><hr>\n
 		<A href='byond://?src=\ref[src];set_round=1'>Set-Round</A><br>
 		"}
+	if(check_rights(R_SERVER, FALSE))
+		var/pending = SSticker.pending_auto_delay()
+		dat += "<a href='byond://?src=\ref[src];auto_delay=[pending ? "off" : "on"]'>[pending ? "Disable" : "Enable"] Auto Delay (next round)</a><br>"
 	dat += {"
 		<BR>
 		<A href='byond://?src=\ref[src];create_object=1'>Create Object</A><br>
@@ -883,6 +886,22 @@ GLOBAL_VAR_INIT(skip_allow_lists, FALSE)
 		to_world("<B>You may no longer respawn :(</B>")
 	log_and_message_admins("toggled respawn to [config.abandon_allowed ? "On" : "Off"].")
 	world.update_status()
+
+/datum/admins/proc/auto_delay()
+	set category = "Server"
+	set name = "Auto Delay"
+	set desc = "Toggle a paused lobby for the next restart only."
+
+	if(check_rights(R_SERVER))
+		set_next_delay(!SSticker.pending_auto_delay())
+
+/datum/admins/proc/set_next_delay(enabled)
+	if(!check_rights(R_SERVER))
+		return
+	SSticker.set_auto_delay(enabled)
+	log_and_message_admins("[enabled ? "enabled" : "disabled"] Auto Delay for the next round.")
+	if(enabled)
+		to_chat(usr, SPAN_NOTICE("The next lobby will start paused. Use Delay Round to resume the countdown or Start Now to start immediately."))
 
 /datum/admins/proc/delay()
 	set category = "Round Management"

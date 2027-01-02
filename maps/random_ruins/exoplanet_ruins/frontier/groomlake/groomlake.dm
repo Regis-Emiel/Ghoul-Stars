@@ -52,8 +52,30 @@
 	if(entrance && exit_stairs)
 		entrance.counterpart = exit_stairs
 		exit_stairs.counterpart = entrance
+		if(type == /datum/map_template/groomlake)
+			place_escapees(atoms)
+			new /datum/groomlake_watch(atoms)
+			// East and west seating in Safre Tavern.
+			party_spawns(exit_stairs, list(
+				list(list(2,6), list(3,7), list(4,6), list(5,7), list(6,6)),
+				list(list(-5,7), list(-4,8), list(-3,7), list(-5,9), list(-3,9))
+			))
 		for(var/obj/landmark/needlewort/site in atoms)
 			site.entrance = entrance
+
+/datum/map_template/groomlake/proc/party_spawns(obj/effect/map_effect/portal/cave_stairs/up/stairs, list/groups)
+	var/label = SSticker.adventurer_sites[name] ? "[name] (Z[stairs.z])" : name
+	var/list/areas = list()
+	for(var/list/offsets in groups)
+		var/list/sites = list()
+		for(var/list/offset in offsets)
+			var/turf/T = locate(stairs.x + offset[1], stairs.y + offset[2], stairs.z)
+			if(T && get_dist(T, stairs) >= 6)
+				sites[T] = stairs
+		if(length(sites) == 5)
+			areas += list(sites)
+	if(length(areas) >= 2 && length(areas) <= 3)
+		SSticker.adventurer_sites[label] = areas
 
 /area/groomlake
 	name = "Underground cavern"
@@ -468,3 +490,217 @@
 /obj/structure/closet/crate/warhammer/mining/groomlake
 	name = "ore cart"
 	desc = "The flanges on its wheels have worn down to thin ridges."
+
+/obj/landmark/groomlake_escapee
+	name = "Groomlake broodling"
+	icon = 'icons/effects/crayondecal.dmi'
+	icon_state = "b"
+	var/spawn_type = /mob/living/simple_animal/hostile/daemon/zygote
+
+/obj/landmark/groomlake_escapee/worm
+	name = "Groomlake worm"
+	icon_state = "w"
+	spawn_type = /mob/living/simple_animal/hostile/daemon/zygote/worm
+
+/datum/map_template/groomlake/proc/place_escapees(list/atoms)
+	var/list/sites = list()
+	for(var/obj/landmark/groomlake_escapee/marker in atoms)
+		var/turf/T = get_turf(marker)
+		if(T && !T.contains_dense_objects() && !(locate(/mob/living) in T))
+			sites[T] = marker.spawn_type
+		qdel(marker)
+
+	var/list/occupied = list()
+	var/limit = rand(4, 6)
+	for(var/turf/site in shuffle(sites))
+		var/clear = TRUE
+		for(var/turf/other in occupied)
+			if(get_dist(site, other) < 18)
+				clear = FALSE
+				break
+		if(!clear)
+			continue
+		var/path = sites[site]
+		var/mob/living/simple_animal/hostile/daemon/D = new path(site)
+		D.ai_holder.wander = FALSE
+		D.ai_holder.shot_hearing = 0
+		D.ai_holder.run_hearing = 0
+		occupied += site
+		if(length(occupied) >= limit)
+			break
+
+/obj/structure/hivedecor/groomlake/watch_statue
+	name = "old statue"
+	desc = "A hooded figure with folded wings. A fine seam runs down the middle of the plinth."
+	icon = 'icons/obj/64x64.dmi'
+	icon_state = "statue"
+	color = "#b7b2ab"
+	pixel_x = -15
+
+/datum/groomlake_watch
+	var/list/pods = list()
+	var/triggered = FALSE
+
+/datum/groomlake_watch/New(list/atoms)
+	..()
+	// The machines are below street level. Breaking the stone cover leaves the pod intact.
+	for(var/obj/structure/hivedecor/groomlake/watch_statue/statue in atoms)
+		pods += get_turf(statue)
+	for(var/obj/structure/living_flesh/vat/V in atoms)
+		if(V.basin && !V.basin.first_attack)
+			V.basin.first_attack = new Callback(src, PROC_REF(alert_watch))
+
+/datum/groomlake_watch/proc/alert_watch()
+	if(triggered || !length(pods))
+		return
+	triggered = TRUE
+	addtimer(new Callback(src, PROC_REF(quake)), rand(60, 180) SECONDS)
+
+/datum/groomlake_watch/proc/quake()
+	var/turf/origin = pods[1]
+	for(var/mob/living/L as anything in GLOB.living_players)
+		var/turf/T = get_turf(L)
+		if(!T || T.z != origin.z || !L.client)
+			continue
+		L.playsound_local(T, 'sound/effects/explosionfar.ogg', 65, FALSE, 29000)
+		to_chat(L, SPAN_WARNING("A deep rumble rises from beneath the floor. The ground heaves."))
+		shake_camera(L, 18, 1)
+	addtimer(new Callback(src, PROC_REF(deploy)), 2 SECONDS)
+
+/datum/groomlake_watch/proc/deploy()
+	var/datum/ai_hordes/hordes = new
+	var/remaining = horde_spawn_count(3)
+	for(var/turf/site in shuffle(pods))
+		var/obj/structure/hivedecor/groomlake/watch_statue/S = locate() in site
+		if(S)
+			S.visible_message(SPAN_DANGER("The plinth splits and \the [S] sinks into the street!"))
+			qdel(S)
+		var/turf/exit = site
+		if(exit.contains_dense_objects() || (locate(/mob/living) in exit))
+			exit = null
+			for(var/d in GLOB.cardinal)
+				var/turf/T = get_step(site, d)
+				if(T && !T.contains_dense_objects() && !(locate(/mob/living) in T))
+					exit = T
+					break
+		if(!exit)
+			continue
+		var/mob/living/simple_animal/hostile/hivebot/range/groomlake/M = new(exit)
+		hordes.join(M.ai_holder, "Groomlake")
+		M.creature_call()
+		if(--remaining <= 0)
+			break
+	pods.Cut()
+
+/mob/living/simple_animal/hostile/hivebot/range/groomlake
+	name = "machine horror"
+	desc = "A blunt iron head sits low between the shoulders. Thick cables feed a plasma gun in place of its right hand."
+	icon = 'icons/map_project/port/groomlake_watch.dmi'
+	icon_state = "watch"
+	icon_living = "watch"
+	icon_dead = "watch_dead"
+	faction = "Groomlake"
+	health = 475
+	maxhealth = 475
+	skillset = /datum/skillset/combat_animal/heavy_machine
+	can_bleed = FALSE
+	melee_attack_delay = 6
+	natural_weapon = /obj/item/natural_weapon/groomlake_fist
+	attack_sound = 'sound/voice/critters/borg_spot1.ogg'
+	var/next_footfall = 0
+	natural_armor = list(melee = ARMOR_MELEE_CARAPACE, bullet = ARMOR_BALLISTIC_CARAPACE, laser = ARMOR_LASER_CARAPACE)
+	projectiletype = /obj/item/projectile/energy/ion/plasma
+	base_attack_cooldown = 4 SECONDS
+	say_list_type = /datum/say_list
+	ai_holder = /datum/ai_holder/simple_animal/ranged/groomlake
+
+/mob/living/simple_animal/hostile/hivebot/range/groomlake/configure_projectile(obj/item/projectile/P)
+	..()
+	P.fire_sound = 'sound/warhammer/gunshot/imperial_plasma.ogg'
+
+/datum/ai_holder/simple_animal/ranged/groomlake
+	aggression_range = 7
+	wander = FALSE
+	cooperative = TRUE
+	intelligence_level = AI_SMART
+	lose_target_timeout = 30 SECONDS
+	conserve_ammo = TRUE
+	violent_breakthrough = TRUE
+	shot_hearing = 14
+	run_hearing = 0
+	pursue_warning = TRUE
+	threaten_delay = 2 SECONDS
+
+/obj/item/natural_weapon/groomlake_fist
+	name = "iron fist"
+	force = 42
+	armor_penetration = 18
+	attack_cooldown = 2 SECONDS
+	attack_verb = list("crushed", "hammered")
+
+/mob/living/simple_animal/hostile/hivebot/range/groomlake/Move()
+	var/turf/from = loc
+	. = ..()
+	if(. && from != loc && !stat && world.time >= next_footfall)
+		next_footfall = world.time + 5
+		playsound(src, 'sound/mecha/mechstep01.ogg', 48, TRUE)
+
+/mob/living/simple_animal/hostile/hivebot/range/groomlake/creature_call()
+	if(world.time < next_creature_call)
+		return
+	next_creature_call = world.time + 7 SECONDS
+	playsound(src, pick(attack_sound, 'sound/voice/critters/borg_spot2.ogg'), 50, FALSE, frequency = 32000)
+
+/mob/living/simple_animal/hostile/hivebot/range/groomlake/death()
+	if(stat == DEAD || QDELETED(src))
+		return
+	var/turf/site = get_turf(src)
+	if(site)
+		new /obj/item/rnd/illegal8(site)
+		new /obj/structure/hivedecor/groomlake/derelict/bank/watch_wreck(site)
+	return ..()
+
+/obj/structure/hivedecor/groomlake/derelict/bank/watch_wreck
+	name = "machine horror wreck"
+	desc = "The chest plating has split along the seam. A bundle of silver wires hangs from the opening."
+	icon = 'icons/map_project/port/groomlake_watch.dmi'
+	icon_state = "watch_dead"
+	density = FALSE
+
+/datum/ai_holder/simple_animal/ranged/groomlake/try_sidestep(atom/A)
+	if(!hordes || target != A || !isliving(A) || busy || world.time < next_sidestep || get_dist(holder, A) <= 1)
+		return ..()
+	// Split firing lanes when two machines are pressing the same target.
+	for(var/datum/ai_holder/ally as anything in hordes.members)
+		if(ally == src || ally.target != A || !ally.holder || ally.holder.z != holder.z)
+			continue
+		var/direction = get_dir(holder, A)
+		var/angle = (direction in GLOB.cornerdirs) ? 45 : 90
+		var/turf/best
+		var/gap = get_dist(holder, ally.holder)
+		for(var/side in list(angle, -angle))
+			var/turf/T = get_step(holder, turn(direction, side))
+			if(!T || get_dist(T, ally.holder) <= gap || get_dist(T, A) > get_dist(holder, A) || is_blocked_turf(T) || (locate(/mob/living) in T))
+				continue
+			best = T
+			gap = get_dist(T, ally.holder)
+		if(best && holder.IMove(best) == MOVEMENT_SUCCESSFUL)
+			next_sidestep = world.time + 3 SECONDS
+			holder.face_atom(A)
+			return TRUE
+	return ..()
+
+/datum/ai_holder/simple_animal/ranged/groomlake/destroy_surroundings(direction, violent = FALSE)
+	var/turf/T = direction ? get_step(holder, direction) : get_turf(holder)
+	if(!T || !holder.Adjacent(T))
+		return FALSE
+	for(var/obj/machinery/door/D in T)
+		if(!D.density)
+			continue
+		if(!istype(D, /obj/machinery/door/unpowered) && D.type != /obj/machinery/door/airlock/warhammer/groomlake && D.type != /obj/machinery/door/airlock/warhammer/groomlake/entry && D.type != /obj/machinery/door/airlock/warhammer/groomlake/glass)
+			return FALSE
+		if(!violent && !D.operating && D.can_open(TRUE))
+			D.open(TRUE)
+			return TRUE
+		return FALSE
+	return ..()

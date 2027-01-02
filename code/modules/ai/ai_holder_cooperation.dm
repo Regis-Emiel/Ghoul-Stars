@@ -2,6 +2,7 @@
 /datum/ai_holder
 	/// If true, asks allies to help when fighting something.
 	var/cooperative = FALSE
+	var/assist_adjacent = FALSE
 
 	/// How far away calls for help will go for.
 	var/call_distance = 10
@@ -113,7 +114,7 @@
 		if (!can_attack(their_target, vision_required = FALSE))
 			ai_log("help_requested() : Help requested by [friend] but we don't want to fight their target.", AI_LOG_INFO)
 			return
-		if (get_dist(holder, friend) <= follow_distance)
+		if (!assist_adjacent && get_dist(holder, friend) <= follow_distance)
 			ai_log("help_requested() : Help requested by [friend] but we're already here.", AI_LOG_INFO)
 			return
 		if (get_dist(holder, friend) <= vision_range) // Within our sight.

@@ -26,6 +26,7 @@
 	a_intent = I_HURT
 	var/strike_range = 1
 	var/strike_delay = 0
+	var/area_strike = FALSE
 	var/strike_interval = 3 SECONDS
 	var/next_strike = 0
 	var/warning
@@ -110,12 +111,13 @@
 	set waitfor = FALSE
 	next_strike = world.time + strike_interval
 	if(strike_delay)
+		var/turf/aim = H.loc
 		visible_message(SPAN_WARNING("\The [src] [warning]"))
 		do_windup_animation(H, strike_delay)
 		sleep(strike_delay)
 		if(QDELETED(src) || !isturf(loc) || health <= 0 || incapacitated())
 			return
-		if(!can_sense(H) || !triggered_by(H))
+		if(!can_sense(H) || (!area_strike && H.loc != aim) || !triggered_by(H))
 			visible_message(SPAN_NOTICE("\The [src] settles back down."))
 			return
 	strike(H)
@@ -200,17 +202,22 @@
 	health = 40
 	maxhealth = 40
 	strike_range = 2
+	area_strike = TRUE
+	var/pressure_trigger = FALSE
 	strike_delay = 2 SECONDS
 	strike_interval = 8 SECONDS
 	warning = "swells and hisses through its gills!"
 
 /mob/living/simple_animal/xenoflora/spore/can_sense(mob/living/carbon/human/H)
-	return ..() && H.need_breathe() && !H.internal
+	return ..() && (pressure_trigger || can_inhale(H))
+
+/mob/living/simple_animal/xenoflora/spore/proc/can_inhale(mob/living/carbon/human/H)
+	return H.need_breathe() && !H.internal
 
 /mob/living/simple_animal/xenoflora/spore/strike()
 	visible_message(SPAN_DANGER("\The [src] vents a cloud of sickly spores!"))
 	for(var/mob/living/carbon/human/H in view(strike_range, src))
-		if(can_sense(H))
+		if(can_sense(H) && can_inhale(H))
 			H.adjustToxLoss(toxin_load)
 			H.emote("cough")
 
@@ -388,6 +395,7 @@
 
 /mob/living/simple_animal/xenoflora/spore/contact
 	name = "blister puff"
+	pressure_trigger = TRUE
 	desc = "Stepping on a cap ruptures it immediately. The thick cloud only reaches the neighbouring tiles."
 	icon = 'icons/obj/flora/hydroponics_growing.dmi'
 	icon_state = "mushroom10-3"

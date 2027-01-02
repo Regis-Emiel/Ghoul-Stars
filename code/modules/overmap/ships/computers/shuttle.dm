@@ -14,17 +14,13 @@
 /obj/machinery/computer/shuttle_control/explore/get_ui_data(datum/shuttle/autodock/overmap/shuttle)
 	. = ..()
 	if(istype(shuttle))
-		var/fuel = shuttle.available_fuel()
-		var/cost = shuttle.fuel_consumption
+		.["has_docking"] = shuttle.has_docking_pair()
 		. += list(
 			"has_signature" = !!shuttle.flight_ship,
 			"running_dark" = shuttle.flight_ship?.running_dark,
 			"destination_name" = shuttle.get_destination_name(),
 			"can_pick" = shuttle.can_pick_destination(),
-			"fuel_usage" = cost,
-			"remaining_fuel" = round(fuel, 0.01),
-			"maneuvers" = cost ? floor(fuel / cost) : 0,
-			"fuel_span" = fuel < cost * 2 ? "bad" : "good"
+			"ion_ready" = shuttle.ion_burn(TRUE)
 		)
 
 /obj/machinery/computer/shuttle_control/explore/handle_topic_href(datum/shuttle/autodock/overmap/shuttle, list/href_list, mob/user)

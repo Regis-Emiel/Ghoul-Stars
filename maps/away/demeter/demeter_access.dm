@@ -17,6 +17,16 @@ var/global/const/access_demeter = "access_demeter" //998
 
 /obj/machinery/door/airlock/autoname/command/demeter
 
+/obj/machinery/power/apc/derelict/demeter
+	req_access = list(access_demeter)
+
+/obj/machinery/power/apc/debug/demeter
+	req_access = list(access_demeter)
+
+/obj/machinery/alarm/server/demeter/New()
+	. = ..()
+	req_access = list(access_demeter)
+
 /obj/structure/closet/secure_closet/engineering_electrical/demeter
 	req_access = list(access_demeter)
 

@@ -12,9 +12,7 @@
 		"nav_corporate_3",
 		"nav_corporate_4",
 		"nav_corporate_5",
-		"nav_corporate_6",
-		"nav_corporate_7",
-		"nav_corporate_9"
+		"nav_corporate_7"
 	)
 
 /obj/overmap/visitable/sector/corporate/generate_skybox()
@@ -51,6 +49,10 @@
 
 	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/data_capsule)
 
+/datum/map_template/ruin/away_site/mining_corporate/init_atoms(list/atoms)
+	..()
+	setup_patrols(atoms)
+
 /obj/shuttle_landmark/corporate/nav1
 	name = "Asteroid Navpoint #1"
 	landmark_tag = "nav_corporate_1"
@@ -68,10 +70,9 @@
 	landmark_tag = "nav_corporate_4"
 
 /obj/shuttle_landmark/corporate/nav5
-	name = "Asteroid Landing zone #1"
+	name = "Asteroid Navpoint #5"
 	landmark_tag = "nav_corporate_5"
-	base_area = /area/mine/explored
-	base_turf = /turf/simulated/floor/asteroid
+	flags = SLANDMARK_FLAG_AUTOSET
 
 /obj/shuttle_landmark/corporate/nav7
 	name = "Asteroid Landing zone #2"
@@ -123,7 +124,6 @@
 	sound_landing = 'sound/effects/rocket_backwards.ogg'
 
 	range = 1
-	fuel_consumption = 0.5
 	warmup_time = 5
 	defer_initialisation = TRUE
 	skill_needed = SKILL_BASIC

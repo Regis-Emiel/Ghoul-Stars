@@ -36,7 +36,7 @@
 /obj/item/storage/box/donut
 	icon = 'icons/obj/food/food_storage.dmi'
 	icon_state = "donutbox"
-	name = "donut box"
+	name = "biscuit box"
 	contents_allowed = list(/obj/item/reagent_containers/food/snacks/donut)
 	foldable = /obj/item/stack/material/cardboard
 
@@ -46,10 +46,7 @@
 	ClearOverlays()
 	var/i = 0
 	for(var/obj/item/reagent_containers/food/snacks/donut/D in contents)
-		var/image/I = image('icons/obj/food/food_storage.dmi', "[i][D.overlay_state]")
-		if(D.overlay_state == "box-donut1")
-			I.color = D.filling_color
-		AddOverlays(I)
+		AddOverlays(image('icons/map_project/port/vanderlin_food.dmi', "biscuit_box[i]"))
 		i++
 
 /obj/item/storage/box/donut/empty

@@ -35,7 +35,7 @@
 	. -= global.dview_mob // Not the dview mob!
 
 	for (var/atom/movable/HM in range(radius, holder))
-		if (!(istype(HM, /obj/machinery/porta_turret) || \
+		if (!(istype(HM, /obj/machinery/field_turret) || \
 			  istype(HM, /mob/living/exosuit) || \
 			  istype(HM, /obj/blob)))
 			continue
@@ -90,8 +90,10 @@
 			forget_path()
 		lose_target_time = 0
 		track_target_position()
-		if (old_target != new_target || (urgent && stance == STANCE_ALERT))
-			if (!urgent && should_threaten())
+		if (old_target != new_target || (urgent && !planet_wildlife && stance == STANCE_ALERT))
+			if(planet_wildlife && !retaliate && !hostile)
+				set_stance(STANCE_FLEE)
+			else if (planet_wildlife || (!urgent && should_threaten()))
 				set_stance(STANCE_ALERT)
 				if(stance == STANCE_ALERT)
 					warn_target()
@@ -149,6 +151,8 @@
 				else
 					return FALSE
 
+		if (planet_wildlife && istype(L.ai_holder) && L.ai_holder.planet_wildlife && !check_attacker(L))
+			return FALSE
 		if (holder.IIsAlly(L))
 			return FALSE
 		return TRUE
@@ -159,14 +163,9 @@
 			return can_attack(pilot)
 		return destructive // Empty mechs are 'neutral'.
 
-	if (istype(target, /obj/machinery/porta_turret))
-		var/obj/machinery/porta_turret/P = target
-		if (MACHINE_IS_BROKEN(P))
-			return FALSE // Already dead.
-		if (!(P.assess_living(holder)))
-			return FALSE // Don't shoot allied turrets.
-		if (!P.raised && !P.raising)
-			return FALSE // Turrets won't get hurt if they're still in their cover.
+	if (istype(target, /obj/machinery/field_turret))
+		var/obj/machinery/field_turret/P = target
+		return P.armed && P.ready() && P.eligible(holder)
 	return TRUE
 
 // For checking "soft loss" of a target. Some mobs can chase after a target if they cannot immediately see it.

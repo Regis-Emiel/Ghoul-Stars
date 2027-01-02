@@ -223,15 +223,17 @@
 		eye_blind =  0
 		blinded =    0
 		eye_blurry = 0
+		shock_blur = 0
 	else if(!vision || (vision && !vision.is_usable()))   // Vision organs cut out or broken? Permablind.
 		eye_blind =  1
 		blinded =    1
 		eye_blurry = 1
+		shock_blur = 0
 	else
 		//blindness
 		if(!(sdisabilities & BLINDED))
 			if(equipment_tint_total >= TINT_BLIND)	// Covered eyes, heal faster
-				eye_blurry = max(eye_blurry-2, 0)
+				recover_blur(2)
 
 /mob/living/carbon/human/handle_disabilities()
 	..()
@@ -363,6 +365,8 @@
 		failed_last_breath = 1
 	else
 		failed_last_breath = L.handle_breath(breath) //if breath is null or vacuum, the lungs will handle it for us
+		if(!failed_last_breath && breath?.gas[GAS_CHLORINE])
+			breathe_marsh_air(breath)
 	return !failed_last_breath
 
 /mob/living/carbon/human/handle_environment(datum/gas_mixture/environment)
@@ -639,8 +643,67 @@
 
 	updatehealth()
 
-// Check if we should die.
+/mob/living/carbon/human
+	var/physical_trauma = 0
+	var/critical_progress = 0
+	var/critical_injury = FALSE
+	var/critical_blood_loss = FALSE
+
+/mob/living/carbon/human/basic_revival(repair_brain = TRUE)
+	if(stat == DEAD && !HasTrait(/singleton/trait/daemon_host))
+		critical_progress = 0
+	return ..()
+
+/mob/living/carbon/human/proc/assess_trauma()
+	if(isSynthetic() || !should_have_organ(BP_HEART))
+		return 0
+	var/total = 0
+	for(var/obj/item/organ/external/E in organs)
+		if(BP_IS_ROBOTIC(E) && !E.vital)
+			continue
+		var/injury = E.brute_dam + E.burn_dam
+		if(E.organ_tag == BP_CHEST || E.organ_tag == BP_HEAD)
+			if(injury >= 2 * E.max_damage * maxhealth / TRAUMA_CRITICAL)
+				return TRAUMA_FATAL
+			injury *= 1.5
+		total += injury
+	return total * TRAUMA_CRITICAL / max(1, maxhealth)
+
+// A change of cause or a brief return of pulse must not buy a fresh rescue window.
+/mob/living/carbon/human/proc/process_critical_injury()
+	var/window = INFINITY
+	if(physical_trauma >= TRAUMA_FATAL || critical_progress >= 1)
+		critical_progress = 1
+		return
+	if(physical_trauma >= TRAUMA_CRITICAL)
+		window = species.trauma_survival
+	if(should_have_organ(BP_HEART) && !isSynthetic())
+		var/blood = get_blood_volume()
+		critical_blood_loss = blood < BLOOD_VOLUME_CRITICAL || (critical_blood_loss && blood < 45)
+		if(critical_blood_loss)
+			window = min(window, blood < 15 ? species.exsanguination_survival : 60 SECONDS)
+		var/obj/item/organ/internal/heart/heart = get_circulating_heart()
+		if(!heart || !heart.is_usable())
+			window = min(window, 30 SECONDS)
+		else if(!heart.is_working())
+			window = min(window, heart.recent_compressions() ? 120 SECONDS : species.arrest_survival)
+		else if(get_blood_oxygenation() < BLOOD_VOLUME_SURVIVE)
+			window = min(window, 90 SECONDS)
+	var/obj/item/organ/internal/brain/B = internal_organs_by_name[BP_BRAIN]
+	if(istype(B) && B.irreversible_injury())
+		window = min(window, 20 SECONDS)
+	critical_injury = window < INFINITY
+	if(critical_injury)
+		Paralyse(3)
+		critical_progress += SSmobs.wait / window
+		if(round(critical_progress, 0.0001) >= 1)
+			critical_progress = 1
+	else
+		critical_progress = max(0, critical_progress - SSmobs.wait / (90 SECONDS))
+
 /mob/living/carbon/human/proc/handle_death_check()
+	if(critical_progress >= 1)
+		return TRUE
 	if(should_have_organ(BP_BRAIN))
 		var/obj/item/organ/internal/brain/brain = internal_organs_by_name[BP_BRAIN]
 		if(!brain || (brain.status & ORGAN_DEAD))
@@ -757,6 +820,9 @@
 	else				//ALIVE. LIGHTS ARE ON
 		updatehealth()	//TODO
 
+		if(!InStasis())
+			physical_trauma = assess_trauma()
+			process_critical_injury()
 		if(handle_death_check())
 			death()
 			blinded = 1
@@ -853,7 +919,7 @@
 	return 1
 
 /mob/living/carbon/human/proc/crit_indicator()
-	if(is_asystole())
+	if(critical_injury || is_asystole())
 		return "hardcrit"
 	var/obj/item/organ/internal/brain/brain = internal_organs_by_name[BP_BRAIN]
 	if(brain && brain.is_broken())
@@ -927,7 +993,7 @@
 			clear_fullscreen("brute")
 
 		if(healths)
-			if (chem_effects[CE_PAINKILLER] > 100)
+			if (!critical_injury && chem_effects[CE_PAINKILLER] > 100)
 				healths.ClearOverlays()
 				healths.icon_state = "health_numb"
 
@@ -936,8 +1002,8 @@
 				switch(mhealth)
 					if(100 to INFINITY)		healths.icon_state = "health6"
 					if(80 to 100)			healths.icon_state = "health5"
-					if(60 to 80)			healths.icon_state = "health4"
-					if(60 to 80)			healths.icon_state = "health3"
+					if(70 to 80)			healths.icon_state = "health4"
+					if(60 to 70)			healths.icon_state = "health3"
 					if(40 to 60)			healths.icon_state = "health2"
 					if(20 to 40)			healths.icon_state = "health1"
 					if(0 to 20)				healths.icon_state = "health0"
@@ -1311,6 +1377,10 @@
 /mob/living/carbon/human/rejuvenate(admin_override = FALSE)
 	if(stat == DEAD && HasTrait(/singleton/trait/daemon_host) && !admin_override)
 		return FALSE
+	physical_trauma = 0
+	critical_progress = 0
+	critical_injury = FALSE
+	critical_blood_loss = FALSE
 	clear_plague()
 	restore_blood()
 	full_prosthetic = null

@@ -4,20 +4,45 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/table/rack/dark,
-/obj/item/grenade/chem_grenade/teargas,
-/obj/item/grenade/chem_grenade/teargas,
-/obj/item/grenade/chem_grenade/teargas,
-/obj/item/grenade/chem_grenade/teargas,
-/obj/item/grenade/chem_grenade/incendiary,
-/obj/item/grenade/chem_grenade/incendiary,
-/obj/item/grenade/chem_grenade/incendiary,
-/obj/item/grenade/chem_grenade/incendiary,
+/obj/structure/table/rack/dark/scout,
+/obj/item/grenade/chem_grenade/teargas{
+	pixel_x = -9;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/teargas{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/teargas{
+	pixel_x = 3;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/teargas{
+	pixel_x = 9;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/incendiary{
+	pixel_x = -9;
+	pixel_y = -5
+	},
+/obj/item/grenade/chem_grenade/incendiary{
+	pixel_x = -3;
+	pixel_y = -5
+	},
+/obj/item/grenade/chem_grenade/incendiary{
+	pixel_x = 3;
+	pixel_y = -5
+	},
+/obj/item/grenade/chem_grenade/incendiary{
+	pixel_x = 9;
+	pixel_y = -5
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "ab" = (
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
@@ -27,6 +52,7 @@
 /area/ship/tauscoutship/maintenance/atmos)
 "ad" = (
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /obj/machinery/portable_atmospherics/canister/empty,
@@ -45,14 +71,20 @@
 /area/ship/tauscoutship/maintenance/atmos)
 "aj" = (
 /obj/machinery/door/window/brigdoor/northleft{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 2
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "ak" = (
-/obj/structure/window/reinforced,
-/obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
+/obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
+/obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /obj/machinery/portable_atmospherics/canister/empty,
@@ -140,11 +172,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/obj/machinery/portable_atmospherics/powered/scrubber,
+/obj/machinery/portable_atmospherics/powered/scrubber{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "aC" = (
-/obj/machinery/portable_atmospherics/powered/scrubber,
+/obj/machinery/portable_atmospherics/powered/scrubber{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -154,46 +190,54 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/machinery/portable_atmospherics/powered/pump/filled,
+/obj/machinery/portable_atmospherics/powered/pump/filled{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "aE" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/obj/machinery/portable_atmospherics/powered/pump/filled,
+/obj/machinery/portable_atmospherics/powered/pump/filled{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "aF" = (
-/obj/machinery/pipedispenser,
+/obj/machinery/pipedispenser{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "aI" = (
 /obj/machinery/light/tau/scout{
 	dir = 8
 	},
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
-	},
-/mob/living/bot/medbot{
-	mob_size = 40;
-	name = "Anchored Medibot"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "aM" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/machinery/recharger/wallcharger{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_x = -26
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "aO" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/machinery/recharger/wallcharger{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_x = 26
+	},
+/obj/item/flora/pottedplantsmall/leaf{
+	pixel_x = -3;
+	pixel_y = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
@@ -201,24 +245,32 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "aS" = (
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/black,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "aT" = (
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "aU" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -4
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "aV" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "xil_shuttle_2_pump_out_internal"
+	id_tag = "xil_shuttle_2_pump"
 	},
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -274,12 +326,14 @@
 /area/ship/tauscoutshuttle)
 "bh" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1;
 	name = "north bump";
 	pixel_y = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1
 	},
 /obj/structure/cable{
@@ -301,6 +355,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/plating,
@@ -357,13 +412,13 @@
 	dir = 10
 	},
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "bp" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "bv" = (
 /obj/paint/sun,
@@ -372,14 +427,18 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "bw" = (
-/obj/machinery/telecomms/bus/map_preset/tauscoutship,
+/obj/machinery/telecomms/bus/map_preset/tauscoutship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "bx" = (
-/obj/machinery/telecomms/hub/map_preset/tauscoutship,
+/obj/machinery/telecomms/hub/map_preset/tauscoutship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "by" = (
@@ -397,9 +456,11 @@
 /area/ship/tauscoutship/maintenance/power)
 "bA" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1
 	},
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/structure/cable/green{
@@ -416,6 +477,7 @@
 /area/ship/tauscoutship/maintenance/power)
 "bB" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -430,9 +492,11 @@
 /area/ship/tauscoutship/robotics)
 "bD" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -444,7 +508,9 @@
 /area/ship/tauscoutship/maintenance/power)
 "bE" = (
 /obj/catwalk_plated/dark,
-/obj/machinery/power/terminal,
+/obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable/green{
 	d2 = 8;
 	icon_state = "0-8"
@@ -454,6 +520,7 @@
 "bF" = (
 /obj/structure/flora/pottedplant/large,
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -472,16 +539,17 @@
 /area/ship/tauscoutship/command/bridge)
 "bI" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "xil_shuttle_2_pump_out_internal"
+	id_tag = "xil_shuttle_2_pump"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "bN" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	dir = 1;
-	id_tag = "xil_shuttle_2_pump"
+	id_tag = "xil_shuttle_2_pump_out_internal"
 	},
 /obj/machinery/airlock_sensor{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
 	id_tag = "xil_shuttle_2_sensor";
 	pixel_y = 22
@@ -504,24 +572,31 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/maintenance,
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/airlock/maintenance{
+	icon = 'icons/map_project/port/tau_door.dmi'
+	},
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/forestorage)
 "bQ" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/folder/blue,
-/obj/machinery/recharger,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "bR" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1;
 	name = "north bump";
 	pixel_y = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1
 	},
 /obj/structure/cable{
@@ -565,7 +640,9 @@
 	dir = 1;
 	icon_state = "tube1"
 	},
-/obj/machinery/telecomms/broadcaster/map_preset/tauscoutship,
+/obj/machinery/telecomms/broadcaster/map_preset/tauscoutship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "bW" = (
@@ -584,6 +661,7 @@
 /area/ship/tauscoutship/maintenance/power)
 "bX" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/structure/cable/green{
@@ -604,18 +682,20 @@
 	icon_state = "0-8"
 	},
 /obj/machinery/power/skrell_reactor{
+	icon = 'icons/map_project/port/tau_reactor.dmi';
 	color = null
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "bZ" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "cb" = (
-/obj/machinery/computer/ship/helm{
+/obj/machinery/computer/ship/helm/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -624,7 +704,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/storage/toolbox/electrical{
 	pixel_y = 8
 	},
@@ -632,7 +712,7 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/forestorage)
 "cd" = (
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 8
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -642,7 +722,7 @@
 /area/ship/tauscoutshuttle)
 "cf" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/bed/chair/shuttle/blue,
+/obj/structure/bed/chair/shuttle/blue/scout,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "cl" = (
@@ -671,10 +751,11 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "cp" = (
 /obj/machinery/door/airlock/medical{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Medical Bay"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -684,20 +765,29 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "cq" = (
-/obj/machinery/telecomms/receiver/map_preset/tauscoutship,
+/obj/machinery/telecomms/receiver/map_preset/tauscoutship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "cr" = (
-/obj/machinery/telecomms/server/map_preset/tauscoutship,
+/obj/machinery/telecomms/server/map_preset/tauscoutship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "cs" = (
-/obj/structure/window/boron_reinforced,
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
+/obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/structure/cable/green{
@@ -708,12 +798,17 @@
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "cu" = (
-/obj/structure/window/boron_reinforced,
+/obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "cv" = (
-/obj/structure/window/boron_reinforced,
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
+/obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
@@ -735,12 +830,15 @@
 /area/ship/tauscoutshuttle2)
 "cE" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Maintenance"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /obj/structure/cable/cyan{
 	d1 = 4;
@@ -767,24 +865,27 @@
 /area/ship/tauscoutshuttle)
 "cK" = (
 /obj/machinery/airlock_sensor{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
-	id_tag = "xil_shuttle_2_sensor";
+	id_tag = "xil_shuttle_2_sensor_external";
 	pixel_y = -21
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "xil_shuttle_2_pump_out_internal"
+	id_tag = "xil_shuttle_2_pump_out_external"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "cM" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1;
 	name = "north bump";
 	pixel_y = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1
 	},
 /obj/structure/cable{
@@ -794,8 +895,11 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "cN" = (
-/obj/machinery/chem_master,
+/obj/machinery/chem_master{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
@@ -827,28 +931,40 @@
 /area/ship/tauscoutship/crew/medbay)
 "cS" = (
 /obj/machinery/body_scanconsole{
+	icon = 'icons/map_project/port/tau_medical.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "cU" = (
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "cV" = (
-/obj/machinery/sleeper,
+/obj/machinery/sleeper{
+	icon = 'icons/map_project/port/tau_medical.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "cX" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/storage/firstaid/surgery,
-/obj/item/scalpel/ims,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/storage/firstaid/surgery/scout{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/scalpel/ims{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "cY" = (
-/obj/machinery/optable,
+/obj/machinery/optable{
+	icon = 'icons/map_project/port/tau_medical.dmi'
+	},
 /obj/machinery/body_scan_display{
 	pixel_y = 24
 	},
@@ -860,6 +976,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/alarm/tau/server{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_x = -32;
 	dir = 4
 	},
@@ -894,9 +1011,10 @@
 /turf/simulated/floor/plating,
 /area/ship/tauscoutship/maintenance/power)
 "dg" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /obj/machinery/door/blast/regular/open{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 4;
 	id_tag = "xil_shuttle";
 	name = "Blast Doors"
@@ -930,12 +1048,16 @@
 	},
 /obj/submap_landmark/spawnpoint/tauscoutship/scoutvet,
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "dk" = (
-/obj/structure/closet/cabinet,
+/obj/structure/closet/cabinet{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
 /obj/item/clothing/accessory/storage/black_vest,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
@@ -949,7 +1071,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "dm" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/storage/box/beakers{
 	pixel_x = 8
 	},
@@ -976,7 +1098,7 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "do" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/bodybag/cryobag{
 	pixel_x = 4;
 	pixel_y = -1
@@ -993,6 +1115,7 @@
 	pixel_y = 13
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
@@ -1017,13 +1140,19 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "dv" = (
-/obj/machinery/power/smes/buildable/preset/tau,
+/obj/machinery/power/smes/buildable/preset/tau{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable,
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "dy" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
+/obj/item/towel{
+	pixel_x = -3;
+	pixel_y = 1
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "dA" = (
@@ -1038,13 +1167,19 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "dC" = (
-/obj/structure/bed/padded,
-/obj/structure/curtain/open/bed,
-/obj/item/bedsheet/hos,
+/obj/structure/bed/padded/scout,
+/obj/structure/curtain/open/bed{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
+/obj/item/bedsheet/hos{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "dD" = (
-/obj/machinery/reagentgrinder,
+/obj/machinery/reagentgrinder{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/item/reagent_containers/glass/beaker/large,
 /obj/item/stack/material/phoron/fifty,
 /obj/item/stack/material/phoron/fifty,
@@ -1109,6 +1244,7 @@
 /area/ship/tauscoutship/crew/medbay)
 "dJ" = (
 /obj/machinery/door/airlock/medical{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	name = "Surgical Room"
 	},
@@ -1145,7 +1281,7 @@
 /obj/machinery/light/tau/scout{
 	dir = 8
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/extinguisher,
 /obj/item/extinguisher,
 /obj/machinery/light/tau/scout{
@@ -1160,28 +1296,40 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/forestorage)
 "dQ" = (
-/obj/structure/table/woodentable/ebony,
-/obj/machinery/reagent_temperature,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/machinery/reagent_temperature{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/machinery/light/tau/scout{
 	dir = 8
-	},
-/obj/item/reagent_containers/hypospray,
-/obj/item/reagent_containers/hypospray{
-	pixel_x = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "dS" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
+	},
+/obj/item/storage/firstaid/combat/scout{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/hypospray{
+	icon = 'icons/map_project/port/tau_infirmary.dmi';
+	pixel_x = 6;
+	pixel_y = -6
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "dT" = (
-/obj/machinery/vending/medical/skrell{
+/obj/machinery/vending/medical/skrell/scout{
+	icon = 'icons/map_project/port/tau_vendors.dmi';
 	density = 0;
-	dir = 1
+	dir = 1;
+	product_ads = "";
+	antag_slogans = "";
+	product_slogans = ""
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
@@ -1189,22 +1337,37 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/forestorage)
 "dV" = (
-/obj/machinery/smartfridge/chemistry,
+/obj/machinery/smartfridge/chemistry{
+	icon = 'icons/map_project/port/tau_vendors.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "dX" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/auto_cpr,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/auto_cpr{
+	pixel_x = 7;
+	pixel_y = 4
+	},
 /obj/item/reagent_containers/glass/beaker/cryoxadone{
-	pixel_x = -7;
-	pixel_y = 11
+	pixel_x = -8;
+	pixel_y = 8
+	},
+/obj/item/storage/firstaid/adv/scout{
+	pixel_x = -5;
+	pixel_y = -1
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "dY" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/defibrillator/loaded,
-/obj/item/defibrillator/compact/combat/loaded,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/defibrillator/loaded{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/defibrillator/compact/combat/loaded{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "dZ" = (
@@ -1213,6 +1376,7 @@
 /area/ship/tauscoutship/crew/medbay)
 "ea" = (
 /obj/structure/hygiene/sink{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	dir = 4;
 	pixel_x = 11;
 	pixel_y = 5
@@ -1220,34 +1384,40 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "ec" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/storage/firstaid/adv{
-	pixel_x = -6;
-	pixel_y = 6
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/storage/firstaid/adv/scout{
+	pixel_x = -5;
+	pixel_y = 3
 	},
 /obj/item/storage/box/nitrilegloves{
 	pixel_x = 7;
-	pixel_y = -3
+	pixel_y = -4
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "ed" = (
-/obj/machinery/organ_printer/flesh/mapped,
+/obj/machinery/organ_printer/flesh/mapped{
+	icon = 'icons/map_project/port/tau_medical.dmi'
+	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "ee" = (
-/obj/structure/bed/padded{
+/obj/structure/bed/padded/scout{
 	dir = 8
 	},
-/obj/structure/curtain/open/bed,
-/obj/item/bedsheet/hos,
+/obj/structure/curtain/open/bed{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
+/obj/item/bedsheet/hos{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "en" = (
-/obj/machinery/computer/ship/sensors/skrell{
+/obj/machinery/computer/ship/sensors/skrell/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -1259,17 +1429,19 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/robotics)
 "ep" = (
 /obj/xv25,
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1;
 	name = "north bump";
 	pixel_y = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1
 	},
 /obj/structure/cable{
@@ -1279,7 +1451,9 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eq" = (
-/obj/machinery/cell_charger,
+/obj/machinery/cell_charger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable{
 	d1 = 2;
 	d2 = 8;
@@ -1295,7 +1469,7 @@
 /area/ship/tauscoutship/dock)
 "es" = (
 /obj/item/xv25_weapon/pod,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/storage/backpack/tau/reactor{
 	pixel_x = -8
 	},
@@ -1307,6 +1481,7 @@
 	pixel_y = -5
 	},
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/tiled/tau/scout/green,
@@ -1339,10 +1514,13 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/glass{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	name = "Auxillary Storage"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/armory)
 "ez" = (
@@ -1377,42 +1555,54 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/obj/structure/table/rack/dark,
-/obj/item/gun/energy/tau/pulsepistol,
-/obj/item/gun/energy/tau/pulsepistol,
-/obj/random/loot/raresidearmbundle,
+/obj/structure/table/rack/dark/scout,
+/obj/item/gun/energy/tau/pulsepistol{
+	pixel_x = -6;
+	pixel_y = -4
+	},
+/obj/item/gun/energy/tau/pulsepistol{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/obj/random/loot/raresidearmbundle{
+	pixel_y = 6
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eD" = (
-/obj/structure/table/rack/dark,
-/obj/item/device/binoculars,
-/obj/item/device/binoculars,
+/obj/structure/table/rack/dark/scout,
+/obj/item/device/binoculars{
+	pixel_x = -7;
+	pixel_y = -5
+	},
+/obj/item/device/binoculars{
+	pixel_x = 7;
+	pixel_y = -5
+	},
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
-/obj/random/loot/randomsupply/engineering,
-/obj/random/loot/randomsupply/tech,
+/obj/random/loot/randomsupply/engineering{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/random/loot/randomsupply/tech{
+	pixel_x = 6;
+	pixel_y = 6
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eF" = (
-/obj/item/device/gps,
-/obj/item/device/gps,
-/obj/item/device/gps,
-/obj/item/device/gps,
-/obj/item/device/gps,
-/obj/item/device/scanner/gas{
-	pixel_x = 8
+/obj/random/loot/raregunsenergy{
+	pixel_x = -6;
+	pixel_y = 4
 	},
-/obj/item/device/gps,
-/obj/item/device/scanner/gas{
-	pixel_x = 8
+/obj/random/loot/swordmelee{
+	pixel_x = 6;
+	pixel_y = -4
 	},
-/obj/item/device/scanner/gas{
-	pixel_x = 8
-	},
-/obj/random/loot/raregunsenergy,
-/obj/random/loot/swordmelee,
-/obj/structure/table/warhammer/shrine,
+/obj/structure/table/warhammer/shrine/scout,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eG" = (
@@ -1424,14 +1614,24 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eI" = (
-/obj/machinery/hologram/holopad/longrange/voxcaster,
+/obj/machinery/hologram/holopad/longrange/voxcaster{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eL" = (
-/obj/structure/table/rack/dark,
-/obj/random/loot/lootartifacts,
-/obj/random/loot/lootcontraband,
-/obj/random/loot/rigloot,
+/obj/structure/table/rack/dark/scout,
+/obj/random/loot/lootartifacts{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/random/loot/lootcontraband{
+	pixel_x = 7;
+	pixel_y = 4
+	},
+/obj/random/loot/rigloot{
+	pixel_y = -5
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eN" = (
@@ -1439,33 +1639,71 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eP" = (
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/structure/table/warhammer/shrine,
+/obj/item/tank/jetpack/carbondioxide{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/obj/item/tank/jetpack/carbondioxide{
+	pixel_y = 1
+	},
+/obj/item/tank/jetpack/carbondioxide{
+	pixel_x = 8;
+	pixel_y = -2
+	},
+/obj/structure/table/warhammer/shrine/scout,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eQ" = (
-/obj/structure/table/warhammer/shrine,
+/obj/structure/table/warhammer/shrine/scout,
 /obj/item/gun/energy/tau/ionrifle,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eS" = (
-/obj/structure/table/warhammer/shrine,
-/obj/item/gun/energy/tau/pulserifle,
-/obj/item/gun/energy/tau/pulserifle,
+/obj/structure/table/warhammer/shrine/scout,
+/obj/item/gun/energy/tau/pulserifle{
+	pixel_y = 5
+	},
+/obj/item/gun/energy/tau/pulserifle{
+	pixel_y = -4
+	},
+/obj/item/cell/device/high/xenos{
+	pixel_x = -8;
+	pixel_y = -2
+	},
+/obj/item/cell/device/high/xenos{
+	pixel_x = 8;
+	pixel_y = 1
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eT" = (
-/obj/item/gun/energy/tau/pulserifle,
-/obj/structure/table/warhammer/shrine,
-/obj/item/gun/energy/tau/pulserifle,
+/obj/item/gun/energy/tau/pulserifle{
+	pixel_y = 5
+	},
+/obj/structure/table/warhammer/shrine/scout,
+/obj/item/gun/energy/tau/pulserifle{
+	pixel_y = -4
+	},
+/obj/item/cell/device/high/xenos{
+	pixel_x = -8;
+	pixel_y = -2
+	},
+/obj/item/cell/device/high/xenos{
+	pixel_x = 8;
+	pixel_y = 1
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eU" = (
-/obj/item/cell/device/high/xenos,
-/obj/item/gun/energy/tau/railgun,
-/obj/structure/table/warhammer/shrine,
+/obj/item/cell/device/high/xenos{
+	pixel_x = 8;
+	pixel_y = 6
+	},
+/obj/item/gun/energy/tau/railgun{
+	pixel_x = -3;
+	pixel_y = -2
+	},
+/obj/structure/table/warhammer/shrine/scout,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "eV" = (
@@ -1474,7 +1712,13 @@
 /area/ship/tauscoutship/robotics)
 "eW" = (
 /obj/machinery/vending/engineering{
-	req_access = list("ACCESS_TAUSCOUT")
+	icon = 'icons/map_project/port/tau_vendors.dmi';
+	req_access = list("ACCESS_TAUSCOUT");
+	product_ads = "";
+	antag_slogans = "";
+	product_slogans = "";
+	name = "Tau tool dispenser";
+	desc = "A dispenser for maintenance tools and spare parts."
 	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
@@ -1485,12 +1729,17 @@
 "fa" = (
 /obj/floor_decal/industrial/outline/grey,
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "fb" = (
-/obj/machinery/fabricator/hacked,
+/obj/machinery/fabricator{
+	icon = 'icons/map_project/port/tau_power.dmi';
+	name = "Tau fabricator";
+	machine_name = "Tau fabricator"
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "fe" = (
@@ -1500,10 +1749,12 @@
 "fg" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/machinery/door/blast/regular/open{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 4;
 	id_tag = "main_airlock_door"
 	},
 /obj/machinery/door/airlock/external/glass/bolted_open{
+	icon = 'icons/map_project/port/tau_door_outer.dmi';
 	frequency = 1331;
 	id_tag = "xil_scoutship_fore_internal"
 	},
@@ -1514,7 +1765,9 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "fj" = (
-/obj/structure/window/boron_reinforced,
+/obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
@@ -1528,6 +1781,7 @@
 /area/ship/tauscoutship/dock)
 "fk" = (
 /obj/machinery/door/window/brigdoor/northleft{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 2
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1542,11 +1796,17 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 9
 	},
+/obj/floor_decal/industrial/loading{
+	dir = 2;
+	color = "#93c1c2";
+	alpha = 182
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "fq" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /obj/machinery/access_button/airlock_interior{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
 	master_tag = "xil_scoutship_fore_dock_controller";
 	pixel_x = -4;
@@ -1563,24 +1823,36 @@
 /area/ship/tauscoutship/dock)
 "fs" = (
 /obj/machinery/door/airlock/command{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT")
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "ft" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/storage/box/lights/tubes/tau{
 	pixel_x = 8;
 	pixel_y = -5
 	},
-/obj/item/storage/toolbox/electrical{
-	pixel_y = 6
+/obj/item/device/encryptionkey/map_preset/tauscoutship{
+	pixel_x = -9;
+	pixel_y = 7
 	},
-/obj/item/device/encryptionkey/map_preset/tauscoutship,
-/obj/item/device/encryptionkey/map_preset/tauscoutship,
-/obj/item/device/encryptionkey/map_preset/tauscoutship,
-/obj/item/device/encryptionkey/map_preset/tauscoutship,
+/obj/item/device/encryptionkey/map_preset/tauscoutship{
+	pixel_x = -4;
+	pixel_y = 7
+	},
+/obj/item/device/encryptionkey/map_preset/tauscoutship{
+	pixel_x = 1;
+	pixel_y = 7
+	},
+/obj/item/device/encryptionkey/map_preset/tauscoutship{
+	pixel_x = 6;
+	pixel_y = 7
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "fu" = (
@@ -1602,7 +1874,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "fw" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/extinguisher,
 /obj/item/extinguisher,
 /obj/item/extinguisher,
@@ -1620,7 +1892,7 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "fx" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/storage/toolbox/electrical{
 	pixel_y = 5
 	},
@@ -1642,7 +1914,9 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "fy" = (
-/obj/machinery/stasis_cage,
+/obj/machinery/stasis_cage{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/structure/cable{
 	d1 = 1;
 	d2 = 2;
@@ -1651,7 +1925,7 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "fA" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
@@ -1681,8 +1955,10 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "fE" = (
-/obj/structure/bed/padded,
-/obj/item/bedsheet/brown,
+/obj/structure/bed/padded/scout,
+/obj/item/bedsheet/brown{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
@@ -1695,7 +1971,7 @@
 /turf/simulated/floor/reinforced,
 /area/ship/tauscoutship/maintenance/atmos)
 "fH" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/rcd,
 /obj/item/rcd_ammo,
 /obj/item/rcd_ammo,
@@ -1729,12 +2005,14 @@
 /area/ship/tauscoutship/robotics)
 "fN" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4;
 	name = "east bump";
 	pixel_x = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/structure/cable{
@@ -1772,7 +2050,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "ga" = (
-/obj/machinery/computer/ship/sensors/skrell,
+/obj/machinery/computer/ship/sensors/skrell/scout,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "gd" = (
@@ -1794,12 +2072,14 @@
 /area/ship/tauscoutshuttle)
 "gi" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8;
 	name = "west bump";
 	pixel_x = -24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8
 	},
 /obj/structure/cable,
@@ -1810,7 +2090,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "gn" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1822,10 +2102,19 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
+/mob/living/bot/medbot{
+	mob_size = 40;
+	name = "Tau medical drone";
+	desc = "A compact medical drone with a red sensor lens beneath its ceramic shell.";
+	icon = 'icons/map_project/port/tau_drone.dmi';
+	req_access = list("ACCESS_TAUSCOUT");
+	botcard_access = list("ACCESS_TAUSCOUT");
+	vocal = 0
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "go" = (
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -1839,14 +2128,18 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/structure/table/steel,
-/obj/item/hand_labeler,
+/obj/structure/table/steel/scout,
+/obj/item/hand_labeler{
+	pixel_x = -4;
+	pixel_y = 4
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "gr" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /obj/machinery/door/blast/regular/open{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 2;
 	id_tag = "xil_shuttle";
 	name = "Blast Doors"
@@ -1854,7 +2147,7 @@
 /turf/simulated/floor/plating,
 /area/ship/tauscoutshuttle)
 "gt" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /turf/simulated/floor/plating,
 /area/ship/tauscoutshuttle2)
@@ -1867,8 +2160,15 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/structure/table/steel,
-/obj/item/tape_roll/tau,
+/obj/structure/table/steel/scout,
+/obj/item/tape_roll/tau{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 3
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "gx" = (
@@ -1908,13 +2208,13 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "gz" = (
-/obj/structure/bed/chair/office/comfy/black{
+/obj/structure/bed/chair/office/comfy/black/scout{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "gA" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/reagent_containers/food/drinks/glass2/coffeecup{
 	pixel_x = -6
 	},
@@ -1936,7 +2236,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "gE" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/item/paper_bin{
 	pixel_x = -1;
 	pixel_y = 5
@@ -1959,7 +2259,14 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "gI" = (
-/obj/machinery/vending/dinnerware,
+/obj/machinery/vending/dinnerware{
+	icon = 'icons/map_project/port/tau_vendors.dmi';
+	product_ads = "";
+	antag_slogans = "";
+	product_slogans = "";
+	name = "Tau galley dispenser";
+	desc = "A cabinet stocked with cookware and tableware."
+	},
 /obj/machinery/light/tau/scout{
 	dir = 1;
 	icon_state = "tube1"
@@ -2015,16 +2322,30 @@
 /obj/machinery/pointdefense{
 	initial_id_tag = "Tau"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "gP" = (
 /obj/machinery/light/tau/scout,
-/obj/item/storage/belt/holster/tau,
-/obj/item/storage/belt/holster/tau,
-/obj/item/storage/belt/holster/tau,
-/obj/item/material/twohanded/ravenor/knife/tau,
-/obj/item/material/twohanded/ravenor/knife/tau,
-/obj/structure/table/warhammer/shrine,
+/obj/item/storage/belt/holster/tau{
+	pixel_x = -8;
+	pixel_y = 5
+	},
+/obj/item/storage/belt/holster/tau{
+	pixel_y = 5
+	},
+/obj/item/storage/belt/holster/tau{
+	pixel_x = 8;
+	pixel_y = 5
+	},
+/obj/item/material/twohanded/ravenor/knife/tau{
+	pixel_x = -6;
+	pixel_y = -5
+	},
+/obj/item/material/twohanded/ravenor/knife/tau{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/obj/structure/table/warhammer/shrine/scout,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "gQ" = (
@@ -2032,7 +2353,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "gS" = (
-/obj/structure/bed/chair/office/comfy/black,
+/obj/structure/bed/chair/office/comfy/black/scout,
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "gT" = (
@@ -2067,12 +2388,15 @@
 	dir = 8;
 	level = 2
 	},
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/item/reagent_containers/food/drinks/bottle/thoom{
-	pixel_x = 4;
-	pixel_y = 8
+	pixel_x = -5;
+	pixel_y = 5
 	},
-/obj/item/reagent_containers/food/drinks/bottle/thoom,
+/obj/item/reagent_containers/food/drinks/bottle/thoom{
+	pixel_x = 6;
+	pixel_y = -2
+	},
 /obj/structure/cable{
 	d1 = 1;
 	d2 = 8;
@@ -2082,13 +2406,16 @@
 /area/ship/tauscoutship/crew/rec)
 "gX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/computer/ship/sensors/skrell{
+/obj/machinery/computer/ship/navigation/scout{
 	dir = 4
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
-/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "gY" = (
@@ -2101,7 +2428,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/bed/chair/office/comfy/black{
+/obj/structure/bed/chair/office/comfy/black/scout{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
@@ -2110,8 +2437,14 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/table/woodentable/ebony,
-/obj/item/toy/plushie/thoom,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/toy/plushie/thoom{
+	pixel_x = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = -8;
+	pixel_y = 5
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hc" = (
@@ -2133,12 +2466,14 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "he" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hf" = (
-/obj/structure/table/steel,
-/obj/machinery/chemical_dispenser/bar_soft/full,
+/obj/structure/table/steel/scout,
+/obj/machinery/chemical_dispenser/bar_soft/full{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
 /obj/machinery/light/tau/scout{
 	dir = 4;
 	icon_state = "tube1"
@@ -2146,10 +2481,11 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/rec)
 "hi" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/item/device/integrated_circuit_printer,
 /obj/item/stack/cable_coil/yellow,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1;
 	color = "grey"
 	},
@@ -2159,6 +2495,7 @@
 /obj/paint/sun,
 /obj/shuttle_landmark/tauscoutship/start,
 /obj/machinery/door/airlock/external/glass{
+	icon = 'icons/map_project/port/tau_door_outer.dmi';
 	frequency = 1331;
 	id_tag = "xil_scoutship_fore_external";
 	locked = 1
@@ -2167,10 +2504,12 @@
 	dir = 4
 	},
 /obj/machinery/door/blast/regular/open{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 4;
 	id_tag = "main_airlock_door"
 	},
 /obj/machinery/access_button/airlock_interior{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	command = "cycle_exterior";
 	frequency = 1331;
 	master_tag = "xil_scoutship_fore_dock_controller";
@@ -2181,16 +2520,20 @@
 /area/ship/tauscoutship/dock)
 "hl" = (
 /obj/structure/hygiene/toilet{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	dir = 1
 	},
-/obj/structure/curtain/open/privacy,
+/obj/structure/curtain/open/privacy{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
 /obj/structure/handrail{
+	icon = 'icons/map_project/port/tau_interior.dmi';
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hm" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/deck/cards{
 	pixel_x = -6;
 	pixel_y = -3
@@ -2211,70 +2554,79 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "ho" = (
-/obj/machinery/cooker/oven,
+/obj/machinery/cooker/oven{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hp" = (
-/obj/machinery/seed_extractor,
+/obj/machinery/seed_extractor{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/machinery/light/tau/scout,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hr" = (
-/obj/structure/table/rack/dark,
-/obj/item/stock_parts/capacitor/super,
-/obj/item/stock_parts/capacitor/super,
-/obj/item/stock_parts/capacitor/super,
-/obj/item/stock_parts/manipulator/pico,
-/obj/item/stock_parts/manipulator/pico,
-/obj/item/stock_parts/manipulator/pico,
-/obj/item/stock_parts/matter_bin/super,
-/obj/item/stock_parts/matter_bin/super,
-/obj/item/stock_parts/matter_bin/super,
-/obj/item/stock_parts/console_screen,
-/obj/item/stock_parts/console_screen,
-/obj/item/stock_parts/console_screen,
-/obj/item/stock_parts/micro_laser/ultra,
-/obj/item/stock_parts/micro_laser/ultra,
-/obj/item/stock_parts/micro_laser/ultra,
-/obj/item/stock_parts/computer/tesla_link,
-/obj/item/stock_parts/computer/tesla_link,
-/obj/item/stock_parts/computer/tesla_link,
-/obj/item/stock_parts/scanning_module/phasic,
-/obj/item/stock_parts/subspace/ansible,
-/obj/item/stock_parts/subspace/crystal,
-/obj/item/stock_parts/subspace/filter,
-/obj/item/stock_parts/subspace/transmitter,
-/obj/item/stock_parts/subspace/treatment,
-/obj/item/stock_parts/computer/hard_drive/advanced,
-/obj/item/stock_parts/computer/nano_printer,
-/obj/item/stock_parts/computer/processor_unit/photonic,
-/obj/item/anobattery{
-	pixel_x = -2;
-	pixel_y = -2
+/obj/structure/table/rack/dark/scout,
+/obj/item/stock_parts/capacitor/super{
+	pixel_x = -9;
+	pixel_y = 6
 	},
-/obj/item/stock_parts/scanning_module,
+/obj/item/stock_parts/manipulator/pico{
+	pixel_y = 6
+	},
+/obj/item/stock_parts/matter_bin/super{
+	pixel_x = 9;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/console_screen{
+	pixel_x = -9
+	},
+/obj/item/stock_parts/micro_laser/ultra,
+/obj/item/stock_parts/computer/tesla_link{
+	pixel_x = 9
+	},
+/obj/item/stock_parts/scanning_module/phasic{
+	pixel_x = -9;
+	pixel_y = -6
+	},
+/obj/item/anobattery{
+	pixel_y = -6
+	},
+/obj/item/stock_parts/scanning_module{
+	pixel_x = 9;
+	pixel_y = -6
+	},
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hs" = (
-/obj/machinery/anomaly_container,
+/obj/machinery/anomaly_container{
+	icon = 'icons/map_project/port/tau_lab.dmi';
+	name = "Tau sample containment unit"
+	},
 /obj/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "ht" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/structure/reagent_dispensers/coolanttank,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hu" = (
-/obj/machinery/radiocarbon_spectrometer,
+/obj/machinery/radiocarbon_spectrometer{
+	icon = 'icons/map_project/port/tau_lab.dmi';
+	name = "isotope spectrometer"
+	},
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
@@ -2282,8 +2634,9 @@
 /area/ship/tauscoutship/crew/labs)
 "hv" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/obj/machinery/computer/ship/navigation,
+/obj/machinery/computer/ship/navigation/scout,
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -2295,10 +2648,12 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/robotics)
 "hy" = (
-/obj/machinery/suspension_gen,
+/obj/machinery/suspension_gen{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "hz" = (
@@ -2338,46 +2693,66 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hJ" = (
-/obj/structure/table/woodentable/ebony,
-/obj/machinery/recharger,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hL" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/storage/box/glasses/mug,
-/obj/item/storage/box/glasses/wine{
-	pixel_y = 8
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/clothing/head/helmet/sisterofbattle/repentia{
+	name = "ornate hood";
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/clothing/shoes/jackboots/sisterofbattle/repentia{
+	name = "ornate sandals";
+	pixel_x = 6;
+	pixel_y = -4
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hO" = (
-/obj/machinery/smartfridge,
+/obj/machinery/smartfridge{
+	icon = 'icons/map_project/port/tau_vendors.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "hP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/obj/structure/table/rack/dark,
-/obj/item/device/taperecorder,
-/obj/item/device/camera,
-/obj/item/storage/briefcase/crimekit,
+/obj/structure/table/rack/dark/scout,
+/obj/item/device/taperecorder{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/device/camera{
+	pixel_x = 7;
+	pixel_y = 5
+	},
+/obj/item/storage/briefcase/crimekit{
+	pixel_y = -4
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hQ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/structure/table/rack/dark,
-/obj/item/storage/belt/archaeology,
-/obj/item/storage/belt/archaeology,
-/obj/item/pickaxe/xeno/drill/plasma,
-/obj/item/clothing/glasses/hud/science,
-/obj/item/storage/excavation,
-/obj/item/device/scanner/xenobio,
-/obj/item/device/measuring_tape,
-/obj/item/storage/box/evidence,
-/obj/item/device/scanner/mining,
+/obj/structure/table/rack/dark/scout,
+/obj/item/clothing/glasses/hud/science{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/device/scanner/xenobio{
+	pixel_x = 6;
+	pixel_y = 3
+	},
+/obj/item/device/scanner/mining{
+	pixel_y = -5
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hR" = (
@@ -2396,15 +2771,27 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
+/obj/structure/closet/secure_closet{
+	name = "chemical samples";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_locked";
+	closet_appearance = null;
+	req_access = list("ACCESS_TAUSCOUT")
+	},
+/obj/item/reagent_containers/food/condiment/psilocybin,
+/obj/item/reagent_containers/food/condiment/mindbreaker,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hT" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	name = "south bump";
 	pixel_y = -24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
-/obj/machinery/power/terminal,
+/obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable{
 	d2 = 8;
 	icon_state = "0-8"
@@ -2413,38 +2800,49 @@
 /area/ship/tauscoutship/crew/labs)
 "hU" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
-/obj/structure/closet/toolcloset/excavation,
+/obj/structure/closet/toolcloset/excavation{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hX" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4;
 	name = "east bump";
 	pixel_x = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/structure/cable{
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/folder/red{
-	pixel_x = 7
+	pixel_x = 4;
+	pixel_y = 4
 	},
 /obj/item/reagent_containers/food/drinks/cans/waterbottle{
-	pixel_x = -5;
-	pixel_y = 9
+	pixel_x = -8;
+	pixel_y = 4
 	},
-/obj/item/reagent_containers/food/drinks/glass2/pint,
+/obj/item/reagent_containers/food/drinks/glass2/pint{
+	pixel_x = 8;
+	pixel_y = -5
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "hY" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	name = "Laboratory"
 	},
@@ -2455,7 +2853,9 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "hZ" = (
@@ -2467,14 +2867,17 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
+	icon = 'icons/map_project/port/tau_door_double.dmi';
 	name = "Hall"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "ia" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/bed/chair/comfy/red{
+/obj/structure/bed/chair/comfy/red/scout{
 	dir = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -2488,8 +2891,15 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "ic" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/folder/red,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/folder/red{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/device/cassette/sombre{
+	pixel_x = 7;
+	pixel_y = -4
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "id" = (
@@ -2499,10 +2909,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/machinery/computer/ship/helm{
+/obj/machinery/computer/ship/helm/scout{
 	dir = 4
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -2515,8 +2926,12 @@
 	dir = 4
 	},
 /obj/overmap/visitable/ship/landable/tauscoutship,
-/obj/structure/bed/chair/comfy/red{
+/obj/structure/bed/chair/comfy/red/scout{
 	dir = 8
+	},
+/obj/floor_decal/industrial/outline{
+	color = "#e5b35f";
+	alpha = 155
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
@@ -2568,7 +2983,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "ii" = (
-/obj/machinery/computer/ship/navigation{
+/obj/machinery/computer/ship/sensors/skrell/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -2640,11 +3055,14 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "ix" = (
-/obj/structure/table/steel,
-/obj/item/pen,
+/obj/structure/table/steel/scout,
+/obj/item/pen{
+	pixel_x = 5;
+	pixel_y = 4
+	},
 /obj/item/paper_bin{
-	pixel_x = -3;
-	pixel_y = 7
+	pixel_x = -8;
+	pixel_y = -4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
@@ -2657,23 +3075,38 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = -9;
+	pixel_y = 6
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iz" = (
-/obj/structure/table/steel,
-/obj/item/folder,
-/obj/item/folder,
-/obj/item/pen,
+/obj/structure/table/steel/scout,
+/obj/item/folder{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/folder{
+	pixel_x = 1;
+	pixel_y = -1
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = -5
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iE" = (
-/obj/machinery/shipsensors,
+/obj/machinery/shipsensors{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/reinforced{
 	map_airless = 1
 	},
 /area/ship/tauscoutship/wings/port)
 "iG" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/spacecash/bundle/thrones/hundred,
 /obj/item/spacecash/bundle/thrones/hundred,
 /obj/item/spacecash/bundle/thrones/hundred,
@@ -2682,18 +3115,35 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iH" = (
-/obj/structure/table/woodentable/ebony,
-/obj/random/clipboard,
-/obj/item/pen,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/random/clipboard{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = -3
+	},
+/obj/item/folder{
+	pixel_x = 2;
+	pixel_y = 5
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iJ" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/item/paper_bin{
-	pixel_x = -3;
-	pixel_y = 7
+	pixel_x = -4;
+	pixel_y = 4
 	},
-/obj/item/pen,
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/obj/item/paper{
+	pixel_x = 3;
+	pixel_y = 1
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iL" = (
@@ -2744,8 +3194,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iQ" = (
-/obj/structure/table/steel,
-/obj/item/folder,
+/obj/structure/table/steel/scout,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
@@ -2757,7 +3206,9 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/obj/machinery/recharger,
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "iR" = (
@@ -2850,6 +3301,11 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/floor_decal/industrial/loading{
+	dir = 1;
+	color = "#afd8d2";
+	alpha = 182
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/corridor)
 "ji" = (
@@ -2865,15 +3321,16 @@
 /area/ship/tauscoutship/robotics)
 "jn" = (
 /obj/machinery/cryopod{
+	icon = 'icons/map_project/port/tau_medical.dmi';
 	dir = 4
 	},
-/obj/machinery/computer/cryopod{
+/obj/machinery/computer/cryopod/scout{
 	pixel_x = -32
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "jo" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/tank/oxygen,
 /obj/item/tank/oxygen,
 /obj/item/tank/oxygen,
@@ -2896,18 +3353,22 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
-/obj/machinery/portable_atmospherics/powered/pump/filled,
+/obj/machinery/portable_atmospherics/powered/pump/filled{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/forestorage)
 "jr" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/computer/shuttle_control/explore/tauscoutship{
+/obj/machinery/computer/shuttle_control/explore/tauscoutship/scout{
 	dir = 4
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1;
 	color = "grey"
 	},
@@ -2923,6 +3384,8 @@
 /area/ship/tauscoutshuttle2)
 "ju" = (
 /obj/structure/closet/secure_closet/brig{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null;
 	id = "Cell 1";
 	name = "Cell Locker";
 	req_access = list("ACCESS_TAUSCOUT")
@@ -2949,7 +3412,13 @@
 /area/ship/tauscoutship/crew/quarters)
 "jB" = (
 /obj/machinery/vending/engivend{
-	scan_id = 0
+	icon = 'icons/map_project/port/tau_vendors.dmi';
+	scan_id = 0;
+	product_ads = "";
+	antag_slogans = "";
+	product_slogans = "";
+	name = "Tau electronics dispenser";
+	desc = "A narrow dispenser for cells, instruments and electronic components."
 	},
 /obj/machinery/light/tau/scout{
 	dir = 1
@@ -2957,8 +3426,9 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jD" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/structure/window/basic{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/floor_decal/industrial/outline/yellow,
@@ -2967,7 +3437,7 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jE" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/stack/material/steel/fifty,
 /obj/item/stack/material/steel/fifty,
 /obj/item/stack/material/steel/fifty,
@@ -2975,9 +3445,12 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jF" = (
-/obj/structure/table/rack/dark,
-/obj/structure/window/basic,
+/obj/structure/table/rack/dark/scout,
 /obj/structure/window/basic{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
+/obj/structure/window/basic{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /obj/item/stack/material/plasteel/fifty,
@@ -2985,7 +3458,7 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jG" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/floor_decal/industrial/outline/yellow,
 /obj/item/stack/material/glass/reinforced/fifty,
 /obj/item/stack/material/glass/reinforced/fifty,
@@ -2993,9 +3466,11 @@
 /area/ship/tauscoutship/robotics)
 "jO" = (
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4;
 	name = "east bump";
 	pixel_x = 24;
@@ -3008,7 +3483,7 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jP" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/machinery/light/tau/scout{
 	dir = 8
 	},
@@ -3027,26 +3502,31 @@
 /area/ship/tauscoutship/robotics)
 "jQ" = (
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jU" = (
-/obj/structure/table/rack/dark,
-/obj/structure/window/basic,
+/obj/structure/table/rack/dark/scout,
+/obj/structure/window/basic{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /obj/floor_decal/industrial/outline/yellow,
 /obj/item/stack/material/glass/boron_reinforced/ten,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jV" = (
-/obj/structure/table/rack/dark,
-/obj/structure/window/basic,
+/obj/structure/table/rack/dark/scout,
+/obj/structure/window/basic{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /obj/item/stack/material/titanium/fifty,
 /obj/floor_decal/industrial/outline/yellow,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "jW" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/rig/hazmat,
 /obj/item/rig_module/mounted/energy/energy_blade,
 /obj/item/rig_module/vision/meson,
@@ -3055,14 +3535,15 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "kc" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/storage/firstaid/adv{
-	pixel_x = -9;
-	pixel_y = -2
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/storage/firstaid/adv/scout{
+	pixel_x = -3;
+	pixel_y = 3
 	},
-/obj/item/storage/firstaid/adv{
-	pixel_x = -9;
-	pixel_y = 10
+/obj/item/reagent_containers/hypospray{
+	icon = 'icons/map_project/port/tau_infirmary.dmi';
+	pixel_x = 6;
+	pixel_y = -6
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
@@ -3073,17 +3554,18 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/command/bridge)
 "ke" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/tank/jetpack/carbondioxide,
 /obj/random/loot/basicarmorbundle,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "kh" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /obj/item/tank/jetpack/oxygen,
@@ -3092,18 +3574,41 @@
 "kj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "km" = (
-/obj/structure/table/rack/dark,
-/obj/random/loot/tech2,
-/obj/random/loot/tech2,
+/obj/structure/table/rack/dark/scout,
+/obj/random/loot/tech2/scout{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/obj/random/loot/tech2/scout{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/obj/item/rnd/combat3{
+	name = "Tau markerlight rangefinder assembly";
+	desc = "A cylindrical emitter with two fine adjustment screws.<br>Suitable for destructive analysis.";
+	icon = 'icons/map_project/port/tau_trade.dmi';
+	icon_state = "rangefinder";
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/rnd/illegal3{
+	name = "Tau Blacksun filter array";
+	desc = "Several thin discs of dark glass held apart by silver spacers.<br>Suitable for destructive analysis.";
+	icon = 'icons/map_project/port/tau_trade.dmi';
+	icon_state = "filter";
+	pixel_x = 7;
+	pixel_y = 5
+	},
 /obj/random/loot/valuableloot,
 /obj/random/loot/valuableloot,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "kn" = (
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -3128,6 +3633,7 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/airlock/multi_tile/glass/command{
+	icon = 'icons/map_project/port/tau_door_double.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	dir = 8;
 	id_tag = "mainbridge";
@@ -3139,7 +3645,9 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "kt" = (
@@ -3193,6 +3701,11 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
+/obj/floor_decal/industrial/loading{
+	dir = 2;
+	color = "#afd8d2";
+	alpha = 182
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/corridor)
 "kw" = (
@@ -3231,6 +3744,11 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
+/obj/floor_decal/industrial/loading{
+	dir = 2;
+	color = "#e98a78";
+	alpha = 182
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/corridor)
 "ky" = (
@@ -3265,6 +3783,11 @@
 	d1 = 2;
 	d2 = 4;
 	icon_state = "2-4"
+	},
+/obj/floor_decal/industrial/loading{
+	dir = 2;
+	color = "#e5b35f";
+	alpha = 182
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/corridor)
@@ -3342,23 +3865,32 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "kR" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/item/device/scanner/spectrometer/adv,
 /obj/item/device/scanner/reagent,
-/obj/machinery/recharger,
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "kV" = (
 /obj/machinery/light/tau/scout,
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/paper_bin{
-	pixel_x = 5;
-	pixel_y = 4
+	pixel_x = 6;
+	pixel_y = 5
 	},
-/obj/item/pen,
-/obj/item/storage/toolbox/emergency,
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -5
+	},
 /obj/item/device/binoculars{
-	pixel_y = 9
+	pixel_x = -7;
+	pixel_y = 1
+	},
+/obj/item/folder/blue{
+	pixel_x = -3;
+	pixel_y = 6
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
@@ -3378,12 +3910,14 @@
 /area/ship/tauscoutshuttle)
 "la" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1;
 	name = "north bump";
 	pixel_y = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 1
 	},
 /obj/structure/cable{
@@ -3401,9 +3935,12 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
+	icon = 'icons/map_project/port/tau_door_double.dmi';
 	name = "Hall"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "li" = (
@@ -3431,25 +3968,30 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "lG" = (
-/obj/structure/bed/padded,
-/obj/item/bedsheet/brown,
+/obj/structure/bed/padded/scout,
+/obj/item/bedsheet/brown{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "lQ" = (
-/obj/structure/bed/chair/comfy/yellow{
+/obj/structure/bed/chair/comfy/yellow/scout{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/wings/starboard)
 "mi" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Hangar"
 	},
 /obj/shuttle_landmark/tauscoutshuttle/start,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "mn" = (
-/obj/machinery/power/ship_reactor/plasma/tau,
+/obj/machinery/power/ship_reactor/plasma/tau{
+	icon = 'icons/map_project/port/tau_reactor.dmi'
+	},
 /obj/structure/cable/cyan{
 	d2 = 2;
 	icon_state = "0-2"
@@ -3457,7 +3999,10 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "mt" = (
-/obj/structure/closet/cabinet,
+/obj/structure/closet/cabinet{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
 /obj/item/clothing/accessory/storage/black_vest,
 /obj/machinery/light/tau/scout{
 	dir = 4
@@ -3473,24 +4018,27 @@
 /area/ship/tauscoutship/robotics)
 "my" = (
 /obj/machinery/door/airlock/security{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	name = "Brig"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "mz" = (
-/obj/machinery/computer/shuttle_control/explore/tauscoutshuttle{
+/obj/machinery/computer/shuttle_control/explore/tauscoutshuttle/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "mI" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/maintenance/power)
 "mL" = (
-/obj/machinery/computer/operating,
+/obj/machinery/computer/operating/scout,
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
@@ -3526,9 +4074,10 @@
 /area/ship/tauscoutship/dock)
 "ni" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "xil_shuttle_2_pump_out_internal"
+	id_tag = "xil_shuttle_2_pump"
 	},
 /obj/machinery/dummy_airlock_controller{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	id_tag = "xil_shuttle_2";
 	pixel_y = -24;
 	req_access = list("ACCESS_TAUSCOUT")
@@ -3544,9 +4093,12 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/glass/civilian{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Living Area"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "nr" = (
@@ -3562,9 +4114,12 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/engineering{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT")
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "nw" = (
@@ -3580,7 +4135,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "nG" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/storage/box/lights/tubes/tau,
 /obj/item/storage/box/lights/tubes/tau,
 /turf/simulated/floor/tiled/tau/scout/green,
@@ -3589,7 +4144,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/structure/bed/chair/warhammer/stoolw,
+/obj/structure/bed/chair/warhammer/stoolw/scout,
 /obj/structure/cable{
 	d1 = 4;
 	d2 = 8;
@@ -3598,11 +4153,12 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "oa" = (
-/obj/machinery/door/airlock/external/bolted_open{
+/obj/machinery/door/airlock/external{
+	icon = 'icons/map_project/port/tau_door_outer.dmi';
 	frequency = 1331;
 	id_tag = "xil_shuttle_2_outer";
-	name = "Shuttle One Airlock";
-	locked = 0
+	name = "Tidefall outer airlock";
+	locked = 1
 	},
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -3610,6 +4166,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/access_button/airlock_exterior{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
 	master_tag = "xil_shuttle_2";
 	pixel_x = 32;
@@ -3623,13 +4180,12 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "or" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/reagent_containers/food/condiment/psilocybin{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/reagent_containers/food/condiment/mindbreaker,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/machinery/light/tau/scout,
+/obj/item/clothing/suit/armor/sister/repentia{
+	name = "ornate armor";
+	pixel_y = 2
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "ot" = (
@@ -3671,6 +4227,7 @@
 /area/ship/tauscoutship/dock)
 "pe" = (
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/structure/cable/green,
@@ -3678,11 +4235,14 @@
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "pj" = (
-/obj/machinery/computer/ship/navigation{
+/obj/machinery/computer/ship/navigation/scout{
 	dir = 8
 	},
-/obj/structure/window/reinforced,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
+/obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -3700,6 +4260,18 @@
 /area/ship/tauscoutship/dock)
 "py" = (
 /obj/machinery/light/tau/scout,
+/obj/structure/closet{
+	name = "excavation equipment";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null
+	},
+/obj/item/storage/belt/archaeology,
+/obj/item/storage/belt/archaeology,
+/obj/item/pickaxe/xeno/drill/plasma,
+/obj/item/storage/excavation,
+/obj/item/storage/box/evidence,
+/obj/item/device/measuring_tape,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "pz" = (
@@ -3708,6 +4280,7 @@
 	id_tag = "xil_shuttle_pump"
 	},
 /obj/machinery/airlock_sensor{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
 	id_tag = "xil_shuttle_sensor";
 	pixel_y = 22
@@ -3724,7 +4297,7 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "pY" = (
-/obj/wallframe_spawn/reinforced,
+/obj/wallframe_spawn/reinforced/scout,
 /obj/paint/sun,
 /turf/simulated/floor/tiled/tau/scout/white,
 /area/ship/tauscoutship/crew/medbay)
@@ -3759,9 +4332,12 @@
 /area/ship/tauscoutship/dock)
 "qu" = (
 /obj/machinery/door/airlock/glass{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Gym"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -3771,7 +4347,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/crew/quarters)
 "qC" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/inflatable_dispenser,
 /obj/item/inflatable_dispenser,
 /obj/item/inflatable_dispenser,
@@ -3810,17 +4386,19 @@
 	icon_state = "4-8"
 	},
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/wings/port)
 "qT" = (
-/obj/machinery/chemical_dispenser/full,
+/obj/machinery/chemical_dispenser/full/scout{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/machinery/light/tau/scout{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "rc" = (
-/obj/machinery/computer/ship/helm{
+/obj/machinery/computer/ship/helm/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -3834,9 +4412,12 @@
 /area/ship/tauscoutship/crew/quarters)
 "rv" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Storage"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /obj/structure/cable/cyan{
 	d1 = 1;
 	d2 = 2;
@@ -3860,37 +4441,43 @@
 	},
 /obj/paint/sun,
 /obj/machinery/door/airlock/atmos{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	name = "Atmospherics"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/maintenance/atmos)
 "ry" = (
-/obj/machinery/seed_storage/garden,
+/obj/machinery/seed_storage/garden{
+	icon = 'icons/map_project/port/tau_vendors.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "rz" = (
-/obj/structure/table/rack/dark,
-/obj/structure/window/basic,
+/obj/structure/table/rack/dark/scout,
+/obj/structure/window/basic{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /obj/floor_decal/industrial/outline/yellow,
 /obj/item/stack/material/plastic/fifty,
 /obj/item/stack/material/plastic/fifty,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "sr" = (
-/obj/structure/bed/chair/shuttle/blue,
+/obj/structure/bed/chair/shuttle/blue/scout,
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/machinery/portable_atmospherics/canister/empty/air,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "su" = (
-/obj/structure/bed/chair/office/comfy/black{
+/obj/structure/bed/chair/office/comfy/black/scout{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
@@ -3901,6 +4488,15 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/obj/structure/table/steel/scout,
+/obj/item/folder/blue{
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = -5
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "sG" = (
@@ -3908,7 +4504,7 @@
 	dir = 8
 	},
 /turf/simulated/floor/plating,
-/area/space)
+/area/ship/tauscoutshuttle)
 "sP" = (
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
@@ -3917,7 +4513,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "th" = (
-/obj/machinery/computer/ship/sensors/skrell,
+/obj/machinery/computer/ship/sensors/skrell/scout,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "tl" = (
@@ -3957,16 +4553,17 @@
 /area/ship/tauscoutship/corridor)
 "uk" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/crew/medbay)
 "ur" = (
-/obj/structure/bed/chair/warhammer/stoolw,
+/obj/structure/bed/chair/warhammer/stoolw/scout,
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "uB" = (
 /obj/paint/sun,
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/machinery/door/blast/regular/open{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 2;
 	id_tag = "xil_shuttle";
 	name = "Blast Doors"
@@ -3974,28 +4571,38 @@
 /turf/simulated/floor/plating,
 /area/ship/tauscoutshuttle)
 "uD" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/clothing/head/helmet/sisterofbattle/repentia{
-	name = "ornate hood"
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/trash/plate{
+	pixel_x = 1;
+	pixel_y = 3
 	},
-/obj/item/clothing/shoes/jackboots/sisterofbattle/repentia{
-	name = "ornate sandals"
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = -9;
+	pixel_y = -1
 	},
-/obj/item/clothing/suit/armor/sister/repentia{
-	name = "ornate armor"
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = 9;
+	pixel_y = -5
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "uI" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Head"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "uJ" = (
-/obj/machinery/door/firedoor/autoset,
-/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
+/obj/machinery/door/airlock/engineering{
+	icon = 'icons/map_project/port/tau_door.dmi'
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/structure/cable{
 	d1 = 4;
@@ -4009,7 +4616,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "uN" = (
 /turf/simulated/floor/plating,
@@ -4041,12 +4648,14 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "uX" = (
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "uZ" = (
 /obj/machinery/light/tau/scout,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/wings/starboard)
 "va" = (
@@ -4062,13 +4671,18 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
-/obj/item/cell/device/high/xenos,
-/obj/item/gun/energy/tau/railgun,
-/obj/structure/table/warhammer/shrine,
+/obj/item/cell/device/high/xenos{
+	pixel_x = 8;
+	pixel_y = 6
+	},
+/obj/item/gun/energy/tau/railgun{
+	pixel_x = -3;
+	pixel_y = -2
+	},
+/obj/structure/table/warhammer/shrine/scout,
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "vq" = (
-/obj/item/device/cassette/sombre,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "vx" = (
@@ -4081,7 +4695,7 @@
 /area/ship/tauscoutship/robotics)
 "vI" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/maintenance/atmos)
 "vP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -4096,7 +4710,7 @@
 	icon_state = "4-8"
 	},
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/wings/starboard)
 "wb" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/cyan,
@@ -4120,14 +4734,17 @@
 /area/ship/tauscoutship/crew/labs)
 "wk" = (
 /obj/machinery/door/airlock/multi_tile/glass/engineering{
+	icon = 'icons/map_project/port/tau_door_double.dmi';
 	name = "Storage"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/robotics)
 "wo" = (
 /obj/paint/sun,
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -4136,7 +4753,9 @@
 /area/ship/tauscoutship/dock)
 "wu" = (
 /obj/machinery/light/tau/scout,
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/machinery/portable_atmospherics/hydroponics{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "wy" = (
@@ -4155,7 +4774,7 @@
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "wN" = (
-/obj/structure/bed/chair/comfy/red{
+/obj/structure/bed/chair/comfy/red/scout{
 	dir = 1
 	},
 /obj/structure/cable{
@@ -4166,14 +4785,23 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "xa" = (
-/obj/structure/table/steel,
-/obj/item/folder/blue,
-/obj/item/folder/blue,
+/obj/structure/table/steel/scout,
+/obj/item/folder/blue{
+	pixel_x = -5;
+	pixel_y = 5
+	},
+/obj/item/folder/blue{
+	pixel_x = 3;
+	pixel_y = 1
+	},
 /obj/machinery/light/tau/scout{
 	dir = 1;
 	icon_state = "tube1"
 	},
-/obj/item/pen,
+/obj/item/pen{
+	pixel_x = 9;
+	pixel_y = -5
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "xj" = (
@@ -4192,6 +4820,7 @@
 /area/ship/tauscoutship/dock)
 "xA" = (
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	cycle_to_external_air = 1;
 	frequency = 1331;
 	id_tag = "xil_shuttle_2";
@@ -4201,13 +4830,15 @@
 	pixel_x = -7
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "xil_shuttle_2_pump_out_internal"
+	id_tag = "xil_shuttle_2_pump_out_external"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "xF" = (
-/obj/structure/table/steel,
-/obj/machinery/microwave,
+/obj/structure/table/steel/scout,
+/obj/machinery/microwave{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "xI" = (
@@ -4222,7 +4853,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "xW" = (
 /obj/structure/cable{
@@ -4236,6 +4867,11 @@
 /area/ship/tauscoutship/crew/rec)
 "yc" = (
 /obj/machinery/light/tau/scout,
+/obj/machinery/portable_atmospherics/canister/phoron,
+/obj/floor_decal/industrial/outline{
+	color = "#e5b35f";
+	alpha = 155
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "ye" = (
@@ -4246,6 +4882,7 @@
 /area/ship/tauscoutship/dock)
 "yf" = (
 /obj/structure/hygiene/sink{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	dir = 1;
 	pixel_y = 16
 	},
@@ -4257,14 +4894,18 @@
 "yl" = (
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/black,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "yo" = (
 /obj/structure/hygiene/shower{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	dir = 1
 	},
-/obj/structure/curtain/open/shower/security,
+/obj/structure/curtain/open/shower/security{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
 /obj/structure/handrail{
+	icon = 'icons/map_project/port/tau_interior.dmi';
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
@@ -4291,11 +4932,12 @@
 /area/ship/tauscoutship/command/bridge)
 "yx" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/command/bridge)
 "yF" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /obj/item/rig_module/grenade_launcher,
@@ -4335,15 +4977,22 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/externalwing/port)
 "zl" = (
 /obj/structure/fitness/weightlifter,
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "zv" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/storage/firstaid/o2,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/storage/firstaid/o2/scout{
+	pixel_x = -6;
+	pixel_y = -4
+	},
+/obj/item/storage/toolbox/emergency{
+	pixel_x = 6;
+	pixel_y = 4
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "zy" = (
@@ -4354,10 +5003,14 @@
 /area/ship/tauscoutship/crew/quarters)
 "zK" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/crew/labs)
 "zO" = (
-/obj/structure/closet/cabinet,
+/obj/structure/closet/cabinet{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
+/obj/item/clothing/glasses/blacksun,
 /obj/item/clothing/accessory/storage/black_vest,
 /obj/item/gun/energy/tau/pulsepistol,
 /obj/item/device/radio/headset/map_preset/tauscoutship,
@@ -4371,6 +5024,8 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/closet/secure_closet/brig{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null;
 	id = "Cell 1";
 	name = "Cell Locker";
 	req_access = list("ACCESS_TAUSCOUT")
@@ -4395,23 +5050,25 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "zZ" = (
 /obj/machinery/access_button{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	command = "cycle_interior";
 	frequency = 1331;
 	master_tag = "xil_shuttle";
 	pixel_y = -24
 	},
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "Ac" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/machinery/door/blast/regular/open{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	dir = 4;
 	id_tag = "main_airlock_window"
 	},
@@ -4420,21 +5077,34 @@
 /area/ship/tauscoutship/dock)
 "Aj" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
-/area/space)
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutshuttle)
 "Ak" = (
-/obj/machinery/sleeper,
+/obj/machinery/sleeper{
+	icon = 'icons/map_project/port/tau_medical.dmi'
+	},
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "Al" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
+/obj/item/paper{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/item/pen{
+	pixel_x = 5;
+	pixel_y = -4
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "An" = (
-/obj/structure/closet/cabinet,
+/obj/structure/closet/cabinet{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
 /obj/item/clothing/accessory/storage/black_vest,
 /obj/machinery/light/tau/scout{
 	dir = 8;
@@ -4456,16 +5126,42 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
-/obj/structure/table/rack/dark,
-/obj/item/grenade/chem_grenade/metalfoam,
-/obj/item/grenade/chem_grenade/metalfoam,
-/obj/item/grenade/chem_grenade/metalfoam,
-/obj/item/grenade/chem_grenade/metalfoam,
-/obj/item/grenade/frag/high_yield/plasma,
-/obj/item/grenade/frag/high_yield/plasma,
-/obj/item/grenade/frag/high_yield/plasma,
-/obj/item/plastique,
-/obj/item/plastique,
+/obj/structure/table/rack/dark/scout,
+/obj/item/grenade/chem_grenade/metalfoam{
+	pixel_x = -9;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/metalfoam{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/metalfoam{
+	pixel_x = 3;
+	pixel_y = 6
+	},
+/obj/item/grenade/chem_grenade/metalfoam{
+	pixel_x = 9;
+	pixel_y = 6
+	},
+/obj/item/grenade/frag/high_yield/plasma{
+	pixel_x = -8;
+	pixel_y = -1
+	},
+/obj/item/grenade/frag/high_yield/plasma{
+	pixel_y = -1
+	},
+/obj/item/grenade/frag/high_yield/plasma{
+	pixel_x = 8;
+	pixel_y = -1
+	},
+/obj/item/plastique{
+	pixel_x = -6;
+	pixel_y = -7
+	},
+/obj/item/plastique{
+	pixel_x = 6;
+	pixel_y = -7
+	},
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/command/armory)
 "Av" = (
@@ -4495,30 +5191,33 @@
 /area/ship/tauscoutship/dock)
 "AU" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/crew/rec)
 "Bo" = (
 /obj/machinery/airlock_sensor{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
-	id_tag = "xil_shuttle_sensor";
+	id_tag = "xil_shuttle_sensor_external";
 	pixel_y = 22
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	dir = 4;
+	dir = 1;
 	id_tag = "xil_shuttle_pump_out_external"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "BH" = (
-/obj/structure/table/steel,
-/obj/machinery/reagent_temperature,
+/obj/structure/table/steel/scout,
+/obj/machinery/reagent_temperature{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "BK" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "BR" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -4535,11 +5234,11 @@
 /obj/item/reagent_containers/chem_disp_cartridge/ammonia,
 /obj/item/reagent_containers/chem_disp_cartridge/carbon,
 /obj/item/scalpel/ims,
-/obj/item/storage/firstaid/surgery,
+/obj/item/storage/firstaid/surgery/scout,
 /obj/structure/closet/crate/medical,
-/obj/item/storage/firstaid/combat,
-/obj/item/storage/firstaid/adv,
-/obj/item/storage/firstaid/regular,
+/obj/item/storage/firstaid/combat/scout,
+/obj/item/storage/firstaid/adv/scout,
+/obj/item/storage/firstaid/regular/scout,
 /obj/item/bodybag/cryobag,
 /obj/item/bodybag/cryobag,
 /obj/item/autopsy_scanner,
@@ -4551,7 +5250,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "Cj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -4560,7 +5259,7 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "Cm" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /turf/simulated/floor/plating,
 /area/ship/tauscoutship/command/bridge)
@@ -4573,47 +5272,69 @@
 	icon_state = "1-2"
 	},
 /obj/paint/sun,
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/robotics)
 "CA" = (
-/obj/structure/table/steel,
-/obj/machinery/chemical_dispenser/bar_alc/full,
+/obj/structure/table/steel/scout,
+/obj/machinery/chemical_dispenser/bar_alc/full{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "CH" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	dir = 1;
-	id_tag = "xil_shuttle_2_pump"
+	id_tag = "xil_shuttle_2_pump_out_internal"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "CX" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/forestorage)
 "Di" = (
-/obj/machinery/shipsensors/upgraded,
+/obj/machinery/shipsensors/upgraded{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/plating,
 /area/ship/tauscoutshuttle2)
 "Ds" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/storage/box/nitrilegloves,
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/storage/box/nitrilegloves{
+	pixel_x = -7;
+	pixel_y = 6
+	},
 /obj/item/storage/box/syringes{
-	pixel_x = 4;
-	pixel_y = 4
+	pixel_x = 6;
+	pixel_y = 6
 	},
 /obj/machinery/light/tau/scout,
-/obj/item/clothing/glasses/hud/health,
-/obj/item/clothing/glasses/hud/health,
-/obj/item/clothing/glasses/hud/health,
-/obj/item/storage/belt/medical/emt,
-/obj/item/storage/belt/medical/emt,
+/obj/item/clothing/glasses/hud/health{
+	pixel_x = -9;
+	pixel_y = -6
+	},
+/obj/item/clothing/glasses/hud/health{
+	pixel_x = -1;
+	pixel_y = -6
+	},
+/obj/item/clothing/glasses/hud/health{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/obj/item/storage/belt/medical/emt{
+	pixel_x = -6
+	},
+/obj/item/storage/belt/medical/emt{
+	pixel_x = 6
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "Dy" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/wings/port)
 "DB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -4621,12 +5342,14 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4;
 	name = "east bump";
 	pixel_x = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/structure/cable,
@@ -4688,8 +5411,11 @@
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/machinery/vending/security{
-	scan_id = 0
+/obj/machinery/vending/security/scout{
+	icon = 'icons/map_project/port/tau_vendors.dmi';
+	product_ads = "";
+	antag_slogans = "";
+	product_slogans = ""
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
@@ -4705,30 +5431,32 @@
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "EZ" = (
-/obj/machinery/computer/ship/engines{
+/obj/machinery/computer/ship/engines/scout{
 	dir = 8
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1;
 	color = "grey"
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "Fc" = (
-/obj/machinery/computer/ship/navigation{
+/obj/machinery/computer/ship/navigation/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Fl" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/command/armory)
 "Fo" = (
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 8
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -4763,12 +5491,13 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "Gq" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/clothing/head/helmet/tau,
 /obj/item/storage/backpack/tau/reactor{
 	pixel_x = -8
@@ -4792,11 +5521,15 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/machinery/hologram/holopad/longrange/remoteship,
+/obj/machinery/hologram/holopad/longrange/remoteship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "GN" = (
-/obj/machinery/space_heater/tau,
+/obj/machinery/space_heater/tau{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "Hf" = (
@@ -4806,7 +5539,10 @@
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/structure/closet,
+/obj/structure/closet{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
 /obj/item/mop/advanced,
 /obj/item/reagent_containers/spray/cleaner,
 /obj/item/grenade/chem_grenade/cleaner,
@@ -4832,11 +5568,13 @@
 	dir = 5
 	},
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "HG" = (
 /obj/catwalk_plated/dark,
-/obj/machinery/power/smes/buildable/preset/tau,
+/obj/machinery/power/smes/buildable/preset/tau{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable{
 	d2 = 2;
 	icon_state = "0-2"
@@ -4852,10 +5590,12 @@
 /area/ship/tauscoutshuttle2)
 "Ii" = (
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8
 	},
 /obj/structure/cable/cyan,
 /obj/machinery/power/apc/debug/skrell{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8;
 	pixel_x = -22
 	},
@@ -4864,9 +5604,10 @@
 "It" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/machinery/door/airlock/external/bolted_open{
+	icon = 'icons/map_project/port/tau_door_outer.dmi';
 	frequency = 1331;
 	id_tag = "xil_shuttle_inner";
-	name = "Shuttle One Airlock";
+	name = "Dawnray inner airlock";
 	locked = 0
 	},
 /obj/structure/cable/yellow{
@@ -4883,16 +5624,19 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/robotics)
 "IC" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Maintenance"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 9
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
 /obj/structure/cable/cyan{
 	d1 = 4;
@@ -4918,29 +5662,35 @@
 /area/ship/tauscoutship/dock)
 "IO" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/bed/chair/shuttle/blue,
+/obj/structure/bed/chair/shuttle/blue/scout,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "IQ" = (
 /obj/machinery/light/tau/scout,
-/obj/machinery/telecomms/processor/map_preset/tauscoutship,
+/obj/machinery/telecomms/processor/map_preset/tauscoutship{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "IS" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	name = "south bump";
 	pixel_y = -24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
-/obj/machinery/power/terminal,
+/obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "IT" = (
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
 	},
 /obj/machinery/button/blast_door{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	id_tag = "xil_shuttle";
 	name = "Shuttle Blast Doors";
 	pixel_x = 24
@@ -4949,6 +5699,7 @@
 /area/ship/tauscoutshuttle)
 "Ji" = (
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/structure/cable/green{
@@ -4962,7 +5713,7 @@
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/power)
 "JE" = (
-/obj/machinery/computer/shuttle_control/explore/tauscoutshuttle2{
+/obj/machinery/computer/shuttle_control/explore/tauscoutshuttle2/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -4976,14 +5727,19 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/multi_tile/glass{
+	icon = 'icons/map_project/port/tau_door_double.dmi';
 	name = "Hall"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "JN" = (
-/obj/structure/table/steel,
-/obj/machinery/cell_charger,
+/obj/structure/table/steel/scout,
+/obj/machinery/cell_charger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/item/cell/hyper{
 	pixel_x = 6;
 	pixel_y = -5
@@ -4993,13 +5749,10 @@
 	pixel_y = 5
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1;
 	color = "grey"
 	},
-/obj/item/disk/integrated_circuit/upgrade/clone{
-	pixel_x = 7
-	},
-/obj/item/disk/integrated_circuit/upgrade/advanced,
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/wings/starboard)
 "JT" = (
@@ -5010,20 +5763,21 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "JZ" = (
 /obj/machinery/airlock_sensor{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
 	id_tag = "xil_scoutship_fore_dock_sensor";
 	pixel_x = -24
 	},
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	airflow_dest = "xil_scoutship_fore_dock_controller";
-	cycle_to_external_air = 1;
 	frequency = 1331;
 	id_tag = "xil_scoutship_fore_dock_controller";
 	pixel_y = 24;
@@ -5047,6 +5801,7 @@
 /area/ship/tauscoutship/crew/quarters)
 "Kh" = (
 /obj/machinery/sleeper{
+	icon = 'icons/map_project/port/tau_medical.dmi';
 	dir = 8
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -5066,7 +5821,9 @@
 /turf/simulated/floor/tiled/tau/scout/green,
 /area/ship/tauscoutship/robotics)
 "Kr" = (
-/obj/structure/window/reinforced,
+/obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/machinery/light/tau/scout{
 	dir = 8
@@ -5080,14 +5837,16 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "KN" = (
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "KR" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/bed/chair/office/comfy/black{
+/obj/structure/bed/chair/office/comfy/black/scout{
 	dir = 8
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
@@ -5096,16 +5855,23 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
+/obj/floor_decal/industrial/outline{
+	color = "#e5b35f";
+	alpha = 155
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "Le" = (
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Lj" = (
-/obj/structure/closet/radiation,
+/obj/structure/closet/radiation{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	closet_appearance = null
+	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "Lr" = (
@@ -5114,6 +5880,17 @@
 /area/ship/tauscoutship/wings/starboard)
 "Lv" = (
 /obj/machinery/light/tau/scout,
+/obj/structure/closet/walllocker{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null;
+	name = "blood storage locker";
+	pixel_x = 30
+	},
+/obj/item/reagent_containers/ivbag/blood/tau/oneg,
+/obj/item/reagent_containers/ivbag/blood/tau/oneg,
+/obj/item/reagent_containers/ivbag/blood/tau/oneg,
+/obj/item/reagent_containers/ivbag/blood/tau/oneg,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "Lw" = (
@@ -5124,17 +5901,19 @@
 /area/ship/tauscoutship/maintenance/power)
 "Ly" = (
 /obj/machinery/access_button/airlock_exterior{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	frequency = 1331;
 	master_tag = "xil_shuttle";
 	pixel_x = 32;
 	pixel_y = -4;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
-/obj/machinery/door/airlock/external/bolted_open{
+/obj/machinery/door/airlock/external{
+	icon = 'icons/map_project/port/tau_door_outer.dmi';
 	frequency = 1331;
 	id_tag = "xil_shuttle_outer";
-	name = "Shuttle One Airlock";
-	locked = 0
+	name = "Dawnray outer airlock";
+	locked = 1
 	},
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -5147,7 +5926,9 @@
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/machinery/space_heater/tau,
+/obj/machinery/space_heater/tau{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "LD" = (
@@ -5162,20 +5943,34 @@
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/maintenance/atmos)
 "LV" = (
-/obj/structure/table/steel,
-/obj/item/reagent_containers/food/snacks/liquidfood,
-/obj/item/reagent_containers/food/snacks/liquidfood,
-/obj/item/reagent_containers/food/snacks/liquidfood,
-/obj/item/reagent_containers/food/snacks/liquidfood,
+/obj/structure/table/steel/scout,
+/obj/item/reagent_containers/food/snacks/liquidfood{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/food/snacks/liquidfood{
+	pixel_x = 5;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/food/snacks/liquidfood{
+	pixel_x = -7;
+	pixel_y = -4
+	},
+/obj/item/reagent_containers/food/snacks/liquidfood{
+	pixel_x = 5;
+	pixel_y = -4
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "LW" = (
 /obj/structure/flora/pottedplant/stoutbush,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1;
 	color = "grey"
 	},
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
@@ -5198,24 +5993,26 @@
 /obj/machinery/light/tau/scout{
 	dir = 4
 	},
+/mob/living/bot/medbot{
+	mob_size = 40;
+	name = "Tau medical drone";
+	desc = "A compact medical drone with a red sensor lens beneath its ceramic shell.";
+	icon = 'icons/map_project/port/tau_drone.dmi';
+	req_access = list("ACCESS_TAUSCOUT");
+	botcard_access = list("ACCESS_TAUSCOUT");
+	vocal = 0
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Mm" = (
-/obj/structure/table/steel,
-/obj/machinery/reagentgrinder/juicer,
-/obj/item/reagent_containers/glass/beaker/large,
-/obj/item/material/hatchet,
-/obj/item/material/minihoe,
-/obj/item/seeds/ximikoa,
-/obj/item/seeds/ximikoa,
-/obj/item/seeds/ximikoa,
-/obj/item/seeds/okrri,
-/obj/item/seeds/okrri,
-/obj/item/seeds/okrri,
-/obj/item/seeds/qokkloa,
-/obj/item/seeds/qokkloa,
-/obj/item/seeds/qokkloa,
-/obj/item/reagent_containers/glass/bottle/eznutrient,
+/obj/structure/table/steel/scout,
+/obj/machinery/reagentgrinder/juicer{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
+/obj/item/reagent_containers/glass/beaker/large{
+	pixel_x = 8;
+	pixel_y = -5
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "My" = (
@@ -5243,14 +6040,22 @@
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/robotics)
 "MR" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "MS" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
+/obj/item/disk/integrated_circuit/upgrade/clone{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/disk/integrated_circuit/upgrade/advanced{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/tiled/tau/scout/orange{
 	dir = 1
 	},
@@ -5276,17 +6081,18 @@
 	dir = 10
 	},
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "Ng" = (
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "Nh" = (
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Hangar"
 	},
 /obj/shuttle_landmark/tauscoutshuttle2/start,
@@ -5303,7 +6109,9 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Nw" = (
-/obj/machinery/power/smes/buildable/preset/tau,
+/obj/machinery/power/smes/buildable/preset/tau{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /obj/structure/cable{
 	d2 = 2;
 	icon_state = "0-2"
@@ -5317,10 +6125,11 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/command/bridge)
 "NK" = (
 /obj/structure/hygiene/sink/kitchen{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	dir = 8;
 	pixel_x = 22
 	},
@@ -5331,19 +6140,18 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "NR" = (
-/obj/structure/table/woodentable/ebony,
-/obj/item/reagent_containers/ivbag/nanoblood,
-/obj/item/reagent_containers/ivbag/nanoblood,
-/obj/item/reagent_containers/ivbag/blood/tau/oneg,
-/obj/item/reagent_containers/ivbag/blood/tau/oneg,
-/obj/item/reagent_containers/ivbag/blood/tau/oneg,
-/obj/item/reagent_containers/ivbag/blood/tau/oneg,
-/obj/item/storage/firstaid/combat{
-	pixel_x = 1;
-	pixel_y = 8
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/reagent_containers/ivbag/nanoblood{
+	pixel_x = 8;
+	pixel_y = 6
 	},
-/obj/item/storage/firstaid/combat{
-	pixel_x = 2
+/obj/item/reagent_containers/ivbag/nanoblood{
+	pixel_x = 8;
+	pixel_y = -5
+	},
+/obj/item/storage/firstaid/combat/scout{
+	pixel_x = -5;
+	pixel_y = 2
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
@@ -5351,7 +6159,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/reagent_containers/food/snacks/tau{
 	pixel_x = 3;
 	pixel_y = -3
@@ -5368,6 +6176,7 @@
 /area/ship/tauscoutship/crew/rec)
 "Od" = (
 /obj/machinery/door/airlock/glass/security{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	req_access = list("ACCESS_TAUSCOUT");
 	name = "Holding Cell"
 	},
@@ -5381,7 +6190,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "Oh" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/stack/material/glass/fifty,
 /obj/item/stack/material/glass/fifty,
 /obj/machinery/light/tau/scout{
@@ -5398,12 +6207,14 @@
 	dir = 5
 	},
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8;
 	name = "west bump";
 	pixel_x = -24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8
 	},
 /obj/structure/cable,
@@ -5435,7 +6246,7 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "OC" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/machinery/light/tau/scout{
 	dir = 8
 	},
@@ -5463,13 +6274,15 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "OF" = (
-/obj/machinery/computer/ship/engines{
+/obj/machinery/computer/ship/engines/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "OG" = (
-/obj/structure/window/boron_reinforced,
+/obj/structure/window/boron_reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi'
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
@@ -5480,24 +6293,35 @@
 	dir = 9
 	},
 /obj/machinery/light/tau/scout,
+/obj/structure/closet{
+	name = "subspace components";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null
+	},
+/obj/item/stock_parts/subspace/ansible,
+/obj/item/stock_parts/subspace/crystal,
+/obj/item/stock_parts/subspace/filter,
+/obj/item/stock_parts/subspace/transmitter,
+/obj/item/stock_parts/subspace/treatment,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "OP" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/wings/starboard)
 "OU" = (
 /turf/simulated/floor/tiled/tau/scout/orange,
 /area/ship/tauscoutship/wings/starboard)
 "OY" = (
-/obj/machinery/computer/ship/navigation{
+/obj/machinery/computer/ship/navigation/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "Pd" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/robotics)
 "Pn" = (
 /obj/structure/cable/cyan{
@@ -5513,6 +6337,7 @@
 /area/ship/tauscoutship/wings/starboard)
 "PC" = (
 /obj/structure/hygiene/sink{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	dir = 8;
 	pixel_x = -7;
 	pixel_y = 2
@@ -5524,7 +6349,7 @@
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "PD" = (
-/obj/machinery/power/shield_generator/ship,
+/obj/machinery/power/shield_generator/ship/tau,
 /obj/structure/cable{
 	d2 = 2;
 	icon_state = "0-2"
@@ -5532,13 +6357,15 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "PG" = (
-/obj/structure/table/steel,
+/obj/structure/table/steel/scout,
 /obj/machinery/button/blast_door{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	id_tag = "main_airlock_window";
 	name = "Airlock Window Doors";
 	pixel_y = -2
 	},
 /obj/machinery/button/blast_door{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	id_tag = "main_airlock_door";
 	name = "Airlock Blast Doors";
 	pixel_y = 7
@@ -5550,6 +6377,7 @@
 	id_tag = "xil_shuttle_pump_out_internal"
 	},
 /obj/machinery/embedded_controller/radio/airlock/docking_port{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	cycle_to_external_air = 1;
 	frequency = 1331;
 	id_tag = "xil_shuttle";
@@ -5560,12 +6388,14 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "PJ" = (
-/obj/structure/table/steel,
-/obj/machinery/recharger,
+/obj/structure/table/steel/scout,
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/tau_power.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "PM" = (
-/obj/machinery/computer/ship/engines{
+/obj/machinery/computer/ship/engines/scout{
 	dir = 4
 	},
 /obj/machinery/light/tau/scout{
@@ -5584,7 +6414,7 @@
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/machinery/power/shield_generator,
+/obj/machinery/power/shield_generator/ship/tau/shuttle,
 /obj/structure/cable/cyan{
 	d2 = 2;
 	icon_state = "0-2"
@@ -5592,7 +6422,6 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "PT" = (
-/obj/machinery/portable_atmospherics/canister/phoron,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "PW" = (
@@ -5600,26 +6429,32 @@
 /obj/structure/cable{
 	icon_state = "2-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "Qb" = (
-/obj/structure/bed/chair/shuttle/blue,
+/obj/structure/bed/chair/shuttle/blue/scout,
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Qg" = (
-/obj/machinery/shipsensors/upgraded,
+/obj/machinery/shipsensors/upgraded{
+	icon = 'icons/map_project/port/tau_systems.dmi'
+	},
 /turf/simulated/floor/plating,
 /area/ship/tauscoutshuttle)
 "Ql" = (
-/obj/machinery/artifact_analyser,
-/obj/structure/table/steel,
+/obj/machinery/artifact_analyser{
+	icon = 'icons/map_project/port/tau_lab.dmi';
+	name = "Tau survey analyser"
+	},
+/obj/structure/table/steel/scout,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "Qp" = (
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -5642,13 +6477,14 @@
 "QA" = (
 /obj/machinery/light/tau/scout,
 /obj/machinery/pointdefense_control{
+	icon = 'icons/map_project/port/tau_systems.dmi';
 	initial_id_tag = "Tau"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/command/bridge)
 "QP" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "QR" = (
 /obj/machinery/light/tau/scout{
@@ -5668,12 +6504,14 @@
 /area/ship/tauscoutship/command/bridge)
 "Rc" = (
 /obj/machinery/power/apc/critical{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4;
 	name = "east bump";
 	pixel_x = 24;
 	req_access = list("ACCESS_TAUSCOUT")
 	},
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 4
 	},
 /obj/structure/cable,
@@ -5709,8 +6547,9 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "Rs" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 8
 	},
 /turf/simulated/floor/tiled/tau/scout/orange,
@@ -5734,7 +6573,9 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "RG" = (
-/obj/machinery/power/ship_reactor/plasma/tau,
+/obj/machinery/power/ship_reactor/plasma/tau{
+	icon = 'icons/map_project/port/tau_reactor.dmi'
+	},
 /obj/structure/cable/cyan{
 	d2 = 2;
 	icon_state = "0-2"
@@ -5743,8 +6584,9 @@
 /area/ship/tauscoutshuttle2)
 "RO" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/obj/structure/bed/chair/shuttle/blue,
+/obj/structure/bed/chair/shuttle/blue/scout,
 /obj/machinery/access_button{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	command = "cycle_interior";
 	frequency = 1331;
 	master_tag = "xil_shuttle_2";
@@ -5757,13 +6599,14 @@
 /area/ship/tauscoutshuttle2)
 "Sd" = (
 /obj/machinery/dummy_airlock_controller{
+	icon = 'icons/map_project/port/tau_hatch.dmi';
 	id_tag = "xil_shuttle";
 	pixel_y = 15;
 	req_access = list("ACCESS_TAUSCOUT");
 	pixel_x = -7
 	},
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	dir = 8;
+	dir = 1;
 	id_tag = "xil_shuttle_pump_out_external"
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -5780,15 +6623,22 @@
 /area/ship/tauscoutship/dock)
 "Sm" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "So" = (
+/obj/machinery/power/shield_generator/ship/tau/shuttle,
 /obj/structure/cable/yellow,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "SE" = (
-/obj/structure/bed/padded,
-/obj/item/bedsheet/hop,
+/obj/structure/bed/padded/scout,
+/obj/item/bedsheet/hop{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
+/obj/item/book{
+	pixel_x = 5;
+	pixel_y = -6
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/crew/quarters)
 "SN" = (
@@ -5804,7 +6654,10 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "SS" = (
-/obj/machinery/artifact_scanpad,
+/obj/machinery/artifact_scanpad{
+	icon = 'icons/map_project/port/tau_lab.dmi';
+	name = "survey scanning platform"
+	},
 /obj/floor_decal/industrial/hatch/red,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
@@ -5820,15 +6673,16 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/externalwing/port)
 "Tb" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "Tj" = (
 /obj/structure/flora/pottedplant/large,
 /obj/structure/window/reinforced{
+	icon = 'icons/map_project/port/tau_glass.dmi';
 	dir = 1;
 	color = "grey"
 	},
@@ -5843,9 +6697,12 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock/glass/civilian{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Crew Quarters"
 	},
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/quarters)
 "Tz" = (
@@ -5855,7 +6712,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/crew/rec)
 "TE" = (
 /obj/catwalk_plated/dark,
@@ -5874,27 +6731,29 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "TO" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "TQ" = (
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/command/armory)
 "TX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "TZ" = (
-/obj/machinery/cooker/grill,
+/obj/machinery/cooker/grill{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "Ub" = (
@@ -5904,7 +6763,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/dock)
 "Uf" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -5915,6 +6774,10 @@
 "Uh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/portable_atmospherics/canister/empty/air,
+/obj/floor_decal/industrial/outline{
+	color = "#93c1c2";
+	alpha = 155
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Uo" = (
@@ -5925,8 +6788,11 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "Uu" = (
-/obj/machinery/artifact_harvester,
-/obj/structure/table/steel,
+/obj/machinery/artifact_harvester{
+	icon = 'icons/map_project/port/tau_lab.dmi';
+	name = "exotic particle collector"
+	},
+/obj/structure/table/steel/scout,
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/labs)
 "UD" = (
@@ -5947,6 +6813,7 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Hangar"
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -5964,7 +6831,7 @@
 /area/ship/tauscoutshuttle2)
 "UM" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/externalwing/port)
 "UP" = (
 /obj/structure/cable{
@@ -5997,16 +6864,19 @@
 	dir = 1;
 	icon_state = "tube1"
 	},
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/reagent_containers/food/drinks/cans/waterbottle{
-	pixel_x = -3;
+	pixel_x = -8;
 	pixel_y = 4
 	},
 /obj/item/reagent_containers/food/drinks/cans/waterbottle{
-	pixel_x = 5;
-	pixel_y = 6
+	pixel_x = 6;
+	pixel_y = 4
 	},
-/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle{
+	pixel_x = -2;
+	pixel_y = -5
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "Va" = (
@@ -6034,10 +6904,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle2)
 "Vh" = (
 /obj/machinery/bodyscanner{
+	icon = 'icons/map_project/port/tau_medical.dmi';
 	dir = 4
 	},
 /obj/machinery/light/tau/scout{
@@ -6050,12 +6921,13 @@
 	dir = 8
 	},
 /obj/structure/hygiene/toilet{
+	icon = 'icons/map_project/port/tau_wash.dmi';
 	pixel_y = 8
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "VA" = (
-/obj/structure/table/woodentable/ebony,
+/obj/structure/table/woodentable/ebony/scout,
 /obj/item/reagent_containers/spray/sterilizine,
 /obj/item/reagent_containers/spray/cleaner{
 	pixel_x = -5
@@ -6067,7 +6939,7 @@
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
 "VD" = (
-/obj/machinery/computer/ship/engines{
+/obj/machinery/computer/ship/engines/scout{
 	dir = 4
 	},
 /obj/machinery/light/tau/scout{
@@ -6078,9 +6950,10 @@
 "VM" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /obj/machinery/door/airlock/external/bolted_open{
+	icon = 'icons/map_project/port/tau_door_outer.dmi';
 	frequency = 1331;
 	id_tag = "xil_shuttle_2_inner";
-	name = "Shuttle One Airlock"
+	name = "Tidefall inner airlock"
 	},
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -6094,7 +6967,7 @@
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/structure/bed/chair/comfy/yellow{
+/obj/structure/bed/chair/comfy/yellow/scout{
 	dir = 4
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -6103,17 +6976,22 @@
 /obj/machinery/light/tau/scout{
 	dir = 1
 	},
-/obj/machinery/vending/security{
-	scan_id = 0
+/obj/machinery/vending/security/scout{
+	icon = 'icons/map_project/port/tau_vendors.dmi';
+	product_ads = "";
+	antag_slogans = "";
+	product_slogans = ""
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "VZ" = (
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/port)
 "Wf" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/paint/sun,
 /turf/simulated/floor/plating,
 /area/ship/tauscoutshuttle)
@@ -6121,22 +6999,18 @@
 /obj/machinery/light/tau/scout{
 	dir = 8
 	},
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/blue/scout{
 	dir = 1
-	},
-/mob/living/bot/medbot{
-	mob_size = 40;
-	name = "Anchored Medibot"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "Ws" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/bed/chair/shuttle/blue,
+/obj/structure/bed/chair/shuttle/blue/scout,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle)
 "Wu" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/stack/flag/blue{
 	pixel_x = 5
 	},
@@ -6159,14 +7033,16 @@
 /area/ship/tauscoutship/wings/port)
 "WS" = (
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/crew/quarters)
 "WZ" = (
-/obj/machinery/portable_atmospherics/hydroponics,
+/obj/machinery/portable_atmospherics/hydroponics{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "Xl" = (
-/obj/structure/bed/chair/comfy/red{
+/obj/structure/bed/chair/comfy/red/scout{
 	dir = 8
 	},
 /turf/simulated/floor/shuttle/black/scout,
@@ -6177,7 +7053,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/cell/device/high/xenos,
 /obj/item/cell/device/high/xenos,
 /turf/simulated/floor/tiled/tau/scout/green,
@@ -6190,10 +7066,12 @@
 /area/ship/tauscoutship/maintenance/atmos)
 "XC" = (
 /obj/machinery/power/terminal{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8
 	},
 /obj/structure/cable/cyan,
 /obj/machinery/power/apc/debug/skrell{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	dir = 8;
 	pixel_x = -22
 	},
@@ -6205,6 +7083,7 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
+/obj/structure/bed/chair/comfy/yellow/scout,
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "XU" = (
@@ -6230,21 +7109,24 @@
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutshuttle2)
 "Yj" = (
-/obj/structure/bed/chair/comfy/red,
+/obj/structure/bed/chair/comfy/red/scout{
+	dir = 8
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/dock)
 "Yu" = (
-/obj/structure/bed/chair/office/comfy/black{
+/obj/structure/bed/chair/office/comfy/black/scout{
 	dir = 4
 	},
 /turf/simulated/floor/tiled/tau/scout/blue,
 /area/ship/tauscoutship/crew/rec)
 "YA" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dark/scout,
 /obj/item/storage/belt/utility/full,
 /obj/item/storage/belt/utility/full,
 /obj/item/storage/belt/utility/full,
 /obj/machinery/alarm/tau{
+	icon = 'icons/map_project/port/tau_power.dmi';
 	pixel_y = 22
 	},
 /turf/simulated/floor/tiled/tau/scout/green,
@@ -6267,12 +7149,13 @@
 	icon_state = "1-2"
 	},
 /obj/machinery/door/airlock{
+	icon = 'icons/map_project/port/tau_door.dmi';
 	name = "Shuttle Hangar"
 	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "YN" = (
-/obj/wallframe_spawn/reinforced_phoron/hull,
+/obj/wallframe_spawn/reinforced_phoron/hull/scout,
 /obj/structure/cable/cyan{
 	d1 = 1;
 	d2 = 2;
@@ -6289,7 +7172,7 @@
 "YP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/paint/sun,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "Zn" = (
 /obj/structure/cable/yellow,
@@ -6318,21 +7201,25 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutship/robotics)
 "ZO" = (
 /obj/paint/sun,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/scout,
 /area/ship/tauscoutshuttle)
 "ZP" = (
-/obj/machinery/door/firedoor/autoset,
+/obj/machinery/door/firedoor/autoset{
+	icon = 'icons/map_project/port/tau_fire.dmi'
+	},
 /turf/simulated/floor/shuttle/black/scout,
 /area/ship/tauscoutship/wings/starboard)
 "ZA" = (
-/obj/machinery/biomass_reclaimer,
+/obj/machinery/biomass_reclaimer/scout{
+	icon = 'icons/map_project/port/tau_lab.dmi'
+	},
 /obj/item/storage/box/beakers{
 	pixel_x = 8
 	},
@@ -6349,6 +7236,584 @@
 	},
 /turf/simulated/floor/tiled/tau/scout/red,
 /area/ship/tauscoutship/crew/medbay)
+"ae" = (
+/obj/structure/closet/walllocker{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null;
+	pixel_y = 30
+	},
+/obj/item/towel,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/corridor)
+"af" = (
+/obj/structure/closet/walllocker{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null;
+	pixel_y = 30
+	},
+/obj/item/towel{
+	color = "#99abb0"
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/corridor)
+"ai" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/closet/walllocker{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null;
+	pixel_y = -30
+	},
+/obj/item/paper,
+/obj/item/pen,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/corridor)
+"ap" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/floor_decal/industrial/loading{
+	dir = 8;
+	color = "#e5b35f";
+	alpha = 182
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/corridor)
+"aq" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/industrial/loading{
+	dir = 1;
+	color = "#e98a78";
+	alpha = 182
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/corridor)
+"as" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/industrial/loading{
+	dir = 1;
+	color = "#e5b35f";
+	alpha = 182
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/corridor)
+"ax" = (
+/obj/structure/bed/chair/comfy/yellow/scout{
+	dir = 1
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"aG" = (
+/obj/structure/bed/chair/comfy/yellow/scout,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"aH" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/bed/chair/comfy/yellow/scout{
+	dir = 1
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"aJ" = (
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/spacecash/bundle/thrones/hundred{
+	pixel_y = -1
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"aK" = (
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/stock_parts/computer/processor_unit/photonic{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/stock_parts/computer/hard_drive/advanced{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/stock_parts/computer/nano_printer{
+	pixel_y = -5
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"aL" = (
+/obj/structure/table/steel/scout,
+/obj/item/storage/toolbox/electrical{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/wrench{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/starboard)
+"aN" = (
+/obj/structure/table/steel/scout,
+/obj/item/screwdriver{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/wirecutters{
+	pixel_x = 6
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/starboard)
+"aP" = (
+/obj/structure/table/woodentable/ebony/scout,
+/obj/item/book{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/quarters)
+"aQ" = (
+/obj/structure/bed/padded/scout,
+/obj/structure/curtain/open/bed{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
+/obj/item/bedsheet/hos{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
+/obj/item/towel{
+	color = "#90afb1";
+	pixel_x = 4;
+	pixel_y = -7
+	},
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/quarters)
+"aW" = (
+/obj/structure/bed/padded/scout,
+/obj/structure/curtain/open/bed{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
+/obj/item/bedsheet/hos{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
+/obj/item/clothing/under/tau{
+	pixel_x = -3;
+	pixel_y = -6
+	},
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/quarters)
+"bb" = (
+/obj/structure/bed/padded/scout{
+	dir = 8
+	},
+/obj/structure/curtain/open/bed{
+	icon = 'icons/map_project/port/tau_wash.dmi'
+	},
+/obj/item/bedsheet/hos{
+	icon = 'icons/map_project/port/tau_bedding.dmi'
+	},
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/quarters)
+"bc" = (
+/obj/structure/table/steel/scout,
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/rec)
+"bd" = (
+/obj/structure/table/steel/scout,
+/obj/item/storage/box/glasses/wine{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/storage/box/glasses/mug{
+	pixel_x = -5;
+	pixel_y = -3
+	},
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/rec)
+"be" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/table/rack/dark/scout,
+/obj/item/device/gps{
+	pixel_x = -8;
+	pixel_y = 4
+	},
+/obj/item/device/gps{
+	pixel_y = 4
+	},
+/obj/item/device/gps{
+	pixel_x = 8;
+	pixel_y = 4
+	},
+/obj/item/device/scanner/gas{
+	pixel_x = -6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/tiled/tau/scout/green,
+/area/ship/tauscoutship/command/armory)
+"bf" = (
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/table/rack/dark/scout,
+/obj/item/device/gps{
+	pixel_x = -8;
+	pixel_y = 4
+	},
+/obj/item/device/gps{
+	pixel_y = 4
+	},
+/obj/item/device/gps{
+	pixel_x = 8;
+	pixel_y = 4
+	},
+/obj/item/device/scanner/gas{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/obj/item/device/scanner/gas{
+	pixel_x = -6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/tiled/tau/scout/green,
+/area/ship/tauscoutship/command/armory)
+"bg" = (
+/obj/structure/table/rack/dark/scout,
+/obj/item/clothing/head/helmet/tau{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/obj/item/storage/backpack/tau/reactor{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/item/clothing/suit/armor/tau{
+	pixel_x = 1;
+	pixel_y = 4
+	},
+/obj/item/tank/jetpack/carbondioxide{
+	pixel_x = -6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/tiled/tau/scout/green,
+/area/ship/tauscoutship/command/armory)
+"bo" = (
+/obj/machinery/portable_atmospherics/canister/empty/air,
+/obj/floor_decal/industrial/outline{
+	color = "#93c1c2";
+	alpha = 155
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutshuttle)
+"bq" = (
+/obj/structure/closet/walllocker{
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null;
+	pixel_y = -30
+	},
+/obj/item/wrench,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutshuttle2)
+"br" = (
+/obj/floor_decal/industrial/outline{
+	color = "#e5b35f";
+	alpha = 155
+	},
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/dock)
+"bs" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "ensign";
+	name = "Tau standard"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/command/bridge)
+"bt" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "orbit";
+	name = "orbital chart"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/command/bridge)
+"bu" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "coast_left";
+	name = "coastal landscape"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/rec)
+"bG" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "coast_right";
+	name = "coastal landscape"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/rec)
+"bJ" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "prints";
+	name = "small prints"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/quarters)
+"bK" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "helm";
+	name = "bridge"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/rec)
+"bL" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "mess";
+	name = "mess"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/rec)
+"bM" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "med";
+	name = "infirmary"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/labs)
+"bU" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "lab";
+	name = "laboratory"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/labs)
+"ca" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "survey";
+	name = "survey chart"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/labs)
+"cg" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "anatomy";
+	name = "anatomical chart"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/crew/medbay)
+"ch" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "exchange";
+	name = "woven hanging"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/maintenance/power)
+"ci" = (
+/obj/paint/sun,
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "dock";
+	name = "docking bay"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/dock)
+"cj" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "tools";
+	name = "tool board"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/wings/starboard)
+"ck" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "tools";
+	name = "tool board"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutship/command/armory)
+"cn" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "one";
+	name = "shuttle marking"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutshuttle)
+"co" = (
+/obj/paint/sun,
+/obj/structure/sign/double{
+	icon = 'icons/map_project/port/tau_decor.dmi';
+	icon_state = "two";
+	name = "shuttle marking"
+	},
+/turf/simulated/wall/ocp_wall/scout,
+/area/ship/tauscoutshuttle2)
+"ct" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/closet{
+	name = "machine parts - first consignment";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null
+	},
+/obj/item/stock_parts/capacitor/super,
+/obj/item/stock_parts/manipulator/pico,
+/obj/item/stock_parts/matter_bin/super,
+/obj/item/stock_parts/micro_laser/ultra,
+/obj/item/stock_parts/console_screen,
+/obj/item/stock_parts/computer/tesla_link,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"cx" = (
+/obj/structure/closet{
+	name = "machine parts - second consignment";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null
+	},
+/obj/item/stock_parts/capacitor/super,
+/obj/item/stock_parts/manipulator/pico,
+/obj/item/stock_parts/matter_bin/super,
+/obj/item/stock_parts/micro_laser/ultra,
+/obj/item/stock_parts/console_screen,
+/obj/item/stock_parts/computer/tesla_link,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"cy" = (
+/obj/structure/closet/secure_closet{
+	name = "trade strongbox";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_locked";
+	closet_appearance = null;
+	req_access = list("ACCESS_TAUSCOUT")
+	},
+/obj/item/reagent_containers/food/drinks/bottle/wine/tau_moss,
+/obj/item/reagent_containers/food/drinks/bottle/tadmorwine/vesper,
+/obj/item/reagent_containers/food/drinks/bottle/prosecco/orison,
+/obj/item/reagent_containers/food/drinks/bottle/sake/koi,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred,
+/turf/simulated/floor/shuttle/black/scout,
+/area/ship/tauscoutship/wings/port)
+"cz" = (
+/obj/structure/closet{
+	name = "cultivation supplies";
+	icon = 'icons/map_project/port/tau_interior.dmi';
+	icon_state = "closed_unlocked";
+	closet_appearance = null
+	},
+/obj/item/seeds/ximikoa,
+/obj/item/seeds/ximikoa,
+/obj/item/seeds/ximikoa,
+/obj/item/seeds/okrri,
+/obj/item/seeds/okrri,
+/obj/item/seeds/okrri,
+/obj/item/seeds/qokkloa,
+/obj/item/seeds/qokkloa,
+/obj/item/seeds/qokkloa,
+/obj/item/material/hatchet,
+/obj/item/material/minihoe,
+/obj/item/reagent_containers/glass/bottle/eznutrient,
+/turf/simulated/floor/tiled/tau/scout/blue,
+/area/ship/tauscoutship/crew/rec)
 
 (1,1,1) = {"
 Gw
@@ -7921,7 +9386,7 @@ Gw
 Gw
 Gw
 yx
-yx
+bt
 ic
 sP
 Xl
@@ -8226,7 +9691,7 @@ Gw
 yx
 yx
 yx
-yx
+bs
 sP
 Or
 vq
@@ -8842,7 +10307,7 @@ gF
 or
 AU
 QR
-kt
+ap
 CX
 cc
 dU
@@ -8935,7 +10400,7 @@ Gw
 Gw
 Gw
 Gw
-AU
+bu
 gF
 gS
 NY
@@ -9037,14 +10502,14 @@ Gw
 Gw
 Gw
 Gw
-AU
+bG
 hB
 gF
 KR
 su
 JT
 AU
-AU
+bK
 kq
 kt
 CX
@@ -9156,7 +10621,7 @@ jn
 Ep
 pK
 An
-ee
+bb
 WS
 WS
 Gw
@@ -9349,7 +10814,7 @@ gU
 gF
 gF
 gF
-AU
+bL
 kq
 kq
 kt
@@ -9361,7 +10826,7 @@ dB
 dB
 dB
 Ki
-dB
+aP
 WS
 Gw
 Gw
@@ -9456,11 +10921,11 @@ AU
 kq
 kw
 Rc
-WS
+bJ
 dk
-dC
+aQ
 mt
-dC
+aW
 mt
 ee
 WS
@@ -9550,12 +11015,12 @@ xW
 Tz
 Tz
 gV
-he
-he
+bc
+bd
 gF
 OC
 AU
-kq
+ae
 kt
 uk
 uk
@@ -9651,13 +11116,13 @@ Gw
 Gw
 Gw
 AU
-gF
+cz
 gF
 gF
 gF
 LV
 AU
-kq
+af
 kt
 uk
 qT
@@ -10268,7 +11733,7 @@ zK
 hr
 hP
 hQ
-zK
+bM
 kq
 kx
 cp
@@ -10468,7 +11933,7 @@ Gw
 Gw
 Gw
 Gw
-zK
+ca
 Al
 hz
 py
@@ -10575,7 +12040,7 @@ BH
 hA
 hR
 hY
-kr
+aq
 ky
 uk
 cU
@@ -10676,7 +12141,7 @@ zK
 hs
 Uf
 hS
-zK
+bU
 kq
 kt
 uk
@@ -10865,7 +12330,7 @@ Gw
 Gw
 Gw
 Sm
-Sm
+cn
 OY
 cb
 mz
@@ -10882,7 +12347,7 @@ wi
 wi
 zK
 kq
-kt
+ai
 uk
 pY
 pY
@@ -10895,7 +12360,7 @@ Gw
 Gw
 Gw
 Tb
-Tb
+co
 Fc
 rc
 JE
@@ -10985,7 +12450,7 @@ hp
 zK
 kq
 kt
-uk
+cg
 cX
 ds
 dK
@@ -11074,7 +12539,7 @@ aT
 ce
 aT
 aT
-aT
+bo
 dg
 uN
 Gw
@@ -11204,7 +12669,7 @@ Tb
 Qb
 fS
 Le
-fS
+bq
 Tb
 Tb
 Gw
@@ -11391,7 +12856,7 @@ YG
 dE
 dE
 hZ
-kr
+as
 kz
 JI
 im
@@ -12111,10 +13576,10 @@ bz
 db
 mI
 mI
-iv
+ct
 il
 il
-il
+cx
 Dy
 Dy
 Gw
@@ -12303,7 +13768,7 @@ OP
 OP
 Hf
 gL
-dl
+aL
 dl
 oj
 mI
@@ -12316,7 +13781,7 @@ dc
 dv
 mI
 xa
-il
+ax
 il
 iL
 OH
@@ -12401,11 +13866,11 @@ Gw
 Gw
 Gw
 OP
-OP
+cj
 ft
 gQ
 gy
-dl
+aN
 LW
 Rs
 mI
@@ -12416,7 +13881,7 @@ bZ
 cv
 va
 mI
-mI
+ch
 iz
 il
 il
@@ -12496,7 +13961,7 @@ Gw
 QP
 QP
 QP
-TL
+ci
 ye
 QP
 QP
@@ -12520,8 +13985,8 @@ TE
 mI
 bF
 il
-il
-iG
+aG
+aJ
 iN
 iT
 iT
@@ -12623,7 +14088,7 @@ mI
 WQ
 il
 il
-iG
+aK
 iO
 iV
 iV
@@ -12723,10 +14188,10 @@ Gw
 Gw
 mI
 Dy
-il
+cy
 il
 iH
-iv
+aH
 il
 il
 il
@@ -12908,7 +14373,7 @@ QP
 kn
 fv
 jg
-jg
+br
 xI
 uX
 dl
@@ -13339,7 +14804,7 @@ Gw
 Gw
 Gw
 Fl
-Gq
+bg
 ev
 eA
 eH
@@ -13441,12 +14906,12 @@ Gw
 Gw
 Gw
 Fl
-Gq
+bg
 eu
-Xs
+be
 eu
 eP
-Fl
+ck
 jD
 fM
 jF
@@ -13545,7 +15010,7 @@ Gw
 Fl
 ep
 eu
-Xs
+bf
 eu
 eQ
 Fl
@@ -13849,7 +15314,7 @@ Gw
 Gw
 Gw
 Fl
-Gq
+bg
 eu
 eD
 eu
@@ -13951,7 +15416,7 @@ Gw
 Gw
 Gw
 Fl
-Gq
+bg
 eu
 eu
 eu

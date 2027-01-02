@@ -1,10 +1,6 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
 "aa" = (
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "stonefloor4";
-	name = "cobblestones"
-	},
+/turf/template_noop,
 /area/template_noop)
 "ab" = (
 /turf/simulated/wall/warhammer/delta/solid,
@@ -23,13 +19,6 @@
 	icon = 'icons/turf/flooring/plating.dmi';
 	icon_state = "newstone2";
 	name = "ceramic flooring"
-	},
-/area/template_noop)
-"ae" = (
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/snow.dmi';
-	icon_state = "gravsnow";
-	name = "snow"
 	},
 /area/template_noop)
 "af" = (
@@ -287,14 +276,6 @@
 	name = "ceramic flooring"
 	},
 /area/template_noop)
-"aw" = (
-/obj/structure/rubble/house,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "stonefloor4";
-	name = "cobblestones"
-	},
-/area/template_noop)
 "ax" = (
 /turf/simulated/floor/warhammer/delta{
 	icon = 'icons/turf/flooring/plating.dmi';
@@ -400,14 +381,6 @@
 	icon = 'icons/turf/flooring/plating.dmi';
 	icon_state = "coralgranite";
 	name = "coral granite floor"
-	},
-/area/template_noop)
-"aE" = (
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "stonefloor4";
-	name = "cobblestones"
 	},
 /area/template_noop)
 "aF" = (
@@ -1056,36 +1029,6 @@
 	name = "red carpet"
 	},
 /area/template_noop)
-"bC" = (
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/stonefloor.dmi';
-	icon_state = "MAIN";
-	name = "stone floor"
-	},
-/area/template_noop)
-"bD" = (
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/dirt.dmi';
-	icon_state = "dirt1";
-	name = "dirt"
-	},
-/area/template_noop)
-"bE" = (
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/snow.dmi';
-	icon_state = "gravsnow";
-	name = "snow"
-	},
-/area/template_noop)
-"bF" = (
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/dirt.dmi';
-	icon_state = "dirt1";
-	name = "dirt"
-	},
-/area/template_noop)
 "bG" = (
 /obj/structure/bed/chair/warhammer/delta{
 	icon = 'icons/map_project/port/delta_city.dmi';
@@ -1333,14 +1276,6 @@
 	name = "red carpet"
 	},
 /area/template_noop)
-"bY" = (
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/stonefloor.dmi';
-	icon_state = "MAIN";
-	name = "stone floor"
-	},
-/area/template_noop)
 "bZ" = (
 /obj/structure/table/rack/delta{
 	icon = 'icons/obj/objects.dmi';
@@ -1451,6 +1386,49 @@
 	name = "coral granite floor"
 	},
 /area/template_noop)
+"cf" = (
+/obj/structure/window/reinforced/full,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/template_noop)
+"ae" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "rack";
+	color = "#666666";
+	name = "rack"
+	},
+/obj/random/loot/city_salvage{
+	pixel_x = 2;
+	pixel_y = 3
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/template_noop)
+"aw" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "table_horizontal2";
+	dir = 4;
+	name = "table"
+	},
+/obj/random/loot/frontier_cache/industrial{
+	max_items = 1;
+	pixel_x = -5;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/template_noop)
 
 (1,1,1) = {"
 aa
@@ -1464,13 +1442,9 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+ac
+aO
+ac
 aa
 aa
 aa
@@ -1484,43 +1458,7 @@ aa
 aa
 aa
 "}
-
 (2,1,1) = {"
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-"}
-
-(3,1,1) = {"
-aa
-aa
 ab
 ab
 ac
@@ -1545,21 +1483,16 @@ ac
 ac
 ac
 ac
-ae
-ae
 aa
 aa
 "}
-
-(4,1,1) = {"
-aa
-aa
+(3,1,1) = {"
 ab
 af
 ag
 ah
 ah
-ai
+aO
 ah
 aj
 ak
@@ -1579,14 +1512,9 @@ ab
 ab
 ab
 ab
-ae
-aa
 aa
 "}
-
-(5,1,1) = {"
-aa
-aa
+(4,1,1) = {"
 ab
 al
 aj
@@ -1613,13 +1541,8 @@ ar
 ab
 as
 ab
-aa
-aa
 "}
-
-(6,1,1) = {"
-aa
-aa
+(5,1,1) = {"
 ab
 at
 aj
@@ -1633,11 +1556,11 @@ ak
 ak
 ak
 ah
-aw
+cf
 ah
 ah
 ah
-ax
+aO
 aj
 aj
 aj
@@ -1646,13 +1569,8 @@ ax
 ay
 ay
 ab
-aa
-aa
 "}
-
-(7,1,1) = {"
-aa
-aa
+(6,1,1) = {"
 ab
 az
 ah
@@ -1666,11 +1584,11 @@ ak
 aj
 aD
 ah
-aE
+cf
 ah
 ah
 ah
-ax
+aO
 aj
 aj
 aj
@@ -1679,13 +1597,8 @@ ax
 ay
 ay
 ab
-aa
-aa
 "}
-
-(8,1,1) = {"
-aa
-aa
+(7,1,1) = {"
 ab
 ab
 aF
@@ -1712,13 +1625,8 @@ aL
 ab
 as
 ab
-aa
-aa
 "}
-
-(9,1,1) = {"
-aa
-aa
+(8,1,1) = {"
 ab
 ad
 ah
@@ -1744,15 +1652,10 @@ aO
 ab
 ab
 ab
-ae
-aa
 aa
 "}
-
-(10,1,1) = {"
-aa
-aa
-aP
+(9,1,1) = {"
+aO
 ah
 aj
 aj
@@ -1765,7 +1668,7 @@ ah
 ah
 ah
 ah
-ah
+aO
 ah
 ah
 aQ
@@ -1776,16 +1679,11 @@ ab
 aj
 aS
 ab
-ae
-ae
 aa
 aa
 "}
-
-(11,1,1) = {"
-aa
-aa
-aT
+(10,1,1) = {"
+aO
 ah
 aj
 aj
@@ -1798,7 +1696,7 @@ ah
 ah
 ah
 ah
-ah
+aO
 ah
 aQ
 aQ
@@ -1807,17 +1705,12 @@ ac
 ac
 ab
 aV
-aS
+ae
 ab
-ae
-ae
 aa
 aa
 "}
-
-(12,1,1) = {"
-aa
-aa
+(11,1,1) = {"
 ab
 ad
 ah
@@ -1842,15 +1735,10 @@ ab
 aj
 aS
 ab
-ae
-ae
 aa
 aa
 "}
-
-(13,1,1) = {"
-aa
-aa
+(12,1,1) = {"
 ab
 ab
 aF
@@ -1877,13 +1765,8 @@ ab
 ab
 ab
 ab
-aa
-aa
 "}
-
-(14,1,1) = {"
-aa
-aa
+(13,1,1) = {"
 ab
 az
 ah
@@ -1910,13 +1793,8 @@ ag
 bf
 bf
 ab
-aa
-aa
 "}
-
-(15,1,1) = {"
-aa
-aa
+(14,1,1) = {"
 ab
 al
 aj
@@ -1943,13 +1821,8 @@ bl
 bm
 ah
 ab
-aa
-aa
 "}
-
-(16,1,1) = {"
-aa
-aa
+(15,1,1) = {"
 ab
 at
 aj
@@ -1976,19 +1849,14 @@ ab
 bq
 ab
 ab
-aa
-aa
 "}
-
-(17,1,1) = {"
-aa
-aa
+(16,1,1) = {"
 ab
 af
 br
 ah
 ah
-ai
+aO
 ah
 aj
 ak
@@ -2009,13 +1877,8 @@ bo
 bt
 bu
 ab
-aa
-aa
 "}
-
-(18,1,1) = {"
-aa
-aa
+(17,1,1) = {"
 ab
 ab
 ab
@@ -2042,18 +1905,13 @@ bz
 bA
 bB
 ab
-aa
-aa
 "}
-
-(19,1,1) = {"
+(18,1,1) = {"
 aa
 aa
-bC
-bD
-bE
-bF
-bF
+aa
+aa
+aa
 ac
 ac
 bG
@@ -2075,18 +1933,13 @@ bK
 bL
 bM
 ab
-aa
-aa
 "}
-
-(20,1,1) = {"
+(19,1,1) = {"
 aa
 aa
-bE
-bE
-bE
-bE
-bF
+aa
+aa
+aa
 ac
 ac
 bG
@@ -2108,18 +1961,13 @@ bT
 bA
 bU
 ab
-aa
-aa
 "}
-
-(21,1,1) = {"
+(20,1,1) = {"
 aa
 aa
-bC
-bE
-bE
-bE
-bF
+aa
+aa
+aa
 ac
 ac
 bV
@@ -2141,18 +1989,13 @@ bo
 bW
 bX
 ab
-aa
-aa
 "}
-
-(22,1,1) = {"
+(21,1,1) = {"
 aa
 aa
-bY
-bE
-bE
-bE
-bE
+aa
+aa
+aa
 ac
 ac
 bZ
@@ -2173,19 +2016,14 @@ ab
 ab
 bq
 ab
-aw
-aa
-aa
+ac
 "}
-
-(23,1,1) = {"
+(22,1,1) = {"
 aa
 aa
-bD
-bE
-bD
-bE
-bE
+aa
+aa
+aa
 ac
 ac
 bG
@@ -2206,19 +2044,14 @@ aj
 aj
 aj
 bz
-aE
-aa
-aa
+ac
 "}
-
-(24,1,1) = {"
+(23,1,1) = {"
 aa
 aa
-bC
-bD
-bE
-bE
-bE
+aa
+aa
+aa
 ac
 ac
 bG
@@ -2234,32 +2067,26 @@ bb
 bd
 ah
 ab
-cd
+aw
 aj
 ce
 aj
 cd
 ab
-aa
-aa
 "}
-
-(25,1,1) = {"
+(24,1,1) = {"
 aa
 aa
-bC
-bF
-bF
-bE
-bE
+aa
+aa
+aa
 ab
 ab
 ab
 ab
 ab
-aw
-aE
-ab
+ac
+ac
 ab
 ab
 ab
@@ -2273,72 +2100,5 @@ ab
 ab
 ab
 ab
-aa
-aa
-"}
-
-(26,1,1) = {"
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-"}
-
-(27,1,1) = {"
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
-aa
+ab
 "}

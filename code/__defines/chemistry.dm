@@ -29,7 +29,8 @@
 #define CE_PULSE         "xcardic"      // increases or decreases heart rate
 #define CE_NOPULSE       "heartstop"    // stops heartbeat
 #define CE_ANTITOX       "antitox"      // Nexros
-#define CE_OXYGENATED    "oxygen"       // Dexalin.
+#define CE_OXYGENATED    "oxygen"
+#define CE_DEXALIN       "dexalin"
 #define CE_BRAIN_REGEN   "brainfix"     // Alkysine.
 #define CE_ANTIVIRAL     "antiviral"    // Anti-virus effect.
 #define CE_TOXIN         "toxins"       // Generic toxins, stops autoheal.

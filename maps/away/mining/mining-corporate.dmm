@@ -120,6 +120,7 @@
 /area/mine/unexplored)
 "aq" = (
 /mob/living/simple_animal/hostile/daemon/large,
+/obj/landmark/away_patrol/relay,
 /turf/simulated/floor/warhammer/necro2,
 /area/outpost/mining/relay)
 "ar" = (
@@ -594,7 +595,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/obj/structure/sign/poster{
+/obj/structure/sign/poster/poster2{
 	pixel_y = 32
 	},
 /obj/structure/bed/chair/comfy/brown{
@@ -629,7 +630,10 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/item/pen,
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /obj/machinery/button/blast_door{
 	dir = 8;
 	id_tag = "mbase_room_shutters2";
@@ -637,6 +641,10 @@
 	pixel_x = 24
 	},
 /obj/structure/table/woodentable/walnut,
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 3
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "bH" = (
@@ -646,7 +654,7 @@
 	pixel_x = -23
 	},
 /obj/structure/bed/padded,
-/obj/item/bedsheet/mime,
+/obj/item/bedsheet/brown,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "bI" = (
@@ -705,7 +713,7 @@
 "bL" = (
 /obj/machinery/door/airlock/mining{
 	req_access = list("ACCESS_MECHANICUS");
-	name = "Power Comparement"
+	name = "Power Compartment"
 	},
 /obj/machinery/door/firedoor,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -908,6 +916,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 5
 	},
+/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/tiled/techfloor,
 /area/outpost/mining/power)
 "cf" = (
@@ -990,7 +999,7 @@
 "cn" = (
 /obj/machinery/portable_atmospherics/canister/air/airlock,
 /obj/machinery/atmospherics/portables_connector,
-/obj/structure/sign/poster{
+/obj/structure/sign/warning/compressed_gas{
 	pixel_y = 32
 	},
 /turf/simulated/floor/warhammer/plating,
@@ -1014,8 +1023,14 @@
 /obj/machinery/alarm{
 	pixel_y = 30
 	},
-/obj/item/newspaper,
-/obj/item/pen,
+/obj/item/newspaper{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "cr" = (
@@ -1030,10 +1045,6 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/plating,
-/area/outpost/mining/recreation)
-"ct" = (
-/obj/random/loot/gunbundle,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "cu" = (
@@ -1052,14 +1063,19 @@
 	dir = 2;
 	pixel_y = 24
 	},
-/obj/item/storage/firstaid/trauma,
-/obj/item/storage/firstaid/fire,
+/obj/item/storage/firstaid/trauma{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/storage/firstaid/fire{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/outpost/mining/medical)
 "cx" = (
 /obj/structure/table/steel,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/firstaid/o2,
+/obj/random/loot/frontier_cache/medical,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/outpost/mining/medical)
 "cy" = (
@@ -1067,7 +1083,14 @@
 /obj/structure/closet/medical_wall/filled{
 	pixel_y = 30
 	},
-/obj/random/loot/frontier_cache/industrial,
+/obj/item/storage/firstaid/toxin{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/storage/firstaid/o2{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/outpost/mining/medical)
 "cz" = (
@@ -1203,9 +1226,18 @@
 /area/outpost/mining/recreation)
 "cR" = (
 /obj/structure/table/steel,
-/obj/item/trash/snack_bowl,
-/obj/item/material/kitchen/utensil/spoon,
-/obj/item/reagent_containers/food/drinks/glass2/shot,
+/obj/item/trash/snack_bowl{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/item/material/kitchen/utensil/spoon{
+	pixel_x = 3;
+	pixel_y = -5
+	},
+/obj/item/reagent_containers/food/drinks/glass2/shot{
+	pixel_x = 7;
+	pixel_y = 5
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "cS" = (
@@ -1221,9 +1253,18 @@
 /area/outpost/mining/recreation)
 "cU" = (
 /obj/structure/table/steel,
-/obj/item/storage/box/detergent,
-/obj/item/ironing_board,
-/obj/item/ironing_iron,
+/obj/item/storage/box/detergent{
+	pixel_x = -8;
+	pixel_y = 5
+	},
+/obj/item/ironing_board{
+	pixel_x = 0;
+	pixel_y = -4
+	},
+/obj/item/ironing_iron{
+	pixel_x = 7;
+	pixel_y = -1
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "cV" = (
@@ -1255,7 +1296,6 @@
 /obj/machinery/door/airlock/maintenance{
 	req_access = list("ACCESS_MECHANICUS")
 	},
-/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/outpost/mining/power)
 "da" = (
@@ -1642,14 +1682,13 @@
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/glass/medical{
 	req_access = list("ACCESS_MEDICAL");
-	name = "Medical Comparement"
+	name = "Medical Compartment"
 	},
 /obj/structure/cable{
 	d1 = 4;
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/outpost/mining/medical)
 "dz" = (
@@ -1673,6 +1712,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
+/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/outpost/mining/medical)
 "dB" = (
@@ -1722,7 +1762,7 @@
 "dH" = (
 /obj/machinery/door/airlock/mining{
 	req_access = list("ACCESS_MECHANICUS");
-	name = "Atmospheric Comparement"
+	name = "Atmospheric Compartment"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/universal,
 /obj/structure/cable{
@@ -1739,8 +1779,14 @@
 /area/outpost/mining/atmos)
 "dJ" = (
 /obj/structure/table/steel,
-/obj/item/storage/toolbox/mechanical,
-/obj/item/stack/cable_coil,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -5;
+	pixel_y = 1
+	},
+/obj/item/stack/cable_coil{
+	pixel_x = 7;
+	pixel_y = -4
+	},
 /obj/machinery/light/small,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/hangar)
@@ -1805,9 +1851,16 @@
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/cenral)
 "dR" = (
-/obj/item/storage/toolbox/mechanical,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -6;
+	pixel_y = 3
+	},
 /obj/structure/table/steel,
 /obj/machinery/light/small,
+/obj/item/device/radio/off{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/cenral)
 "dS" = (
@@ -1845,8 +1898,14 @@
 	dir = 8
 	},
 /obj/structure/table/steel,
-/obj/item/storage/box/checkers,
-/obj/item/board,
+/obj/item/storage/box/checkers{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/item/board{
+	pixel_x = 6;
+	pixel_y = -2
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "dZ" = (
@@ -1964,7 +2023,7 @@
 	pixel_x = -24
 	},
 /obj/structure/closet/firecloset,
-/obj/random/loot/randomcolonyitems,
+/obj/random/loot/frontier_cache/survival,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/recreation)
 "eo" = (
@@ -2265,6 +2324,8 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
+/mob/living/simple_animal/hostile/daemon/zygote,
+/obj/landmark/away_patrol/voidsuits,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/voidsuits)
 "eU" = (
@@ -2311,8 +2372,6 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/mob/living/simple_animal/hostile/daemon/zygote,
-/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/voidsuits)
 "eX" = (
@@ -2506,9 +2565,18 @@
 /area/outpost/mining)
 "ft" = (
 /obj/structure/table/steel,
-/obj/item/material/kitchen/utensil/fork,
-/obj/item/material/kitchen/utensil/fork,
-/obj/item/material/kitchen/utensil/spoon,
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = -7;
+	pixel_y = 2
+	},
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = 0;
+	pixel_y = 1
+	},
+/obj/item/material/kitchen/utensil/spoon{
+	pixel_x = 7;
+	pixel_y = -2
+	},
 /obj/structure/cable{
 	d2 = 4;
 	icon_state = "0-4"
@@ -2540,7 +2608,7 @@
 /area/outpost/mining/kitchen)
 "fw" = (
 /obj/structure/table/reinforced,
-/obj/random/loot/frontier_cache/industrial,
+/obj/random/loot/frontier_cache/survival,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/kitchen)
 "fx" = (
@@ -2641,8 +2709,14 @@
 /area/outpost/mining)
 "fH" = (
 /obj/structure/table/steel,
-/obj/item/reagent_containers/food/drinks/glass2,
-/obj/item/reagent_containers/food/drinks/glass2,
+/obj/item/reagent_containers/food/drinks/glass2{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/food/drinks/glass2{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /obj/machinery/alarm{
 	dir = 4;
 	icon_state = "alarm0";
@@ -2662,8 +2736,14 @@
 /area/outpost/mining/kitchen)
 "fK" = (
 /obj/structure/table/reinforced,
-/obj/item/material/kitchen/rollingpin,
-/obj/item/material/knife/kitchen,
+/obj/item/material/kitchen/rollingpin{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/material/knife/kitchen{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/kitchen)
 "fL" = (
@@ -2749,6 +2829,8 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
+/mob/living/simple_animal/hostile/daemon/zygote,
+/obj/landmark/away_patrol/voidsuits,
 /turf/simulated/floor/plating,
 /area/outpost/mining/voidsuits)
 "fT" = (
@@ -2762,9 +2844,16 @@
 /obj/machinery/light/small{
 	dir = 8
 	},
-/obj/item/stack/flag/yellow,
-/obj/item/stack/flag/yellow,
+/obj/item/stack/flag/yellow{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/stack/flag/yellow{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /obj/structure/table/rack,
+/obj/random/loot/tech1,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining)
 "fV" = (
@@ -2803,15 +2892,20 @@
 /turf/simulated/wall/r_wall/prepainted,
 /area/outpost/mining)
 "ga" = (
-/obj/random/loot/archeotech/forge,
 /obj/structure/table/steel,
-/obj/item/storage/ore,
 /obj/machinery/alarm{
 	dir = 4;
 	icon_state = "alarm0";
 	pixel_x = -23
 	},
-/obj/random/loot/tech1,
+/obj/item/clothing/glasses/meson{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/device/radio/off{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/voidsuits)
 "gb" = (
@@ -2824,11 +2918,8 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/obj/item/clothing/glasses/meson,
 /obj/machinery/light/small,
-/obj/item/device/radio/off,
-/obj/item/device/radio/off,
-/obj/random/loot/randomsupply/tech,
+/obj/random/loot/archeotech/forge,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/voidsuits)
 "gc" = (
@@ -2843,6 +2934,7 @@
 	name = "east bump";
 	pixel_x = 25
 	},
+/obj/random/loot/randomsupply/tech,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/mining/voidsuits)
 "gd" = (
@@ -2938,7 +3030,7 @@
 /obj/machinery/suit_storage_unit{
 	name = "Mining Voidsuit Storage Unit"
 	},
-/obj/structure/sign/poster{
+/obj/structure/sign/warning/internals_required{
 	pixel_x = -32;
 	pixel_y = 0
 	},
@@ -3013,7 +3105,10 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/item/clothing/mask/gas/half/cadianrespirator/inquis,
+/obj/item/clothing/mask/gas/half/cadianrespirator/inquis{
+	pixel_x = -5;
+	pixel_y = -6
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/abadoned_data_capsule)
 "gp" = (
@@ -3186,7 +3281,6 @@
 /obj/floor_decal/techfloor{
 	dir = 1
 	},
-/obj/random/loot/tech2,
 /turf/simulated/floor/greengrid,
 /area/shuttle/abadoned_data_capsule)
 "gM" = (
@@ -3199,17 +3293,14 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/obj/random/junk,
-/obj/item/material/twohanded/ravenor/chainsword/drusian,
+/obj/item/material/twohanded/ravenor/chainsword/drusian{
+	pixel_x = -5;
+	pixel_y = -1
+	},
 /turf/simulated/floor/warhammer/necro2,
 /area/outpost/mining/relay)
 "gO" = (
 /obj/item/stack/material/plasteel,
-/turf/simulated/wall/ocp_wall,
-/area/shuttle/abadoned_data_capsule)
-"gP" = (
-/obj/structure/fuel_port,
-/obj/paint/merc,
 /turf/simulated/wall/ocp_wall,
 /area/shuttle/abadoned_data_capsule)
 "gQ" = (
@@ -3261,12 +3352,18 @@
 /area/mine/unexplored)
 "gZ" = (
 /obj/decal/remains,
-/obj/item/clothing/head/helmet/inquisition/ordos/hereticus,
+/obj/item/clothing/head/helmet/inquisition/ordos/hereticus{
+	pixel_x = -8;
+	pixel_y = 7
+	},
 /obj/random/loot/raresidearmbundle,
 /turf/simulated/floor/asteroid,
 /area/mine/unexplored)
 "ha" = (
-/obj/item/clothing/shoes/scion,
+/obj/item/clothing/shoes/scion{
+	pixel_x = -1;
+	pixel_y = 3
+	},
 /turf/simulated/floor/warhammer/necro3,
 /area/mine/unexplored)
 "hb" = (
@@ -3308,8 +3405,6 @@
 	dir = 1
 	},
 /obj/structure/window/boron_reinforced,
-/obj/item/storage/toolbox/syndicate,
-/obj/item/stack/material/uranium/ten,
 /turf/simulated/floor/greengrid,
 /area/shuttle/abadoned_data_capsule)
 "hd" = (
@@ -3589,6 +3684,7 @@
 	dir = 8;
 	icon_state = "techfloor_corners"
 	},
+/obj/random/loot/tech2,
 /turf/simulated/floor/greengrid,
 /area/shuttle/abadoned_data_capsule)
 "hL" = (
@@ -3660,6 +3756,10 @@
 	dir = 4;
 	icon_state = "techfloor_corners"
 	},
+/obj/item/stack/material/uranium/ten{
+	pixel_x = 1;
+	pixel_y = -3
+	},
 /turf/simulated/floor/greengrid,
 /area/shuttle/abadoned_data_capsule)
 "hT" = (
@@ -3690,6 +3790,10 @@
 	d1 = 4;
 	d2 = 8;
 	icon_state = "4-8"
+	},
+/obj/item/storage/toolbox/syndicate{
+	pixel_x = 1;
+	pixel_y = -4
 	},
 /turf/simulated/floor/greengrid,
 /area/shuttle/abadoned_data_capsule)
@@ -3732,7 +3836,11 @@
 /area/shuttle/abadoned_data_capsule)
 "ia" = (
 /obj/structure/table/rack,
-/obj/random/loot/randomcolonyitems,
+/obj/random/loot/frontier_cache/industrial,
+/obj/item/storage/ore{
+	pixel_x = -7;
+	pixel_y = 5
+	},
 /turf/simulated/floor/plating,
 /area/outpost/mining/maints)
 "ib" = (
@@ -3743,13 +3851,14 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/abadoned_data_capsule)
 "ic" = (
-/obj/random/junk,
-/obj/item/clothing/glasses/scion,
+/obj/item/clothing/glasses/scion{
+	pixel_x = 4;
+	pixel_y = 0
+	},
 /turf/simulated/floor/asteroid,
 /area/mine/unexplored)
 "id" = (
 /obj/random/loot/raregunsenergy,
-/obj/item/clothing/head/helmet/flak/tempestus,
 /obj/decal/cleanable/remains,
 /turf/simulated/floor/warhammer/necro2,
 /area/mine/unexplored)
@@ -3774,9 +3883,14 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/shuttle/abadoned_data_capsule)
 "ih" = (
-/obj/item/clothing/under/guard/uniform/scion,
-/obj/item/clothing/gloves/thick/swat/cadian/scion,
-/obj/item/clothing/mask/gas/half/cadianrespirator/inquis,
+/obj/item/clothing/under/guard/uniform/scion{
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/obj/item/clothing/gloves/thick/swat/cadian/scion{
+	pixel_x = 7;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/necro4,
 /area/mine/unexplored)
 "ii" = (
@@ -3789,7 +3903,7 @@
 /turf/space/bluespace,
 /area/mine/unexplored)
 "ik" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /obj/structure/shuttle/engine/heater{
@@ -3821,8 +3935,14 @@
 	dir = 1;
 	icon_state = "bulb_map"
 	},
-/obj/item/clothing/suit/armor/grim/agent/inquisitor,
-/obj/item/book/manual/inq,
+/obj/item/clothing/suit/armor/grim/agent/inquisitor{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/obj/item/book/manual/inq{
+	pixel_x = 8;
+	pixel_y = 6
+	},
 /obj/decal/cleanable/remains,
 /turf/simulated/floor/warhammer/necro2,
 /area/outpost/mining/relay)
@@ -3832,6 +3952,7 @@
 	pixel_x = 23
 	},
 /mob/living/simple_animal/hostile/daemon/large,
+/obj/landmark/away_patrol/relay,
 /turf/simulated/floor/warhammer/necro4,
 /area/outpost/mining/relay)
 "vt" = (
@@ -3908,9 +4029,15 @@
 /turf/simulated/floor/plating,
 /area/outpost/mining)
 "WW" = (
-/obj/item/pen,
+/obj/item/pen{
+	pixel_x = 6;
+	pixel_y = 3
+	},
 /obj/machinery/light/small/red,
-/obj/item/reagent_containers/food/drinks/glass2/shot,
+/obj/item/reagent_containers/food/drinks/glass2/shot{
+	pixel_x = -5;
+	pixel_y = -4
+	},
 /turf/simulated/floor/warhammer/necro2,
 /area/outpost/mining/relay)
 "WY" = (
@@ -3941,6 +4068,34 @@
 	},
 /turf/simulated/floor/asteroid,
 /area/mine/unexplored)
+"za" = (
+/obj/item/clothing/mask/gas/half/cadianrespirator/inquis{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/necro2,
+/area/mine/unexplored)
+"zb" = (
+/obj/item/clothing/head/helmet/flak/tempestus{
+	pixel_x = -4;
+	pixel_y = -2
+	},
+/turf/simulated/floor/warhammer/necro2,
+/area/mine/unexplored)
+"zc" = (
+/obj/item/device/flashlight/lamp{
+	on = 0;
+	pixel_x = 8;
+	pixel_y = 6
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/structure/table/woodentable/walnut,
+/obj/random/loot/gunbundle,
+/turf/simulated/floor/warhammer/plating,
+/area/outpost/mining/recreation)
+
 (1,1,1) = {"
 gB
 gB
@@ -23647,11 +23802,11 @@ ap
 ap
 ap
 ih
-gH
+za
 gH
 gt
 gH
-gH
+zb
 ab
 ab
 ab
@@ -26254,7 +26409,7 @@ Ax
 hO
 hS
 hX
-gP
+hr
 ie
 aK
 ik
@@ -26430,9 +26585,9 @@ au
 gB
 bu
 bG
-bO
+zc
 bE
-ct
+dU
 dU
 dw
 dV

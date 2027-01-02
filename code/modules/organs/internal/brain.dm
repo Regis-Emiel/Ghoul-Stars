@@ -132,8 +132,11 @@
 
 	return 1
 
+/obj/item/organ/internal/brain/proc/irreversible_injury()
+	return !BP_IS_ROBOTIC(src) && damage >= min_broken_damage
+
 /obj/item/organ/internal/brain/can_recover()
-	return ~status & ORGAN_DEAD
+	return !(status & ORGAN_DEAD) && !irreversible_injury()
 
 /obj/item/organ/internal/brain/proc/get_current_damage_threshold()
 	return round(damage / damage_threshold_value)
@@ -172,13 +175,13 @@
 			// No heart? You are going to have a very bad time. Not 100% lethal because heart transplants should be a thing.
 			var/blood_volume = owner.get_blood_oxygenation()
 			if(blood_volume < BLOOD_VOLUME_SURVIVE)
-				if(!owner.chem_effects[CE_STABLE] || prob(60))
+				if(!owner.chem_effects[CE_STABLE] || prob(80))
 					oxygen_reserve = max(0, oxygen_reserve-1)
 			else
 				oxygen_reserve = min(initial(oxygen_reserve), oxygen_reserve+1)
 			if(!oxygen_reserve) //(hardcrit)
 				owner.Paralyse(3)
-			var/can_heal = damage && damage < max_damage && (damage % damage_threshold_value || owner.chem_effects[CE_BRAIN_REGEN] || (!past_damage_threshold(3) && owner.chem_effects[CE_STABLE]))
+			var/can_heal = damage && can_recover() && (damage % damage_threshold_value || (damage < max_damage * 0.5 && owner.chem_effects[CE_BRAIN_REGEN]))
 			var/damprob
 			//Effects of bloodloss
 			switch(blood_volume)
@@ -210,15 +213,13 @@
 						to_chat(owner, SPAN_WARNING("You feel extremely [pick("dizzy","woozy","faint")]..."))
 				if(-(INFINITY) to BLOOD_VOLUME_SURVIVE) // Also see heart.dm, being below this point puts you into cardiac arrest.
 					owner.eye_blurry = max(owner.eye_blurry,6)
-					damprob = owner.chem_effects[CE_STABLE] ? 80 : 100
-					if(prob(damprob))
-						take_internal_damage(1)
-					if(prob(damprob))
-						take_internal_damage(1)
+					take_internal_damage(2)
 	..()
 
 /obj/item/organ/internal/brain/take_internal_damage(damageTaken, silent, damage_already_resisted = FALSE)
 	set waitfor = 0
+	if(damageTaken < 0 && !can_recover())
+		return
 	if(damageTaken > 0 && owner && !damage_already_resisted)
 		damageTaken *= owner.incoming_damage_multiplier()
 	..(damageTaken, silent, TRUE)
@@ -269,6 +270,8 @@
 		owner.Paralyse(10)
 
 /obj/item/organ/internal/brain/surgical_fix(mob/user)
+	if(!can_recover())
+		return
 	var/blood_volume = owner.get_blood_oxygenation()
 	if(blood_volume < BLOOD_VOLUME_BAD)
 		to_chat(user, SPAN_DANGER("Parts of [src] didn't survive the procedure due to lack of air supply!"))

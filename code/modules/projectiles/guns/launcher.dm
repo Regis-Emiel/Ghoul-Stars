@@ -27,6 +27,8 @@
 	return 0
 
 /obj/item/gun/launcher/process_projectile(obj/item/projectile, mob/user, atom/target, target_zone, params=null, pointblank=0, reflex=0)
+	if(istype(projectile, /obj/item/projectile))
+		return ..()
 	update_release_force(projectile)
 	projectile.dropInto(user.loc)
 	projectile.throw_at(target, throw_distance, release_force, user)

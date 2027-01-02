@@ -4,7 +4,6 @@
 	author = "the Lord Trader"
 	collection = "Ravenors Beats"
 	license = null
-	url = "nonyabusiness"
 
 // WARHAMMER JUKE TRACKS
 

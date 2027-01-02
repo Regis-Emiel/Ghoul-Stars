@@ -73,7 +73,9 @@ Civilian
 	latejoin_at_spawnpoints = 1
 	access = list(access_merchant)
 	announced = FALSE
-	skill_points = 24
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 60
 	min_skill = list( // 4 points
 		SKILL_FINANCE = SKILL_TRAINED, // 2 points
 		SKILL_PILOT = SKILL_BASIC // 2 points

@@ -2,10 +2,9 @@
 
 /datum/shuttle/autodock/overmap
 	warmup_time = 10
+	requires_ion_drive = TRUE
 
 	var/range = 0	//how many overmap tiles can shuttle go, for picking destinations and returning.
-	var/fuel_consumption = 0 //Amount of moles of gas consumed per trip; If zero, then shuttle is magic and does not need fuel
-	var/list/obj/structure/fuel_port/fuel_ports //the fuel ports of the shuttle (but usually just one)
 
 	category = /datum/shuttle/autodock/overmap
 	var/skill_needed = SKILL_BASIC
@@ -16,38 +15,36 @@
 	var/return_to_flight = FALSE
 	var/obj/overmap/visitable/ship/flight_ship
 
-/datum/shuttle/autodock/overmap/New(_name, obj/shuttle_landmark/start_waypoint)
-	..(_name, start_waypoint)
-	refresh_fuel_ports_list()
+/datum/shuttle/autodock/overmap/ion_burn(preview = FALSE)
+	// The Casino Cutter has no independent overmap vessel.
+	return ..(preview, flight_ship ? flight_ship.engines : ship_engines)
 
-/datum/shuttle/autodock/overmap/proc/refresh_fuel_ports_list() //loop through all
-	fuel_ports = list()
-	for(var/area/A in shuttle_area)
-		for(var/obj/structure/fuel_port/fuel_port_in_area in A)
-			fuel_port_in_area.parent_shuttle = src
-			fuel_ports += fuel_port_in_area
-
-/datum/shuttle/autodock/overmap/fuel_check()
+/datum/shuttle/autodock/overmap/departure_check()
 	if(!can_go() || !next_location.is_valid(src) || current_location.cannot_depart(src))
 		return FALSE
-	if(length(flight_ship?.contents) && try_consume_fuel(TRUE))
+	if(!ion_burn(TRUE))
+		return FALSE
+	if(length(flight_ship?.contents))
 		var/sequence = jump_sequence
 		var/status = moving_status
 		if(!flight_ship.release_escorts(operation = src) || sequence != jump_sequence || status != moving_status)
 			return FALSE
 		if(!can_go() || !next_location.is_valid(src) || current_location.cannot_depart(src))
 			return FALSE
-	if(!src.try_consume_fuel()) //insufficient fuel
-		for(var/area/A in shuttle_area)
-			for(var/mob/living/M in A)
-				M.show_message("<spawn class='warning'>You hear the shuttle engines sputter... perhaps it doesn't have enough fuel?", AUDIBLE_MESSAGE,
-				"<spawn class='warning'>The shuttle shakes but fails to take off.", VISIBLE_MESSAGE)
-		return FALSE
-	return TRUE
+	return ion_burn()
 
 /datum/shuttle/autodock/overmap/proc/has_destination_contact(obj/shuttle_landmark/point)
 	var/obj/overmap/visitable/ship/host = waypoint_sector(point)
+	var/obj/overmap/visitable/ship/torch/home = host
+	if(istype(home) && !home.accepts_arrival(src, point))
+		return FALSE
 	return !flight_ship || !istype(host) || host == flight_ship || flight_ship.loc == host || flight_ship.detects_ship(host)
+
+/datum/shuttle/autodock/overmap/proc/flight_distance(obj/overmap/visitable/site, turf/origin)
+	var/turf/target = get_turf(site)
+	if(!origin || !target || origin.z != target.z)
+		return INFINITY
+	return GLOB.using_map.overmap_distance(target.x - origin.x, target.y - origin.y)
 
 /datum/shuttle/autodock/overmap/proc/can_go()
 	var/obj/overmap/visitable/ship/host = flight_ship?.loc
@@ -57,7 +54,7 @@
 		return FALSE
 	if(moving_status == SHUTTLE_INTRANSIT)
 		return FALSE //already going somewhere, current_location may be an intransit location instead of in a sector
-	return get_dist(waypoint_sector(current_location), waypoint_sector(next_location)) <= range
+	return flight_distance(waypoint_sector(next_location), get_turf(waypoint_sector(current_location))) <= range
 
 /datum/shuttle/autodock/overmap/can_launch(user, list/checks)
 	return ..() && can_go()
@@ -66,7 +63,7 @@
 	return ..() && can_go()
 
 /datum/shuttle/autodock/overmap/get_travel_time()
-	var/distance_mod = get_dist(waypoint_sector(current_location),waypoint_sector(next_location))
+	var/distance_mod = flight_distance(waypoint_sector(next_location), get_turf(waypoint_sector(current_location)))
 	return move_time * shuttle_time_factor(distance_mod, operator_skill - skill_needed)
 
 /proc/shuttle_time_factor(distance_mod, advantage)
@@ -88,13 +85,10 @@
 
 /datum/shuttle/autodock/overmap/proc/can_approach_dauntless(obj/overmap/visitable/ship/torch/home)
 	var/turf/origin = get_turf(waypoint_sector(current_location))
-	return origin && flight_ship && home?.berths_open() && get_dist(origin, home) <= range && (waypoint_sector(current_location) == home || flight_ship.detects_ship(home))
+	return origin && flight_ship && home?.berths_open() && flight_distance(home, origin) <= range && (waypoint_sector(current_location) == home || flight_ship.detects_ship(home))
 
 /datum/shuttle/autodock/overmap/proc/approach_in_range(obj/overmap/visitable/site)
-	var/turf/target = get_turf(site)
-	if(!target || !departure_position || target.z != departure_position.z)
-		return FALSE
-	return GLOB.using_map.overmap_distance(target.x - departure_position.x, target.y - departure_position.y) <= range
+	return flight_distance(site, departure_position) <= range
 
 /datum/shuttle/autodock/overmap/cancel_launch(user)
 	if(can_cancel())
@@ -216,17 +210,37 @@
 	if(!flight_ship || multiz || !istype(site) || !site.away_level || !isturf(site.loc) || !site.allows_space_berths())
 		return FALSE
 	var/turf/origin = get_turf(waypoint_sector(current_location))
-	return origin && origin.z == site.z && get_dist(origin, site) <= range && map_sectors["[site.away_level]"] == site
+	return origin && origin.z == site.z && flight_distance(site, origin) <= range && map_sectors["[site.away_level]"] == site
 
 /datum/shuttle/autodock/overmap/proc/can_approach_ship(obj/overmap/visitable/ship/host)
 	if(!flight_ship || !istype(host) || host == flight_ship || istype(host, /obj/overmap/visitable/ship/torch) || !host.visitor_level(multiz))
 		return FALSE
 	var/turf/origin = get_turf(waypoint_sector(current_location))
-	return origin && origin.z == host.z && get_dist(origin, host) <= range && (flight_ship.loc == host || flight_ship.detects_ship(host))
+	return origin && origin.z == host.z && flight_distance(host, origin) <= range && (flight_ship.loc == host || flight_ship.detects_ship(host))
+
+// Both edge coordinates represent the same position when a ship wraps around.
+/datum/shuttle/autodock/overmap/proc/flight_coordinates(center)
+	var/list/positions = list()
+	for(var/coord = 1 to GLOB.using_map.overmap_size - 1)
+		if(abs(GLOB.using_map.overmap_delta(coord - center)) <= range)
+			positions += coord
+	return positions
+
+/datum/shuttle/autodock/overmap/proc/nearby_sites(turf/origin)
+	var/list/sites = list()
+	if(!origin)
+		return sites
+	var/list/rows = flight_coordinates(origin.y)
+	for(var/column in flight_coordinates(origin.x))
+		for(var/row in rows)
+			var/turf/T = locate(column, row, origin.z)
+			for(var/obj/overmap/visitable/site in T)
+				sites += site
+	return sites
 
 /datum/shuttle/autodock/overmap/proc/get_possible_destinations(search_space = TRUE, list/deferred_docks, obj/shuttle_landmark/selected, docks_only = FALSE)
 	var/list/res = list()
-	for (var/obj/overmap/visitable/S in range(get_turf(waypoint_sector(current_location)), range))
+	for(var/obj/overmap/visitable/S in nearby_sites(get_turf(waypoint_sector(current_location))))
 		if(flight_ship && S != waypoint_sector(current_location) && !flight_ship.detects_ship(S))
 			continue
 		var/obj/overmap/visitable/sector/away = S
@@ -244,6 +258,8 @@
 			if(dynamic_approach && away.public_space_point(LZ))
 				continue
 			var/obj/overmap/visitable/ship/torch/home = waypoint_sector(LZ)
+			if(istype(home) && !home.accepts_arrival(src, LZ))
+				continue
 			if(istype(home) && home.exterior_berth(LZ) && (home.landing || !flight_ship))
 				continue
 			if(docks_only && !istype(home))
@@ -269,110 +285,3 @@
 	if(!next_location || !has_destination_contact(next_location))
 		return "None"
 	return "[waypoint_sector(next_location)] - [next_location]"
-
-/datum/shuttle/autodock/overmap/proc/available_fuel(list/tanks)
-	. = 0
-	for(var/obj/structure/fuel_port/port in fuel_ports)
-		var/obj/item/tank/tank = locate() in port
-		if(!tank)
-			continue
-		. += tank.air_contents.get_by_flag(XGM_GAS_FUEL)
-		if(tanks)
-			tanks += tank
-
-/datum/shuttle/autodock/overmap/proc/try_consume_fuel(preview = FALSE)
-	if(!fuel_consumption)
-		return TRUE
-	var/list/fuel_tanks = list()
-	if(available_fuel(fuel_tanks) < fuel_consumption)
-		return FALSE
-	if(preview)
-		return TRUE
-	var/fuel_to_consume = fuel_consumption
-	for(var/obj/item/tank/FT in fuel_tanks) //loop through tanks, consume their fuel one by one
-		var/fuel_available = FT.air_contents.get_by_flag(XGM_GAS_FUEL)
-		if(!fuel_available) // Didn't even have fuel.
-			continue
-		if(fuel_available >= fuel_to_consume)
-			FT.remove_air_by_flag(XGM_GAS_FUEL, fuel_to_consume)
-			return 1 //ALL REQUIRED FUEL HAS BEEN CONSUMED, GO FOR LAUNCH!
-		else //this tank doesn't have enough to launch shuttle by itself, so remove all its fuel, then continue loop
-			fuel_to_consume -= fuel_available
-			FT.remove_air_by_flag(XGM_GAS_FUEL, fuel_available)
-
-/obj/structure/fuel_port
-	name = "fuel port"
-	desc = "The fuel input port of the shuttle. Holds one fuel tank. Use a crowbar to open and close it."
-	icon = 'icons/turf/shuttle.dmi'
-	icon_state = "fuel_port"
-	density = FALSE
-	anchored = TRUE
-	var/icon_closed = "fuel_port"
-	var/icon_empty = "fuel_port_empty"
-	var/icon_full = "fuel_port_full"
-	var/opened = 0
-	var/parent_shuttle
-
-/obj/structure/fuel_port/Initialize()
-	. = ..()
-	new /obj/item/tank/hydrogen(src)
-
-/obj/structure/fuel_port/attack_hand(mob/user as mob)
-	if(!opened)
-		to_chat(user, "<spawn class='notice'>The door is secured tightly. You'll need a crowbar to open it.")
-		return
-	else if(length(contents) > 0)
-		user.put_in_hands(contents[1])
-	update_icon()
-
-/obj/structure/fuel_port/on_update_icon()
-	if(opened)
-		if(length(contents) > 0)
-			icon_state = icon_full
-		else
-			icon_state = icon_empty
-	else
-		icon_state = icon_closed
-
-
-/obj/structure/fuel_port/use_tool(obj/item/tool, mob/user, list/click_params)
-	// Crowbar - Toggle open
-	if (isCrowbar(tool))
-		opened = !opened
-		playsound(src, opened ? 'sound/effects/locker_open.ogg' : 'sound/effects/locker_close.ogg', 50, TRUE)
-		update_icon()
-		user.visible_message(
-			SPAN_NOTICE("\The [user] [opened ? "opens" : "closes"] \the [src] with \a [tool]."),
-			SPAN_NOTICE("You [opened ? "open" : "close"] \the [src] with \the [tool].")
-		)
-		return TRUE
-
-	// Tank - Insert tank
-	if (istype(tool, /obj/item/tank))
-		if (!opened)
-			USE_FEEDBACK_FAILURE("\The [src] needs to be opened before you can insert \the [tool].")
-			return TRUE
-		var/obj/item/tank/tank = locate() in src
-		if (tank)
-			USE_FEEDBACK_FAILURE("\The [src] already has \a [tank] installed.")
-			return TRUE
-		if (!user.unEquip(tool, src))
-			FEEDBACK_UNEQUIP_FAILURE(user, tool)
-			return TRUE
-		update_icon()
-		user.visible_message(
-			SPAN_NOTICE("\The [user] inserts \a [tool] in \the [src]."),
-			SPAN_NOTICE("You insert \the [tool] in \the [src].")
-		)
-		return TRUE
-
-	return ..()
-
-
-/obj/structure/fuel_port/attack_robot(mob/user)
-	if (Adjacent(user))
-		attack_hand(user)
-
-// Walls hide stuff inside them, but we want to be visible.
-/obj/structure/fuel_port/hide()
-	return

@@ -4,6 +4,36 @@
 /datum/unit_test/overmap_test/New()
 	name = "OVERMAP: " + name
 
+/datum/unit_test/overmap_test/docking_routes
+	name = "Dauntless docks and wrapped approaches"
+
+/datum/unit_test/overmap_test/docking_routes/start_test()
+	var/obj/overmap/visitable/ship/torch/home = map_sectors["1"]
+	if(!istype(home))
+		skip("No Dauntless.")
+		return TRUE
+	for(var/tag in list("nav_tauscout_dock", "nav_tauscoutsh_altdock", "nav_hangar_charon", "nav_hangar_guppy"))
+		var/obj/shuttle_landmark/point = SSshuttle.registered_shuttle_landmarks[tag]
+		var/exterior = tag == "nav_tauscout_dock" || tag == "nav_tauscoutsh_altdock"
+		if(!point || home.exterior_berth(point) != exterior)
+			fail("Missing or misclassified dock [tag].")
+			return TRUE
+	var/span = GLOB.using_map.overmap_size - 2
+	for(var/craft_name in list("Charon", "Guppy"))
+		var/datum/shuttle/autodock/overmap/craft = SSshuttle.shuttles[craft_name]
+		if(!istype(craft))
+			fail("Missing [craft_name].")
+			return TRUE
+		for(var/start = 1 to span + 1)
+			var/list/positions = craft.flight_coordinates(start)
+			for(var/target = 1 to span + 1)
+				var/delta = abs(target - start)
+				if((target in positions) != (min(delta, span - delta) <= craft.range))
+					fail("[craft_name] route from [start] to [target] at range [craft.range].")
+					return TRUE
+	pass("Docks and routes checked.")
+	return TRUE
+
 // 513 no longer allows no color or white as a filter color, hence this test
 /datum/unit_test/overmap_test/shall_have_non_white_color
 	name = "Shall have non-white color"
@@ -336,6 +366,79 @@
 		pass("Equipped.")
 	return TRUE
 
+/datum/unit_test/overmap_test/cabal_election
+	name = "Cabal election"
+
+/datum/unit_test/overmap_test/cabal_election/start_test()
+	var/list/errors = list()
+	var/singleton/submap_archetype/tzeentch/site = GET_SINGLETON(/singleton/submap_archetype/tzeentch)
+	var/datum/job/submap/tzeentch/J = new
+	var/obj/submap_landmark/spawnpoint/point = /obj/submap_landmark/spawnpoint/tzeentch_sorcerer
+	if(length(site.crew_jobs) != 1 || !(J.type in site.crew_jobs) || J.total_positions != 4 || initial(point.name) != J.title)
+		fail("Expected four Disciple slots including the lab.")
+		return TRUE
+	var/list/members = list()
+	for(var/i = 1 to 4)
+		members += new /datum/mind
+	if(site.assign_cabal(J, members.Copy(1, 4)) || !site.assign_cabal(J, members.Copy()))
+		fail("Expected the draft to require four volunteers.")
+		return TRUE
+	J.current_positions = 4
+	for(var/datum/mind/M in members)
+		var/mob/living/carbon/human/H = new(get_safe_turf(), SPECIES_HUMAN)
+		H.mind = M
+		M.current = H
+		H.zone_sel = new /obj/screen/zone_sel(null)
+		J.equip(H, J.title)
+		J.post_equip_rank(H, J.title)
+		if(M.assigned_job != J || M.tzeentch_sorcerer || M.chaos_oath?.favour != 15 || H.psi?.base_grade != PSI_RANK_IOTA)
+			errors += "Disciple [M.assigned_role], favour [M.chaos_oath?.favour], grade [H.psi?.base_grade]"
+	if(length(J.school_pool) != length(GLOB.imperial_disciplines) - 4)
+		errors += "Disciple schools left [length(J.school_pool)]"
+	var/datum/mind/A = members[1]
+	var/datum/mind/B = members[2]
+	var/datum/mind/C = members[3]
+	var/datum/mind/D = members[4]
+	J.ballots = list()
+	J.ballots[A] = B
+	J.ballots[B] = B
+	J.ballots[C] = A
+	J.ballots[D] = A
+	if(!(J.ballot_winner(members) in list(A, B)))
+		errors += "Tie included a non-leader."
+	if(J.ballot_winner(list(C, D)))
+		errors += "Counted votes for absent candidates."
+	J.ballots[D] = B
+	var/mob/living/carbon/human/winner = B.current
+	var/datum/chaos_oath/oath = B.chaos_oath
+	var/first = length(winner.psi?.disciplines) ? winner.psi.disciplines[1] : null
+	if(round_duration_in_ticks < 9 MINUTES)
+		winner.apply_cult_name(oath, "Iren Mal")
+		if(B.name != "Iren Mal" || winner.real_name != B.name || winner.dna.real_name != B.name)
+			errors += "Rename did not follow the mind and DNA."
+	if(J.ballot_winner(members) != B || !J.promote(B) || J.promote(A))
+		errors += "Expected one Sorcerer."
+	if(!B.tzeentch_sorcerer || !istype(B.assigned_job, /datum/job/submap/tzeentch/sorcerer) || B.special_role != B.assigned_role || B.chaos_oath != oath || oath?.favour != 40)
+		errors += "Promotion [B.assigned_role], favour [oath?.favour]"
+	if(!first || winner.psi?.base_grade != PSI_RANK_DELTA || winner.psi.learning_grades[first] != PSI_RANK_DELTA || length(J.school_pool))
+		errors += "Sorcerer grade [winner.psi?.base_grade], schools left [length(J.school_pool)]"
+	if(!istype(winner.r_hand, /obj/item/material/twohanded/ritual_staff/seer) || !istype(winner.belt, /obj/item/gun/energy/lasgun/laspistol/accatran))
+		errors += "Sorcerer equipped [winner.r_hand] and [winner.belt]."
+	if(B.assigned_job != J)
+		qdel(B.assigned_job)
+	for(var/datum/mind/M in members)
+		var/mob/H = M.current
+		if(M.chaos_oath)
+			GLOB.tzeentch_cult.remove_antagonist(M)
+		qdel(M)
+		qdel(H)
+	qdel(J)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Elected.")
+	return TRUE
+
 /datum/unit_test/overmap_test/pact_heretek
 	name = "Bloodpact Heretek"
 
@@ -349,7 +452,7 @@
 	var/obj/submap_landmark/spawnpoint/point = /obj/submap_landmark/spawnpoint/bloodpact_heretek
 	if(!J.drafted_only || J.total_positions != 1 || initial(point.name) != J.title)
 		errors += "draft [J.title], [J.total_positions] positions"
-	if(J.training_budget() != reference.training_budget() || J.min_skill == reference.min_skill || J.max_skill == reference.max_skill)
+	if(J.attribute_points != reference.attribute_points || J.combat_points != reference.combat_points || J.skill_points != reference.skill_points || J.min_skill == reference.min_skill || J.max_skill == reference.max_skill)
 		errors += "training budget [J.training_budget()] or shared profile"
 	for(var/path in (reference.min_skill | reference.max_skill))
 		if(J.min_skill[path] != reference.min_skill[path] || J.max_skill[path] != reference.max_skill[path])
@@ -1343,10 +1446,14 @@
 	if(length(shop.possible_trading_items) != expected)
 		errors += "outfitter catalogue [length(shop.possible_trading_items)] of [expected]"
 	var/list/issued = list()
-	for(var/locker_type in list(/obj/structure/closet/secure_closet/CO, /obj/structure/closet/secure_closet/XO))
+	for(var/locker_type in list(/obj/structure/closet/secure_closet/CO, /obj/structure/closet/secure_closet/XO, /obj/structure/closet/secure_closet/liaison, /obj/structure/closet/secure_closet/household))
 		var/obj/structure/closet/locker = new locker_type(get_safe_turf())
-		var/list/stock = locker.WillContain() & dresses
-		if(length(stock) != 3 || length(issued & stock))
+		var/list/contents = locker.WillContain()
+		var/list/coats = contents & list(/obj/item/clothing/suit/armor/grim/noble/tailcoat, /obj/item/clothing/suit/armor/grim/noble/tailcoat/black)
+		if(length(coats) != 1 || !(/obj/item/clothing/under/voidofficer in contents))
+			errors += "[locker_type] formal outfit"
+		var/list/stock = contents & dresses
+		if(length(stock) != 1 || length(issued & stock))
 			errors += "[locker_type] dress selection [english_list(stock)]"
 		issued |= stock
 		qdel(locker)
@@ -1411,6 +1518,34 @@
 	H.update_surface_exposure()
 	if(H.attribute_modifiers?["surface_weather"] || !isnull(H.weather_offset))
 		errors += "Exposure persisted in shelter."
+	var/datum/surface_weather/clear/clear = new
+	clear.update(clear.starts_at + 90 SECONDS)
+	if(clear.strength || clear.temperature_offset(T20C, 6, 0) != -6 || clear.temperature_offset(T20C, 6, 1))
+		errors += "Unexpected clear weather or night cooling."
+	var/datum/surface_weather/corrosive/acid = new
+	var/start_burn = H.getFireLoss()
+	for(var/sec = 0 to 149)
+		var/now = acid.starts_at + sec SECONDS
+		acid.update(now)
+		H.apply_weather_effect(acid, now)
+		if(sec == 59 && H.getFireLoss() != start_burn)
+			errors += "Rain hurt before its peak."
+	var/rain_burn = H.getFireLoss() - start_burn
+	if(rain_burn <= 0 || rain_burn > 3)
+		errors += "Full rain exposure caused [rain_burn] burns."
+	var/datum/surface_weather/chemical_fog/fumes = new
+	fumes.update(fumes.starts_at + 1 MINUTE)
+	H.next_weather_effect = 0
+	var/obj/item/clothing/mask/gas/filter = new(H.loc)
+	H.equip_to_slot_if_possible(filter, slot_wear_mask, TRYEQUIP_INSTANT)
+	H.apply_weather_effect(fumes, world.time)
+	if(!H.wear_mask || H.next_weather_effect)
+		errors += "Gas mask failed to filter fumes."
+	H.unEquip(filter)
+	qdel(filter)
+	H.apply_weather_effect(fumes, world.time)
+	if(!H.next_weather_effect)
+		errors += "Unmasked human unaffected by fumes."
 	qdel(H)
 	if(length(errors))
 		fail(english_list(errors))

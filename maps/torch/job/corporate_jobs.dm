@@ -18,7 +18,9 @@
 	outfit_type = /singleton/hierarchy/outfit/job/torch/passenger/workplace_liaison
 	allowed_branches = list(/datum/mil_branch/civilian)
 	allowed_ranks = list(/datum/mil_rank/civ/civ)
-	skill_points = 26
+	attribute_points = 32
+	combat_points = 12
+	skill_points = 60
 	min_skill = list( // 5 points
 		SKILL_BUREAUCRACY = SKILL_EXPERIENCED, // 4 points
 		SKILL_FINANCE = SKILL_BASIC // 1 point

@@ -312,12 +312,25 @@
 		var/datum/mind/M = new
 		M.chaos_oath = A
 		var/obj/decal/cleanable/chaos_circle/C = new A.circle_type(get_safe_turf())
+		if(M.is_bloodpact())
+			var/obj/item/book/manual/khorne/book = new(get_safe_turf())
+			if(!length(book.dat) || !(book.icon_state in icon_states(book.icon)))
+				errors += "missing oath text or cover"
+			qdel(book)
+			for(var/rank in list(0, 14, 15))
+				A.favour = rank
+				var/list/catalogue = A.item_recipes()
+				var/list/cost = catalogue[/obj/item/book/manual/khorne]
+				if(!("Create Item" in C.rite_actions(M)) || length(cost) != 1 || cost[/obj/item/stack/material/cloth] != 1 || (rank < 15 && length(catalogue) != 1))
+					errors += "oath book at [rank] favour"
+		else if(/obj/item/book/manual/khorne in A.item_recipes())
+			errors += "[path] can make the oath book"
 		var/early = istype(A, /datum/chaos_oath/tzeentch)
 		var/local_limit = early ? 10 : 15
 		var/unlimited = early ? 40 : 75
 		A.favour = local_limit - 1
 		B.favour = unlimited
-		if(!A.radio_reaches(B, 1, 1) || A.radio_reaches(B, 1, 2, list(2)) || B.radio_reaches(A, 2, 1, list(1)) || (("Create Item" in C.rite_actions(M)) != istype(A, /datum/chaos_oath/nurgle)))
+		if(!A.radio_reaches(B, 1, 1) || A.radio_reaches(B, 1, 2, list(2)) || B.radio_reaches(A, 2, 1, list(1)) || (("Create Item" in C.rite_actions(M)) != (M.is_bloodpact() || istype(A, /datum/chaos_oath/nurgle))))
 			errors += "[path] at [A.favour]"
 		A.favour++
 		if(!A.radio_reaches(B, 1, 2, list(2)) || B.radio_reaches(A, 2, 1, list(3)) || !("Create Item" in C.rite_actions(M)))
@@ -469,6 +482,21 @@
 	N.current = ally
 	ally.mind = N
 	var/list/errors = list()
+	var/datum/chaos_invocation/chant = new
+	chant.leader = H
+	if(!chant.check_summoning() || !chant.check_summoning())
+		errors += "uninterrupted chant"
+	var/previous_move = H.next_move
+	H.setClickCooldown(1 SECOND)
+	if(chant.check_summoning())
+		errors += "attack during chant"
+	H.next_move = previous_move
+	var/obj/item/organ/external/arm = H.get_organ(BP_L_ARM)
+	arm.brute_dam++
+	if(chant.check_summoning())
+		errors += "wound during chant"
+	arm.brute_dam--
+	qdel(chant)
 	var/single = "Summon Monster VII"
 	var/group = "Summon Monsters IX"
 	for(var/value in list(39, 40, 74, 75, 125))
@@ -1315,8 +1343,8 @@
 	H.move_intent = GET_SINGLETON(/singleton/move_intent/walk)
 	H.GrantTrait(jungle, TRAIT_LEVEL_EXISTS, job)
 	var/catachan = H.get_attribute(SKILL_STRENGTH) == 22 && H.get_skill_value(SKILL_STRENGTH) == SKILL_MASTER
-	catachan = catachan && H.get_attribute(SKILL_DEXTERITY) == 14 && H.get_skill_value(SKILL_DEXTERITY) == SKILL_BASIC
-	catachan = catachan && abs(H.footstep_volume_multiplier() - 0.60) < 0.0001 && H.physiology_multiplier("heat_exposure") == 0.75
+	catachan = catachan && H.get_attribute(SKILL_DEXTERITY) == 10 && H.get_skill_value(SKILL_DEXTERITY) == SKILL_BASIC
+	catachan = catachan && abs(H.footstep_volume_multiplier() - 0.80) < 0.0001 && H.physiology_multiplier("heat_exposure") == 0.75
 	H.RevokeTrait(jungle, job)
 	var/scars = /singleton/trait/general/krieg_grenadier
 	var/base_delay = H.movement_delay_multiplier

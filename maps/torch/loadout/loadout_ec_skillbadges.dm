@@ -55,9 +55,6 @@
 /datum/gear/skill/mech
 	display_name = "Exosuit Specialist badge"
 	path = /obj/item/clothing/accessory/solgov/skillbadge/mech
-	allowed_skills = list(
-		SKILL_MECH = HAS_PERK
-	)
 
 /datum/gear/skill/electric
 	display_name = "Electrical Specialist badge"
@@ -74,5 +71,5 @@
 	display_name = "Research Specialist badge"
 	path = /obj/item/clothing/accessory/solgov/skillbadge/science
 	allowed_skills = list(
-		SKILL_SCIENCE = SKILL_TRAINED
+		SKILL_DEVICES = SKILL_TRAINED
 	)

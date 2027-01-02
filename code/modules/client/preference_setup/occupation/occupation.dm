@@ -118,6 +118,8 @@
 
 				var/title = job.title
 				var/title_link = length(job.alt_titles) && !job.species_titles ? "<a href='byond://?src=\ref[src];select_alt_title=\ref[job]'>[pref.GetPlayerAltTitle(job)]</a>" : pref.GetPlayerAltTitle(job)
+				if(job.species_titles && !job.is_species_allowed(S))
+					title_link = jointext(list(title) + job.alt_titles, " / ")
 				if((title in SSjobs.titles_by_department(COM)) || (title == "Machine Spirit"))//Bold head jobs
 					title_link = "<b>[title_link]</b>"
 
@@ -153,7 +155,7 @@
 					current_level = JOB_LEVEL_LOW
 
 				var/skill_link
-				if(pref.points_by_job[job] && (!job.available_by_default || current_level != JOB_LEVEL_NEVER))
+				if(pref.has_training_points(job) && (!job.available_by_default || current_level != JOB_LEVEL_NEVER))
 					skill_link = "<a class = 'Points' href='byond://?src=\ref[src];set_skills=[title]'>Set Skills</a>"
 				else
 					skill_link = "<a href='byond://?src=\ref[src];set_skills=[title]'>View Skills</a>"
@@ -310,7 +312,9 @@
 		var/dat = list()
 
 		dat += "<p style='background-color: [job.selection_color]'><br><br><p>"
-		if(job.alt_titles && !job.species_titles)
+		if(job.species_titles)
+			dat += "<i>[english_list(list(job.title) + job.alt_titles)] share one slot. Your character's species determines the title.</i><br>"
+		else if(job.alt_titles)
 			dat += "<i><b>Alternative titles:</b> [english_list(job.alt_titles)].</i>"
 		var/display_title = pref.GetPlayerAltTitle(job)
 		send_rsc(user, job.get_job_icon(pref.species), "job[ckey(display_title)].png")
@@ -350,6 +354,9 @@
 	// add one if it's not default
 	if(job.title != new_title)
 		pref.player_alt_titles[job.title] = new_title
+	if(job.title_training)
+		panel?.close()
+		pref.sanitize_skills(pref.skills_allocated)
 
 /datum/category_item/player_setup_item/occupation/proc/SetJob(mob/user, role, level)
 
@@ -458,6 +465,8 @@
 	pref.job_medium = list()
 	pref.job_low = list()
 	pref.player_alt_titles.Cut()
+	panel?.close()
+	pref.sanitize_skills(pref.skills_allocated)
 	set_job_defaults()
 
 /datum/preferences/proc/preferred_job_title()
@@ -469,7 +478,7 @@
 /datum/preferences/proc/GetPlayerAltTitle(datum/job/job)
 	if(job.species_titles)
 		return job.species_titles[species] || job.title
-	return (job.title in player_alt_titles) ? player_alt_titles[job.title] : job.title
+	return player_alt_titles?[job.title] || job.title
 
 #undef JOB_LEVEL_NEVER
 #undef JOB_LEVEL_LOW

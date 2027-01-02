@@ -386,6 +386,7 @@
 	)
 
 /obj/item/clothing/head/helmet/flak/tempestus
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "Tempestus carapace helmet"
@@ -409,6 +410,7 @@
 	)
 
 /obj/item/clothing/head/helmet/flak/kasrkin
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "Kasrkin carapace helmet"
@@ -576,6 +578,7 @@
 
 
 /obj/item/clothing/head/helmet/tau
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "Fire Warrior helmet"
@@ -619,6 +622,7 @@
 		)
 
 /obj/item/clothing/head/helmet/tau/scout
+	min_pressure_protection = null
 	name = "Tau scout helmet"
 	default_quality = QUALITY_GOOD
 	desc = "A light Fire Caste helm with a projecting lens assembly for scouting ahead of the cadre."
@@ -889,6 +893,7 @@
 */
 
 /obj/item/clothing/head/helmet/astartes
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/astartes
 	default_quality = QUALITY_MASTERWORK
 	name = "Astartes Mark VII Helmet"

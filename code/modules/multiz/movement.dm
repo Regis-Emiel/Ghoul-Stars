@@ -225,6 +225,9 @@
 	if(locate(/obj/structure/stairs) in landing)
 		return 1
 	else if(landing.get_fluid_depth() >= FLUID_DEEP)
+		var/mob/living/faller = src
+		if(istype(faller) && !faller.lying && istype(landing, /turf/simulated/floor/exoplanet/water/acid))
+			faller.acid_contact(ARMS|FACE|EYES, 5)
 		visible_message(SPAN_NOTICE("\The [src] falls into the water!"), SPAN_NOTICE("What a splash!"))
 		playsound(src,  'sound/effects/watersplash.ogg', 30, TRUE)
 		return 1

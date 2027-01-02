@@ -25,22 +25,15 @@
 	)
 
 /obj/structure/closet/secure_closet/liaison
-	name = "corporate forbidden locker"
+	name = "guild wardrobe"
 	closet_appearance = /singleton/closet_appearance/secure_closet/torch/corporate/liaison
 
 /obj/structure/closet/secure_closet/liaison/WillContain()
 	return list(
-		/obj/item/device/flash,
-		/obj/item/material/clipboard,
-		/obj/item/folder,
-		/obj/item/device/tape/random = 3,
-		/obj/item/storage/secure/briefcase,
+		/obj/item/clothing/under/dress/dress_pink,
+		/obj/item/clothing/under/voidofficer,
+		/obj/item/clothing/suit/armor/grim/noble/tailcoat,
 		/obj/item/clothing/shoes/laceup,
-		/obj/item/clothing/under/rank/internalaffairs/plain/nt,
-		/obj/item/clothing/suit/armor/grim/toggle/suit/black,
-		/obj/item/clothing/glasses/sunglasses/big,
-		/obj/item/storage/belt/general,
-		new /datum/atom_creator/weighted(list(/obj/item/storage/backpack, /obj/item/storage/backpack/satchel, /obj/item/storage/backpack/messenger)),
 		/obj/item/device/radio/headset/heads/torchntcommand,
 		/obj/item/device/radio/headset/heads/torchntcommand/alt
 	)

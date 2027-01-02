@@ -9,6 +9,8 @@
 	offline_vision_restriction = 0
 	hides_uniform = 0
 
+	airtight = FALSE
+	min_pressure_protection = null
 	glove_type = null
 	helm_type = null
 	boot_type = null
@@ -455,6 +457,7 @@
 	species_restricted = list(SPECIES_HUMAN,SPECIES_TAU, SPECIES_KROOT, SPECIES_IPC)
 	breach_threshold = 18
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|FEET|ARMS|HANDS
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	allowed = list(
 		/obj/item/device/flashlight,
 		/obj/item/tank,

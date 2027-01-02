@@ -1,0 +1,44 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"d" = (/obj/structure/hivedecor/watertreatment{name = "settling tank"; desc = "A brown tide mark circles the inside of the tank."},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"e" = (/obj/structure/hivedecor/watertreatment3{name = "filter tank"; desc = "Dark grit clogs the lower screen."},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"f" = (/obj/structure/grille/warhammer,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"g" = (/obj/structure/sewers/pipe,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"h" = (/obj/structure/sewers/smallpipe,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"i" = (/obj/structure/sewers/brokenpipe,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"j" = (/obj/structure/hivedecor/industrial/panel,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"k" = (/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"l" = (/obj/decal/pit/rust{pixel_x = 3; pixel_y = -3},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"m" = (/obj/decal/pit/residue{pixel_x = -1; pixel_y = 1},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"n" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/vat_basin.dmi'; icon_state = "sump"; color = "#748e67"},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"o" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/vat_basin.dmi'; icon_state = "grate"},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"p" = (/obj/decal/pit/residue{pixel_x = 3; pixel_y = 3},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"q" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "trash_pile1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/decal/pit/rust{pixel_x = -4; pixel_y = -1},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"s" = (/obj/floor_decal/industrial/warning,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"t" = (/obj/structure/barricade/barrels/three,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/structure/table/steel,/obj/random/loot/planet_parts{pixel_x = 5; pixel_y = 5},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"v" = (/obj/structure/table/steel,/obj/item/screwdriver{pixel_x = -4; pixel_y = 6},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"w" = (/obj/item/wrench{pixel_x = 4; pixel_y = 2},/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"x" = (/obj/random/loot/frontier_cache/industrial{pixel_x = 3; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/floor_decal/field/rust,/turf/simulated/floor/warhammer/factory_floor,/area/template_noop)
+"z" = (/obj/floor_decal/field/scrap,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"A" = (/obj/decal/cleanable/blood/oil,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"B" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"C" = (/obj/decal/pit/gear{pixel_x = -1; pixel_y = 1},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaabbccccbbbbaaa
+aaabbdedffghibbaa
+aaabjkkkflmnofbaa
+aaabkkkkfnpqrfbaa
+aabbffosffofftbaa
+aabuvkkkkkkwkbaaa
+aabxkkyzABkktbaaa
+aaabbCbbbbbkkkaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+"}

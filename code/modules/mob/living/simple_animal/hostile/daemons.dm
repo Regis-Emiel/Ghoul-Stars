@@ -466,7 +466,7 @@
 /mob/living/simple_animal/hostile/daemon/zygote
 	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/brood
 	skillset = /datum/skillset/creature/daemon/wild/zygote
-	name = "daemonic zygote"
+	name = "daemonic broodling"
 	desc = "A knot of red flesh hangs above a tangle of trailing cords. Thin, pale ribs show through its skin."
 	icon = 'icons/mob/animal2.dmi'
 	icon_state = "floater"
@@ -1188,11 +1188,11 @@
 /mob/living/simple_animal/hostile/shadow
 	ai_holder = /datum/ai_holder/simple_animal/melee/daemon/wild/shadow
 	name = "warping shadow"
-	desc = "What used to be human once has been turned into some sort of warping abomination, you cannot even tell if it's looking at you or preparing to attack."
+	desc = "A pale human face hangs crooked on a long neck. Its mouth gapes open. Black smoke trails from its fingertips."
 	icon = 'icons/map_project/creatures.dmi'
-	icon_state = "shadow"
-	icon_living = "shadow"
-	icon_dead = "shadow_dead"
+	icon_state = "warping_shadow"
+	icon_living = "warping_shadow"
+	icon_dead = "warping_shadow_dead"
 	skillset = /datum/skillset/creature/daemon/wild/shadow
 	faction = "Demon"
 	maxhealth = 130
@@ -1210,7 +1210,7 @@
 	meat_type = null
 
 /mob/living/simple_animal/hostile/shadow/subject_22
-	desc = "Increased use of Obscura alongside other chemicals turned the heretical pilgrim into this, further study required once hostility lowers to an acceptable level."
+	desc = "The outline of a pilgrim flickers in the smoke. A pair of red eyes follow you."
 
 /*
 

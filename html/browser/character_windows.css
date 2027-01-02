@@ -1,4 +1,9 @@
 /* Shared by character setup, skill selection, and the lobby. */
+html {
+	color-scheme: dark;
+	scrollbar-color: #a58658 #282522;
+	background: #191715;
+}
 body { background: #191715; color: #e7decf; }
 .uiTitle {
 	background: #282522;
@@ -96,6 +101,7 @@ body { background: #191715; color: #e7decf; }
 .character-skills h2 { margin: 0 0 6px; padding: 0; }
 .skill-budget {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 18px;
 	position: sticky;

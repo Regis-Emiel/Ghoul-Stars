@@ -614,6 +614,9 @@ var/global/list/slot_flags_enumeration = list(
 		. = 0
 	if (.)
 		. += ((user.get_scaled_skill(SKILL_COMBAT) - attacker.attack_skill(SKILL_COMBAT)) * 5)
+		var/mob/living/carbon/human/H = user
+		if(istype(H) && H.timed_defence_active())
+			. += H.timed_parry
 		. = clamp(., 0, 75)
 
 /obj/item/proc/on_disarm_attempt(mob/target, mob/living/attacker)

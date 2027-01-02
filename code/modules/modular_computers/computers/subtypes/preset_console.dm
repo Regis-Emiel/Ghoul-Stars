@@ -85,6 +85,13 @@
 		/datum/computer_file/program/wordprocessor
 	)
 
+/obj/machinery/computer/modular/preset/cardslot/command/registry
+	name = "ID cogitator"
+
+/obj/machinery/computer/modular/preset/cardslot/command/registry/Initialize()
+	default_software = default_software + list(/datum/computer_file/program/card_mod)
+	return ..()
+
 /obj/machinery/computer/modular/preset/cardslot/command_sec
 	default_software = list(
 		/datum/computer_file/program/comm,

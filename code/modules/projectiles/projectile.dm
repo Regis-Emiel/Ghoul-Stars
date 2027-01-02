@@ -37,6 +37,7 @@
 	var/gun_aim_zone
 	var/aimed_at_eyes = FALSE
 	var/dispersion = 0.0
+	var/dual_wield_miss = 0
 	var/distance_falloff = 2  //multiplier, higher value means accuracy drops faster with distance
 	var/damage_falloff = FALSE
 	var/list/damage_falloff_list
@@ -63,6 +64,7 @@
 	var/irradiate = 0
 	var/stutter = 0
 	var/eyeblur = 0
+	var/blur_effect = EFFECT_EYE_BLUR
 	var/drowsy = 0
 	var/agony = 0
 	var/chemical_dc = 0
@@ -141,7 +143,7 @@
 		if(margin > 0)
 			C.apply_effects(0, 0, 0, min(3, stutter), eyeblur, min(drowsy, margin * 3), 0, blocked)
 		return TRUE
-	L.apply_effects(0, weaken, paralyze, stutter, eyeblur, drowsy, 0, blocked)
+	L.apply_effects(0, weaken, paralyze, stutter, eyeblur, drowsy, 0, blocked, blur_effect)
 	var/through = blocked_mult(blocked)
 	if(stun || agony)
 		L.stun_effect_act(stun * through, max(0, agony * through), def_zone, src)
@@ -375,7 +377,14 @@
 		chance += max(0, movement_miss_modifier(H, FALSE))
 	return clamp(round(chance), 1, 20)
 
+/obj/item/projectile/proc/dual_wield_penalty(distance)
+	if(distance > 7)
+		return 95
+	return dual_wield_miss + max(0, distance - 2) * 5
+
 /obj/item/projectile/proc/projectile_hit_zone(mob/living/target_mob, distance, special_miss_modifier)
+	if(dual_wield_miss && prob(dual_wield_penalty(distance + distance_before_redirect)))
+		return null
 	if(spell_projectile)
 		return prob(spell_dodge_chance(target_mob)) ? null : (def_zone || BP_CHEST)
 	var/miss_modifier = max(distance_falloff*(distance)*(distance) - hitchance_mod + special_miss_modifier, -30)

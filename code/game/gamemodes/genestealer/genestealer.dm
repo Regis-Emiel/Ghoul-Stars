@@ -67,6 +67,9 @@ var/global/list/possible_genestealer_IDs = list("Alpha","Beta","Gamma","Delta","
 			last_faction = faction
 			faction = GLOB.genestealers.faction
 		G.active_body = src
+		var/datum/hud/human/display = hud_used
+		if(istype(display))
+			display.refresh_xenos_hud(TRUE)
 		GLOB.death_event.register(src, G, TYPE_PROC_REF(/datum/genestealer, stop_body_effects))
 		GLOB.destroyed_event.register(src, G, TYPE_PROC_REF(/datum/genestealer, stop_body_effects))
 	refresh_brood_verbs()
@@ -121,6 +124,9 @@ var/global/list/possible_genestealer_IDs = list("Alpha","Beta","Gamma","Delta","
 	genestealer_update_speed(FALSE)
 	genestealer_update_carapace(FALSE)
 	mind.genestealer.stop_body_effects()
+	var/datum/hud/human/display = hud_used
+	if(istype(display))
+		display.refresh_xenos_hud(FALSE)
 	clear_brood_verbs()
 
 /mob/proc/clear_brood_verbs()

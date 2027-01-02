@@ -4,12 +4,10 @@
 /datum/random_map/noise
 	descriptor = "distribution map"
 	var/cell_range = 255            // These values are used to seed ore values rather than to determine a turf type.
-	var/cell_smooth_amt = 5
 	var/random_variance_chance = 25 // % chance of applying random_element.
 	var/random_element = 0.5        // Determines the variance when smoothing out cell values.
 	var/cell_base                   // Set in New()
 	var/initial_cell_range          // Set in New()
-	var/smoothing_iterations = 0
 	var/smooth_single_tiles			// Single turfs of different value are not allowed
 
 /datum/random_map/noise/New()
@@ -117,62 +115,11 @@
 		subdivide(iteration, x+hsize, y+hsize, hsize)
 
 /datum/random_map/noise/cleanup()
-	var/is_not_border_left
-	var/is_not_border_right
-	for(var/i = 1 to smoothing_iterations)
-		var/list/next_map[limit_x*limit_y]
-		for(var/x = 1 to limit_x)
-			for(var/y = 1 to limit_y)
-				var/current_cell = TRANSLATE_COORD(x,y)
-				next_map[current_cell] = map[current_cell]
-				var/val_count = 1
-				var/total = map[current_cell]
-
-				is_not_border_left = (x != 1)
-				is_not_border_right = (x != limit_x)
-
-				// Center row. Center value's already been done above.
-				if (is_not_border_left)
-					total += map[TRANSLATE_COORD(x - 1, y)]
-					++val_count
-				if (is_not_border_right)
-					total += map[TRANSLATE_COORD(x + 1, y)]
-					++val_count
-
-				if (y != 1) // top row
-					total += map[TRANSLATE_COORD(x, y - 1)]
-					++val_count
-					if (is_not_border_left)
-						total += map[TRANSLATE_COORD(x - 1, y - 1)]
-						++val_count
-					if (is_not_border_right)
-						total += map[TRANSLATE_COORD(x + 1, y - 1)]
-						++val_count
-
-				if (y != limit_y) // bottom row
-					total += map[TRANSLATE_COORD(x, y + 1)]
-					++val_count
-					if (is_not_border_left)
-						total += map[TRANSLATE_COORD(x - 1, y + 1)]
-						++val_count
-					if (is_not_border_right)
-						total += map[TRANSLATE_COORD(x + 1, y + 1)]
-						++val_count
-
-				total = round(total/val_count)
-
-				if(abs(map[current_cell]-total) <= cell_smooth_amt)
-					map[current_cell] = total
-				else if(map[current_cell] < total)
-					map[current_cell]+=cell_smooth_amt
-				else if(map[current_cell] < total)
-					map[current_cell]-=cell_smooth_amt
-				map[current_cell] = max(0,min(cell_range,map[current_cell]))
-		map = next_map
-
 	if(smooth_single_tiles)
 		var/list/buddies = list()
 		for(var/x in 1 to limit_x - 1)
+			if(!priority_process)
+				CHECK_TICK
 			for(var/y in 1 to limit_y - 1)
 				var/mapcell = get_map_cell(x,y)
 				var/list/neighbors = get_neighbors(x, y)

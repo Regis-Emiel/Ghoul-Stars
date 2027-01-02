@@ -133,13 +133,14 @@
 	body_parts_covered = LEGS
 
 /obj/item/clothing/under/vox/vox_robes
-	name = "alien robes"
-	desc = "Weird and flowing!"
+	name = "Vox scavenger robes"
+	desc = "Loose robes cut to fit around a tail."
 	icon_state = "vox-casual-2"
 	item_state = "vox-casual-2"
 
 /obj/item/clothing/gloves/vox
-	desc = "These bizarre gauntlets seem to be fitted for... bird claws?"
+	min_pressure_protection = 0
+	desc = "Insulated gauntlets with long, curved fingers."
 	name = "insulated gauntlets"
 	icon_state = "gloves-vox"
 	item_state = "gloves-vox"

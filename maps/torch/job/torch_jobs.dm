@@ -12,7 +12,7 @@
 		/datum/job/guard_captain, /datum/job/guardsman, /datum/job/enforcer_sergeant, /datum/job/enforcer,
 		/datum/job/magos_biologis, /datum/job/sister_hospitaller, /datum/job/pharmacologis, /datum/job/medicae, // Add juniormedicae later
 		/datum/job/deck_scum, // Add noble guest later when governor/heir and commerce is ready.
-		/datum/job/chaplain_militant, /datum/job/battle_sister, /datum/job/chamber_magister, /datum/job/chamber_assistant,
+		/datum/job/chaplain_militant, /datum/job/chamber_magister, /datum/job/chamber_assistant,
 		/datum/job/merchant
 	)
 
@@ -42,6 +42,7 @@
 	return !(S.type in eligible)
 
 /datum/job
+	attribute_floor = SKILL_TRAINED
 	allowed_branches = list(
 		/datum/mil_branch/civilian
 	)

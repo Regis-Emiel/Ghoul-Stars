@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		selected().focus();
 		selected().scrollIntoView({ block: 'nearest' });
 	}
-	if (['Welcome', 'preferences_browser', 'latechoices', 'character_choice'].includes(id)) {
+	if (document.querySelector('meta[name="character-window-grip"]').content === '1') {
 		const grip = document.createElement('div');
 		grip.className = 'character-resize';
 		grip.title = 'Drag to resize';

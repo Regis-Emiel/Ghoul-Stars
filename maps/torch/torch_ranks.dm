@@ -7,7 +7,9 @@
 
 /datum/map/torch
 	branch_types = list(
-		/datum/mil_branch/civilian
+		/datum/mil_branch/civilian,
+		/datum/mil_branch/alien,
+		/datum/mil_branch/tau_fleet
 	)
 
 	spawn_branch_types = list(
@@ -120,7 +122,7 @@
 
 	min_skill = list( // 4 points
 		SKILL_VIGOR = SKILL_BASIC, // 1 point
-		SKILL_SCIENCE = SKILL_BASIC, // 2 points
+		SKILL_DEVICES = SKILL_BASIC, // 2 points
 		SKILL_EVA = SKILL_BASIC // 1 point
 	)
 
@@ -482,6 +484,13 @@
 /datum/mil_rank/administratum/scientist
 	name = "Government Scientist"
 	name_short = "GOVT"
+
+/datum/map/torch/is_species_branch_restricted(datum/species/S, datum/mil_branch/MB)
+	if(istype(MB, /datum/mil_branch/alien))
+		return S?.type != /datum/species/vox
+	if(istype(MB, /datum/mil_branch/tau_fleet))
+		return S?.type != /datum/species/tau
+	return ..()
 
 // Vox/foreign alien branch.
 /datum/mil_branch/alien

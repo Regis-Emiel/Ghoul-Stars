@@ -9,11 +9,13 @@
 	origin_tech = list(TECH_MAGNET = 1, TECH_BIO = 1)
 	printout_color = "#deebff"
 	var/mode = 1
+	var/datum/plague/lab/lab_strain
 
 /obj/item/device/scanner/health/is_valid_scan_target(atom/O)
 	return istype(O, /mob/living/carbon/human) || istype(O, /obj/structure/closet/body_bag)
 
 /obj/item/device/scanner/health/scan(atom/A, mob/user)
+	lab_strain = null
 	scan_data = medical_scan_action(A, user, src, mode)
 	if(scan_data)
 		var/static/list/scan_sounds = list(
@@ -67,6 +69,9 @@
 		to_chat(user, SPAN_WARNING("\The [scanner] is designed for organic humanoid patients only."))
 		return
 
+	if(istype(scanner, /obj/item/device/scanner/health) && istype(scan_subject.plague, /datum/plague/lab))
+		var/obj/item/device/scanner/health/S = scanner
+		S.lab_strain = scan_subject.plague.type
 	. = medical_scan_results(scan_subject, verbose, user.get_skill_value(SKILL_MEDICAL))
 	to_chat(user, "<hr>")
 	to_chat(user, .)
@@ -188,11 +193,17 @@
 		if(241 to INFINITY)
 			dat += SPAN_CLASS("scan_danger", "Patient is suffering from acute radiation poisoning. Immediate treatment recommended.")
 
-	// Traumatic shock.
+	var/obj/item/organ/internal/brain/injured_brain = H.internal_organs_by_name[BP_BRAIN]
+	if(istype(injured_brain) && injured_brain.irreversible_injury())
+		dat += SPAN_CLASS("scan_danger", "Irreversible brain injury.")
+	if(H.assess_trauma() >= TRAUMA_CRITICAL)
+		dat += SPAN_CLASS("scan_danger", "Critical trauma. Treat wounds immediately.")
+	if(H.critical_blood_loss)
+		dat += SPAN_CLASS("scan_danger", "Critical blood loss. Transfusion required.")
 	if(H.is_asystole())
 		dat += SPAN_CLASS("scan_danger", "Patient is suffering from cardiovascular shock. Administer CPR immediately.")
 	else if(H.shock_stage > 80)
-		dat += SPAN_CLASS("scan_warning", "Patient is at serious risk of going into shock. Pain relief recommended.")
+		dat += SPAN_CLASS("scan_warning", "Severe pain. Pain relief recommended.")
 
 	// Other general warnings.
 	if(skill_level >= SKILL_BASIC)

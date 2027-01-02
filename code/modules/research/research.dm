@@ -126,7 +126,7 @@ research holder datum.
 	if(tier >= 6)
 		if(isnull(dice))
 			dice = skill_roll()
-		if(!user.technical_check(SKILL_SCIENCE, tier >= 8 ? SKILL_EXPERIENCED : SKILL_TRAINED, tier >= 8 ? 8 : 6, dice))
+		if(!user.technical_check(SKILL_DEVICES, tier >= 8 ? SKILL_EXPERIENCED : SKILL_TRAINED, tier >= 8 ? 8 : 6, dice))
 			return FALSE
 	for(var/tech in sample.origin_tech)
 		UpdateTech(tech, sample.origin_tech[tech], sample)

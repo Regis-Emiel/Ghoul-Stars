@@ -1,29 +1,38 @@
 /datum/preferences
 	var/list/skills_saved	 	= list()	   //List of /datum/job paths, with values (lists of "/singleton/hierarchy/skill" , with values saved skill points spent). Should only include entries with nonzero spending.
 	var/list/skills_allocated	= list()	   //Same as above, but using instances rather than path strings for both jobs and skills.
-	var/list/points_by_job		= list()	   //List of jobs, with value the number of free skill points remaining
+	var/list/points_by_job = list() // Job -> remaining points in each pool.
+
+/datum/preferences/proc/has_training_points(datum/job/job, pool)
+	var/list/left = points_by_job[job]
+	if(!left || !(left["Attributes"] || left["Combat"] || left["Skills"]))
+		return FALSE
+	for(var/singleton/hierarchy/skill/S in GLOB.skills)
+		if(!S.trainable || !left[S.training_pool()] || (pool && S.training_pool() != pool))
+			continue
+		var/level = get_total_skill_value(job, S)
+		if(can_train_next(job, S, level))
+			return TRUE
+	return FALSE
+
+/datum/preferences/proc/can_train_next(datum/job/job, singleton/hierarchy/skill/S, level)
+	var/price = S.point_price(RANK_SCORE(level))
+	return price > 0 && price <= points_by_job[job][S.training_pool()] && level < get_max_skill(job, S) && check_skill_prerequisites(job, S)
 
 /datum/preferences/proc/get_max_skill(datum/job/job, singleton/hierarchy/skill/S)
 	var/minimum = get_min_skill(job, S)
 	if(!S.trainable)
 		return minimum
-	var/job_limit = starting_skill(job?.max_skill, S.type)
+	var/job_limit = job?.training_limit(S)
 	return max(minimum, min(job_limit || SKILL_MAX, S.training_cap))
 
 /datum/preferences/proc/get_total_skill_value(datum/job/job, singleton/hierarchy/skill/req_skill)
 	return get_min_skill(job, req_skill) + LAZYACCESS(skills_allocated[job], req_skill)
 
 /datum/preferences/proc/get_min_skill(datum/job/job, singleton/hierarchy/skill/S)
-	return max(S.free_rank, profile_skill(job, S))
-
-/datum/preferences/proc/profile_skill(datum/job/job, singleton/hierarchy/skill/S)
-	if(job && job.min_skill)
-		. = starting_skill(job.min_skill, S.type)
-	if(!. && job)
-		var/datum/mil_branch/branch = GLOB.mil_branches.get_branch(branches[job.title])
-		if(branch && branch.min_skill)
-			. = starting_skill(branch.min_skill, S.type)
-	. = max(SKILL_MIN, .)
+	if(!job)
+		return S.free_rank
+	return job.get_min_skill(S, GLOB.mil_branches.get_branch(branches[job.title]), GetPlayerAltTitle(job))
 
 /datum/preferences/proc/get_spent_points(datum/job/job, singleton/hierarchy/skill/S)
 	if(!(job in skills_allocated))
@@ -38,7 +47,7 @@
 	return S.training_cost(RANK_SCORE(get_min_skill(job, S)), RANK_SCORE(level))
 
 /datum/preferences/proc/get_max_affordable(datum/job/job, singleton/hierarchy/skill/S)
-	var/budget = points_by_job[job]
+	var/budget = points_by_job[job][S.training_pool()]
 	var/limit = get_max_skill(job, S)
 	. = get_total_skill_value(job, S)
 	while(. < limit)
@@ -53,6 +62,10 @@
 	if(!length(GLOB.skills))
 		GET_SINGLETON(/singleton/hierarchy/skill)
 
+	var/static/list/merged_skills = list(
+		SKILL_DEVICES = "/singleton/hierarchy/skill/research/science",
+		SKILL_ENGINES = "/singleton/hierarchy/skill/engineering/atmos"
+	)
 	pref.skills_allocated = list()
 	for(var/datum/job/job in SSjobs.primary_job_datums)
 		if("[job.type]" in pref.skills_saved)
@@ -72,13 +85,18 @@
 				var/key = "[skill.type]"
 				if(skill.type == SKILL_DEXTERITY && !(key in S))
 					key = "/singleton/hierarchy/skill/general/evasion"
+				// Keep the larger purchase. Sanitisation reprices it once against the job floor.
+				var/old_key = merged_skills[skill.type]
+				if(old_key && isnum(S[old_key]) && (!isnum(S[key]) || S[old_key] > S[key]))
+					key = old_key
 				if(key in S)
 					var/saved = S[key]
 					if(isnum(saved))
 						var/steps = pref.skills_saved["score_points"] ? saved / ATTRIBUTE_PER_RANK : saved
 						// Older saves paid for the first four Cooking points.
-						if(skill.type == SKILL_COOKING && !pref.skills_saved["trained_cooking"])
-							steps -= max(0, skill.free_rank - pref.profile_skill(job, skill))
+						if(skill.type == SKILL_COOKING && !pref.skills_saved["trained_cooking"] && !job.min_skill?[SKILL_COOKING])
+							var/datum/mil_branch/branch = GLOB.mil_branches.get_branch(pref.branches[job.title])
+							steps -= max(0, skill.free_rank - (branch?.min_skill?[SKILL_COOKING] || SKILL_MIN))
 						if(steps > 0 && skill.trainable)
 							L[skill] = steps
 			if(length(L))
@@ -105,7 +123,7 @@
 			input_skills = input[job]
 
 		var/list/L = list()
-		var/sum = 0
+		var/list/left = job.training_pools(GetPlayerAltTitle(job))
 		for(var/singleton/hierarchy/skill/skill in GLOB.skills)
 			var/steps = input_skills[skill]
 			if(!isnum(steps) || steps <= 0)
@@ -115,28 +133,29 @@
 			steps = min(maximum - minimum, round(steps * ATTRIBUTE_PER_RANK) / ATTRIBUTE_PER_RANK)
 			if(steps > 0)
 				L[skill] = steps
-				sum += get_level_cost(job, skill, minimum + steps)
+				left[skill.training_pool()] -= get_level_cost(job, skill, minimum + steps)
 
-		// When prices change, refund the most expensive points instead of losing the entire build.
-		var/budget = job.training_budget()
-		while(sum > budget && length(L))
-			var/singleton/hierarchy/skill/refund
-			var/price = 0
-			for(var/singleton/hierarchy/skill/S in L)
-				var/last = S.point_price(RANK_SCORE(get_min_skill(job, S) + L[S]) - 1)
-				if(last > price)
-					refund = S
-					price = last
-			if(!refund)
-				break
-			L[refund] -= 1 / ATTRIBUTE_PER_RANK
-			if(!L[refund])
-				L -= refund
-			sum -= price
-		points_by_job[job] = budget
-		if(length(L) && sum <= budget)
+		// Refund expensive steps only in the overspent pool.
+		for(var/pool in left)
+			while(left[pool] < 0)
+				var/singleton/hierarchy/skill/refund
+				var/price = 0
+				for(var/singleton/hierarchy/skill/S in L)
+					if(S.training_pool() != pool)
+						continue
+					var/last = S.point_price(RANK_SCORE(get_min_skill(job, S) + L[S]) - 1)
+					if(last > price)
+						refund = S
+						price = last
+				if(!refund)
+					break
+				L[refund] -= 1 / ATTRIBUTE_PER_RANK
+				if(!L[refund])
+					L -= refund
+				left[pool] += price
+		points_by_job[job] = left
+		if(length(L))
 			.[job] = L
-			points_by_job[job] -= sum
 		purge_skills_missing_prerequisites(job)
 
 /datum/preferences/proc/check_skill_prerequisites(datum/job/job, singleton/hierarchy/skill/S)
@@ -164,7 +183,7 @@
 		var/min = get_min_skill(job,S)
 		var/T = skills_allocated[job]
 		var/freed_points = get_level_cost(job, S, min+T[S])
-		points_by_job[job] += freed_points
+		points_by_job[job][S.training_pool()] += freed_points
 		T -= S								  //And we no longer need this entry
 		if(!length(T))
 			skills_allocated -= job		  //Don't keep track of a job with no allocation
@@ -182,29 +201,40 @@
 	var/datum/skillset/spawn_skills
 	var/datum/mind/spawn_mind
 	var/spawn_ckey
-	var/spawn_budget
+	var/list/spawn_budget
+	var/list/spawn_allowance
 	var/spawn_deadline
 	var/spawn_revision
 	var/next_skill_click = 0
 	var/confirming_skills = FALSE
 
-/datum/category_item/player_setup_item/occupation/proc/begin_spawn_skills(datum/skillset/skills, datum/job/job, remaining)
+/datum/category_item/player_setup_item/occupation/proc/begin_spawn_skills(datum/skillset/skills, datum/job/job, list/remaining, legend = FALSE)
 	var/mob/user = skills.owner
 	spawn_job = job
 	spawn_skills = skills
 	spawn_mind = user.mind
 	spawn_ckey = user.ckey
-	spawn_budget = remaining
+	spawn_allowance = job.training_pools(spawn_mind?.role_alt_title)
+	if(legend)
+		remaining = remaining.Copy()
+		remaining["Attributes"] += 8
+		remaining["Combat"] += 10
+		spawn_allowance = remaining.Copy()
+		to_chat(user, SPAN_NOTICE("<b>Legend</b>. You are an exceptional example of your profession. You have 8 extra attribute points and 10 extra combat points to spend."))
+	spawn_budget = remaining.Copy()
 	spawn_deadline = world.time + 10 MINUTES
 	var/datum/preferences/spawn_skills/draft = new
 	draft.points_by_job[job] = remaining
 	pref = draft
 	refresh_training_costs(FALSE)
+	if(!draft.has_training_points(job))
+		qdel(src)
+		return
 	user.verbs |= /mob/living/proc/spend_skill_points
 	addtimer(new Callback(src, PROC_REF(expire_spawn_skills)), spawn_deadline - world.time)
 	reopen_skills(user)
 
-// The two budgets buy consecutive points, even when both sheets are open.
+// Job and antagonist purchases pay for consecutive steps.
 /datum/category_item/player_setup_item/occupation/proc/refresh_training_costs(redraw = TRUE)
 	var/datum/preferences/spawn_skills/draft = pref
 	var/list/extra
@@ -222,6 +252,9 @@
 	draft.purge_skills_missing_prerequisites(spawn_job)
 	confirming_skills = FALSE
 	spawn_revision = null
+	if(redraw && !length(draft.skills_allocated[spawn_job]) && !draft.has_training_points(spawn_job))
+		qdel(src)
+		return
 	if(redraw && can_edit_skills(spawn_skills.owner))
 		open_skill_setup(spawn_skills.owner, spawn_job)
 
@@ -245,7 +278,7 @@
 	var/datum/skillset/skills = spawn_skills
 	var/mob/user = skills.owner
 	if(user?.mind == spawn_mind && user?.ckey == spawn_ckey)
-		to_chat(user, SPAN_NOTICE("Time to assign skills has expired. Unconfirmed changes were discarded."))
+		to_chat(user, SPAN_NOTICE("Time to spend job points has expired. Unconfirmed changes were discarded."))
 	qdel(src)
 	skills.refresh_uis()
 
@@ -287,7 +320,7 @@
 			open_skill_setup(usr, spawn_job)
 		return TRUE
 	if(href_list["review_skills"])
-		if(pref.points_by_job[spawn_job] < spawn_budget)
+		if(length(pref.skills_allocated[spawn_job]))
 			confirming_skills = TRUE
 			next_skill_click = world.time + 3
 			open_skill_setup(usr, spawn_job)
@@ -317,7 +350,7 @@
 
 /datum/category_item/player_setup_item/occupation/proc/apply_spawn_skills()
 	var/datum/preferences/spawn_skills/draft = pref
-	var/left = spawn_budget
+	var/list/left = spawn_budget.Copy()
 	var/list/levels = list()
 	// Check the whole purchase before changing any live rank.
 	for(var/singleton/hierarchy/skill/S in GLOB.skills)
@@ -331,15 +364,18 @@
 			continue
 		if(!isnum(level) || round(RANK_SCORE(level)) != RANK_SCORE(level) || level < base || level > draft.get_max_skill(spawn_job, S) || !draft.check_skill_prerequisites(spawn_job, S))
 			return
-		left -= draft.get_level_cost(spawn_job, S, level)
+		left[S.training_pool()] -= draft.get_level_cost(spawn_job, S, level)
 		levels[S.type] = level - draft.extra_training?[S.type]
-	if(left < 0 || left != draft.points_by_job[spawn_job] || !length(levels) || !can_edit_skills(usr))
+	for(var/pool in left)
+		if(left[pool] < 0 || left[pool] != draft.points_by_job[spawn_job][pool])
+			return
+	if(!length(levels) || !can_edit_skills(usr))
 		return
 	var/datum/skillset/skills = spawn_skills
 	spawn_revision = null
 	for(var/path in levels)
 		skills.skill_list[path] = levels[path]
-	if(left)
+	if(draft.has_training_points(spawn_job))
 		spawn_budget = left
 		draft.skills_allocated -= spawn_job
 		refresh_training_costs(FALSE)
@@ -352,7 +388,7 @@
 		picker.review = FALSE
 		picker.revision++
 	skills.on_levels_change()
-	to_chat(usr, SPAN_NOTICE("Your skills are confirmed for this round."))
+	to_chat(usr, SPAN_NOTICE("Training confirmed for this round."))
 
 /datum/category_item/player_setup_item/occupation/proc/update_skill_value(datum/job/job, singleton/hierarchy/skill/S, new_level)
 	if(!isnum(new_level) || abs(new_level - pref.get_total_skill_value(job, S)) != 1 / ATTRIBUTE_PER_RANK)
@@ -375,45 +411,49 @@
 	var/current_value = pref.get_level_cost(job, S, min+T[S])
 	var/new_value = pref.get_level_cost(job, S, new_level)
 
-	if(pref.points_by_job[job] + current_value - new_value < 0)
+	if(pref.points_by_job[job][S.training_pool()] + current_value - new_value < 0)
 		return											//Checks if the new value is actually allowed.
 														//None of this should happen normally, but this avoids client attacks.
-	pref.points_by_job[job] += (current_value - new_value)
+	pref.points_by_job[job][S.training_pool()] += (current_value - new_value)
 	T[S] = new_level - min								//skills_allocated stores the difference from job minimum
 	pref.purge_skills_missing_prerequisites(job)
 
 /datum/category_item/player_setup_item/occupation/proc/generate_skill_content(datum/job/job)
 	var/list/dat = list()
-	dat += "<main class='character-skills'><div class='character-section skill-budget'><strong>[pref.points_by_job[job]] pts left</strong>"
+	var/list/left = pref.points_by_job[job]
+	var/list/allowance = spawn_allowance || job.training_pools(pref.GetPlayerAltTitle(job))
+	dat += "<main class='character-skills'><div class='character-section skill-budget'><strong>Attribute points [left["Attributes"]] / [allowance["Attributes"]]</strong><strong>Combat points [left["Combat"]] / [allowance["Combat"]]</strong><strong>Skill points [left["Skills"]] / [allowance["Skills"]]</strong>"
 	if(spawn_job)
 		var/remaining = max(0, spawn_deadline - world.time)
 		dat += "<strong id='skill-countdown' data-ticks='[remaining]'>[time2text(remaining, "mm:ss")]</strong>"
 		if(confirming_skills)
 			dat += "</div><section class='character-section'><h2>Review</h2>"
+			var/list/unused = list()
+			for(var/pool in left)
+				if(left[pool] && !pref.has_training_points(job, pool))
+					unused += "[pool] ([left[pool]])"
+			if(length(unused))
+				dat += "<p>You cannot spend the remaining points in [english_list(unused)]. Go back to adjust your choices or confirm to lock them in.</p>"
 			for(var/singleton/hierarchy/skill/S in pref.skills_allocated[job])
 				var/base = pref.get_min_skill(job, S)
 				var/target = pref.get_total_skill_value(job, S)
-				dat += "<div class='skill-row'><strong>[S.name]</strong><span>[RANK_SCORE(base)] &rarr; [RANK_SCORE(target)] &nbsp; ([pref.get_spent_points(job, S)] pts)</span></div>"
+				dat += "<div class='skill-row'><strong>[S.name]</strong><span>[RANK_SCORE(base)] &rarr; [RANK_SCORE(target)] &nbsp; ([S.training_pool()] &minus;[pref.get_spent_points(job, S)])</span></div>"
 			dat += "<div class='character-actions'><a href='byond://?src=\ref[src];draft=[spawn_revision];cancel_review=1'>Back</a>"
-			dat += "<a class='character-primary' href='byond://?src=\ref[src];draft=[spawn_revision];commit_skills=1'>Lock in [spawn_budget - pref.points_by_job[job]] pts</a></div></section></main>"
+			dat += "<a class='character-primary' href='byond://?src=\ref[src];draft=[spawn_revision];commit_skills=1'>Confirm training</a></div></section></main>"
 			return JOINTEXT(dat)
-		if(pref.points_by_job[job] < spawn_budget)
+		if(length(pref.skills_allocated[job]))
 			dat += "<a class='character-primary' href='byond://?src=\ref[src];draft=[spawn_revision];review_skills=1'>Review</a>"
 	dat += "</div>"
-	var/singleton/hierarchy/skill/root = GET_SINGLETON(/singleton/hierarchy/skill)
-	dat += "<section class='character-section'><h2>Attributes</h2><div class='training-grid'>"
-	for(var/path in sheet_attributes())
-		dat += get_skill_row(job, GET_SINGLETON(path))
+	var/list/groups = sheet_groups()
+	for(var/pool in groups)
+		dat += "<section class='character-section'><h2>[pool]</h2><div class='training-grid'>"
+		for(var/path in groups[pool])
+			dat += get_skill_row(job, GET_SINGLETON(path))
+		dat += "</div></section>"
+	dat += "<section class='character-section'><h2>Skills</h2><div class='training-grid'>"
+	for(var/singleton/hierarchy/skill/S in alphabetical_training_skills())
+		dat += get_skill_row(job, S)
 	dat += "</div></section>"
-	for(var/singleton/hierarchy/skill/cat in root.children)
-		var/list/rows = list()
-		for(var/singleton/hierarchy/skill/S in cat.children)
-			if(S.trainable && !(S.type in sheet_attributes()))
-				rows += get_skill_row(job, S)
-			for(var/singleton/hierarchy/skill/perk in S.children)
-				rows += get_skill_row(job, perk)
-		if(length(rows))
-			dat += "<section class='character-section'><h2>[cat.name]</h2><div class='training-grid'>[JOINTEXT(rows)]</div></section>"
 	dat += "</main>"
 	return JOINTEXT(dat)
 
@@ -428,7 +468,7 @@
 	var/draft = spawn_job ? ";draft=[spawn_revision]" : ""
 	var/link = "byond://?src=\ref[src][draft];hit_skill_button=\ref[S];at_job=\ref[job];newvalue="
 	var/less = spent ? "<a href='[link][score - 1]'>&minus;</a>" : "<span>&minus;</span>"
-	var/more = unlocked && level < maximum && price <= pref.points_by_job[job] ? "<a href='[link][score + 1]'>+</a>" : "<span>+</span>"
+	var/more = pref.can_train_next(job, S, level) ? "<a href='[link][score + 1]'>+</a>" : "<span>+</span>"
 	var/cost = !unlocked ? "Locked" : (level >= maximum ? "Max" : "[price] pt\s")
 	return {"<div class='training-card[spent ? " invested" : ""]'>
 		<div class='training-number'>[score]<small>[bonus >= 0 ? "+" : ""][bonus]</small></div>
@@ -437,7 +477,7 @@
 
 /datum/category_item/player_setup_item/occupation/proc/open_skill_setup(mob/user, datum/job/job)
 	if(!spawn_job || !panel)
-		panel = new(user, spawn_job ? "draft-skills" : "skill-selection", "Character Sheet - [job.title]", 900, 760, src)
+		panel = new(user, spawn_job ? "draft-skills" : "skill-selection", "Character Sheet - [spawn_job ? (spawn_mind?.role_alt_title || job.title) : pref.GetPlayerAltTitle(job)]", 900, 760, src)
 	if(spawn_job)
 		var/static/next_revision = 0
 		spawn_revision = "[++next_revision]"

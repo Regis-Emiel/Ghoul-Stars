@@ -232,7 +232,7 @@
 		// Gunnery launches from the map edge, not from the attacking mount.
 		hit *= 2
 	else if(starting)
-		var/distance = get_dist(starting, field) + distance_before_redirect
+		var/distance = get_dist(starting, get_turf(field)) + distance_before_redirect
 		var/profile = profile_multiplier(distance)
 		hit *= range_multiplier(distance, profile)
 		penetration *= profile

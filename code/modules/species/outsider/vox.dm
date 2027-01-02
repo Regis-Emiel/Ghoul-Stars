@@ -124,14 +124,7 @@
 /datum/species/vox/equip_survival_gear(mob/living/carbon/human/H)
 	H.equip_to_slot_or_del(new /obj/item/clothing/mask/gas/vox(H), slot_wear_mask)
 
-	if(istype(H.get_equipped_item(slot_back), /obj/item/storage/backpack))
-		H.equip_to_slot_or_del(new /obj/item/tank/oxygen(H), slot_r_hand)
-		H.equip_to_slot_or_del(new /obj/item/storage/box/vox(H.back), slot_in_backpack)
-		H.set_internals(H.r_hand)
-	else
-		H.equip_to_slot_or_del(new /obj/item/tank/oxygen(H), slot_back)
-		H.equip_to_slot_or_del(new /obj/item/storage/box/vox(H), slot_r_hand)
-		H.set_internals(H.back)
+	H.equip_to_slot_or_store_or_drop(new /obj/item/storage/box/vox(H), slot_in_backpack)
 
 /datum/species/vox/disfigure_msg(mob/living/carbon/human/H)
 	var/datum/pronouns/P = H.choose_from_pronouns()

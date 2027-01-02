@@ -23,11 +23,14 @@
 	outfit_type = /singleton/hierarchy/outfit/job/scavver
 	supervisors = "yourself"
 	info = "The Scavv Gantry is a salvage vessel operating beyond the regular trade routes. Her captain is dead and the surviving hands have yet to name a successor."
-	skill_points = 3
+	attribute_points = 24
+	combat_points = 20
+	skill_points = 20
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_MASTER,
-		SKILL_GUNS = SKILL_MASTER,
+		SKILL_VIGOR = SKILL_TRAINED + 0.5,
+		SKILL_GUNS = SKILL_EXPERIENCED + 0.5,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_TRAINED
 	)
@@ -91,8 +94,12 @@
 	outfit_type = /singleton/hierarchy/outfit/job/scavver
 	supervisors = "yourself"
 	info = "The Scavv Gantry is a salvage vessel operating beyond the regular trade routes. Her captain is dead and the surviving hands have yet to name a successor."
-	skill_points = 4
+	attribute_points = 20
+	combat_points = 26
+	skill_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_FORENSICS = SKILL_MASTER,
 		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
@@ -100,7 +107,8 @@
 	)
 
 	max_skill = list(	SKILL_CONSTRUCTION = SKILL_MASTER,
-						SKILL_COMBAT = SKILL_LEGEND,
+						SKILL_STRENGTH = SKILL_LEGEND,
+						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_LEGEND,
 						SKILL_VIGOR = SKILL_DEMIGOD)
 
@@ -146,7 +154,9 @@
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/scavver/bondsman
 	info = "The Scavv Gantry is a salvage vessel operating beyond the regular trade routes. Her captain is dead and the surviving hands have yet to name a successor."
-	skill_points = 9
+	attribute_points = 20
+	combat_points = 16
+	skill_points = 20
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_DEVICES = SKILL_TRAINED,
@@ -162,7 +172,6 @@
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -227,16 +236,20 @@
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/scavver
 	info = "The Scavv Gantry is a salvage vessel operating beyond the regular trade routes. Her captain is dead and the surviving hands have yet to name a successor."
-	skill_points = 10
+	attribute_points = 20
+	combat_points = 8
+	skill_points = 24
+	training_specialties = list(SKILL_DEVICES, SKILL_CONSTRUCTION, SKILL_ELECTRICAL, SKILL_ENGINES)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_COOKING = SKILL_BASIC,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_MASTER,
 		SKILL_COMPUTER = SKILL_MASTER,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
@@ -250,7 +263,6 @@
 						SKILL_GUNS = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MAX,
-						SKILL_ATMOS = SKILL_MAX,
 						SKILL_PILOT = SKILL_MASTER)
 
 /datum/job/submap/scavver_priest/equip(mob/living/carbon/human/H)
@@ -291,13 +303,14 @@
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/scavver
 	info = "The Scavv Gantry is a salvage vessel operating beyond the regular trade routes. Her captain is dead and the surviving hands have yet to name a successor."
-	skill_points = 8
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 18
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_COOKING = SKILL_TRAINED,
 		SKILL_FINANCE = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
 	)
 
 	max_skill = list(	SKILL_CONSTRUCTION = SKILL_MASTER,
@@ -305,7 +318,6 @@
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -350,7 +362,6 @@
 		SKILL_EVA = SKILL_EXPERIENCED, // 4 points
 		SKILL_CONSTRUCTION = SKILL_TRAINED, // 2 points
 		SKILL_ELECTRICAL = SKILL_BASIC, // 2 points
-		SKILL_ATMOS = SKILL_BASIC, // 2 points
 		SKILL_ENGINES = SKILL_BASIC // 4 points
 	)
 
@@ -358,7 +369,6 @@
 		SKILL_BUREAUCRACY = SKILL_MAX,
 		SKILL_FINANCE = SKILL_MAX,
 		SKILL_EVA = SKILL_MAX,
-		SKILL_MECH = SKILL_MAX,
 		SKILL_PILOT = SKILL_MAX,
 		SKILL_VIGOR = SKILL_MAX,
 		SKILL_COMPUTER = SKILL_MAX,
@@ -369,10 +379,8 @@
 		SKILL_FORENSICS = SKILL_MAX,
 		SKILL_CONSTRUCTION = SKILL_MAX,
 		SKILL_ELECTRICAL = SKILL_MAX,
-		SKILL_ATMOS = SKILL_MAX,
 		SKILL_ENGINES = SKILL_MAX,
 		SKILL_DEVICES = SKILL_MAX,
-		SKILL_SCIENCE = SKILL_MAX,
 		SKILL_MEDICAL = SKILL_TRAINED,
 		SKILL_ANATOMY = SKILL_TRAINED,
 		SKILL_CHEMISTRY = SKILL_TRAINED

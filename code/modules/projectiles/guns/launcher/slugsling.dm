@@ -39,9 +39,9 @@
 //a slug sling basically launches a small egg that hatches (either on a person or on the floor), releasing a terrible blood thirsty monster.
 //Balanced due to the non-spammy nature of the gun, as well as the frailty of the creatures.
 /obj/item/gun/launcher/alien/slugsling
-	name = "slug sling"
+	name = "Vox brood sling"
 	default_quality = QUALITY_AVERAGE
-	desc = "A bulbous looking rifle. It feels like holding a plastic bag full of meat."
+	desc = "A pair of leathery egg sacs hangs beneath the barrel."
 	w_class = ITEM_SIZE_LARGE
 	icon_state = "slugsling"
 	item_state = "spikethrower"

@@ -257,6 +257,17 @@
 		/obj/item/material/knife/folding
 		)
 
+/obj/item/storage/belt/holster/security/guard
+	name = "Guard webbing"
+	desc = "A pistol holster and a pair of ammunition pouches on a broad belt."
+	use_alt_layer = TRUE
+	item_icons = list(slot_belt_str = 'icons/map_project/port/guard_belts.dmi')
+	item_state_slots = list(slot_belt_str = "webbing")
+
+/obj/item/storage/belt/holster/security/guard/leather
+	name = "Guard leather belt"
+	item_state_slots = list(slot_belt_str = "leather")
+
 /obj/item/storage/belt/holster/security/full/Initialize()
 	. = ..()
 	new /obj/item/device/flash (src)

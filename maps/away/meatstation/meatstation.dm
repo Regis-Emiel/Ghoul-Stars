@@ -144,7 +144,6 @@
 	current_location = "nav_meatstation_augur"
 	defer_initialisation = TRUE
 	range = 1
-	fuel_consumption = 0
 	flags = SHUTTLE_FLAGS_PROCESS
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling
 
@@ -517,10 +516,16 @@
 	maxhealth = 85
 	health = 85
 	speed = 5
-	ai_holder = /datum/ai_holder/simple_animal/ranged
+	ai_holder = /datum/ai_holder/simple_animal/territorial/spectral_sentry
 	ranged = TRUE
 	projectiletype = /obj/item/projectile/beam/smalllaser
 	projectilesound = 'sound/weapons/Laser.ogg'
+
+/datum/ai_holder/simple_animal/territorial/spectral_sentry
+	aggression_range = 7
+	can_breakthrough = FALSE
+	violent_breakthrough = FALSE
+	destructive = FALSE
 
 /obj/random/single/meatstation/servitor
 	spawn_object = /mob/living/simple_animal/hostile/meatstation/servitor

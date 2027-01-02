@@ -13,7 +13,6 @@
 	restricted_accessory_slots = null
 	item_flags = ITEM_FLAG_THICKMATERIAL
 	body_parts_covered = HEAD
-	min_pressure_protection = 0
 	armor = list(
 		melee = ARMOR_MELEE_PRIMAL,
 		bullet = ARMOR_BALLISTIC_FLAK,
@@ -297,7 +296,6 @@
 	valid_accessory_slots = null
 	flash_protection = FLASH_PROTECTION_MINOR
 	item_flags = ITEM_FLAG_AIRTIGHT
-	min_pressure_protection = 0
 	min_cold_protection_temperature = SPACE_HELMET_MIN_COLD_PROTECTION_TEMPERATURE
 	max_heat_protection_temperature = VOIDSUIT_MAX_HEAT_PROTECTION_TEMPERATURE
 	max_pressure_protection = VOIDSUIT_MAX_PRESSURE

@@ -302,7 +302,7 @@
 			sentry.pack = new(sentry)
 			if(!isnull(allowance))
 				sentry.pack.allocate_resale(floor(allowance * 5))
-		sentry.icon = 'icons/map_project/port/turret_pods.dmi'
+		sentry.icon = 'icons/map_project/port/field_pods.dmi'
 		sentry.desc = "A [sentry.name] mounted on the armoured hull of a drop pod."
 		sentry.pixel_y = 192
 		animate(sentry, pixel_y = 0, time = 6, easing = QUAD_EASING | EASE_IN)

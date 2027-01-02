@@ -78,42 +78,48 @@
 		gun.track(arrival)
 
 /obj/structure/hivedecor/groomlake/sentry
-	name = "Seolite pacification turret"
-	desc = "A short barrel points south along the passage. Copper strips run from its base into the floor."
-	icon = LAB_ART
-	icon_state = "target_prism"
-	health_max = 55
-	var/charges = 3
+	name = "Seolite flamer turret"
+	desc = "A pilot flame burns beneath a nozzle facing south along the passage. Copper strips run from its base into the floor."
+	icon = 'icons/map_project/port/objects.dmi'
+	icon_state = "uac_sentry2"
+	health_max = 260
+	health_min_damage = 5
+	var/obj/item/gun/flamer/burner
 	var/tracking = FALSE
+
+/obj/structure/hivedecor/groomlake/sentry/Initialize()
+	. = ..()
+	burner = new(src)
+
+/obj/structure/hivedecor/groomlake/sentry/Destroy()
+	QDEL_NULL(burner)
+	return ..()
 
 /obj/structure/hivedecor/groomlake/sentry/proc/in_lane(mob/living/carbon/human/mark)
 	return !QDELETED(mark) && mark.stat != DEAD && !mark.is_floating && istype(mark.loc, /turf/unsimulated/floor/groomlake/contact) && mark.y < y && (mark in view(6, src))
 
 /obj/structure/hivedecor/groomlake/sentry/proc/track(mob/living/carbon/human/mark)
-	if(tracking || !charges || !in_lane(mark))
+	if(tracking || !burner?.fuel || !in_lane(mark))
 		return
 	tracking = TRUE
-	icon_state = "orange_target_prism"
-	visible_message(SPAN_DANGER("\The [src] lights up red and takes aim at [mark]!"))
-	playsound(src, 'sound/weapons/flipblade.ogg', 60, TRUE)
+	icon_state = "uac_flamer_on"
+	visible_message(SPAN_DANGER("\The [src] aims its burner at [mark]!"))
+	playsound(src, 'sound/warhammer/machinery/sentry_start.ogg', 35, FALSE)
 	addtimer(new Callback(src, PROC_REF(discharge), mark), 1.5 SECONDS)
 
 /obj/structure/hivedecor/groomlake/sentry/proc/discharge(mob/living/carbon/human/mark)
 	tracking = FALSE
 	icon_state = initial(icon_state)
-	if(!charges || !in_lane(mark))
+	if(!burner?.fuel || !in_lane(mark))
 		return
-	charges--
-	if(!charges)
-		icon_state = "grey_target_prism"
-		visible_message(SPAN_NOTICE("\The [src]'s last light goes out."))
-	var/obj/item/projectile/energy/electrode/shot = new(get_turf(src))
-	shot.shot_from = name
-	shot.gun_gunnery_skill = SKILL_TRAINED
-	shot.gun_aim_zone = BP_CHEST
-	shot.life_span = 7
-	playsound(src, shot.fire_sound, 70, TRUE)
-	shot.launch(mark, BP_CHEST)
+	var/obj/item/projectile/promethium/jet = burner.consume_next_projectile(null)
+	if(!jet)
+		return
+	jet.shot_from = name
+	burner.play_fire_sound(null, jet)
+	jet.launch_jet(get_turf(src), get_turf(mark), burner)
+	if(!burner.fuel)
+		visible_message(SPAN_NOTICE("\The [src]'s pilot flame goes out."))
 
 /obj/structure/hivedecor/groomlake/sentry/on_death()
 	qdel(src)
@@ -250,11 +256,33 @@
 
 #undef LAB_ART
 
-/turf/unsimulated/floor/groomlake/vat
-	name = "vat growth"
-	desc = "Pale roots run through the flesh beneath a thin film of oily fluid."
-	icon = 'icons/map_project/port/seolite_security.dmi'
-	icon_state = "necro1"
+/turf/unsimulated/floor/groomlake/vat_walkway
+	icon = 'icons/map_project/port/vat_basin.dmi'
+	icon_state = "deck"
+
+/turf/unsimulated/wall/groomlake/vat
+	name = "vat housing"
+	icon = 'icons/map_project/port/vat_basin.dmi'
+	icon_state = "wall"
+	color = null
+
+/obj/structure/railing/mapped/vat
+	icon = 'icons/map_project/port/vat_rails.dmi'
+	icon_state = "upright"
+	init_color = "#ffffff"
+
+// The bars and their posts fit on the collision edge, including double-sided catwalks.
+/obj/structure/railing/mapped/vat/on_update_icon(update_neighbors = TRUE)
+	ClearOverlays()
+	icon_state = density ? "upright" : "lowered"
+	layer = density && dir == SOUTH ? ABOVE_HUMAN_LAYER : OBJ_LAYER
+
+/obj/effect/groomlake/vat_trim
+	name = "vat fittings"
+	icon = 'icons/map_project/port/vat_basin.dmi'
+	icon_state = "rim_n"
+	mouse_opacity = MOUSE_OPACITY_UNCLICKABLE
+	layer = TURF_DETAIL_LAYER + 0.01
 
 /obj/structure/closet/warhammer/decontamination/vat
 	name = "vat attendant's locker"
@@ -266,8 +294,8 @@
 /obj/structure/hivedecor/groomlake/storage_terminal/vat
 	name = "ancient pylon"
 	desc = "Small characters move across the glass at the base of the pylon."
-	icon = 'icons/cadia-sprites/migrated/clockwork.dmi'
-	icon_state = "interdictionlens"
+	icon = 'icons/map_project/port/vat_basin.dmi'
+	icon_state = "pylon"
 	record = {"<b>Culture register</b>
 		<p>All six beds were seeded from the same strip of daemonic flesh. The cuttings in the shallow trays have taken root. Two have flowered.</p>
 		<p>The keepers have counted eleven young in the deep vat. Separate them before the next feeding. We lost three to the largest yesterday.</p>"}

@@ -1,0 +1,46 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/mineral/random/high_chance/pass,/area/template_noop)
+"d" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/props/mining.dmi'; icon_state = "crystal"},/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"e" = (/obj/structure/hivedecor/xenos/siphon,/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"f" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/seolite_tech.dmi'; icon_state = "bank"},/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"g" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/seolite_tech.dmi'; icon_state = "exchanger"},/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"h" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/seolite_tech.dmi'; icon_state = "misaligned"},/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"i" = (/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"j" = (/obj/structure/hivedecor/xenos/coolanttank,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"k" = (/obj/structure/hivedecor/xenos/processor/substrate,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"l" = (/turf/simulated/floor/warhammer/ceramic/blackstone,/area/template_noop)
+"m" = (/obj/structure/hivedecor/xenos/processor/cpu,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"n" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/props/mining.dmi'; icon_state = "crystal"},/turf/simulated/floor/warhammer/ceramic/blackstone,/area/template_noop)
+"o" = (/obj/structure/hivedecor/xenos/powergen,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"p" = (/obj/structure/hivedecor/xenos/processor/cracker,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"q" = (/obj/random/loot/pod_ore{pixel_x = -6; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/structure/hivedecor/xenos/terminal,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"s" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/port/seolite_tech.dmi'; icon_state = "lattice"},/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"t" = (/obj/structure/hivedecor/xenos/processor,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"u" = (/mob/living/simple_animal/hostile/daemon/minion,/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"v" = (/obj/structure/closet/crate/warhammer/xenos/chest,/turf/simulated/floor/warhammer/clockwork,/area/template_noop)
+"w" = (/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"x" = (/obj/item/stock_parts/circuitboard/broken{pixel_x = 3; pixel_y = 5},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/floor_decal/field/scrap,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"z" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"A" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaabccbbaaaa
+aaaaaabbcdcebbaaa
+aaaaabbfgchijbbaa
+aaaabkliiiilimbaa
+aaabbliiniiilbbaa
+aaaboillpliqbaaaa
+aabbiliillibbbaaa
+aabriisiitbbubaaa
+aabblviilbbwwwbaa
+aaabbbiliwwwbbaaa
+aaaaabbxyzbaaaaaa
+aaaaaabAzaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+"}

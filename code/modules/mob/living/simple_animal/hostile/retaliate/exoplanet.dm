@@ -217,6 +217,7 @@
 	if(walker.evade_hazard(src, 14))
 		return
 	next_alarm = world.time + 20 SECONDS
+	creature_call()
 	audible_emote("lets out a piercing alarm call!")
 	for(var/mob/living/simple_animal/hostile/retaliate/beast/B in view(6, src))
 		if(B.hunt_range && !B.client && !B.incapacitated() && B.ai_holder && !B.ai_holder.target && B.ai_holder.can_attack(AM))

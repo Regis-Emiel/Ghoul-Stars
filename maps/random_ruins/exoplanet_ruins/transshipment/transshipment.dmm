@@ -98,10 +98,9 @@
 "pw" = (/mob/living/simple_animal/hostile/voxslug,/turf/simulated/floor/tiled/techmaint,/area/map_template/transshipment/warehouse)
 "pK" = (/obj/machinery/light{dir = 4},/obj/structure/dispenser/oxygen,/turf/simulated/floor/tiled/techmaint,/area/map_template/transshipment/warehouse)
 "pM" = (/obj/item/remains/human,/obj/gibspawner/human,/turf/simulated/floor/tiled/dark,/area/map_template/transshipment/control_crate)
-"pP" = (/obj/structure/fuel_port{pixel_x = 32},/obj/structure/railing/mapped{dir = 8},/turf/simulated/floor/tiled/techfloor/grid,/area/map_template/transshipment/old_snz)
+"pP" = (/obj/structure/railing/mapped{dir = 8},/turf/simulated/floor/tiled/techfloor/grid,/area/map_template/transshipment/old_snz)
 "pR" = (/obj/structure/cable{d1 = 4; d2 = 8; icon_state = "4-8"},/turf/simulated/floor/exoplanet/concrete,/area/map_template/transshipment/airstrip)
 "qr" = (/obj/wallframe_spawn/reinforced/titanium,/obj/structure/cable/green{d2 = 4; icon_state = "0-4"},/obj/structure/cable/green{d1 = 1; d2 = 4; icon_state = "1-4"},/obj/machinery/door/blast/regular/open{dir = 4; name = "SNZ Blast Shutters"; id_tag = "oldsnzblast"},/obj/machinery/door/firedoor,/turf/simulated/floor/plating,/area/map_template/transshipment/old_snz)
-"qQ" = (/obj/structure/railing/mapped{dir = 8},/obj/structure/fuel_port{pixel_x = 32},/turf/simulated/floor/tiled/techfloor/grid,/area/map_template/transshipment/old_snz)
 "ro" = (/obj/machinery/power/apc{dir = 1; name = "north bump"; pixel_y = 24; locked = 0},/obj/structure/closet/crate/secure/phoron,/obj/item/stack/material/phoron/ten,/obj/structure/cable{d1 = 2; d2 = 4; icon_state = "2-4"},/obj/structure/cable{d2 = 4; icon_state = "0-4"},/turf/simulated/floor/plating,/area/map_template/transshipment/smes_crate)
 "rp" = (/obj/structure/table/steel{flipped = 1},/obj/structure/cable{d1 = 1; d2 = 2; icon_state = "1-2"},/turf/simulated/floor/exoplanet/concrete,/area/map_template/transshipment/airstrip)
 "rF" = (/obj/floor_decal/industrial/warning/dust,/obj/item/spike,/turf/simulated/floor/exoplanet/concrete,/area/map_template/transshipment/airstrip)
@@ -313,7 +312,7 @@ aYaYaYaYkPSDkPkPkPkPkPjljljljlkPkPkPkPkPGjezBeJwMlLjYwLjLjLjMgsrnUnUkPSDNcaYaYaY
 aYaYaYaYkPSDkPkPkPkPBykPkPkPoJkPkPLjLjLjLjLjLjvHICLjAnjdlXiWMoMGnUKDfFPMQnaYaYaY
 aYaYaYaYkPSDkPkPkPkPkPYvkPkPkPkPLjLjrOOpkpOyLjuhPxLjopmiwvREomeVnUKDkPSDQnaYaYaY
 aYaYaYaYkPWBkPkPkPkPkPkPkPkPowkPSkEFnIedMGMGKVEnxcaJhdkVZegEDepPnUOVkPfIQnaYaYaY
-aYaYaYaYkPSDkPYvkPkPkPkPBykPkPkPqrUwCwTTlbvbdgiCHZIdjptcUzdFnhqQnUkPOVSDQnaYaYaY
+aYaYaYaYkPSDkPYvkPkPkPkPBykPkPkPqrUwCwTTlbvbdgiCHZIdjptcUzdFnhpPnUkPOVSDQnaYaYaY
 aYaYaYaYkPSDkPkPkPkPkPkPkPkPkPkPLjLjVXAXmgmgMReCtVToZRRmGzuSrRMGnUKDkPSDQnaYaYaY
 aYaYaYaYkPSDkPkPkPkPkPkPkPkPkPkPkPLjLjLjLjLjbKsGTHDznEmzOZCsMGnOnUKDkPSDQnaYaYaY
 aYaYaYaYkPSDkPBykPkPkPkPYvkPkPkPkPkPkPkPzJLjLjBimyLjLjLjLjLjaBIpnUnUkPSDQnaYaYaY

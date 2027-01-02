@@ -27,7 +27,7 @@ Pipelines + Other Objects -> Pipe network
 	var/initialize_directions = 0
 	var/pipe_color
 
-	var/static/datum/pipe_icon_manager/icon_manager
+	var/datum/pipe_icon_manager/icon_manager
 	var/obj/machinery/atmospherics/node1
 	var/obj/machinery/atmospherics/node2
 
@@ -39,9 +39,17 @@ Pipelines + Other Objects -> Pipe network
 	var/pipe_class = PIPE_CLASS_OTHER //If somehow something isn't set properly, handle it as something with zero connections. This will prevent runtimes.
 	var/rotate_class = PIPE_ROTATE_STANDARD
 
+/area/proc/atmos_icons(obj/machinery/atmospherics/device)
+	return null
+
 /obj/machinery/atmospherics/Initialize()
+	var/static/datum/pipe_icon_manager/standard
+	var/area/A = get_area(src)
+	icon_manager = A?.atmos_icons(src)
 	if(!icon_manager)
-		icon_manager = new()
+		if(!standard)
+			standard = new()
+		icon_manager = standard
 
 	if(!pipe_color)
 		pipe_color = color

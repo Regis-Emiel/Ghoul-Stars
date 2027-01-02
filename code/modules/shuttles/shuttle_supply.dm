@@ -24,6 +24,10 @@
 			moving_status = SHUTTLE_IDLE
 			return
 
+		if(!departure_check())
+			cancel_launch(null)
+			return
+
 		if (!at_station())	//at centcom
 			SSsupply.buy()
 

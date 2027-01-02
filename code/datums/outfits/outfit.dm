@@ -180,7 +180,7 @@ var/global/list/outfits_singletons_by_type_
 	if(r_hand)
 		H.put_in_r_hand(new r_hand(H))
 
-	if((flags & OUTFIT_HAS_BACKPACK) && !(OUTFIT_ADJUSTMENT_SKIP_BACKPACK & equip_adjustments))
+	if(!H.back && (flags & OUTFIT_HAS_BACKPACK) && !(OUTFIT_ADJUSTMENT_SKIP_BACKPACK & equip_adjustments))
 		var/singleton/backpack_outfit/bo
 		var/metadata
 
@@ -194,11 +194,7 @@ var/global/list/outfits_singletons_by_type_
 		var/backpack = bo.spawn_backpack(H, metadata, override_type)
 
 		if(backpack)
-			if(back)
-				if(!H.put_in_hands(backpack))
-					H.equip_to_appropriate_slot(backpack)
-			else
-				H.equip_to_slot_or_del(backpack, slot_back)
+			H.equip_to_slot_or_del(backpack, slot_back)
 
 	if(H.species && !(OUTFIT_ADJUSTMENT_SKIP_SURVIVAL_GEAR & equip_adjustments))
 		H.species.equip_survival_gear(H, flags&OUTFIT_EXTENDED_SURVIVAL)

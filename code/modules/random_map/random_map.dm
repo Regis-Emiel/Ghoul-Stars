@@ -166,16 +166,20 @@ var/global/list/map_count = list()
 				CHECK_TICK
 			apply_to_turf(x,y)
 
-/datum/random_map/proc/apply_to_turf(x,y)
+/datum/random_map/proc/apply_to_turf(x,y, list/landing_batch, list/transfer_neighbors)
 	var/current_cell = get_map_cell(x,y)
 	if(!current_cell)
 		return 0
 	var/turf/T = locate((origin_x-1)+x,(origin_y-1)+y,origin_z)
 	if(!T || (target_turf_type && !istype(T,target_turf_type)))
 		return 0
-	var/newpath = get_appropriate_path(map[current_cell])
+	var/newpath = get_appropriate_path(map[current_cell], current_cell)
 	if(newpath)
-		T.ChangeTurf(newpath)
+		if(landing_batch && !length(T.contents) && !length(T.affecting_lights) && !T.connections && !T.flooded)
+			// Space beside existing structures needs fresh corners when its starlight goes.
+			T.ChangeTurf(newpath, landing_batch = T.ambient_active ? null : landing_batch, transfer_neighbors = transfer_neighbors)
+		else
+			T.ChangeTurf(newpath)
 	get_additional_spawns(map[current_cell],T,get_spawn_dir(x, y))
 	if(use_area)
 		ChangeArea(T, use_area)
@@ -184,7 +188,7 @@ var/global/list/map_count = list()
 /datum/random_map/proc/get_spawn_dir()
 	return 0
 
-/datum/random_map/proc/get_appropriate_path(value)
+/datum/random_map/proc/get_appropriate_path(value, cell)
 	switch(value)
 		if(FLOOR_CHAR)
 			return floor_type

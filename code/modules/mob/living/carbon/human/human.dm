@@ -1279,21 +1279,26 @@
 		var/turf/T= get_turf(src)
 
 		if(T.is_outside())// They're outside and hopefully on a planet.
-			var/obj/overmap/visitable/sector/exoplanet/E = map_sectors["[T.z]"]
-			if (!istype(E))
-				to_chat(usr, SPAN_NOTICE("You see... things, it's hard to put into words what you're seeing specifically."))
+			var/obj/overmap/visitable/sector/exoplanet/E = planet_for_level(T.z)
+			if(!istype(E) || !E.daycycle)
+				to_chat(usr, SPAN_NOTICE("You cannot make out the sky."))
 				return
 
-			//Weather hook here when it is a thing
+			var/datum/surface_weather/W = E.weather
+			if(W?.strength)
+				to_chat(usr, SPAN_NOTICE(W.description))
+				if(istype(W, /datum/surface_weather/blackout) || istype(W, /datum/surface_weather/whiteout))
+					return
+			else if(W?.warning && world.time >= W.starts_at - 30 SECONDS)
+				to_chat(usr, SPAN_WARNING(W.warning))
+			else
+				to_chat(usr, SPAN_NOTICE("The sky is clear."))
 
-			// Sun-related output.
-			//Calculate time of day
-			var/time_of_day = E.sun_last_process % E.daycycle
-			var/afternoon = time_of_day > (E.daycycle / 2)
+			var/afternoon = (world.time % E.daycycle) > E.daycycle / 2
 			var/star_name = GLOB.using_map.system_name
 
 			var/sun_message = null
-			switch(E.sun_position)
+			switch(E.solar_position(world.time))
 				if(0 to 0.4) // Night
 					sun_message = "It is night time, [star_name] is not visible."
 				if(0.4 to 0.5) // Twilight
@@ -1971,11 +1976,16 @@
 	if(injured_only)
 		to_chat(src, length(report) ? jointext(report, "<br>") : SPAN_NOTICE("You find no obvious injuries."))
 
+/mob/living/carbon/human/proc/restartable_heart(tag)
+	var/obj/item/organ/internal/heart/H = internal_organs_by_name[tag]
+	if(istype(H) && should_have_organ(tag) && H.fits_anatomy(src, get_organ(H.parent_organ)) && H.is_usable() && !H.pulse && !BP_IS_ROBOTIC(H))
+		return H
+
 /mob/living/carbon/human/proc/restart_paired_hearts()
 	var/restarted = FALSE
 	for(var/tag in list(BP_HEART, BP_SECONDARY_HEART))
-		var/obj/item/organ/internal/heart/H = internal_organs_by_name[tag]
-		if(!istype(H) || !should_have_organ(tag) || !H.fits_anatomy(src, get_organ(H.parent_organ)) || !H.is_usable() || H.pulse || BP_IS_ROBOTIC(H))
+		var/obj/item/organ/internal/heart/H = restartable_heart(tag)
+		if(!H)
 			continue
 		H.pulse = PULSE_NORM
 		H.handle_pulse()
@@ -1983,15 +1993,33 @@
 			restarted = TRUE
 	return restarted
 
-/mob/living/carbon/human/proc/resuscitate()
-	if(!should_have_organ(BP_HEART))
-		return
+/mob/living/carbon/human/proc/can_resuscitate(defibrillating = FALSE)
+	if(stat == DEAD || !should_have_organ(BP_HEART) || handle_death_check())
+		return FALSE
+	var/obj/item/organ/internal/brain/B = internal_organs_by_name[BP_BRAIN]
+	if(istype(B) && B.irreversible_injury())
+		return FALSE
+	if(defibrillating)
+		return get_blood_volume() >= BLOOD_VOLUME_SURVIVE && assess_trauma() < TRAUMA_FATAL
+	return get_blood_volume() >= BLOOD_VOLUME_CRITICAL && assess_trauma() < TRAUMA_CRITICAL
+
+/mob/living/carbon/human/proc/resuscitate(defibrillating = FALSE)
+	if(!can_resuscitate(defibrillating))
+		return FALSE
 	if(!is_asystole())
 		if(should_have_organ(BP_SECONDARY_HEART))
 			return restart_paired_hearts()
 		return
 	var/obj/item/organ/internal/heart/heart = get_circulating_heart()
-	if(istype(heart) && !(heart.status & ORGAN_DEAD))
+	if(istype(heart) && heart.is_usable())
+		if(should_have_organ(BP_SECONDARY_HEART))
+			if(!restart_paired_hearts())
+				return FALSE
+		else
+			heart.pulse = PULSE_NORM
+			heart.handle_pulse()
+			if(!heart.is_working())
+				return FALSE
 		var/species_organ = species.breathing_organ
 		var/active_breaths = 0
 		if(species_organ)
@@ -2003,13 +2031,6 @@
 		else
 			var/datum/pronouns/pronouns = choose_from_pronouns()
 			visible_message("\The [src] twitches a bit as [pronouns.his] heart restarts!")
-		shock_stage = min(shock_stage, 100) // 120 is the point at which the heart stops.
-		if(getOxyLoss() >= 75)
-			setOxyLoss(75)
-		if(should_have_organ(BP_SECONDARY_HEART))
-			return restart_paired_hearts()
-		heart.pulse = PULSE_NORM
-		heart.handle_pulse()
 		return TRUE
 
 /mob/living/carbon/human/proc/make_reagent(amount, datum/reagent/reagent_type)

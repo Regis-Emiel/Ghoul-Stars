@@ -45,7 +45,13 @@ var/global/list/pipe_colors = list(
 	//var/list/pipe_underlays_intact[]
 	var/list/omni_icons[]
 
-/datum/pipe_icon_manager/New()
+	var/list/display_colors
+
+/datum/pipe_icon_manager/New(list/tints)
+	// Cache by paint colour even where the room uses a different palette.
+	display_colors = pipe_colors.Copy()
+	for(var/paint in tints)
+		display_colors[paint] = tints[paint]
 	check_icons()
 
 /datum/pipe_icon_manager/proc/get_atmos_icon(device, dir, color, state)
@@ -121,7 +127,7 @@ var/global/list/pipe_colors = list(
 
 		for(var/pipe_color in pipe_colors)
 			I = image('icons/atmos/pipes.dmi', icon_state = state)
-			I.color = pipe_colors[pipe_color]
+			I.color = display_colors[pipe_color]
 			pipe_icons[state + "[pipe_colors[pipe_color]]"] = I
 
 	pipe = new ('icons/atmos/heat.dmi')
@@ -158,7 +164,7 @@ var/global/list/pipe_colors = list(
 			manifold_icons[state] = I
 			for(var/pipe_color in pipe_colors)
 				I = image('icons/atmos/manifold.dmi', icon_state = state)
-				I.color = pipe_colors[pipe_color]
+				I.color = display_colors[pipe_color]
 				manifold_icons[state + pipe_colors[pipe_color]] = I
 
 /datum/pipe_icon_manager/proc/gen_single_manifold_icon(color, state)
@@ -218,7 +224,7 @@ var/global/list/pipe_colors = list(
 			underlays[cache_name + "[D]"] = I
 			for(var/pipe_color in pipe_colors)
 				I = image('icons/atmos/pipe_underlays.dmi', icon_state = state, dir = D)
-				I.color = pipe_colors[pipe_color]
+				I.color = display_colors[pipe_color]
 				underlays[state + "[D]" + "[pipe_colors[pipe_color]]"] = I
 
 /datum/pipe_icon_manager/proc/gen_single_underlay_icon(dir, color, state)

@@ -65,10 +65,10 @@
 		if(prob(damage_chance))
 			take_internal_damage(0.5)
 
-	// Now pulse mod is impacted by shock stage and other things too
-	if(owner.shock_stage > 30)
+	// Analgesia does not restore circulation.
+	if(owner.physical_trauma >= 100)
 		pulse_mod++
-	if(owner.shock_stage > 80)
+	if(owner.physical_trauma >= 160)
 		pulse_mod++
 
 	var/oxy = owner.get_blood_oxygenation()
@@ -100,7 +100,7 @@
 		pulse = clamp(PULSE_NORM + pulse_mod, PULSE_SLOW, PULSE_THREADY)
 
 	// If fibrillation, then it can be PULSE_THREADY
-	var/fibrillation = oxy <= BLOOD_VOLUME_SURVIVE || (prob(30) && owner.shock_stage > 120)
+	var/fibrillation = oxy <= BLOOD_VOLUME_SURVIVE || (prob(30) && owner.physical_trauma >= TRAUMA_CRITICAL)
 	if(pulse && fibrillation)	//I SAID MOAR OXYGEN
 		pulse = PULSE_THREADY
 

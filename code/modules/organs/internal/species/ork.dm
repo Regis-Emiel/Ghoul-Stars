@@ -27,6 +27,8 @@
 
 // A burst across several limbs still gets one repair every five seconds.
 /obj/item/organ/internal/heart/ork/digestive/proc/repair_wound()
+	if(owner.physical_trauma >= TRAUMA_CRITICAL)
+		return
 	var/datum/wound/target
 	for(var/obj/item/organ/external/E in owner.organs)
 		if(!length(E.wounds) || E.is_stump() || BP_IS_ROBOTIC(E) || BP_IS_CRYSTAL(E) || (E.status & (ORGAN_DEAD | ORGAN_CUT_AWAY)))

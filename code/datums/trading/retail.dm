@@ -120,6 +120,7 @@
 		/obj/item/gun/projectile/automatic/autogun/messina = 725,
 		/obj/item/gun/projectile/automatic/autogun/stubber/valhallan = 1800,
 		/obj/item/gun/projectile/automatic/autogun/stubber/villiers = 1900,
+		/obj/item/gun/launcher/rocket/krak = 3200,
 		/obj/item/gun/launcher/grenade/mezoa = 2400,
 		/obj/item/gun/flamer/hand = 1250,
 		/obj/item/gun/energy/plasma/cannon = 5900,
@@ -449,7 +450,7 @@
 		/obj/item/stock_parts/circuitboard/telecomms/processor = 850,
 		/obj/item/stock_parts/circuitboard/telecomms/receiver = 850,
 		/obj/item/stock_parts/circuitboard/telecomms/server = 850,
-		/obj/item/stock_parts/circuitboard/unary_atmos/engine = 850,
+		/obj/item/stock_parts/circuitboard/engine/ion/hull = 850,
 		/obj/item/stock_parts/circuitboard/vending = 125,
 		/obj/item/stock_parts/circuitboard/washer = 125,
 
@@ -626,6 +627,7 @@
 		/obj/item/ammo_magazine/speedloader/revolver/nullglass = 100,
 		/obj/item/ammo_magazine/speedloader/rubber = 50,
 		/obj/item/ammo_magazine/speedloader/small = 75,
+		/obj/item/ammo_casing/rocket/krak = 300,
 		/obj/item/grenade/flashbang/triplex = 180,
 
 		// Power packs

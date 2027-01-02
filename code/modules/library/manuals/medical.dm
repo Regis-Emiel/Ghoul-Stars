@@ -193,8 +193,13 @@
 				</ol>
 				<h3>A note on tablets</h3>
 				The quantity given under each formula is the yield of a whole batch. Mind how much you put in a single pill.<br>
-				Medicines taken by mouth heal one point of damage every five seconds between them. Giving a second tablet won't hurry the first along.
-				Regeneris-X and Peridaxon-X are exceptions. Both work at half their injected strength when swallowed.
+				By mouth, the first medicine to treat an injury heals up to one point every five seconds. A second medicine works at half strength, up to half a point every five seconds.
+				Only two different remedies can heal at once. Further doses still metabolise.<br>
+				Regeneris-X and Peridaxon-X are exceptions. Both work at half their injected strength when swallowed.<br>
+				Morphia relieves up to 50 points of pain, Aequitas-X 65 and Aequitas-D 110. Combined pain relief is limited to 120 points.
+				Painkillers cannot prevent circulatory collapse. Vitae Stim slows bleeding. Dexalin and Dexalin Plus require circulation and cannot replace breathing.<br>
+				Adrenaline may restart a stopped heart once blood loss and severe trauma have been treated.
+				Alkysine aids recovery below half the brain's damage limit. At three quarters the injury is irreversible.
 
 				<h2>Index of preparations</h2>
 				<div id='letters'>[jointext(index_links, " &nbsp; ")]</div>

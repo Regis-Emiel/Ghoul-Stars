@@ -118,6 +118,6 @@
 	/// The description of the scan if the player doesn't have the required skill to see the normal description.
 	var/low_skill_description = "A scan of the sector. You can't make out much."
 	/// The skill required to see the normal description.
-	var/required_skill = SKILL_SCIENCE
+	var/required_skill = SKILL_DEVICES
 	/// The level of the skill required to see the normal description.
 	var/required_skill_level = SKILL_TRAINED

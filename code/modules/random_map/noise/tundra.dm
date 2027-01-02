@@ -1,6 +1,5 @@
 /datum/random_map/noise/tundra
 	descriptor = "tundra"
-	smoothing_iterations = 1
 
 /datum/random_map/noise/tundra/replace_space
 	descriptor = "tundra (replacement)"

@@ -9,7 +9,7 @@
 	req_amount = 2
 
 /datum/stack_recipe/box/donut
-	title = "donut box"
+	title = "biscuit box"
 	result_type = /obj/item/storage/box/donut/empty
 
 /datum/stack_recipe/box/egg

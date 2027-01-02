@@ -232,8 +232,9 @@
 /turf/simulated/wall/titanium,
 /area/map_template/merc_shuttle)
 "cD" = (
-/obj/machinery/porta_turret{
-	req_access = list("ACCESS_SYNDICATE")
+/obj/machinery/field_turret/emplacement{
+	req_access = list("ACCESS_SYNDICATE");
+	start_armed = 0
 	},
 /obj/structure/catwalk,
 /turf/simulated/floor/plating,
@@ -705,11 +706,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
-/obj/machinery/turretid/lethal{
-	ailock = 1;
-	check_arrest = 0;
-	check_records = 0;
-	enabled = 0;
+/obj/machinery/button/sentry{
 	pixel_x = -4;
 	pixel_y = 28;
 	req_access = list("ACCESS_SYNDICATE")
@@ -767,8 +764,9 @@
 	pixel_y = -28
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
-/obj/machinery/porta_turret{
-	req_access = list("ACCESS_SYNDICATE")
+/obj/machinery/field_turret/emplacement{
+	req_access = list("ACCESS_SYNDICATE");
+	start_armed = 0
 	},
 /obj/structure/catwalk,
 /obj/machinery/access_button{
@@ -1701,9 +1699,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/structure/fuel_port{
-	pixel_y = 30
-	},
 /turf/simulated/floor/plating,
 /area/map_template/merc_shuttle)
 "uv" = (
@@ -1721,9 +1716,6 @@
 	dir = 8
 	},
 /obj/structure/catwalk,
-/obj/structure/fuel_port{
-	pixel_y = 30
-	},
 /turf/simulated/floor/plating,
 /area/map_template/merc_shuttle)
 "uJ" = (
@@ -2183,7 +2175,7 @@
 /turf/simulated/wall/titanium,
 /area/map_template/merc_shuttle)
 "AN" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /obj/paint/sun,

@@ -54,7 +54,7 @@
 	var/obj/item/organ/internal/injury
 	if(rank >= PSI_RANK_DELTA)
 		for(var/obj/item/organ/internal/I in E.internal_organs)
-			if(!BP_IS_ROBOTIC(I) && !BP_IS_CRYSTAL(I) && I.damage > 0)
+			if(!BP_IS_ROBOTIC(I) && !BP_IS_CRYSTAL(I) && I.damage > 0 && I.can_recover())
 				injury = I
 				break
 	if(!length(embedded) && !repair && !bleed && !injury)

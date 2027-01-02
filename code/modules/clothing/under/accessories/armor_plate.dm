@@ -11,7 +11,6 @@
 	max_pressure_protection = VOIDSUIT_MAX_PRESSURE
 	min_cold_protection_temperature = ARMOR_MIN_COLD_PROTECTION_TEMPERATURE
 	max_heat_protection_temperature = ARMOR_MAX_HEAT_PROTECTION_TEMPERATURE+200
-	min_pressure_protection = 0
 	slowdown = 0.03
 	armor = list(
 		melee = 1,

@@ -49,7 +49,7 @@
 	mask = /obj/item/clothing/mask/gas/half/cadianrespirator
 	l_pocket = /obj/item/device/flashlight
 	glasses = /obj/item/clothing/glasses/cadiangoggles
-	belt = /obj/item/storage/belt/holster/security
+	belt = /obj/item/storage/belt/holster/security/guard
 	shoes = /obj/item/clothing/shoes/jackboots/cadian
 	uniform = /obj/item/clothing/under/cadian_uniform
 	gloves = /obj/item/clothing/gloves/thick/swat/cadian

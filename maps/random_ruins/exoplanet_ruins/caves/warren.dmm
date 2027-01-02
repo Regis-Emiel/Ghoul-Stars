@@ -1,0 +1,37 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "meatshroom1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"d" = (/obj/decal/cleanable/zygote_entrails{pixel_x = -3; pixel_y = 1},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/obj/landmark/cave_swarm,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "meatshroom3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "rock2"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"h" = (/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/pit.dmi'; icon_state = "pit1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"j" = (/obj/decal/pit/fungi{pixel_x = 2; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"k" = (/obj/decal/cleanable/blood/zygote_spill{pixel_x = -3; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"l" = (/obj/decal/cleanable/blood/gibs/zygote,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"m" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/decal/pit/fungi{pixel_x = -2; pixel_y = 4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/obj/decal/cleanable/blood/drip{pixel_x = 3; pixel_y = -3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"q" = (/obj/decal/pit/spalls,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/structure/flora/ausbushes/lrock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/obj/decal/pit/gear{pixel_x = 3; pixel_y = -2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaabbbbbbaaa
+aaaabbbcdeefbaaa
+aaabbgeehheibbaa
+aaabjehbehhecbaa
+aabbfhebeehcbbaa
+aabhkehhehelbaaa
+aabmhnohhpbbbaaa
+aaabbhbbqhhbaaaa
+aaaabmhhhhrbaaaa
+aaaaabbhsbbaaaaa
+aaaaaahhaaaaaaaa
+aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaa
+"}

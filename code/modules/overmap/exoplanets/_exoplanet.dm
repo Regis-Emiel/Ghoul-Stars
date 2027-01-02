@@ -10,16 +10,17 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	var/list/fauna_types = list()		// possible types of mobs to spawn
 	var/list/megafauna_types = list() 	// possibble types of megafauna to spawn
 	var/list/animals = list()
-	var/max_animal_count
+	var/max_animal_count = 0
 	var/datum/gas_mixture/atmosphere
 	var/list/breathgas = list()	//list of gases animals/plants require to survive
 	var/badgas					//id of gas that is toxic to life here
 
 
 	//DAY/NIGHT CYCLE
-	var/daycycle_range = list(15 MINUTES, 30 MINUTES)
-	var/daycycle = 0//How often do we change day and night, at first list, to determine min and max day length
-	var/sun_process_interval = 1.5 MINUTES //How often we update planetary sunlight
+	var/daycycle_range = list(30 MINUTES, 40 MINUTES)
+	var/daycycle = 0
+	var/sun_process_interval = 1 MINUTE
+	var/cloud_cover = 0
 	var/sun_last_process = null // world.time
 
 	/// 0 means midnight, 1 means noon.
@@ -50,18 +51,20 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	var/list/big_flora_types = list()	// seeds of tree-tier flora
 
 	var/repopulating = FALSE
-	var/repopulate_types = list() // animals which have died that may come back
+	var/list/repopulate_types = list() // Species history for xenobio scanners.
+	var/list/missing_animals = list()
 
 	var/list/possible_themes = list(
 		/datum/exoplanet_theme = 45,
-		/datum/exoplanet_theme/mountains = 25,
-		/datum/exoplanet_theme/radiation_bombing = 5,
-		/datum/exoplanet_theme/ruined_city = 5,
-		/datum/exoplanet_theme/robotic_guardians = 5
+		/datum/exoplanet_theme/radiation_bombing = 5
 		)
 	var/list/themes = list()
+	var/mountain_pass_z
+	var/list/cave_entrances
 
 	var/list/map_generators = list()
+	var/list/surface_layouts
+	var/surface_layout_type
 
 	//Flags deciding what features to pick
 	var/ruin_tags_whitelist
@@ -135,6 +138,7 @@ GLOBAL_VAR(planet_repopulation_disabled)
 		//Set up gases for living things
 		if (!length(breathgas))
 			var/list/goodgases = atmosphere.gas.Copy()
+			goodgases -= GAS_CHLORINE
 			var/gasnum = min(rand(1,3), length(goodgases))
 			for (var/i = 1 to gasnum)
 				var/gas = pick(goodgases)
@@ -149,30 +153,35 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	var/datum/exoplanet_theme/ruined_city/city = locate() in themes
 	if(city && maxx >= 220 && maxy >= 220)
 		city.place_districts(src)
+	if(SSticker.loading_lobby_planet)
+		generate_planet_image()
 	log_world("Round setup: [type] terrain and districts took [(Uptime() - started) / 10]s.")
 
 /obj/overmap/visitable/sector/exoplanet/proc/finish_surface(datum/map_template/ruin/forced_dungeon)
 	var/started = Uptime()
 	var/datum/exoplanet_theme/ruined_city/city = locate() in themes
-	var/fixed_landings = city && maxx >= 220 && maxy >= 220
+	var/fixed_landings = mountain_pass_z || (city && maxx >= 220 && maxy >= 220)
 	generate_features(forced_dungeon)
 	for (var/datum/exoplanet_theme/T in themes)
 		T.after_map_generation(src)
 	if(!fixed_landings)
 		var/landings = 0
-		for(var/level in map_z)
+		for(var/level in site_levels())
 			landings += generate_landing(2, landing_z = level)
 		if(!landings)
-			var/list/placed = seedRuins(map_z, 1, list(new /datum/map_template/ruin/landing_court), /area/exoplanet, maxx, maxy, ensure_placement = TRUE)
+			var/list/placed = seedRuins(site_levels(), 1, list(new /datum/map_template/ruin/landing_court), /area/exoplanet, maxx, maxy, ensure_placement = TRUE)
 			if(!length(placed))
 				message_admins("No room for a landing court on [name].")
-	if((city || istype(src, /obj/overmap/visitable/sector/exoplanet/barren)) && !(locate(/datum/exoplanet_theme/radiation_bombing) in themes))
+	if(city && !(locate(/datum/exoplanet_theme/radiation_bombing) in themes))
 		place_radiation_pockets()
-	if(weather)
-		weather = new weather()
+	roll_weather(rand(5, 10) MINUTES)
 	update_biome()
-	generate_daycycle()
-	generate_planet_image()
+	if(daycycle)
+		update_sun()
+	else
+		generate_daycycle()
+	if(!skybox_image)
+		generate_planet_image()
 	START_PROCESSING(SSobj, src)
 	log_world("Round setup: [type] sites, landings and environment took [(Uptime() - started) / 10]s.")
 
@@ -191,13 +200,9 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	return engravings
 
 /obj/overmap/visitable/sector/exoplanet/Process(wait, tick)
-	weather?.update(world.time)
-	if (length(animals) < 0.5*max_animal_count && !repopulating)
-		repopulating = TRUE
-		max_animal_count = round(max_animal_count * 0.5)
-
-	if (repopulating && !GLOB.planet_repopulation_disabled)
-		handle_repopulation()
+	if(weather?.update(world.time))
+		roll_weather(weather.starts_at - world.time)
+	handle_repopulation()
 	for (var/zlevel in map_z)
 		maintain_atmosphere(zlevel, TRANSITIONEDGE + 1)
 
@@ -206,7 +211,10 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	if(dauntless_surface)
 		maintain_atmosphere(dauntless_surface, TRANSITIONEDGE + 1)
 
-	if(sun_last_process <= (world.time - sun_process_interval))
+	// Changing ambient light visits every exterior turf. Step cloud cover separately.
+	var/cover = weather ? weather.shade * (weather.strength >= 1 ? 1 : (weather.strength >= 0.5 ? 0.5 : 0)) : 0
+	if(cover != cloud_cover || sun_last_process <= world.time - sun_process_interval)
+		cloud_cover = cover
 		update_sun()
 
 /obj/overmap/visitable/sector/exoplanet/proc/maintain_atmosphere(zlevel, row)
@@ -230,17 +238,17 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	daycycle = rand(daycycle_range[1], daycycle_range[2])
 	update_sun()
 
-// This changes the position of the sun on the planet.
+/obj/overmap/visitable/sector/exoplanet/proc/solar_position(now)
+	var/distance = abs((now % daycycle) / daycycle - 0.5)
+	if(distance <= daylight_share / 2)
+		return 1 - distance / daylight_share
+	return (0.5 - distance) / (1 - daylight_share)
+
 /obj/overmap/visitable/sector/exoplanet/proc/update_sun()
-	if(sun_last_process == world.time) //For now, calling it several times in same frame is not valid. Add a parameter to ignore this if weather is added
+	if(sun_last_process == world.time || !daycycle)
 		return
 	sun_last_process = world.time
-
-	var/time_of_day = (world.time % daycycle) / daycycle //0 to 1 range.
-
-	var/distance_from_noon = abs(time_of_day - 0.5)
-	sun_position = distance_from_noon / 0.5 // -1 to 1 range
-	sun_position = abs(sun_position - 1)
+	sun_position = solar_position(world.time)
 
 	var/low_brightness = null
 	var/high_brightness = null
@@ -250,7 +258,6 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	var/min = 0
 	var/max = 0
 
-	//Now, each planet type may want to do its own thing for light, if so move most of this code into its own function and override it.
 	switch(sun_position)
 		if(0 to 0.40) // Night
 			low_brightness = 0.01
@@ -281,17 +288,16 @@ GLOBAL_VAR(planet_repopulation_disabled)
 
 		if(0.70 to 1.00) // Noon
 			low_brightness = 0.8
-			low_color = "#dddddd"
+			low_color = "#ff9933"
 
 			high_brightness = 1.0
-			high_color = "#ffffff"
+			high_color = noon_colour
 			min = 0.70
 			max = 1.0
 
-	//var/interpolate_weight = (abs(min - sun_position)) * 4 Cit interpolation, not sure
 	var/interpolate_weight = (sun_position - min) / (max - min)
 
-	var/new_brightness = (Interpolate(low_brightness, high_brightness, interpolate_weight) ) * sun_brightness_modifier
+	var/new_brightness = Interpolate(low_brightness, high_brightness, interpolate_weight) * sun_brightness_modifier * (1 - cloud_cover)
 
 	//We do a gradient instead of linear interpolation because linear interpolations of colours are unintuitive
 	var/new_color = UNLINT(gradient(low_color, high_color, space = COLORSPACE_HSV, index=interpolate_weight))
@@ -308,6 +314,11 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	if (length(grasscolors))
 		grass_color = pick(grasscolors)
 
+	// During the lobby, ambient lighting processes turfs as they are created.
+	if(SSticker.loading_lobby_planet)
+		generate_daycycle()
+	if(length(surface_layouts) && !surface_layout_type)
+		surface_layout_type = pick(surface_layouts)
 	for (var/datum/exoplanet_theme/T in themes)
 		T.before_map_generation(src)
 	for (var/zlevel in map_z)
@@ -317,7 +328,15 @@ GLOBAL_VAR(planet_repopulation_disabled)
 		edges |= block(locate(1, 1, zlevel), locate(maxx, TRANSITIONEDGE, zlevel))
 		edges |= block(locate(1, maxy-TRANSITIONEDGE, zlevel),locate(maxx, maxy, zlevel))
 		for (var/turf/T in edges)
+			CHECK_TICK
 			T.ChangeTurf(/turf/simulated/planet_edge)
+		if(zlevel == mountain_pass_z)
+			if(load_foothills())
+				continue
+			mountain_pass_z = null
+		else if(mountain_pass_z && zlevel == map_z[2])
+			if(load_mountain_caves())
+				continue
 		var/padding = TRANSITIONEDGE
 		for (var/map_type in map_generators)
 			if (ispath(map_type, /datum/random_map/noise/exoplanet))
@@ -325,15 +344,20 @@ GLOBAL_VAR(planet_repopulation_disabled)
 			else
 				new map_type(null,1,1,zlevel,maxx,maxy,0,1,1,planetary_area)
 
+/obj/overmap/visitable/sector/exoplanet/proc/site_levels()
+	return mountain_pass_z ? list(mountain_pass_z) : map_z
+
 /obj/overmap/visitable/sector/exoplanet/proc/generate_features(datum/map_template/ruin/forced_dungeon)
-	spawned_features = seedRuins(map_z, features_budget, possible_features, /area/exoplanet, maxx, maxy)
+	spawned_features = seedRuins(site_levels(), features_budget, possible_features, /area/exoplanet, maxx, maxy, cave_entrances = cave_entrances)
 	var/datum/map_template/ruin/entrance = forced_dungeon
 	if(!entrance && prob(35))
 		entrance = SSmapping.map_templates["Groomlake entrance"]
 	if(entrance?.handcrafted_dungeon)
-		var/list/placed = seedRuins(map_z, 1, list(entrance), /area/exoplanet, maxx, maxy, ensure_placement = !!forced_dungeon)
+		var/list/placed = seedRuins(site_levels(), 1, list(entrance), /area/exoplanet, maxx, maxy, ensure_placement = !!forced_dungeon, cave_entrances = cave_entrances)
 		if(length(placed))
 			LAZYADD(spawned_features, entrance)
+	if(cave_entrances)
+		place_cave_sites()
 
 /obj/overmap/visitable/sector/exoplanet/proc/update_biome()
 	for (var/datum/seed/S in seeds)
@@ -360,10 +384,17 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	if(!landing_z)
 		landing_z = map_z[length(map_z)]
 
-	for (var/attempts = 30 * num; attempts > 0 && num > 0; attempts--)
-		var/landing_x = rand(edge, maxx - edge)
-		var/landing_y = rand(edge, maxy - edge)
-		var/turf/center = locate(landing_x, landing_y, landing_z)
+	// Try the clearings across a fixed map before resorting to rock removal.
+	var/list/centers
+	var/fixed_surface = ispath(surface_layout_type, /datum/surface_layout/template)
+	if(fixed_surface)
+		centers = list()
+		for(var/i = edge + 1 to maxx - edge - 1 step LANDING_ZONE_RADIUS)
+			for(var/j = edge + 1 to maxy - edge - 1 step LANDING_ZONE_RADIUS)
+				centers += locate(i, j, landing_z)
+
+	for (var/attempts = length(centers) + 30 * num; attempts > 0 && num > 0; attempts--)
+		var/turf/center = length(centers) ? pick_n_take(centers) : locate(rand(edge, maxx - edge), rand(edge, maxy - edge), landing_z)
 		if (!center)
 			continue
 
@@ -377,6 +408,9 @@ GLOBAL_VAR(planet_repopulation_disabled)
 		var/valid = TRUE
 		for (var/turf/check in footprint)
 			if (get_area(check) != landing_area || (check.turf_flags & TURF_FLAG_NORUINS) || (locate(/obj/shuttle_landmark) in check))
+				valid = FALSE
+				break
+			if(fixed_surface && (is_surface_liquid(check) || (locate(/obj/quicksand) in check)))
 				valid = FALSE
 				break
 			for (var/obj/obstacle in check)
@@ -394,6 +428,8 @@ GLOBAL_VAR(planet_repopulation_disabled)
 		if (!valid)
 			continue
 
+		var/landing_x = center.x
+		var/landing_y = center.y
 		for (var/turf/rock in rocks_to_clear)
 			rock.ChangeTurf(get_base_turf_by_area(rock))
 
@@ -407,25 +443,27 @@ GLOBAL_VAR(planet_repopulation_disabled)
 	. = ..()
 	var/list/extra_data = list()
 	if (atmosphere)
-		if (user.skill_check(SKILL_SCIENCE, SKILL_TRAINED))
+		if (user.skill_check(SKILL_DEVICES, SKILL_TRAINED))
 			var/list/gases = list()
 			for (var/g in atmosphere.gas)
 				if (atmosphere.gas[g] > atmosphere.total_moles * 0.05)
 					gases += gas_data.name[g]
+				else if(g == GAS_CHLORINE)
+					gases += "trace chlorine"
 			extra_data += "Atmosphere composition: [english_list(gases)]"
 			var/inaccuracy = rand(8,12)/10
 			extra_data += "Atmosphere pressure [atmosphere.return_pressure()*inaccuracy] kPa, temperature [atmosphere.temperature*inaccuracy] K"
-		else if (user.skill_check(SKILL_SCIENCE, SKILL_BASIC))
+		else if (user.skill_check(SKILL_DEVICES, SKILL_BASIC))
 			extra_data += "Atmosphere present"
 		extra_data += ""
 
-	if (length(seeds) && user.skill_check(SKILL_SCIENCE, SKILL_BASIC))
+	if (length(seeds) && user.skill_check(SKILL_DEVICES, SKILL_BASIC))
 		extra_data += "Xenoflora detected"
 
-	if (length(animals) && user.skill_check(SKILL_SCIENCE, SKILL_BASIC))
+	if (length(animals) && user.skill_check(SKILL_DEVICES, SKILL_BASIC))
 		extra_data += "Life traces detected"
 
-	if (LAZYLEN(spawned_features) && user.skill_check(SKILL_SCIENCE, SKILL_TRAINED))
+	if (LAZYLEN(spawned_features) && user.skill_check(SKILL_DEVICES, SKILL_TRAINED))
 		var/ruin_num = 0
 		for (var/datum/map_template/ruin/exoplanet/R in spawned_features)
 			if (!(R.ruin_tags & RUIN_NATURAL))

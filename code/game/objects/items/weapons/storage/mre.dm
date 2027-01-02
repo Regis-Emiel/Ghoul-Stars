@@ -72,7 +72,7 @@ MRE Stuff
 
 /obj/item/storage/mre/menu4
 	name = "MRE, Menu 4"
-	meal_desc = "This one is menu 4, hamburger."
+	meal_desc = "This one is menu 4, meat bun."
 	main_meal = /obj/item/storage/mrebag/menu4
 	startswith = list(
 		/obj/item/storage/mrebag/dessert,
@@ -85,7 +85,7 @@ MRE Stuff
 
 /obj/item/storage/mre/menu5
 	name = "MRE, Menu 5"
-	meal_desc = "This one is menu 5, taco."
+	meal_desc = "This one is menu 5, meat flatbread."
 	main_meal = /obj/item/storage/mrebag/menu5
 	startswith = list(
 		/obj/item/storage/mrebag/dessert,
@@ -98,7 +98,7 @@ MRE Stuff
 
 /obj/item/storage/mre/menu6
 	name = "MRE, Menu 6"
-	meal_desc = "This one is menu 6, meatbread."
+	meal_desc = "This one is menu 6, meat and cheese loaf."
 	main_meal = /obj/item/storage/mrebag/menu6
 	startswith = list(
 		/obj/item/storage/mrebag/dessert,

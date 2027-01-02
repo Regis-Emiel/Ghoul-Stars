@@ -32,7 +32,10 @@ GLOBAL_LIST_EMPTY(admin_departments)
 		else
 			GLOB.admin_departments = list("[station_name()] Head Office", "[station_name()] Supply")
 
-	if (!destination)
+	if (!GLOB.using_map.allow_outgoing_admin_faxes)
+		if (destination in GLOB.admin_departments)
+			destination = null
+	else if (!destination)
 		if (length(GLOB.admin_departments))
 			destination = GLOB.admin_departments[1]
 		else if (length(GLOB.alldepartments))
@@ -98,7 +101,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	return ..()
 
 /obj/machinery/photocopier/faxmachine/get_mechanics_info()
-	. = "<p>The fax machine can be used to transmit paper faxes to other fax machines on the map, or to off-ship organizations handled by server administration. To use the fax machine, you'll need to insert both a paper and your ID card, authenticate, select a destination, the transmit the fax.</p>"
+	. = "<p>Insert your ID card and the document, log in, choose a destination and send the fax.</p>"
 	. += "<p>You can also fax paper bundles, including photos, using this machine.</p>"
 	. += ..()
 
@@ -171,9 +174,14 @@ GLOBAL_LIST_EMPTY(admin_departments)
 	onclose(user, "copier")
 	return
 
+/obj/machinery/photocopier/faxmachine/proc/fax_destinations()
+	if (GLOB.using_map.allow_outgoing_admin_faxes)
+		return GLOB.alldepartments + GLOB.admin_departments
+	return GLOB.alldepartments
+
 /obj/machinery/photocopier/faxmachine/OnTopic(mob/user, href_list, state)
 	if(href_list["send"])
-		if(copyitem)
+		if(copyitem && (destination in fax_destinations()))
 			if (destination in GLOB.admin_departments)
 				send_admin_fax(user, destination)
 			else
@@ -199,7 +207,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 		return TOPIC_REFRESH
 
 	if(href_list["dept"])
-		var/desired_destination = input(user, "Which department?", "Choose a department", "") as null|anything in (GLOB.alldepartments + GLOB.admin_departments)
+		var/desired_destination = input(user, "Which department?", "Choose a department", "") as null|anything in fax_destinations()
 		if(desired_destination && CanInteract(user, state))
 			destination = desired_destination
 		return TOPIC_REFRESH
@@ -271,7 +279,7 @@ GLOBAL_LIST_EMPTY(admin_departments)
 
 
 /obj/machinery/photocopier/faxmachine/proc/send_admin_fax(mob/sender, destination)
-	if(inoperable())
+	if(!GLOB.using_map.allow_outgoing_admin_faxes || inoperable())
 		return
 
 	use_power_oneoff(200)

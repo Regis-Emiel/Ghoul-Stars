@@ -17,8 +17,8 @@
 	natural_weapon = /obj/item/natural_weapon/punch
 	can_escape = TRUE
 	a_intent = I_HURT
-	blocky = 30
-	dodgey = 30
+	blocky = 10
+	dodgey = 12
 	var/corpse = /obj/landmark/corpse/infardi
 	var/weapon1 = /obj/item/material/twohanded/ravenor/knife/trench
 	var/weapon2
@@ -97,10 +97,15 @@
 	weapon1 = /obj/item/material/twohanded/ravenor/sword/chopper/heavy
 	weapon2 = null
 	status_flags = 0
-	blocky = 40
-	dodgey = 35
+	blocky = 20
+	dodgey = 10
 	health = 150
 	maxhealth = 150
+
+/mob/living/simple_animal/hostile/human/heretic/berserker/melee_force_multiplier(obj/item/weapon)
+	. = ..()
+	if(weapon && weapon == natural_weapon)
+		. *= 1.35
 
 /mob/living/simple_animal/hostile/human/heretic/trooper
 	ai_holder = /datum/ai_holder/simple_animal/humanoid/hostile/infardi/trooper
@@ -122,8 +127,6 @@
 	corpse = /obj/landmark/corpse/infardi/trooper
 	ranged_attack_delay = 0.5 SECONDS
 	speed = 0
-	blocky = 25
-	dodgey = 30
 	weapon1 = /obj/item/gun/projectile/automatic/autogun
 	projectiletype = /obj/item/projectile/bullet/pistol/ap
 	health = 120
@@ -163,8 +166,8 @@
 	max_gas = null
 	minbodytemp = 0
 	speed = 0
-	blocky = 25
-	dodgey = 35
+	blocky = 15
+	dodgey = 15
 	health = 130
 	maxhealth = 130
 	natural_armor = list(
@@ -195,8 +198,8 @@
 	weapon1 = /obj/item/gun/projectile/automatic/autogun/stubber
 	projectiletype = /obj/item/projectile/bullet/rifle/heavy/ap
 	natural_weapon = /obj/item/material/twohanded/ravenor/knife/bowie
-	blocky = 33
-	dodgey = 37
+	blocky = 20
+	dodgey = 20
 	health = 150
 	maxhealth = 150
 	natural_armor = list(

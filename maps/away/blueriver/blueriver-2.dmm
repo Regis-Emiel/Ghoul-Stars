@@ -584,10 +584,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bluespaceriver/ship)
-"bP" = (
-/obj/structure/fuel_port,
-/turf/simulated/wall/titanium,
-/area/bluespaceriver/ship)
 "bQ" = (
 /obj/machinery/artifact_scanpad,
 /turf/simulated/floor/reinforced,
@@ -3961,7 +3957,7 @@ an
 bn
 bz
 ay
-bP
+ay
 bV
 bC
 ac

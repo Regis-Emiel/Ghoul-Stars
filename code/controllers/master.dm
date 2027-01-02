@@ -211,6 +211,8 @@ var/global/datum/controller/master/Master = new
 	world.sleep_offline = FALSE
 #else
 	world.sleep_offline = TRUE
+	if(GAME_STATE == RUNLEVEL_LOBBY)
+		SSticker.prepare_lobby_sites(terrain_only = TRUE)
 #endif
 	Master.StartProcessing(0)
 

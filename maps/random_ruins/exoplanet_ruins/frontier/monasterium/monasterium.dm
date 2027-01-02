@@ -255,10 +255,58 @@
 	else
 		to_chat(user, SPAN_NOTICE("Only bones and dust remain."))
 
-// The Restless Dead, The Beast Below, or Silent Tombs. Roll once on first entry.
+// Roll once on first entry.
 
 /obj/landmark/monasterium_hostile
-	name = "Monasterium ambush"
+	name = "Monasterium isolated zombie"
+	icon = 'icons/effects/crayondecal.dmi'
+	icon_state = "x"
+	var/horde
+
+/obj/landmark/monasterium_hostile/a
+	name = "Monasterium horde A"
+	icon_state = "a"
+	horde = "A"
+
+/obj/landmark/monasterium_hostile/b
+	name = "Monasterium horde B (dormant)"
+	icon_state = "b"
+	horde = "B"
+
+/obj/landmark/monasterium_hostile/c
+	name = "Monasterium horde C"
+	icon_state = "c"
+	horde = "C"
+
+/obj/landmark/monasterium_hostile/d
+	name = "Monasterium horde D"
+	icon_state = "d"
+	horde = "D"
+
+/obj/landmark/monasterium_hostile/e
+	name = "Monasterium horde E"
+	icon_state = "e"
+	horde = "E"
+
+/obj/landmark/monasterium_hostile/f
+	name = "Monasterium horde F"
+	icon_state = "f"
+	horde = "F"
+
+/obj/landmark/monasterium_hostile/g
+	name = "Monasterium horde G"
+	icon_state = "g"
+	horde = "G"
+
+/obj/landmark/monasterium_hostile/h
+	name = "Monasterium horde H"
+	icon_state = "h"
+	horde = "H"
+
+/obj/landmark/monasterium_hostile/i
+	name = "Monasterium horde I"
+	icon_state = "i"
+	horde = "I"
 
 /obj/landmark/monasterium_hostile/Initialize()
 	..()
@@ -268,7 +316,7 @@
 		if(!encounter)
 			encounter = new
 			crypt.dormant["[z]"] = encounter
-		encounter.graves += get_turf(src)
+		encounter.graves[get_turf(src)] = horde
 	return INITIALIZE_HINT_QDEL
 
 /area/monasterium_crypt
@@ -295,14 +343,27 @@
 
 /datum/monasterium_encounter/proc/spawn_encounter()
 	if(prob(30))
-		var/spawned = 0
-		for(var/turf/T in shuffle(graves))
-			if(!T.density && !(locate(/mob/living) in T))
-				new /mob/living/simple_animal/hostile/plague_zombie/monasterium(T)
-				if(++spawned >= 16)
-					break
+		raise_dead(horde_spawn_count(16))
+
+/datum/monasterium_encounter/proc/raise_dead(limit)
+	var/datum/ai_hordes/hordes = new
+	var/spawned = 0
+	for(var/turf/T in shuffle(graves))
+		if(T.density || (locate(/mob/living) in T))
+			continue
+		var/mob/living/simple_animal/hostile/plague_zombie/monasterium/Z = new(T)
+		var/group = graves[T]
+		if(group && group != "B")
+			hordes.join(Z.ai_holder, group)
+		else
+			Z.ai_holder.shot_hearing = 0
+			Z.ai_holder.run_hearing = 0
+		if(++spawned >= limit)
+			break
 
 /mob/living/simple_animal/hostile/plague_zombie/monasterium
+	dodgey = 0
+	blocky = 0
 	skillset = /datum/skillset/combat_animal/undead
 	ai_holder = /datum/ai_holder/simple_animal/melee/monasterium
 
@@ -310,8 +371,7 @@
 	wander = FALSE
 	use_astar = TRUE
 	astar_adjacent_proc = TYPE_PROC_REF(/turf, monasterium_routes)
-	run_hearing = 26
-	shot_hearing = 40
+	shot_hearing = 14
 	aggression_range = 5
 	pursue_warning = TRUE
 	var/datum/monasterium_trail/trail
@@ -423,6 +483,13 @@
 
 /datum/map_template/groomlake/monasterium/init_atoms(list/atoms)
 	..()
+	var/obj/effect/map_effect/portal/cave_stairs/up/stairs = entrance?.counterpart
+	if(stairs)
+		// North and south aisles, outside the reliquary doors.
+		party_spawns(stairs, list(
+			list(list(-12,4), list(-11,5), list(-10,4), list(-9,5), list(-8,4)),
+			list(list(-10,-5), list(-9,-5), list(-8,-6), list(-7,-6), list(-6,-5))
+		))
 	var/obj/effect/monasterium_glass/entrance/echo = locate() in atoms
 	for(var/obj/machinery/door/unpowered/jail_door/monasterium/reliquary/inner/G in atoms)
 		G.echo_site = get_turf(echo)

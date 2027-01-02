@@ -106,7 +106,7 @@
 			E.stage = 0
 			break
 	for(var/obj/item/organ/internal/I in H.internal_organs)
-		if(I.damage && !BP_IS_ROBOTIC(I) && !BP_IS_CRYSTAL(I) && !(I.status & ORGAN_DEAD))
+		if(I.damage && !BP_IS_ROBOTIC(I) && !BP_IS_CRYSTAL(I) && !(I.status & ORGAN_DEAD) && I.can_recover())
 			I.damage = max(0, I.damage - healing)
 			break
 

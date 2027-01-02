@@ -61,8 +61,11 @@
 /*
 	Docking stuff
 */
+/datum/shuttle/autodock/proc/has_docking_pair()
+	return active_docking_controller && shuttle_docking_controller
+
 /datum/shuttle/autodock/proc/dock()
-	if(active_docking_controller && shuttle_docking_controller)
+	if(has_docking_pair())
 		shuttle_docking_controller.initiate_docking(active_docking_controller.id_tag)
 		last_dock_attempt_time = world.time
 
@@ -75,7 +78,8 @@
 		shuttle_docking_controller.force_undock()
 
 /datum/shuttle/autodock/proc/check_docked()
-	if(shuttle_docking_controller)
+	// An unpaired hangar has no handshake to wait for.
+	if(has_docking_pair())
 		return shuttle_docking_controller.docked()
 	return TRUE
 
@@ -142,7 +146,7 @@
 	if(checks && ("clear" in checks))
 		return checks["clear"]
 	var/blocked = checks && ("blocked" in checks) ? checks["blocked"] : current_location.cannot_depart(src)
-	. = !blocked && next_location.is_valid(src)
+	. = !blocked && (!requires_ion_drive || ion_burn(TRUE)) && next_location.is_valid(src)
 	if(checks)
 		checks["clear"] = .
 

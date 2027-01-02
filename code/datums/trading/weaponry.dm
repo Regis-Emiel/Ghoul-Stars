@@ -64,6 +64,7 @@
 /datum/trader/ship/gunshop2
 	default_quantity = 2
 	stock_quantities = list(
+		/obj/item/gun/launcher/rocket/krak = 1,
 		/obj/item/gun/launcher/grenade/mezoa = 1,
 		/obj/item/gun/projectile/automatic/radcarbine = 1,
 		/obj/item/gun/projectile/automatic/slugrifle = 4,
@@ -107,6 +108,7 @@
 
 	possible_trading_items = list(
 		/obj/item/gun/projectile/shotgun/pump/accatran = TRADER_THIS_TYPE,
+		/obj/item/gun/launcher/rocket/krak = TRADER_THIS_TYPE,
 		/obj/item/gun/launcher/grenade/mezoa = TRADER_THIS_TYPE,
 		/obj/item/gun/flamer/hand = TRADER_THIS_TYPE,
 		/obj/item/gun/projectile/pistol/slug = TRADER_ALL,
@@ -155,6 +157,7 @@
 		/obj/item/ammo_magazine/speedloader/revolver/nullglass = 2,
 		/obj/item/ammo_magazine/speedloader/rubber = 6,
 		/obj/item/ammo_magazine/speedloader/small = 8,
+		/obj/item/ammo_casing/rocket/krak = 8,
 		/obj/item/grenade/flashbang/triplex = 4
 	)
 	name = "Munitorum Smuggler"
@@ -178,6 +181,7 @@
 
 
 	possible_trading_items = list(
+		/obj/item/ammo_casing/rocket/krak = TRADER_THIS_TYPE,
 		/obj/item/grenade/flashbang/triplex = TRADER_THIS_TYPE,
 		/obj/item/ammo_magazine/shotholder = TRADER_ALL,
 		/obj/item/ammo_magazine/radcarbine = TRADER_ALL,

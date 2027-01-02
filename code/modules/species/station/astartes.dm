@@ -21,6 +21,9 @@
 	breath_pressure = 12
 	slowdown = -1
 	total_health = 260
+	trauma_survival = 120 SECONDS
+	arrest_survival = 75 SECONDS
+	exsanguination_survival = 45 SECONDS
 	brute_mod = 0.63
 	burn_mod = 0.68
 	stun_mod = 0.65
@@ -201,7 +204,7 @@
 /mob/living/carbon/human/proc/recall_practical_skill(mob/living/carbon/human/T)
 	// Only procedural memories. Never copy a mind, identity or role.
 	var/list/choices = list()
-	for(var/skill in list(SKILL_MEDICAL, SKILL_PILOT, SKILL_CONSTRUCTION, SKILL_ELECTRICAL, SKILL_COMPUTER, SKILL_ATMOS, SKILL_ENGINES, SKILL_DEVICES))
+	for(var/skill in list(SKILL_MEDICAL, SKILL_PILOT, SKILL_CONSTRUCTION, SKILL_ELECTRICAL, SKILL_COMPUTER, SKILL_ENGINES, SKILL_DEVICES))
 		if(T.skillset.skill_list[skill] > get_skill_value(skill) && get_skill_value(skill) < SKILL_EXPERIENCED)
 			choices += skill
 	if(!length(choices))

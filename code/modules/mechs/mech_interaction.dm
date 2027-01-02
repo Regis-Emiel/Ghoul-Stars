@@ -111,14 +111,13 @@
 		else
 			zone_sel.set_selected_zone(BP_CHEST)
 	// You may attack the target with your exosuit FIST if you're malfunctioning.
-	var/delay_mult = handling_delay(user)
 	if(emp_damage > EMP_ATTACK_DISRUPT && prob(emp_damage*2))
 		to_chat(user, SPAN_DANGER("The wiring sparks as you attempt to control the exosuit!"))
 	else
 		if(selected_system)
 			if(selected_system == A)
 				selected_system.attack_self(user)
-				setClickCooldown(5 * delay_mult)
+				setClickCooldown(5)
 				return
 
 			// Mounted non-exosuit systems have some hacky loc juggling
@@ -162,16 +161,16 @@
 			if(!isnull(selected_system))
 				ME = selected_system
 				extra_delay = ME.equipment_delay
-			setClickCooldown(((arms ? arms.action_delay : 15) + extra_delay) * delay_mult)
+			setClickCooldown((arms ? arms.action_delay : 15) + extra_delay)
 			if(system_moved)
 				temp_system.forceMove(selected_system)
 			return
 
 	if(A == src)
-		setClickCooldown(5 * delay_mult)
+		setClickCooldown(5)
 		return attack_self(user)
 	else if(adj && user.a_intent == I_HURT) //Prevents accidental slams.
-		setClickCooldown((arms ? arms.action_delay : 7) * delay_mult) // You've already commited to applying fist, don't turn and back out now!
+		setClickCooldown(arms ? arms.action_delay : 7) // You've already commited to applying fist, don't turn and back out now!
 		playsound(src.loc, legs.mech_step_sound, 60, 1)
 		src.visible_message(SPAN_DANGER("\The [src] steps back, preparing for a slam!"), blind_message = SPAN_DANGER("You hear the loud hissing of hydraulics!"))
 		if (do_after(src, 1.2 SECONDS, get_turf(src), DO_DEFAULT | DO_USER_UNIQUE_ACT | DO_PUBLIC_PROGRESS) && user)

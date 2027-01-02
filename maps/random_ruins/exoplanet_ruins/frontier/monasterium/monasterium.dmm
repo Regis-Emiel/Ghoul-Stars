@@ -317,12 +317,6 @@
 	dirty = 0
 	},
 /area/template_noop)
-"aY" = (
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/stone/old3{
-	dirty = 0
-	},
-/area/template_noop)
 "aZ" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
 	dirty = 0;
@@ -871,7 +865,7 @@ aF
 aG
 ae
 aH
-ae
+aa
 aa
 "}
 
@@ -900,7 +894,7 @@ ae
 ae
 aP
 aI
-ae
+aa
 aa
 "}
 
@@ -929,7 +923,7 @@ ae
 ae
 ae
 aI
-aY
+aa
 aa
 "}
 
@@ -958,7 +952,7 @@ ah
 ag
 ae
 aX
-ae
+aa
 aa
 "}
 
@@ -987,7 +981,7 @@ aF
 be
 ag
 bf
-ae
+aa
 aa
 "}
 

@@ -15,7 +15,6 @@
 
 /singleton/submap_archetype/colony_imperial
 	descriptor = "Colony Imperial"
-	latejoin_delay = 0
 	colony_population_bonus = TRUE
 	slot_budget = 4
 	crew_jobs = list(
@@ -61,7 +60,9 @@
 	supervisors = "the colony"
 	field_id_type = /obj/item/card/id/visitor
 	imperial_issue = TRUE
-	skill_points = 6
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 
 /datum/job/submap/imperial/colonist
 	title = "Imperial Colonist"
@@ -70,7 +71,8 @@
 	replace_on_disconnect = TRUE
 	starting_money = 750
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/colonist
-	skill_points = 10
+	combat_points = 20
+	skill_points = 28
 	min_skill = list(
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_ELECTRICAL = SKILL_TRAINED,
@@ -96,10 +98,11 @@
 	spawn_chance = 70
 	starting_money = 1000
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/militia
-	skill_points = 5
+	combat_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_TRAINED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_VIGOR = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_TRAINED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
@@ -118,7 +121,7 @@
 	spawn_chance = 45
 	starting_money = 3500
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/governor
-	skill_points = 7
+	combat_points = 12
 	min_skill = list(
 		SKILL_BUREAUCRACY = SKILL_MASTER,
 		SKILL_FINANCE = SKILL_EXPERIENCED,
@@ -133,8 +136,11 @@
 	spawn_chance = 45
 	starting_money = 1500
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/medicae
-	skill_points = 7
+	combat_points = 12
+	training_specialties = list(SKILL_ANATOMY, SKILL_CHEMISTRY)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_MASTER,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED
@@ -152,22 +158,26 @@
 	starting_money = 1500
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/enginseer
 	bonus_languages = list(LANGUAGE_MECHANICUS)
-	skill_points = 9
+	combat_points = 8
+	skill_points = 28
+	training_specialties = list(SKILL_COMPUTER, SKILL_CONSTRUCTION, SKILL_ENGINES, SKILL_DEVICES)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_COOKING = SKILL_BASIC,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_EXPERIENCED,
 		SKILL_COMPUTER = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_MASTER,
 		SKILL_ELECTRICAL = SKILL_MASTER,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_TRAINED,
 		SKILL_CHEMISTRY = SKILL_TRAINED,
 		SKILL_ANATOMY = SKILL_TRAINED,
 		SKILL_ENGINES = SKILL_MASTER
 	)
+	max_skill = list(SKILL_GUNS = SKILL_MASTER, SKILL_COMBAT = SKILL_MASTER)
 
 /datum/job/submap/imperial/enginseer/equip(mob/living/carbon/human/H)
 	..()
@@ -185,6 +195,7 @@
 	starting_money = 1000
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/preacher
 	min_skill = list(
+		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_WILLPOWER = SKILL_MASTER,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_VIGOR = SKILL_TRAINED,
@@ -212,10 +223,13 @@
 	spawn_chance = 20
 	starting_money = 750
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/imperial/deserter
-	skill_points = 4
+	attribute_points = 24
+	combat_points = 16
+	skill_points = 18
 	min_skill = list(
-		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_STRENGTH = SKILL_TRAINED + 0.5,
+		SKILL_VIGOR = SKILL_TRAINED + 0.5,
 		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_TRAINED

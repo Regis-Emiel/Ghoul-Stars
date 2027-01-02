@@ -46,6 +46,7 @@
 
 	var/eye_blind = null	//Carbon
 	var/eye_blurry = null	//Carbon
+	var/shock_blur = 0 // Same penalties without the white fullscreen overlay.
 	var/ear_damage = null	//Carbon
 	var/stuttering = null	//Carbon
 	var/slurring = null		//Carbon

@@ -80,14 +80,10 @@
 
 	return MOVEMENT_PROCEED
 
-/mob/living/exosuit/proc/handling_delay(mob/pilot)
-	return (pilot == src || pilot.skill_check(SKILL_MECH, HAS_PERK)) ? 1 : 1.15
-
 /datum/movement_handler/mob/exosuit/DoMove(direction, mob/mover, is_external)
 	var/mob/living/exosuit/exosuit = host
 	var/moving_dir = direction
 
-	var/delay_mult = exosuit.handling_delay(mover)
 	if(exosuit.emp_damage >= EMP_MOVE_DISRUPT && prob(30))
 		moving_dir = pick(GLOB.cardinal - exosuit.dir)
 
@@ -100,9 +96,9 @@
 	if(exosuit.dir != moving_dir && !(direction & (UP|DOWN)))
 		playsound(exosuit.loc, exosuit.legs.mech_turn_sound, 40,1)
 		exosuit.set_dir(moving_dir)
-		exosuit.SetMoveCooldown(exosuit.legs.turn_delay * delay_mult)
+		exosuit.SetMoveCooldown(exosuit.legs.turn_delay)
 	else
-		exosuit.SetMoveCooldown((exosuit.legs ? exosuit.legs.move_delay : 3) * delay_mult)
+		exosuit.SetMoveCooldown(exosuit.legs ? exosuit.legs.move_delay : 3)
 		var/turf/target_loc = get_step(exosuit, direction)
 		if(target_loc && exosuit.legs && exosuit.legs.can_move_on(exosuit.loc, target_loc) && exosuit.MayEnterTurf(target_loc))
 			exosuit.Move(target_loc)

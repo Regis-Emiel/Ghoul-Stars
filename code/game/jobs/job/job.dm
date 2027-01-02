@@ -52,7 +52,12 @@
 
 	var/min_skill = list()				  //Minimum skills allowed for the job. List should contain skill (as in /singleton/hierarchy/skill path), with values which are numbers.
 	var/max_skill = list()				  //Maximum skills allowed for the job.
-	var/skill_points = 28				  //The number of unassigned skill points the job comes with (on top of the minimum skills).
+	var/attribute_floor = SKILL_MIN
+	var/attribute_points = 40
+	var/combat_points = 16
+	var/skill_points = 56
+	var/list/training_specialties
+	var/list/title_training // Alternate title overrides use displayed scores and spendable points.
 	var/available_by_default = TRUE
 
 	var/required_trader_title
@@ -71,6 +76,14 @@
 	var/list/alt_origins
 
 	var/faction = MOB_FACTION_CREW
+
+/datum/job/proc/apply_kasrkin_training(mob/living/carbon/human/H)
+	H.GrantTrait(/singleton/trait/general/steady, TRAIT_LEVEL_MAJOR, type)
+	H.GrantTrait(/singleton/trait/general/pain_tolerance, TRAIT_LEVEL_MODERATE, type)
+	H.GrantTrait(/singleton/trait/general/fieldcraft, TRAIT_LEVEL_EXISTS, type)
+	H.GrantTrait(/singleton/trait/general/shock_trooper, TRAIT_LEVEL_EXISTS, type)
+	H.GrantTrait(/singleton/trait/general/toughness, TRAIT_LEVEL_MINOR, type)
+	H.GrantTrait(/singleton/trait/general/fast, TRAIT_LEVEL_MAJOR, type)
 
 /datum/job/proc/apply_catachan_training(mob/living/carbon/human/H)
 	H.GrantTrait(/singleton/trait/general/steady, TRAIT_LEVEL_MINOR, type)
@@ -620,8 +633,15 @@
 /datum/job/proc/handle_variant_join(mob/living/carbon/human/H, alt_title)
 	return
 
-/datum/job/proc/get_min_skill(singleton/hierarchy/skill/S)
-	return max(S.free_rank, starting_skill(min_skill, S.type) || SKILL_MIN)
+/datum/job/proc/get_min_skill(singleton/hierarchy/skill/S, datum/mil_branch/branch, alt_title)
+	// Explicit learned skills can start below their usual free rank.
+	var/list/profile = title_training?[alt_title]
+	var/rank = profile?[S.type] ? scaled_rank(profile[S.type]) : starting_skill(min_skill, S.type)
+	if(S.training_pool() == "Attributes")
+		return max(attribute_floor, rank || starting_skill(branch?.min_skill, S.type) || SKILL_MIN)
+	if(rank)
+		return max(SKILL_MIN, rank)
+	return max(S.free_rank, starting_skill(branch?.min_skill, S.type) || SKILL_MIN)
 
 // Existing job and branch profiles trained both halves of melee together.
 /proc/starting_skill(list/ranks, path)

@@ -26,6 +26,7 @@
 	company_name  = "Imperium Of Man"
 	company_short = "Imperium"
 
+	allow_outgoing_admin_faxes = FALSE
 	map_admin_faxes = list(
 		"High Command - General Staff",
 		"Adeptus Mechanicus - Explorator Fleet",

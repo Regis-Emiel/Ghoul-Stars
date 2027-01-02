@@ -29,20 +29,20 @@
 		access_petrov_maint, access_torch_fax, access_radio_sci, access_radio_exp, access_research_storage
 	)
 
-	skill_points = 26
+	attribute_points = 32
+	combat_points = 12
+	skill_points = 60
 	min_skill = list( // 16 points
 		SKILL_BUREAUCRACY = SKILL_BASIC, // 1 point
 		SKILL_COMPUTER = SKILL_BASIC, // 1 point
 		SKILL_FINANCE = SKILL_BASIC, // 1 point
 		SKILL_BOTANY = SKILL_BASIC, // 1 point
 		SKILL_ANATOMY = SKILL_BASIC, // 4 points
-		SKILL_DEVICES = SKILL_TRAINED, // 4 points
-		SKILL_SCIENCE = SKILL_TRAINED // 4 points
+		SKILL_DEVICES = SKILL_TRAINED
 	)
 
 	max_skill = list(   SKILL_ANATOMY     = SKILL_MAX,
-	                    SKILL_DEVICES     = SKILL_MAX,
-	                    SKILL_SCIENCE     = SKILL_MAX)
+	                    SKILL_DEVICES     = SKILL_MAX)
 
 /datum/job/scientist
 	title = "Scientist"
@@ -60,17 +60,17 @@
 		"Xenobiologist",
 		"Xenobotanist"
 	)
-	skill_points = 26
+	attribute_points = 32
+	combat_points = 12
+	skill_points = 60
 	min_skill = list( // 6 points
 		SKILL_BUREAUCRACY = SKILL_BASIC, // 1 point
 		SKILL_COMPUTER = SKILL_BASIC, // 1 point
-		SKILL_DEVICES = SKILL_BASIC, // 2 points
-		SKILL_SCIENCE = SKILL_TRAINED // 2 points
+		SKILL_DEVICES = SKILL_TRAINED // 2 points
 	)
 
 	max_skill = list(   SKILL_ANATOMY     = SKILL_MAX,
-	                    SKILL_DEVICES     = SKILL_MAX,
-	                    SKILL_SCIENCE     = SKILL_MAX)
+	                    SKILL_DEVICES     = SKILL_MAX)
 
 	outfit_type = /singleton/hierarchy/outfit/job/torch/crew/research/scientist
 	allowed_branches = list(
@@ -113,8 +113,7 @@
 		/datum/mil_rank/civ/civ
 	)
 	max_skill = list(   SKILL_ANATOMY     = SKILL_MAX,
-	                    SKILL_DEVICES     = SKILL_MAX,
-	                    SKILL_SCIENCE     = SKILL_MAX)
+	                    SKILL_DEVICES     = SKILL_MAX)
 
 	access = list(
 		access_tox, access_tox_storage, access_research, access_petrov,

@@ -20,9 +20,24 @@
 	if(!ishuman(A) || world.time < next_discharge || maxhealth < 75)
 		return
 	next_discharge = world.time + 8 SECONDS
+	var/list/warned = list()
 	for(var/mob/living/carbon/human/H in oview(1, A))
 		if(isturf(H.loc) && H.stat != DEAD && H.Adjacent(A))
-			visible_message(SPAN_DANGER("A blue arc leaps from [A] to [H]!"))
+			warned[H] = H.loc
+			to_chat(H, SPAN_DANGER("Blue sparks crawl over your skin. Move away from \the [A]!"))
+	if(length(warned))
+		new /obj/temp_visual/combat_alert(A)
+		A.visible_message(SPAN_WARNING("Blue sparks crackle around \the [A]!"))
+		addtimer(new Callback(src, PROC_REF(discharge), A, A.loc, loc, poise_break_serial, warned), 2 SECONDS)
+
+/mob/living/simple_animal/hostile/retaliate/jelly/proc/discharge(mob/living/carbon/human/victim, turf/aim, turf/start, serial, list/warned)
+	if(QDELETED(victim) || victim.stat == DEAD || victim.loc != aim || loc != start || !Adjacent(victim))
+		return
+	if(incapacitated() || poise_interrupted() || serial != poise_break_serial)
+		return
+	for(var/mob/living/carbon/human/H in warned)
+		if(!QDELETED(H) && H.stat != DEAD && H.loc == warned[H] && H.Adjacent(victim))
+			victim.visible_message(SPAN_DANGER("A blue arc leaps from [victim] to [H]!"))
 			H.electrocute_act(10, src)
 
 /obj/item/natural_weapon/tentacles
@@ -41,6 +56,11 @@
 	icon_living = "jelly-alt"
 	icon_dead = "jelly-alt_dead"
 
+/datum/zeq_brood
+	var/weakref/planet
+	var/founder_type
+	var/living = 0
+
 //megajellyfish
 /mob/living/simple_animal/hostile/retaliate/jelly/mega
 	name = "zeq queen"
@@ -50,6 +70,7 @@
 	gets_random_color = FALSE
 	can_escape = TRUE
 
+	var/datum/zeq_brood/brood
 	var/jelly_scale = 3
 	var/split_type = /mob/living/simple_animal/hostile/retaliate/jelly/mega/half
 	var/static/megajelly_color
@@ -72,14 +93,21 @@
 
 /mob/living/simple_animal/hostile/retaliate/jelly/mega/proc/jelly_split()
 	visible_message(SPAN_MFAUNA("\The [src] rumbles briefly before splitting into two!"))
+	var/obj/overmap/visitable/sector/exoplanet/home = brood?.planet?.resolve()
 	var/kidnum = 2
 	for(var/i = 1 to kidnum)
-		var/mob/living/simple_animal/child = new split_type(get_turf(src))
+		var/mob/living/simple_animal/hostile/retaliate/jelly/mega/child = new split_type(get_turf(src))
 		child.min_gas = min_gas?.Copy()
 		child.max_gas = max_gas?.Copy()
+		if(ai_holder.planet_wildlife)
+			child.ai_holder.planet_wildlife = TRUE
+			child.ai_holder.threaten_delay = 2 SECONDS
 		child.bodytemperature = bodytemperature
 		child.minbodytemp = minbodytemp
 		child.maxbodytemp = maxbodytemp
+		if (home)
+			child.brood = brood
+			home.track_animal(child)
 	QDEL_NULL(src)
 
 /mob/living/simple_animal/hostile/retaliate/jelly/mega/half

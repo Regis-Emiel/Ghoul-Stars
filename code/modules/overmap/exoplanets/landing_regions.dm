@@ -83,10 +83,18 @@ GLOBAL_LIST_EMPTY(landing_planets)
 
 /turf/simulated/planet_edge/sky
 
+/obj/overmap/visitable/sector/exoplanet/proc/allows_ship_landing()
+	return planetary_area?.base_turf && length(map_z) && !(locate(/datum/exoplanet_theme/mountains) in themes)
+
+/obj/overmap/visitable/sector/exoplanet/proc/allows_demeter_landing()
+	return allows_ship_landing() && !(locate(/datum/exoplanet_theme/ruined_city) in themes)
+
 /obj/overmap/visitable/sector/exoplanet/proc/prepare_demeter_region()
+	if(!allows_demeter_landing())
+		return
 	if(demeter_pad)
 		return demeter_pad
-	if(building_pad || !planetary_area?.base_turf || !length(map_z) || maxx < 34 + 2*TRANSITIONEDGE || maxy < 60 + 2*TRANSITIONEDGE)
+	if(building_pad || maxx < 34 + 2*TRANSITIONEDGE || maxy < 60 + 2*TRANSITIONEDGE)
 		return
 	building_pad = TRUE
 	INCREMENT_WORLD_Z_SIZE
@@ -112,7 +120,7 @@ GLOBAL_LIST_EMPTY(landing_planets)
 	return demeter_pad
 
 /obj/overmap/visitable/sector/exoplanet/proc/can_land_dauntless(obj/overmap/visitable/ship/torch/ship)
-	if(!ship || dauntless_surface || !planetary_area?.base_turf || !length(map_z) || length(ship.map_z) != 6 || maxx != world.maxx || maxy != world.maxy)
+	if(!ship || dauntless_surface || !allows_ship_landing() || length(ship.map_z) != 6 || maxx != world.maxx || maxy != world.maxy)
 		return FALSE
 	var/ground = min(arglist(ship.map_z))
 	var/datum/ship_fire_lanes/hull = ship.gunnery_profile("Fifth")
@@ -131,9 +139,9 @@ GLOBAL_LIST_EMPTY(landing_planets)
 	var/datum/dauntless_landing/order = ship.landing
 	var/first_drive = ground + 6
 	if(order)
-		for(var/datum/ship_engine/gas_thruster/E in ship.engines)
-			if(E.nozzle && (E.nozzle.z in ship.map_z))
-				first_drive = min(first_drive, E.nozzle.z)
+		for(var/datum/ship_engine/ion/E in ship.engines)
+			if(E.thruster && (E.thruster.z in ship.map_z))
+				first_drive = min(first_drive, E.thruster.z)
 		ship.landing_burn(order)
 	for(var/level in ship.map_z)
 		GLOB.landing_planets["[level]"] = src

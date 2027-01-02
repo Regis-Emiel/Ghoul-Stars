@@ -18,7 +18,7 @@
 
 /obj/item/reagent_containers/food/snacks/cheesewedge
 	abstract_type = /obj/item/reagent_containers/food/snacks/cheesewedge
-	name = "parent cheese wedge"
+	name = "cheese wedge"
 	desc = "A slice of impossible dreams."
 	icon_state = "cheesewedge"
 	filling_color = "#fff700"
@@ -57,6 +57,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/sliceable/cheesewheel/aged
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cheesewheel"
 	name = "aged cheese wheel"
 	desc = "A wheel of firm, sharp cheese."
 	filling_color = "#fff700"
@@ -66,6 +68,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/cheesewedge/aged
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cheese_wedge"
 	name = "aged cheese wedge"
 	desc = "A wedge of firm, sharp cheese."
 	filling_color = "#fff700"
@@ -103,9 +107,10 @@
 
 
 /obj/item/reagent_containers/food/snacks/sliceable/cheesewheel/blue
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "blue_cheese"
 	name = "blue cheese wheel"
 	desc = "A wheel of intense blue cheese."
-	icon_state = "cheesewheel-blue"
 	filling_color = "#9eee86"
 	nutriment_desc = list("funky cheese" = 10)
 	slice_path = /obj/item/reagent_containers/food/snacks/cheesewedge/blue
@@ -113,9 +118,10 @@
 
 
 /obj/item/reagent_containers/food/snacks/cheesewedge/blue
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "blue_cheese_wedge"
 	name = "blue cheese wedge"
 	desc = "A wedge of intense blue cheese."
-	icon_state = "cheesewedge-blue"
 	filling_color = "#9eee86"
 	nutriment_desc = list("funky cheese" = 10)
 	scent_extension = /datum/extension/scent/cheese_blue

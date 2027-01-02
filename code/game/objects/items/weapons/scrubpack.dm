@@ -49,7 +49,7 @@
 			var/datum/gas_mixture/air = tank.return_air()
 			var/kpa = air.return_pressure()  / (TANK_LEAK_PRESSURE * 0.8) * 100
 			var/display = "[round(kpa)]%"
-			if (user.skill_check(SKILL_ATMOS, SKILL_BASIC))
+			if (user.skill_check(SKILL_ENGINES, SKILL_BASIC))
 				switch(kpa)
 					if (100 to INFINITY)
 						display = "unsafe ([display])"

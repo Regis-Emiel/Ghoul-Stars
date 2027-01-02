@@ -401,9 +401,10 @@
 		reagents.add_reagent(/datum/reagent/nutriment/protein, 5)
 
 /obj/item/reagent_containers/food/snacks/friedegg
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "friedegg"
 	name = "fried egg"
 	desc = "A fried egg, with a touch of salt and pepper."
-	icon_state = "friedegg"
 	filling_color = "#ffdf78"
 	center_of_mass = "x=16;y=14"
 	bitesize = 1
@@ -416,9 +417,10 @@
 
 
 /obj/item/reagent_containers/food/snacks/boiledegg
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "boiled_egg"
 	name = "boiled egg"
 	desc = "A hard boiled egg."
-	icon_state = "egg"
 	filling_color = "#ffffff"
 /obj/item/reagent_containers/food/snacks/boiledegg/Initialize()
 	.=..()
@@ -561,10 +563,10 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 3)
 
 /obj/item/reagent_containers/food/snacks/sausage
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "wiener"
 	name = "sausage"
 	desc = "A piece of mixed, long meat."
-	icon = 'icons/obj/food/food_ingredients.dmi'
-	icon_state = "sausage"
 	filling_color = "#db0000"
 	center_of_mass = "x=16;y=16"
 	bitesize = 2
@@ -625,9 +627,10 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 6)
 
 /obj/item/reagent_containers/food/snacks/cheeseburger
-	name = "cheeseburger"
-	desc = "The cheese adds a good flavor."
-	icon_state = "cheeseburger"
+	name = "meat and cheese bun"
+	desc = "A meat bun topped with cheese."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "meat_cheesebun"
 	center_of_mass = "x=16;y=11"
 	nutriment_desc = list("cheese" = 2, "bun" = 2)
 	nutriment_amt = 2
@@ -649,9 +652,10 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 3)
 
 /obj/item/reagent_containers/food/snacks/plainburger
-	name = "burger"
-	desc = "The cornerstone of every nutritious breakfast."
-	icon_state = "hburger"
+	name = "meat bun"
+	desc = "A bread bun filled with meat."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "meatbun"
 	filling_color = "#d63c3c"
 	center_of_mass = "x=16;y=11"
 	nutriment_desc = list("bun" = 2)
@@ -720,12 +724,13 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 8)
 
 /obj/item/reagent_containers/food/snacks/clownburger
-	name = "clown burger"
-	desc = "This tastes funny..."
-	icon_state = "clownburger"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "bun"
+	name = "glazed bun"
+	desc = "A small bun with a pink sugar glaze."
 	filling_color = "#ff00ff"
 	center_of_mass = "x=17;y=12"
-	nutriment_desc = list("bun" = 2, "clown shoe" = 3)
+	nutriment_desc = list("bun" = 2, "icing" = 3)
 	nutriment_amt = 6
 	bitesize = 2
 
@@ -740,9 +745,10 @@
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/omelette
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "omelette"
 	name = "cheese omelette"
 	desc = "Omelette with cheese!"
-	icon_state = "omelette"
 	trash = /obj/item/trash/plate
 	filling_color = "#fff9a8"
 	center_of_mass = "x=16;y=13"
@@ -795,20 +801,22 @@
 	reagents.add_reagent(/datum/reagent/drink/juice/berry, 5)
 
 /obj/item/reagent_containers/food/snacks/waffles
-	name = "waffles"
-	desc = "Mmm, waffles."
-	icon_state = "waffles"
-	trash = /obj/item/trash/waffles
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "griddlecakeapple"
+	name = "apple griddle cakes"
+	desc = "A stack of griddle cakes with pieces of apple."
+	trash = /obj/item/trash/plate
 	filling_color = "#e6deb5"
 	center_of_mass = "x=15;y=11"
-	nutriment_desc = list("waffle" = 8)
+	nutriment_desc = list("griddle cake" = 8)
 	nutriment_amt = 8
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/pancakesblu
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "griddlecakeberry"
 	name = "blueberry pancakes"
 	desc = "Pancakes with blueberries, delicious."
-	icon_state = "pancakes_berry"
 	trash = /obj/item/trash/plate
 	center_of_mass = "x=15;y=11"
 	nutriment_desc = list("pancake" = 8)
@@ -816,9 +824,10 @@
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/pancakes
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "griddlecake"
 	name = "pancakes"
 	desc = "Pancakes without blueberries, still delicious."
-	icon_state = "pancakes"
 	trash = /obj/item/trash/plate
 	center_of_mass = "x=15;y=11"
 	nutriment_desc = list("pancake" = 8)
@@ -840,7 +849,7 @@
 	name = "soylent green"
 	desc = "Not made of people. Honest."//Totally people.
 	icon_state = "soylent_green"
-	trash = /obj/item/trash/waffles
+	trash = /obj/item/trash/plate
 	filling_color = "#b8e6b5"
 	center_of_mass = "x=15;y=11"
 	bitesize = 2
@@ -852,17 +861,288 @@
 	name = "soylen virdians"
 	desc = "Not made of people. Honest."//Actually honest for once.
 	icon_state = "soylent_yellow"
-	trash = /obj/item/trash/waffles
+	trash = /obj/item/trash/plate
 	filling_color = "#e6fa61"
 	center_of_mass = "x=15;y=11"
 	nutriment_desc = list("some sort of protein" = 10)//seasoned vERY well.
 	nutriment_amt = 10
 	bitesize = 2
 
+/obj/item/reagent_containers/food/snacks/sliceable/honeycake
+	name = "honey cake"
+	desc = "A round cake with a thick honey glaze."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "honeycake"
+	bitesize = 2
+	nutriment_amt = 18
+	nutriment_desc = list("honey cake" = 18)
+	slice_path = /obj/item/reagent_containers/food/snacks/slice/honeycake
+	slices_num = 6
+
+/obj/item/reagent_containers/food/snacks/slice/honeycake
+	name = "honey cake slice"
+	desc = "A slice of honey cake."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "honeycakeslice"
+	bitesize = 2
+	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/honeycake
+
+/obj/item/reagent_containers/food/snacks/sliceable/honeybread
+	name = "honey cornbread"
+	desc = "A square loaf of cornbread glazed with honey."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "honey_maizebread"
+	bitesize = 2
+	nutriment_amt = 12
+	nutriment_desc = list("honey cornbread" = 12)
+	slice_path = /obj/item/reagent_containers/food/snacks/slice/honeybread
+	slices_num = 4
+
+/obj/item/reagent_containers/food/snacks/slice/honeybread
+	name = "honey cornbread slice"
+	desc = "A slice of honey cornbread."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "honey_maizebread_slice"
+	bitesize = 2
+	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/honeybread
+
+/obj/item/reagent_containers/food/snacks/sliceable/pineapple_tart
+	name = "pineapple tart"
+	desc = "Slices of pineapple baked in a pastry shell."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pineappletart"
+	bitesize = 2
+	nutriment_amt = 12
+	nutriment_desc = list("pineapple tart" = 12)
+	slice_path = /obj/item/reagent_containers/food/snacks/slice/pineapple_tart
+	slices_num = 4
+
+/obj/item/reagent_containers/food/snacks/slice/pineapple_tart
+	name = "pineapple tart slice"
+	desc = "A slice of pineapple tart."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pineappletart_slice"
+	bitesize = 2
+	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/pineapple_tart
+
+/obj/item/reagent_containers/food/snacks/sliceable/berry_pie
+	name = "berry pie"
+	desc = "A pastry crust filled with berries."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "raspberrypie"
+	bitesize = 2
+	nutriment_amt = 12
+	nutriment_desc = list("berry pie" = 12)
+	slice_path = /obj/item/reagent_containers/food/snacks/slice/berry_pie
+	slices_num = 4
+
+/obj/item/reagent_containers/food/snacks/slice/berry_pie
+	name = "berry pie slice"
+	desc = "A slice of berry pie."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "raspberrypie_slice"
+	bitesize = 2
+	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/berry_pie
+
+/obj/item/reagent_containers/food/snacks/sliceable/raisinbread
+	name = "raisin bread"
+	desc = "A brown loaf studded with raisins."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "raisinbread6"
+	bitesize = 2
+	nutriment_amt = 12
+	nutriment_desc = list("raisin bread" = 12)
+	slice_path = /obj/item/reagent_containers/food/snacks/slice/raisinbread
+	slices_num = 4
+
+/obj/item/reagent_containers/food/snacks/slice/raisinbread
+	name = "raisin bread slice"
+	desc = "A slice of raisin bread."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "raisinbread_slice"
+	bitesize = 2
+	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/raisinbread
+
+/obj/item/reagent_containers/food/snacks/scone
+	name = "scone"
+	desc = "A small round scone."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cookedscone"
+	bitesize = 2
+	nutriment_amt = 4
+	nutriment_desc = list("scone" = 4)
+
+/obj/item/reagent_containers/food/snacks/roast_meat
+	name = "roast meat with onions"
+	desc = "A joint of meat roasted with onions."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "roast"
+	bitesize = 2
+	nutriment_amt = 6
+	nutriment_desc = list("roast meat" = 6)
+	meal_duration = 45 MINUTES
+
+/obj/item/reagent_containers/food/snacks/sliceable/roast_ribs
+	name = "roast ribs"
+	desc = "A rack of browned ribs."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "ribs"
+	bitesize = 2
+	nutriment_amt = 12
+	nutriment_desc = list("roast ribs" = 12)
+	slice_path = /obj/item/reagent_containers/food/snacks/slice/roast_ribs
+	slices_num = 4
+
+/obj/item/reagent_containers/food/snacks/slice/roast_ribs
+	name = "roast rib"
+	desc = "A rib with browned meat."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "ribs_slice"
+	bitesize = 2
+	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/roast_ribs
+
+/obj/item/reagent_containers/food/snacks/fried_poultry
+	name = "fried poultry"
+	desc = "Poultry fried in a crisp coat of batter."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "frybird"
+	bitesize = 2
+	nutriment_amt = 4
+	nutriment_desc = list("fried poultry" = 4)
+
+/obj/item/reagent_containers/food/snacks/fishpie
+	name = "fish pie"
+	desc = "A fillet baked in a pastry crust."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "fishpie"
+	bitesize = 2
+	nutriment_amt = 6
+	nutriment_desc = list("fish pie" = 6)
+	meal_duration = 45 MINUTES
+
+/obj/item/reagent_containers/food/snacks/dried_meat
+	name = "salted meat strips"
+	desc = "Thin strips of dried, salted meat."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "coppiette"
+	bitesize = 2
+	nutriment_amt = 4
+	nutriment_desc = list("dried meat" = 4)
+
+/obj/item/reagent_containers/food/snacks/sausage_skewer
+	name = "sausage skewer"
+	desc = "A browned sausage on a skewer."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "sausageonastick"
+	bitesize = 2
+	nutriment_amt = 4
+	nutriment_desc = list("sausage skewer" = 4)
+
+/obj/item/reagent_containers/food/snacks/steak_potatoes
+	name = "steak and potatoes"
+	desc = "Fried steak with sliced potatoes."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "potatosteak"
+	meal_duration = 45 MINUTES
+	bitesize = 3
+	nutriment_amt = 5
+	nutriment_desc = list("potato" = 3)
+
+/obj/item/reagent_containers/food/snacks/steak_onions
+	name = "steak and onions"
+	desc = "Fried steak with onions."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "onionsteak"
+	meal_duration = 45 MINUTES
+	bitesize = 3
+	nutriment_amt = 5
+	nutriment_desc = list("onion" = 3)
+
+/obj/item/reagent_containers/food/snacks/chicken_potatoes
+	name = "roast poultry and potatoes"
+	desc = "Roast poultry with sliced potatoes."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "frybirdtato"
+	meal_duration = 45 MINUTES
+	bitesize = 3
+	nutriment_amt = 5
+	nutriment_desc = list("potato" = 3)
+
+/obj/item/reagent_containers/food/snacks/sausage_potatoes
+	name = "sausage and potatoes"
+	desc = "A browned sausage with potatoes."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "wienerpotato"
+	meal_duration = 45 MINUTES
+	bitesize = 3
+	nutriment_amt = 5
+	nutriment_desc = list("potato" = 3)
+
+/obj/item/reagent_containers/food/snacks/sausage_onions
+	name = "sausage and onions"
+	desc = "A browned sausage with fried onions."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "wieneronion"
+	meal_duration = 45 MINUTES
+	bitesize = 3
+	nutriment_amt = 5
+	nutriment_desc = list("onion" = 3)
+
+/obj/item/reagent_containers/food/snacks/sausage_cabbage
+	name = "sausage and cabbage"
+	desc = "A sausage on a bed of cooked cabbage."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "wienercabbage"
+	meal_duration = 45 MINUTES
+	bitesize = 3
+	nutriment_amt = 5
+	nutriment_desc = list("cabbage" = 3)
+
+/obj/item/reagent_containers/food/snacks/handpie
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie_meat"
+	name = "meat hand pie"
+	desc = "A folded pastry filled with minced meat."
+	bitesize = 2
+	nutriment_amt = 3
+	nutriment_desc = list("minced meat" = 3)
+
+/obj/item/reagent_containers/food/snacks/handpie/apple
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie_apple"
+	name = "apple hand pie"
+	desc = "A folded pastry filled with apple."
+	nutriment_desc = list("apple" = 3)
+
+/obj/item/reagent_containers/food/snacks/handpie/berry
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie_berry"
+	name = "berry hand pie"
+	desc = "A folded pastry filled with berries."
+	nutriment_desc = list("berries" = 3)
+
+/obj/item/reagent_containers/food/snacks/handpie/mushroom
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie_mushroom"
+	name = "mushroom hand pie"
+	desc = "A folded pastry filled with mushrooms."
+	nutriment_desc = list("mushroom" = 3)
+
+/obj/item/reagent_containers/food/snacks/cheesebun
+	name = "cheese bun"
+	desc = "A small bun baked with cheese."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cheesebun"
+	bitesize = 2
+	nutriment_amt = 3
+	nutriment_desc = list("cheese" = 3)
+
 /obj/item/reagent_containers/food/snacks/meatpie
-	name = "meat-pie"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
 	icon_state = "meatpie"
-	desc = "An old barber recipe, very delicious!"
+	meal_duration = 45 MINUTES
+	name = "meat pie"
+	desc = "A pastry crust filled with chopped meat."
 	trash = /obj/item/trash/plate
 	filling_color = "#948051"
 	center_of_mass = "x=16;y=13"
@@ -925,9 +1205,9 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 10)
 
 /obj/item/reagent_containers/food/snacks/meatkabob
-	name = "meat-kabob"
+	name = "meat skewer"
 	icon_state = "kabob"
-	desc = "Delicious meat, on a stick."
+	desc = "Two cutlets on a metal skewer."
 	trash = /obj/item/stack/material/rods
 	filling_color = "#a85340"
 	center_of_mass = "x=17;y=15"
@@ -974,9 +1254,10 @@
 	bitesize = 0.1
 
 /obj/item/reagent_containers/food/snacks/loadedbakedpotato
-	name = "loaded baked potato"
-	desc = "Totally baked."
-	icon_state = "loadedbakedpotato"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "baked_cheese"
+	name = "baked potato with cheese"
+	desc = "A split baked potato with melted cheese."
 	filling_color = "#9c7a68"
 	center_of_mass = "x=16;y=10"
 	nutriment_desc = list("baked potato" = 3)
@@ -987,20 +1268,22 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 3)
 
 /obj/item/reagent_containers/food/snacks/fries
-	name = "space fries"
-	desc = "AKA: French Fries, Freedom Fries, etc."
-	icon_state = "fries"
+	name = "fried potatoes"
+	desc = "Slices of potato fried until crisp."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "potato_fried"
 	trash = /obj/item/trash/plate
 	filling_color = "#eddd00"
 	center_of_mass = "x=16;y=11"
-	nutriment_desc = list("fresh fries" = 4)
+	nutriment_desc = list("fried potato" = 4)
 	nutriment_amt = 4
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/onionrings
-	name = "onion rings"
-	desc = "Like circular fries but better."
-	icon_state = "onionrings"
+	name = "fried onions"
+	desc = "Onions fried in batter."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "onion_fried"
 	filling_color = "#eddd00"
 	center_of_mass = "x=16;y=11"
 	nutriment_desc = list("fried onions" = 5)
@@ -1065,9 +1348,10 @@
 	reagents.add_reagent(/datum/reagent/carbon, 3)
 
 /obj/item/reagent_containers/food/snacks/plainsteak
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "frysteak"
 	name = "plain steak"
 	desc = "A piece of unseasoned cooked meat."
-	icon_state = "meatsteak"
 	slice_path = /obj/item/reagent_containers/food/snacks/cutlet
 	slices_num = 3
 	filling_color = "#7a3d11"
@@ -1077,10 +1361,30 @@
 	.=..()
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 4)
 
+/obj/item/reagent_containers/food/snacks/plainsteak/charred
+	name = "charred meat"
+	desc = "A hard black crust around a dry, stringy centre."
+	color = "#67493a"
+	slice_path = null
+	slices_num = 0
+
+/obj/item/reagent_containers/food/snacks/proc/char_meat()
+	var/obj/item/reagent_containers/food/snacks/plainsteak/charred/steak = new(loc)
+	steak.pixel_x = pixel_x
+	steak.pixel_y = pixel_y
+	// Keep additives and contaminants. Only a little of the original protein survives.
+	steak.reagents.clear_reagents()
+	var/protein = reagents.get_reagent_amount(/datum/reagent/nutriment/protein)
+	if(protein > 1)
+		reagents.remove_reagent(/datum/reagent/nutriment/protein, protein - 1)
+	reagents.trans_to_holder(steak.reagents, reagents.total_volume)
+	qdel(src)
+
 /obj/item/reagent_containers/food/snacks/meatsteak
-	name = "meat steak"
-	desc = "A piece of hot spicy meat."
-	icon_state = "meatsteak"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "frysteak_spice"
+	name = "peppered steak"
+	desc = "A steak seasoned with salt and black pepper."
 	filling_color = "#7a3d11"
 	center_of_mass = "x=16;y=13"
 	bitesize = 3
@@ -1091,14 +1395,15 @@
 	reagents.add_reagent(/datum/reagent/blackpepper, 1)
 
 /obj/item/reagent_containers/food/snacks/meatsteak/synthetic
-	name = "meaty steak"
-	desc = "A piece of hot spicy pseudo-meat."
+	name = "peppered synthetic steak"
+	desc = "Synthetic meat seasoned with salt and black pepper."
 
 /obj/item/reagent_containers/food/snacks/loadedsteak
 	meal_duration = 45 MINUTES
-	name = "loaded steak"
-	desc = "A steak slathered in sauce with sauteed onions and mushrooms."
-	icon_state = "meatsteak"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "loadedsteak"
+	name = "steak in garlic sauce"
+	desc = "A steak with onions and mushrooms in garlic sauce."
 	filling_color = "#7a3d11"
 	center_of_mass = "x=16;y=13"
 	nutriment_desc = list("onion" = 2, "mushroom" = 2)
@@ -1139,9 +1444,10 @@
 	reagents.add_reagent(/datum/reagent/drugs/psilocybin, 3)
 
 /obj/item/reagent_containers/food/snacks/poppypretzel
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "prezzel"
 	name = "poppy pretzel"
 	desc = "It's all twisted up!"
-	icon_state = "poppypretzel"
 	bitesize = 2
 	filling_color = "#916e36"
 	center_of_mass = "x=16;y=10"
@@ -1546,9 +1852,11 @@
 		consumer.kill_health()
 
 /obj/item/reagent_containers/food/snacks/bigbiteburger
-	name = "big bite burger"
-	desc = "Forget the Holy TerraBurger! THIS is the future!"
-	icon_state = "bigbiteburger"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "meatpie"
+	meal_duration = 45 MINUTES
+	name = "large meat pie"
+	desc = "A deep pie filled with chunks of meat."
 	filling_color = "#e3d681"
 	center_of_mass = "x=16;y=11"
 	nutriment_desc = list("buns" = 4)
@@ -1603,12 +1911,14 @@
 	reagents.add_reagent(/datum/reagent/sodiumchloride, 1)
 
 /obj/item/reagent_containers/food/snacks/fishandchips
-	name = "fish and chips"
-	desc = "I do say so myself chap."
-	icon_state = "fishandchips"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "fish_potato"
+	meal_duration = 45 MINUTES
+	name = "fried fish and potatoes"
+	desc = "A fried fillet served with sliced potatoes."
 	filling_color = "#e3d796"
 	center_of_mass = "x=16;y=16"
-	nutriment_desc = list("salt" = 1, "chips" = 3)
+	nutriment_desc = list("salt" = 1, "potatoes" = 3)
 	nutriment_amt = 3
 	bitesize = 3
 /obj/item/reagent_containers/food/snacks/fishandchips/Initialize()
@@ -1671,13 +1981,14 @@
 	reagents.add_reagent(/datum/reagent/drink/juice/tomato, 10)
 
 /obj/item/reagent_containers/food/snacks/rofflewaffles
-	name = "roffle waffles"
-	desc = "Waffles from Roffle. Co."
-	icon_state = "rofflewaffles"
-	trash = /obj/item/trash/waffles
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "griddlecakechoc"
+	name = "psychedelic griddle cakes"
+	desc = "A stack of dark griddle cakes laced with psilocybin."
+	trash = /obj/item/trash/plate
 	filling_color = "#ff00f7"
 	center_of_mass = "x=15;y=11"
-	nutriment_desc = list("waffle" = 7, "sweetness" = 1)
+	nutriment_desc = list("griddle cake" = 7, "sweetness" = 1)
 	nutriment_amt = 8
 	bitesize = 4
 /obj/item/reagent_containers/food/snacks/rofflewaffles/Initialize()
@@ -1702,9 +2013,10 @@
 	reagents.add_reagent(/datum/reagent/water, 5)
 
 /obj/item/reagent_containers/food/snacks/jelliedtoast
-	name = "jellied toast"
-	desc = "A slice of bread covered with delicious jam."
-	icon_state = "jellytoast"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "preserves"
+	name = "toast with cherry preserves"
+	desc = "A slice of toast spread with cherry preserves."
 	filling_color = "#b572ab"
 	center_of_mass = "x=16;y=8"
 	nutriment_desc = list("toasted bread" = 2)
@@ -1976,9 +2288,10 @@
 	bitesize = 4
 
 /obj/item/reagent_containers/food/snacks/jellysandwich
-	name = "jelly sandwich"
-	desc = "Two slices of bread with a layer of jelly between them."
-	icon_state = "jellysandwich"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "preserve_sandwich"
+	name = "cherry preserve sandwich"
+	desc = "Cherry preserves between two slices of bread."
 	trash = /obj/item/trash/plate
 	filling_color = "#9e3a78"
 	center_of_mass = "x=16;y=8"
@@ -2159,8 +2472,8 @@
 		qdel(whole)
 
 /obj/item/reagent_containers/food/snacks/sliceable/meatbread
-	name = "meatbread loaf"
-	desc = "The culinary base of every self-respecting eloquen/tg/entleman."
+	name = "meat and cheese loaf"
+	desc = "A loaf baked around a filling of chopped meat and cheese."
 	icon_state = "meatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/meatbread
 	slices_num = 5
@@ -2174,8 +2487,8 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 20)
 
 /obj/item/reagent_containers/food/snacks/slice/meatbread
-	name = "meatbread slice"
-	desc = "A slice of delicious meatbread."
+	name = "meat and cheese loaf slice"
+	desc = "A slice of bread filled with meat and cheese."
 	icon_state = "meatbreadslice"
 	filling_color = "#ff7575"
 	bitesize = 2
@@ -2186,8 +2499,8 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/sliceable/xenomeatbread
-	name = "xenomeatbread loaf"
-	desc = "The culinary base of every self-respecting eloquent gentleman. Extra Heretical."
+	name = "xenos meat and cheese loaf"
+	desc = "A loaf filled with xenos meat and cheese."
 	icon_state = "xenomeatbread"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/xenomeatbread
 	slices_num = 5
@@ -2201,8 +2514,8 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 20)
 
 /obj/item/reagent_containers/food/snacks/slice/xenomeatbread
-	name = "xenomeatbread slice"
-	desc = "A slice of delicious meatbread. Extra Heretical."
+	name = "xenos meat and cheese loaf slice"
+	desc = "A slice of bread filled with xenos meat and cheese."
 	icon_state = "xenobreadslice"
 	filling_color = "#8aff75"
 	bitesize = 2
@@ -2321,9 +2634,10 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/sliceable/cheesecake
-	name = "cheese cake"
-	desc = "DANGEROUSLY cheesy."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
 	icon_state = "cheesecake"
+	name = "cheesecake"
+	desc = "A round cake with a thick cheese filling."
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/cheesecake
 	slices_num = 5
 	filling_color = "#faf7af"
@@ -2336,9 +2650,10 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 15)
 
 /obj/item/reagent_containers/food/snacks/slice/cheesecake
-	name = "cheese cake slice"
-	desc = "Slice of pure cheestisfaction."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
 	icon_state = "cheesecake_slice"
+	name = "cheesecake slice"
+	desc = "A wedge of cheesecake."
 	trash = /obj/item/trash/plate
 	filling_color = "#faf7af"
 	bitesize = 2
@@ -2528,9 +2843,10 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/sliceable/bread
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "loaf"
 	name = "bread"
 	desc = "A plain loaf baked in the Terran fashion."
-	icon_state = "bread"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/bread
 	slices_num = 5
 	filling_color = "#ffe396"
@@ -2540,9 +2856,10 @@
 	bitesize = 2
 
 /obj/item/reagent_containers/food/snacks/slice/bread
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "loaf_slice"
 	name = "bread slice"
 	desc = "A slice of home."
-	icon_state = "breadslice"
 	filling_color = "#d27332"
 	bitesize = 2
 	center_of_mass = "x=16;y=4"
@@ -2612,9 +2929,10 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/sliceable/pumpkinpie
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pompkaunpie"
 	name = "pumpkin pie"
 	desc = "A delicious treat for the autumn months."
-	icon_state = "pumpkinpie"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/pumpkinpie
 	slices_num = 5
 	filling_color = "#f5b951"
@@ -2623,9 +2941,10 @@
 	nutriment_amt = 15
 
 /obj/item/reagent_containers/food/snacks/slice/pumpkinpie
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pompkaunpie_slice"
 	name = "pumpkin pie slice"
 	desc = "A slice of pumpkin pie, with whipped cream on top. Perfection."
-	icon_state = "pumpkinpieslice"
 	trash = /obj/item/trash/plate
 	filling_color = "#f5b951"
 	bitesize = 2
@@ -2636,9 +2955,10 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/cracker
-	name = "cracker"
-	desc = "It's a salted cracker."
-	icon_state = "cracker"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "tack"
+	name = "hardtack"
+	desc = "A hard, dry biscuit made with flour and salt."
 	filling_color = "#f5deb8"
 	center_of_mass = "x=17;y=6"
 	nutriment_desc = list("salt" = 1, "cracker" = 2)
@@ -2653,9 +2973,10 @@
 	filling_color = "#baa14c"
 
 /obj/item/reagent_containers/food/snacks/sliceable/pizza/margherita
-	name = "margherita"
-	desc = "The golden standard of pizzas."
-	icon_state = "pizzamargherita"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pizza"
+	name = "tomato and cheese pizza"
+	desc = "A thin crust topped with tomatoes and cheese."
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/margherita
 	slices_num = 6
 	center_of_mass = "x=16;y=11"
@@ -2668,9 +2989,10 @@
 	reagents.add_reagent(/datum/reagent/drink/juice/tomato, 6)
 
 /obj/item/reagent_containers/food/snacks/slice/margherita
-	name = "margherita slice"
-	desc = "A slice of the classic pizza."
-	icon_state = "pizzamargheritaslice"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pizza_slice"
+	name = "tomato and cheese pizza slice"
+	desc = "A slice of pizza with tomatoes and cheese."
 	filling_color = "#baa14c"
 	bitesize = 2
 	center_of_mass = "x=18;y=13"
@@ -2680,9 +3002,10 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/sliceable/pizza/meatpizza
-	name = "meatpizza"
-	desc = "A pizza with meat topping."
-	icon_state = "meatpizza"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "meat_pizza"
+	name = "meat pizza"
+	desc = "A pizza topped with chopped meat, tomato and cheese."
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/meatpizza
 	slices_num = 6
 	center_of_mass = "x=16;y=11"
@@ -2695,9 +3018,10 @@
 	reagents.add_reagent(/datum/reagent/drink/juice/tomato, 6)
 
 /obj/item/reagent_containers/food/snacks/slice/meatpizza
-	name = "meatpizza slice"
-	desc = "A slice of a meaty pizza."
-	icon_state = "meatpizzaslice"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "meat_pizza_slice"
+	name = "meat pizza slice"
+	desc = "A slice of meat pizza."
 	filling_color = "#baa14c"
 	bitesize = 2
 	center_of_mass = "x=18;y=13"
@@ -2707,8 +3031,8 @@
 	filled = TRUE
 
 /obj/item/reagent_containers/food/snacks/sliceable/pizza/mushroompizza
-	name = "mushroompizza"
-	desc = "Very special pizza."
+	name = "mushroom pizza"
+	desc = "A pizza topped with mushrooms, tomato and cheese."
 	icon_state = "mushroompizza"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/mushroompizza
 	slices_num = 6
@@ -2721,8 +3045,8 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 5)
 
 /obj/item/reagent_containers/food/snacks/slice/mushroompizza
-	name = "mushroompizza slice"
-	desc = "Maybe it is the last slice of pizza in your life."
+	name = "mushroom pizza slice"
+	desc = "A slice of mushroom pizza."
 	icon_state = "mushroompizzaslice"
 	filling_color = "#baa14c"
 	bitesize = 2
@@ -3009,10 +3333,10 @@
 ///////////////////////////////////////////
 
 /obj/item/reagent_containers/food/snacks/dough
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "dough"
 	name = "dough"
 	desc = "A piece of dough."
-	icon = 'icons/obj/food/food_ingredients.dmi'
-	icon_state = "dough"
 	filling_color = "#d6bca4"
 	bitesize = 2
 	center_of_mass = "x=16;y=13"
@@ -3036,8 +3360,8 @@
 /obj/item/reagent_containers/food/snacks/sliceable/flatdough
 	name = "flat dough"
 	desc = "A flattened dough."
-	icon = 'icons/obj/food/food_ingredients.dmi'
-	icon_state = "flat dough"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "dough_flat"
 	filling_color = "#d6bca4"
 	slice_path = /obj/item/reagent_containers/food/snacks/doughslice
 	slices_num = 3
@@ -3051,7 +3375,7 @@
 /obj/item/reagent_containers/food/snacks/doughslice
 	name = "dough slice"
 	desc = "A building block of an impressive dish."
-	icon = 'icons/obj/food/food_ingredients.dmi'
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
 	icon_state = "doughslice"
 	filling_color = "#d6bca4"
 	slice_path = /obj/item/reagent_containers/food/snacks/spagetti
@@ -3062,10 +3386,10 @@
 	nutriment_amt = 1
 
 /obj/item/reagent_containers/food/snacks/bun
-	name = "bun"
-	desc = "A base for any self-respecting burger."
-	icon = 'icons/obj/food/food_ingredients.dmi'
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
 	icon_state = "bun"
+	name = "bun"
+	desc = "A small bread roll."
 	filling_color = "#b8824c"
 	bitesize = 2
 	center_of_mass = "x=16;y=12"
@@ -3073,10 +3397,10 @@
 	nutriment_amt = 4
 
 /obj/item/reagent_containers/food/snacks/customburger
-	name = "custom burger"
-	desc = "A tasty burger."
-	icon = 'icons/obj/food/food_custom.dmi'
-	icon_state = "customburger"
+	name = "filled bun"
+	desc = "A split bread bun with a filling."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "bun"
 	filling_color = "#b8824c"
 	center_of_mass = "x=16;y=12"
 	nutriment_desc = list("bun" = 2)
@@ -3086,17 +3410,17 @@
 //Items you can craft together. Like bomb making, but with food and less screwdrivers.
 
 /obj/item/reagent_containers/food/snacks/bun/use_tool(obj/item/W as obj, mob/user as mob)
-	// bun + meatball or cutlet = burger
+	// bun + meatball or cutlet = meat bun
 	if(istype(W,/obj/item/reagent_containers/food/snacks/meatball) || istype(W,/obj/item/reagent_containers/food/snacks/cutlet))
 		new /obj/item/reagent_containers/food/snacks/plainburger(src)
-		to_chat(user, "You make a burger.")
+		to_chat(user, "You make a meat bun.")
 		qdel(W)
 		qdel(src)
 
-	// bun + sausage = hotdog
+	// bun + sausage = sausage bun
 	else if(istype(W,/obj/item/reagent_containers/food/snacks/sausage))
 		new /obj/item/reagent_containers/food/snacks/hotdog(src)
-		to_chat(user, "You make a hotdog.")
+		to_chat(user, "You make a sausage bun.")
 		qdel(W)
 		qdel(src)
 
@@ -3110,9 +3434,9 @@
 	else if(istype(W, /obj/item/reagent_containers/food/snacks))
 		var/obj/item/reagent_containers/food/snacks/F = W
 		var/obj/item/reagent_containers/food/snacks/customburger/C = new(src)
-		C.SetName("[F.name]-burger")
+		C.SetName("[F.name] bun")
 		C.filling_color = F.filling_color
-		var/image/I = image(C.icon, "customburger_filling")
+		var/image/I = image(C.icon, "bun_filling")
 		I.color = F.filling_color
 		C.AddOverlays(I)
 		F.reagents.trans_to_obj(C, F.reagents.total_volume)
@@ -3121,20 +3445,20 @@
 		qdel(src)
 	return ..()
 
-// burger + cheese wedge = cheeseburger
+// meat bun + cheese wedge
 /obj/item/reagent_containers/food/snacks/plainburger/use_tool(obj/item/reagent_containers/food/snacks/cheesewedge/W as obj, mob/user as mob)
 	if(istype(W))// && !istype(src,/obj/item/reagent_containers/food/snacks/cheesewedge))
 		new /obj/item/reagent_containers/food/snacks/cheeseburger(src)
-		to_chat(user, "You make a cheeseburger.")
+		to_chat(user, "You make a meat and cheese bun.")
 		qdel(W)
 		qdel(src)
 	return ..()
 
-// Human burger + cheese wedge = cheeseburger
+// Human burger + cheese wedge
 /obj/item/reagent_containers/food/snacks/human/burger/use_tool(obj/item/reagent_containers/food/snacks/cheesewedge/W as obj, mob/user as mob)
 	if(istype(W))
 		new /obj/item/reagent_containers/food/snacks/cheeseburger(src)
-		to_chat(user, "You make a cheeseburger.")
+		to_chat(user, "You make a meat and cheese bun.")
 		qdel(W)
 		qdel(src)
 	return ..()
@@ -3159,7 +3483,7 @@
 
 /obj/item/reagent_containers/food/snacks/bunbun
 	name = "bun bun"
-	desc = "A small bread monkey fashioned from two burger buns."
+	desc = "A small bread monkey fashioned from two bread rolls."
 	icon_state = "bunbun"
 	filling_color = "#b8824c"
 	bitesize = 2
@@ -3168,13 +3492,14 @@
 	nutriment_amt = 8
 
 /obj/item/reagent_containers/food/snacks/taco
-	name = "taco"
-	desc = "Take a bite!"
-	icon_state = "taco"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "tostada_steak"
+	name = "meat flatbread"
+	desc = "A flatbread topped with meat and cheese."
 	filling_color = "#d63c3c"
 	bitesize = 3
 	center_of_mass = "x=21;y=12"
-	nutriment_desc = list("cheese" = 2,"taco shell" = 2)
+	nutriment_desc = list("cheese" = 2,"flatbread" = 2)
 	nutriment_amt = 4
 /obj/item/reagent_containers/food/snacks/taco/Initialize()
 	.=..()
@@ -3242,9 +3567,10 @@
 	reagents.add_reagent(/datum/reagent/nutriment/protein, 2)
 
 /obj/item/reagent_containers/food/snacks/hotdog
-	name = "hotdog"
-	desc = "Unrelated to dogs, maybe."
-	icon_state = "hotdog"
+	name = "sausage bun"
+	desc = "A sausage in a split bun."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "grenzbun"
 	filling_color = "#ca5d16"
 	bitesize = 2
 	center_of_mass = "x=16;y=17"
@@ -3276,7 +3602,7 @@
 	nutriment_desc = list("bread" = 3)
 	nutriment_amt = 3
 
-// potato + knife = raw sticks
+// potato + knife = slices
 /obj/item/reagent_containers/food/snacks/grown/potato/use_tool(obj/item/W, mob/living/user, list/click_params)
 	if(istype(W,/obj/item/material/knife))
 		new /obj/item/reagent_containers/food/snacks/rawsticks(src)
@@ -3287,10 +3613,10 @@
 		return ..()
 
 /obj/item/reagent_containers/food/snacks/rawsticks
-	name = "raw potato sticks"
-	desc = "Raw fries, not very tasty."
-	icon = 'icons/obj/food/food_ingredients.dmi'
-	icon_state = "rawsticks"
+	name = "sliced potato"
+	desc = "Thin slices of raw potato."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "potato_sliced"
 	filling_color = "#e4bf7e"
 	bitesize = 2
 	center_of_mass = "x=16;y=12"
@@ -3716,9 +4042,10 @@
 	bitesize = 1
 
 /obj/item/reagent_containers/food/snacks/cookie
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cookie"
 	name = "cookie"
 	desc = "COOKIE!!!"
-	icon_state = "cookie"
 	filling_color = "#dbc94f"
 	center_of_mass = "x=17;y=18"
 	nutriment_amt = 5
@@ -3728,9 +4055,10 @@
 	bitesize = 1
 
 /obj/item/reagent_containers/food/snacks/chocolatebar
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "chocolate"
 	name = "chocolate bar"
 	desc = "Such sweet, fattening food."
-	icon_state = "chocolatebar"
 	filling_color = "#7d5f46"
 	center_of_mass = "x=15;y=15"
 	nutriment_amt = 2
@@ -3756,18 +4084,19 @@
 	reagents.add_reagent(/datum/reagent/nutriment/coco, 2)
 
 /obj/item/reagent_containers/food/snacks/donut
-	name = "donut"
-	desc = "Goes great with Recaf."
-	icon_state = "donut1"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "biscuit"
+	name = "biscuit"
+	desc = "A small sweet biscuit."
 	filling_color = "#b87b12"
-	var/overlay_state = "box-donut1"
 	center_of_mass = "x=13;y=16"
-	nutriment_desc = list("sweetness", "donut")
+	nutriment_desc = list("sweetness", "biscuit")
 
 /obj/item/reagent_containers/food/snacks/donut/normal
-	name = "donut"
-	desc = "Goes great with Recaf."
-	icon_state = "donut1"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "biscuit"
+	name = "biscuit"
+	desc = "A small sweet biscuit."
 	nutriment_amt = 3
 	bitesize = 3
 /obj/item/reagent_containers/food/snacks/donut/normal/Initialize()
@@ -3775,17 +4104,17 @@
 	reagents.add_reagent(/datum/reagent/nutriment/sprinkles, 1)
 
 	if(prob(30))
-		src.icon_state = "donut2"
+		src.icon_state = "iced_biscuit"
 		filling_color = "#ff7fc1"
-		src.SetName("frosted donut")
+		src.SetName("iced biscuit")
 	reagents.add_reagent(/datum/reagent/nutriment/sprinkles, 2)
 	center_of_mass = "x=19;y=16"
 
 /obj/item/reagent_containers/food/snacks/donut/chaos
-	name = "chaos donut"
-	desc = "Like life, it never quite tastes the same."
-	icon_state = "donut_chaos"
-	overlay_state = "box-donut_chaos"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "chaos_biscuit"
+	name = "chaos biscuit"
+	desc = "A biscuit with an unpredictable filling."
 	filling_color = "#b87b12"
 	nutriment_amt = 2
 	bitesize = 10
@@ -3805,9 +4134,10 @@
 		/datum/reagent/tricordrazine)), 3)
 
 /obj/item/reagent_containers/food/snacks/donut/jelly
-	name = "jelly donut"
-	desc = "You jelly?"
-	icon_state = "jdonut1"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "jam_biscuit"
+	name = "berry jam biscuit"
+	desc = "A biscuit with a spoonful of jam."
 	filling_color = "#b87b12"
 	center_of_mass = "x=16;y=11"
 	nutriment_amt = 3
@@ -3817,15 +4147,16 @@
 	reagents.add_reagent(/datum/reagent/nutriment/sprinkles, 1)
 	reagents.add_reagent(/datum/reagent/drink/juice/berry, 5)
 	if(prob(30))
-		src.icon_state = "jdonut2"
+		src.icon_state = "iced_jam"
 		filling_color = "#ff7fc1"
-		src.SetName("frosted jelly donut")
+		src.SetName("iced jam biscuit")
 	reagents.add_reagent(/datum/reagent/nutriment/sprinkles, 2)
 
 /obj/item/reagent_containers/food/snacks/donut/cherryjelly
-	name = "jelly donut"
-	desc = "You jelly?"
-	icon_state = "jdonut1"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "jam_biscuit"
+	name = "cherry jam biscuit"
+	desc = "A biscuit with a spoonful of jam."
 	filling_color = "#b87b12"
 	center_of_mass = "x=16;y=11"
 	nutriment_amt = 3
@@ -3835,9 +4166,9 @@
 	reagents.add_reagent(/datum/reagent/nutriment/sprinkles, 1)
 	reagents.add_reagent(/datum/reagent/nutriment/cherryjelly, 5)
 	if(prob(30))
-		src.icon_state = "jdonut2"
+		src.icon_state = "iced_jam"
 		filling_color = "#ff7fc1"
-		src.SetName("frosted jelly donut")
+		src.SetName("iced jam biscuit")
 	reagents.add_reagent(/datum/reagent/nutriment/sprinkles, 2)
 
 
@@ -4267,34 +4598,40 @@
 
 
 /obj/item/reagent_containers/food/snacks/old/pizza
-	name = "pizza"
-	desc = "It's so stale you could probably cut something with the cheese."
-	icon_state = "ancient_pizza"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "stale_meat_pizza_slice"
+	name = "spoiled pizza slice"
+	desc = "Green mould covers the surface."
 
 /obj/item/reagent_containers/food/snacks/old/burger
-	name = "giga burger"
-	desc = "At some point in time this probably looked delicious."
-	icon_state = "ancient_burger"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "stale_meatbun"
+	name = "spoiled meat bun"
+	desc = "Green mould covers the surface."
 
 /obj/item/reagent_containers/food/snacks/old/hamburger
-	name = "horse burger"
-	desc = "Even if you were hungry enough to eat a horse, it'd be a bad idea to eat this."
-	icon_state = "ancient_hburger"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "stale_meat_cheesebun"
+	name = "spoiled meat and cheese bun"
+	desc = "Green mould covers the surface."
 
 /obj/item/reagent_containers/food/snacks/old/fries
-	name = "space fries"
-	desc = "The salt appears to have preserved these, still stale and gross."
-	icon_state = "ancient_fries"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "stale_potato_fried"
+	name = "spoiled fried potatoes"
+	desc = "Green mould covers the surface."
 
 /obj/item/reagent_containers/food/snacks/old/hotdog
-	name = "space dog"
-	desc = "This one is probably only marginally less safe to eat than when it was first created.."
-	icon_state = "ancient_hotdog"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "stale_grenzbun"
+	name = "spoiled sausage bun"
+	desc = "Green mould covers the surface."
 
 /obj/item/reagent_containers/food/snacks/old/taco
-	name = "taco"
-	desc = "Interestingly, the shell has gone soft and the contents have gone stale."
-	icon_state = "ancient_taco"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "stale_tostada_steak"
+	name = "spoiled meat flatbread"
+	desc = "Green mould covers the surface."
 
 /obj/item/reagent_containers/food/snacks/sliceable/unscottiloaf
 	name = "loaf of unscotti"

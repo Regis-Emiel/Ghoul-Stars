@@ -9,6 +9,30 @@ meteor_act
 
 /mob/living/carbon/human
 	var/combat_mode = FALSE
+	var/defence_until = 0
+	var/defence_ready = 0
+	var/timed_parry = 0
+	var/timed_evasion = 0
+
+/client/verb/timed_defence()
+	set name = ".timed-defence"
+	set hidden = TRUE
+	var/mob/living/carbon/human/H = mob
+	if(istype(H) && H.begin_timed_defence())
+		sound_to(src, 'sound/effects/ui_toggle.ogg')
+
+/mob/living/carbon/human/proc/begin_timed_defence()
+	if(world.time < defence_ready || lying || buckled || incapacitated(INCAPACITATION_ALL) || controlled_by_grab())
+		return FALSE
+	defence_until = world.time + 0.8 SECONDS
+	defence_ready = defence_until + 2 SECONDS
+	timed_parry = rand(5, 8)
+	timed_evasion = rand(3, 6)
+	return TRUE
+
+
+/mob/living/carbon/human/proc/timed_defence_active()
+	return world.time < defence_until && !lying && !buckled && !controlled_by_grab() && !incapacitated(INCAPACITATION_ALL)
 
 /client/verb/CombatModeToggle()
 	set hidden = 1
@@ -44,6 +68,8 @@ meteor_act
 	var/left = l_hand?.held_evasion || 0
 	var/right = r_hand?.held_evasion || 0
 	var/held = (left < 0 || right < 0) ? min(left, right) : max(left, right)
+	if(world.time < defence_until && !deflect_shots && !buckled)
+		held += timed_evasion
 	// A fresh sidestep applies five times this value.
 	return max(0, species.projectile_evasion - size_penalty) + training_bonus + (held + physiology_bonus("evasion_points") + (combat_mode ? 3 : 0)) / 5
 
@@ -119,7 +145,7 @@ meteor_act
 	if(dc)
 		if(!affected.can_feel_pain() || agony_amount <= 0)
 			return
-		var/contact = CLAMP01((agony_amount - chem_effects[CE_PAINKILLER] / 2) * felt_pain_multiplier() / max(1, strength))
+		var/contact = CLAMP01((agony_amount - chem_effects[CE_PAINKILLER] / 4) * felt_pain_multiplier() / max(1, strength))
 		if(contact <= 0)
 			return
 		var/margin = security_impact(round(dc * contact, 1), min(50, strength * 0.75) * contact, TRUE)

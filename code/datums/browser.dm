@@ -68,10 +68,12 @@
 	window_options = nwindow_options
 
 /datum/browser/proc/use_character_window(can_close = TRUE)
-	window_options = "focus=0;titlebar=0;can_close=[can_close];can_minimize=0;can_resize=1;"
+	// The native resize frame leaves a white strip above our title bar.
+	var/custom_grip = window_id in list("Welcome", "preferences_browser", "latechoices", "character_choice")
+	window_options = "focus=0;titlebar=0;can_close=[can_close];can_minimize=0;can_resize=[!custom_grip];"
 	add_stylesheet("characterwindows", 'html/browser/character_windows.css')
 	add_script("characterwindowcontrols", 'html/browser/character_window_controls.js')
-	add_head_content("<meta name='character-window' content='[window_id]'><meta name='character-window-close' content='[can_close]'>")
+	add_head_content("<meta name='character-window' content='[window_id]'><meta name='character-window-close' content='[can_close]'><meta name='character-window-grip' content='[custom_grip]'>")
 
 /datum/browser/proc/set_title_image(ntitle_image)
 	//title_image = ntitle_image

@@ -250,9 +250,9 @@
 					items_measures[display_name] = "slab of meat"
 					items_measures_p[display_name] = "slabs of meat"
 				if (istype(obj,/obj/item/reagent_containers/food/snacks/donkpocket))
-					display_name = "Turnovers"
-					items_measures[display_name] = "turnover"
-					items_measures_p[display_name] = "turnovers"
+					display_name = "Packaged hand pies"
+					items_measures[display_name] = "hand pie"
+					items_measures_p[display_name] = "hand pies"
 				if (istype(obj,/obj/item/reagent_containers/food/snacks/fish))
 					items_measures[display_name] = "fillet of fish"
 					items_measures_p[display_name] = "fillets of fish"

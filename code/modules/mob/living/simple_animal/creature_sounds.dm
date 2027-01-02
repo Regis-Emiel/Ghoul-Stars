@@ -72,6 +72,9 @@
 /mob/living/simple_animal/hostile/retaliate/beast
 	attack_sound = 'sound/voice/creatures/gator.ogg'
 
+/mob/living/simple_animal/hostile/retaliate/beast/shantak
+	attack_sound = 'sound/voice/zygote/growl3.ogg'
+
 /mob/living/simple_animal/passive/lizard
 	attack_sound = 'sound/voice/creatures/gator.ogg'
 
@@ -193,7 +196,7 @@
 	attack_sound = 'sound/effects/slosh.ogg'
 
 /mob/living/simple_animal/hostile/retaliate/jelly
-	attack_sound = 'sound/effects/slosh.ogg'
+	attack_sound = 'sound/skrell/warble2.ogg'
 
 /mob/living/simple_animal/hostile/retaliate/space_whale
 	attack_sound = 'sound/effects/slosh.ogg'
@@ -210,6 +213,9 @@
 /mob/living/simple_animal/hostile/retaliate/parrot
 	attack_sound = 'sound/voice/creatures/wings.ogg'
 
+/mob/living/simple_animal/hostile/retaliate/parrot/space/megafauna
+	attack_sound = 'sound/skrell/trill1.ogg'
+
 /mob/living/simple_animal/hostile/scarybat
 	attack_sound = 'sound/voice/creatures/wings.ogg'
 
@@ -223,7 +229,10 @@
 	attack_sound = 'sound/voice/creatures/chikn.ogg'
 
 /mob/living/simple_animal/hostile/retaliate/beast/antlion
-	attack_sound = 'sound/voice/creatures/bogbug.ogg'
+	attack_sound = 'sound/voice/hiss2.ogg'
+
+/mob/living/simple_animal/hostile/retaliate/beast/antlion/mega
+	attack_sound = 'sound/voice/zygote/breath2.ogg'
 
 /mob/living/simple_animal/hostile/vagrant
 	attack_sound = 'sound/voice/creatures/ghost.ogg'
@@ -241,7 +250,7 @@
 	attack_sound = 'sound/voice/creatures/rousabomination.ogg'
 
 /mob/living/simple_animal/tindalos
-	attack_sound = 'sound/voice/creatures/vw.ogg'
+	attack_sound = 'sound/voice/LizardSqueal.ogg'
 
 /mob/living/simple_animal/familiar/pet/mouse
 	attack_sound = 'sound/voice/creatures/rat.ogg'

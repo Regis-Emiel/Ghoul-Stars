@@ -147,6 +147,19 @@
 		/obj/item/gun/projectile/shotgun/doublebarrel = 1
 	)
 
+/obj/item/gun/projectile/shotgun/pump/accatran/empty
+	starts_loaded = FALSE
+
+/obj/structure/closet/secure_closet/explo_gun/charon
+	desc = "A wall locker for the dropship's emergency shotgun."
+
+/obj/structure/closet/secure_closet/explo_gun/charon/WillContain()
+	return list(
+		/obj/item/gun/projectile/shotgun/pump/accatran/empty = 1,
+		/obj/item/ammo_casing/shotgun/pellet = 3,
+		/obj/item/ammo_casing/shotgun/rubber = 3
+	)
+
 /singleton/closet_appearance/wall/explo_gun
 	color = COLOR_GRAY20
 	decals = null

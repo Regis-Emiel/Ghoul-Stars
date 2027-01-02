@@ -230,6 +230,17 @@
 	update_setup_window(usr)
 	return 1
 
+/mob/living/carbon/human/proc/install_native_organ(homeworld, list/organ_data)
+	var/singleton/cultural_info/location/imperial/origin_info = SSculture.get_culture(homeworld)
+	if(!istype(origin_info) || !origin_info.native_organ_type || !istype(species, /datum/species/human))
+		return
+	var/obj/item/organ/internal/native_type = origin_info.native_organ_type
+	var/tag = initial(native_type.organ_tag)
+	var/obj/item/organ/internal/current = internal_organs_by_name[tag]
+	if(current && ispath(native_type, current.type) && current.type != native_type && !BP_IS_ROBOTIC(current) && organ_data?[tag] != "mechanical")
+		qdel(current)
+		internal_organs_by_name[tag] = new native_type(src)
+
 /datum/preferences/proc/copy_to(mob/living/carbon/human/character, is_preview_copy = FALSE, spawn_species = null, spawn_origin = null)
 	// Sanitizing rather than saving as someone might still be editing when copy_to occurs.
 	player_setup.sanitize_setup()
@@ -302,14 +313,7 @@
 	//For species that don't care about your silly prefs
 	character.species.handle_limbs_setup(character)
 	if(!is_preview_copy)
-		var/singleton/cultural_info/location/imperial/origin_info = SSculture.get_culture(spawn_culture[TAG_HOMEWORLD])
-		if(istype(origin_info) && origin_info.native_organ_type && istype(character.species, /datum/species/human))
-			var/obj/item/organ/internal/native_type = origin_info.native_organ_type
-			var/tag = initial(native_type.organ_tag)
-			var/obj/item/organ/internal/current = character.internal_organs_by_name[tag]
-			if(current && ispath(native_type, current.type) && current.type != native_type && !BP_IS_ROBOTIC(current) && organ_data[tag] != "mechanical")
-				qdel(current)
-				character.internal_organs_by_name[tag] = new native_type(character)
+		character.install_native_organ(spawn_culture[TAG_HOMEWORLD], organ_data)
 
 		for(var/name in list(BP_HEART,BP_EYES,BP_BRAIN,BP_LUNGS,BP_LIVER,BP_KIDNEYS,BP_STOMACH))
 			var/status = organ_data[name]

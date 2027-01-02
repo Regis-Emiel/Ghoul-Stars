@@ -55,14 +55,12 @@
 /turf/simulated/floor/bluegrid,
 /area/ship/scrap/command/bridge)
 "ai" = (
-/obj/structure/table/steel,
-/obj/item/toy/figure/captain,
 /obj/machinery/button/blast_door{
 	id_tag = "sensor";
+	pixel_x = -23;
+	pixel_y = -10;
 	name = "Sensor Shroud"
 	},
-/obj/item/device/radio/map_preset/demeter,
-/obj/item/cell/high,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/command/bridge)
 "aj" = (
@@ -74,12 +72,12 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/command/bridge)
 "ak" = (
-/obj/structure/table/steel,
 /obj/machinery/button/blast_door{
 	id_tag = "scraplock";
+	pixel_x = 23;
+	pixel_y = -10;
 	name = "External Lockdown"
 	},
-/obj/item/gun/energy/lasgun/laspistol,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/command/bridge)
 "am" = (
@@ -132,7 +130,7 @@
 /obj/structure/bed/chair{
 	dir = 1
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 8
 	},
 /obj/structure/cable/green{
@@ -175,10 +173,23 @@
 	dir = 4;
 	pixel_x = -22
 	},
-/obj/item/device/cassette/ambient2,
-/obj/item/device/cassette/ambient3,
-/obj/item/device/cassette/ambient,
-/obj/item/device/cassette/western1,
+/obj/structure/table/steel,
+/obj/item/toy/figure/captain{
+	pixel_x = -8;
+	pixel_y = 7
+	},
+/obj/item/device/radio/map_preset/demeter{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/cell/high{
+	pixel_x = -8;
+	pixel_y = -7
+	},
+/obj/item/gun/energy/lasgun/laspistol{
+	pixel_x = 7;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/command/bridge)
 "az" = (
@@ -236,7 +247,7 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1;
 	name = "Communications APC"
 	},
@@ -251,7 +262,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/comms)
 "aJ" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4;
 	name = "Bridge APC"
 	},
@@ -498,7 +509,19 @@
 /obj/item/device/radio/intercom/map_preset/demeter{
 	pixel_x = -32
 	},
-/obj/random/loot/lootstructureartifact,
+/obj/structure/table/woodentable,
+/obj/item/storage/wallet{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/clothing/accessory/locket{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/obj/item/material/coin/gold{
+	pixel_x = 7;
+	pixel_y = 7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/command/captain)
 "bb" = (
@@ -510,7 +533,7 @@
 /area/ship/scrap/command/captain)
 "bc" = (
 /obj/structure/table/woodentable,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	cell_type = /obj/item/cell/standard;
 	dir = 4;
 	name = "Captain's Quarters APC"
@@ -592,7 +615,7 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1;
 	name = "Docking Area APC"
 	},
@@ -686,7 +709,7 @@
 	pixel_x = -18;
 	pixel_y = 20
 	},
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "dock_port_out"
 	},
 /obj/machinery/shield_diffuser,
@@ -744,7 +767,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "dock_port_in"
 	},
 /turf/simulated/floor/warhammer/metal/alt,
@@ -839,7 +862,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "dock_star_in"
 	},
 /turf/simulated/floor/warhammer/metal/alt,
@@ -878,7 +901,7 @@
 	pixel_x = 18;
 	pixel_y = 20
 	},
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "dock_star_out"
 	},
 /obj/machinery/shield_diffuser,
@@ -1076,7 +1099,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/saloon)
 "cm" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1;
 	name = "Crew Areas APC"
 	},
@@ -1104,7 +1127,14 @@
 /area/ship/scrap/crew/saloon)
 "co" = (
 /obj/structure/bed/chair/wood,
-/obj/item/deck/tarot,
+/obj/item/deck/tarot{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/obj/random/smokes{
+	pixel_x = -7;
+	pixel_y = 6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/saloon)
 "cp" = (
@@ -1163,12 +1193,17 @@
 /area/ship/scrap/crew/saloon)
 "cy" = (
 /obj/structure/table/steel,
-/obj/machinery/recharger,
+/obj/machinery/recharger{
+	pixel_x = 4;
+	pixel_y = 5
+	},
 /obj/structure/sign/poster{
 	pixel_x = 32
 	},
-/obj/item/trash/tray,
-/obj/item/circular_saw,
+/obj/item/circular_saw{
+	pixel_x = -6;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/saloon)
 "cz" = (
@@ -1193,7 +1228,6 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/cryo)
 "cD" = (
-/obj/machinery/computer/cryopod,
 /obj/paint/sfv_arbiter,
 /turf/simulated/wall/r_titanium,
 /area/ship/scrap/crew/cryo)
@@ -1224,16 +1258,33 @@
 /area/ship/scrap/crew/saloon)
 "cK" = (
 /obj/structure/table/steel,
-/obj/random/smokes,
-/obj/item/material/ashtray/glass,
+/obj/item/material/ashtray/glass{
+	pixel_x = -8;
+	pixel_y = 7
+	},
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/item/board,
+/obj/item/trash/plate{
+	pixel_x = -3;
+	pixel_y = -5
+	},
+/obj/item/reagent_containers/food/snacks/slice/meatbread{
+	pixel_x = -3;
+	pixel_y = -5
+	},
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = 10;
+	pixel_y = -5
+	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/item/reagent_containers/food/drinks/glass2/coffeecup/britcup{
+	pixel_x = 8;
+	pixel_y = 7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/saloon)
 "cL" = (
@@ -1454,6 +1505,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
+/obj/machinery/computer/cryopod,
 /turf/simulated/floor/warhammer/surgerynew,
 /area/ship/scrap/crew/cryo)
 "df" = (
@@ -1507,7 +1559,7 @@
 	},
 /obj/decal/cleanable/dirt,
 /obj/structure/cable/green,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4;
 	name = "Bathrooms APC"
 	},
@@ -1600,7 +1652,7 @@
 /area/ship/scrap/crew/hallway/starboard)
 "dt" = (
 /obj/structure/cable/green,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	name = "Dorms APC"
 	},
 /obj/machinery/light_switch{
@@ -1651,10 +1703,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/hallway/starboard)
-"dC" = (
-/obj/machinery/door/airlock/autoname/demeter,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
 "dE" = (
 /obj/machinery/reagentgrinder,
 /obj/item/reagent_containers/glass/beaker/large,
@@ -1681,11 +1729,13 @@
 	},
 /obj/random/drinkbottle,
 /obj/random/loot/frontier_cache/civilian,
+/obj/item/glass_extra/straw,
+/obj/item/reagent_containers/food/condiment/enzyme,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/kitchen)
 "dH" = (
 /obj/structure/disposalpipe/segment,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4;
 	name = "Crew Deck APC"
 	},
@@ -1712,6 +1762,7 @@
 	dir = 1;
 	icon_state = "bulb1"
 	},
+/obj/item/toy/therapy_blue,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo)
 "dJ" = (
@@ -1755,29 +1806,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/crew/hallway/starboard)
-"dO" = (
-/obj/machinery/sleeper,
-/obj/machinery/light/small{
-	dir = 8;
-	icon_state = "bulb1"
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"dP" = (
-/obj/item/roller_bed,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"dQ" = (
-/obj/landmark/genestealer,
-/obj/item/device/radio/intercom/map_preset/demeter{
-	pixel_y = 32
-	},
-/obj/item/bedsheet/medical,
-/obj/structure/curtain/open/privacy,
-/obj/structure/bed/padded,
-/obj/item/clothing/accessory/stethoscope,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
 "dS" = (
 /obj/wallframe_spawn/reinforced,
 /obj/machinery/door/blast/regular{
@@ -1795,14 +1823,21 @@
 "dT" = (
 /obj/structure/table/steel,
 /obj/item/reagent_containers/glass/beaker{
-	pixel_x = 5
+	pixel_x = -7;
+	pixel_y = 6
 	},
-/obj/item/book/manual/chef_recipes,
+/obj/item/book/manual/chef_recipes{
+	pixel_x = 5;
+	pixel_y = -6
+	},
 /obj/item/reagent_containers/food/condiment/small/peppermill{
-	pixel_x = 3
+	pixel_x = 8;
+	pixel_y = 7
 	},
-/obj/item/reagent_containers/food/condiment/enzyme,
-/obj/item/reagent_containers/glass/rag,
+/obj/item/material/kitchen/utensil/spoon{
+	pixel_x = -8;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/kitchen)
 "dU" = (
@@ -1815,7 +1850,7 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4;
 	name = "Galley APC"
 	},
@@ -1885,41 +1920,6 @@
 /obj/paint/sfv_arbiter,
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/comms)
-"ee" = (
-/obj/structure/bed/chair/warhammer/stoolw/wood,
-/obj/structure/hygiene/sink{
-	dir = 8;
-	pixel_x = -13
-	},
-/obj/machinery/power/apc/derelict{
-	cell_type = /obj/item/cell/standard;
-	dir = 8;
-	name = "Medical Bay APC"
-	},
-/obj/structure/cable/green{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"ef" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	level = 2
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"eg" = (
-/obj/structure/iv_stand,
-/obj/structure/closet/medical_wall{
-	name = "pill cabinet";
-	pixel_x = 26
-	},
-/obj/item/storage/pill_bottle/antidexafen,
-/obj/item/storage/pill_bottle/tramadol,
-/obj/item/storage/pill_bottle/antitox,
-/obj/item/storage/pill_bottle/kelotane,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
 "eh" = (
 /obj/paint/sfv_arbiter,
 /turf/simulated/wall/r_titanium,
@@ -1949,10 +1949,17 @@
 	dir = 8;
 	icon_state = "bulb1"
 	},
-/obj/random/donkpocket_box,
-/obj/item/material/kitchen/rollingpin,
+/obj/random/donkpocket_box{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/material/kitchen/rollingpin{
+	pixel_x = -5;
+	pixel_y = -6
+	},
 /obj/item/reagent_containers/food/condiment/small/saltshaker{
-	pixel_x = -3
+	pixel_x = 8;
+	pixel_y = 7
 	},
 /obj/structure/cable/green{
 	d1 = 4;
@@ -2133,93 +2140,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/crew/hallway/starboard)
-"ev" = (
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/airlock/hatch{
-	name = "Medical Bay";
-	normalspeed = 0
-	},
-/obj/machinery/door/firedoor,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"ew" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"ex" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/structure/bed/chair/office/light,
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"ey" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/table/steel,
-/obj/item/glass_extra/straw,
-/obj/item/toy/therapy_blue,
-/obj/item/reagent_containers/spray/cleaner,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"ez" = (
-/obj/wallframe_spawn/reinforced,
-/obj/machinery/door/blast/regular{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id_tag = "scraplock";
-	name = "External Blast Doors";
-	opacity = 0
-	},
-/obj/machinery/door/firedoor,
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/paint/sfv_arbiter,
-/turf/simulated/floor/warhammer/plating,
-/area/ship/scrap/crew/medbay)
 "eB" = (
 /obj/structure/lattice,
 /obj/machinery/portable_atmospherics/canister/nitrogen,
@@ -2239,8 +2159,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/item/reagent_containers/ivbag/blood/human/oneg,
-/obj/item/reagent_containers/ivbag/blood/human/oneg,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/kitchen)
 "eG" = (
@@ -2293,13 +2211,12 @@
 /obj/random/bomb_supply,
 /obj/random/bomb_supply,
 /obj/random/bomb_supply,
-/obj/item/storage/box/syringes,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo)
 "eM" = (
 /obj/decal/cleanable/dirt,
 /obj/structure/cable/green,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4;
 	name = "Cargo Hold APC"
 	},
@@ -2315,48 +2232,6 @@
 /obj/machinery/door/airlock/autoname/demeter,
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/crew/hallway/starboard)
-"eO" = (
-/obj/structure/table/steel,
-/obj/machinery/light_switch{
-	pixel_x = -25
-	},
-/obj/structure/closet/medical_wall/filled{
-	pixel_y = -32
-	},
-/obj/item/tape_roll,
-/obj/item/retractor,
-/obj/item/scalpel/basic,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"eP" = (
-/obj/machinery/light,
-/obj/machinery/optable,
-/obj/item/reagent_containers/food/drinks/glass2/coffeecup/britcup,
-/obj/item/reagent_containers/glass/rag,
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
-"eQ" = (
-/obj/structure/table/steel,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 1
-	},
-/obj/structure/sign/warning/nosmoking_1{
-	pixel_y = -32
-	},
-/obj/structure/sign/goldenplaque/medical{
-	pixel_x = 32
-	},
-/obj/item/storage/firstaid/adv,
-/obj/random/medical,
-/obj/item/stack/medical/advanced/bruise_pack,
-/obj/item/reagent_containers/syringe/antiviral,
-/obj/item/device/scanner/health,
-/obj/machinery/light/small{
-	dir = 4;
-	icon_state = "bulb1"
-	},
-/turf/simulated/floor/warhammer/surgerynew,
-/area/ship/scrap/crew/medbay)
 "eZ" = (
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -2442,11 +2317,6 @@
 	},
 /turf/simulated/open,
 /area/ship/scrap/crew/hallway/starboard)
-"fj" = (
-/obj/paint/sfv_arbiter,
-/obj/structure/sign/greencross,
-/turf/simulated/wall/r_titanium,
-/area/ship/scrap/crew/medbay)
 "fl" = (
 /obj/machinery/ion_engine{
 	dir = 1
@@ -2457,6 +2327,14 @@
 /area/ship/scrap/maintenance/engine/starboard)
 "fn" = (
 /obj/structure/lattice,
+/obj/decal/cleanable/blood/drip{
+	pixel_x = 4;
+	pixel_y = 8
+	},
+/obj/item/material/shard{
+	pixel_x = -7;
+	pixel_y = -6
+	},
 /turf/space,
 /area/ship/scrap/crew/hallway/port)
 "fo" = (
@@ -2494,7 +2372,7 @@
 	dir = 4;
 	icon_state = "conpipe-c"
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1;
 	name = "Washroom APC"
 	},
@@ -2595,7 +2473,7 @@
 "fv" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4;
 	name = "Crew Deck APC"
 	},
@@ -2641,7 +2519,7 @@
 	},
 /area/ship/scrap/command/captain)
 "fF" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -2870,6 +2748,9 @@
 /obj/random/clothing,
 /obj/item/reagent_containers/glass/rag,
 /obj/item/clothingbag/rubbermask,
+/obj/item/reagent_containers/glass/rag,
+/obj/item/reagent_containers/spray/cleaner,
+/obj/item/reagent_containers/glass/rag,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/wash)
 "fW" = (
@@ -2883,9 +2764,18 @@
 "fX" = (
 /obj/structure/table/steel,
 /obj/machinery/light/small,
-/obj/item/reagent_containers/spray/cleaner,
-/obj/item/storage/laundry_basket,
-/obj/item/cell/high,
+/obj/item/reagent_containers/spray/cleaner{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/storage/laundry_basket{
+	pixel_x = 5;
+	pixel_y = -5
+	},
+/obj/item/cell/high{
+	pixel_x = 8;
+	pixel_y = 7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/wash)
 "fY" = (
@@ -2938,7 +2828,7 @@
 /area/ship/scrap/crew/hallway/starboard)
 "gb" = (
 /obj/machinery/telecomms/processor/map_preset/demeter,
-/obj/machinery/alarm/server{
+/obj/machinery/alarm/server/demeter{
 	dir = 1
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -2947,7 +2837,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/tcomms)
 "gc" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	cell_type = /obj/item/cell/standard;
 	name = "Medical Bay APC"
 	},
@@ -3329,7 +3219,7 @@
 /area/ship/scrap/fire)
 "gL" = (
 /obj/structure/cable/green,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	name = "south bump";
 	pixel_y = -24
 	},
@@ -3497,7 +3387,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 9
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 4
 	},
 /obj/structure/cable/green{
@@ -3516,7 +3406,7 @@
 	dir = 1;
 	level = 2
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	cell_type = /obj/item/cell/standard;
 	name = "Medical Bay APC"
 	},
@@ -3602,7 +3492,7 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /turf/simulated/floor/warhammer/metal/alt,
@@ -3618,7 +3508,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/atmos)
 "hm" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /obj/structure/sign/warning/compressed_gas{
@@ -3652,8 +3542,6 @@
 /obj/floor_decal/industrial/outline/yellow,
 /obj/structure/closet/toolcloset,
 /obj/item/storage/backpack/dufflebag/eng,
-/obj/item/stack/material/glass/reinforced/fifty,
-/obj/item/stack/material/steel/fifty,
 /obj/random/loot/randomsupply/tech,
 /obj/random/loot/randomsupply/engineering,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -3680,11 +3568,18 @@
 	dir = 8
 	},
 /obj/structure/table/steel,
-/obj/item/reagent_containers/food/drinks/glass2/coffeecup/metal,
-/obj/item/reagent_containers/food/drinks/glass2/coffeecup/metal,
+/obj/item/reagent_containers/food/drinks/glass2/coffeecup/metal{
+	pixel_x = -8;
+	pixel_y = -7
+	},
+/obj/item/reagent_containers/food/drinks/glass2/coffeecup/metal{
+	pixel_x = 8;
+	pixel_y = -7
+	},
 /obj/item/reagent_containers/chem_disp_cartridge/coffee{
 	name = "coffee canister";
-	pixel_y = 6
+	pixel_x = 7;
+	pixel_y = 7
 	},
 /obj/machinery/recharger,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -3958,7 +3853,10 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/power)
 "hM" = (
-/obj/item/stack/material/rods,
+/obj/item/stack/material/rods{
+	pixel_x = -6;
+	pixel_y = 6
+	},
 /obj/structure/lattice,
 /turf/space,
 /area/ship/scrap/maintenance/atmos)
@@ -4050,6 +3948,14 @@
 	pixel_y = -26
 	},
 /obj/structure/table/steel,
+/obj/item/stack/material/glass/reinforced/fifty{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/stack/material/steel/fifty{
+	pixel_x = 7;
+	pixel_y = 4
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/engineering)
 "hX" = (
@@ -4300,7 +4206,7 @@
 /area/ship/scrap/maintenance/atmos)
 "iF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 8
 	},
 /obj/structure/cable/green,
@@ -4364,17 +4270,19 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/power)
-"iN" = (
-/obj/item/stack/material/plasteel,
-/turf/simulated/floor/warhammer/plating,
-/area/ship/scrap/maintenance/power)
 "iO" = (
-/obj/item/stack/material/rods,
+/obj/item/stack/material/rods{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /turf/space,
 /area/ship/scrap/maintenance/atmos)
 "iP" = (
 /obj/item/stack/material/steel,
-/obj/item/stack/material/rods,
+/obj/item/stack/material/rods{
+	pixel_x = -8;
+	pixel_y = -5
+	},
 /turf/space,
 /area/ship/scrap/maintenance/atmos)
 "iQ" = (
@@ -4506,8 +4414,15 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/power)
 "jc" = (
-/obj/item/stack/material/rods,
+/obj/item/stack/material/rods{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /obj/structure/lattice,
+/obj/item/stack/material/plasteel{
+	pixel_x = -7;
+	pixel_y = 7
+	},
 /turf/space,
 /area/ship/scrap/maintenance/power)
 "jd" = (
@@ -4578,10 +4493,16 @@
 /area/ship/scrap/maintenance/engine/aft)
 "jm" = (
 /obj/structure/cable/green,
+/obj/decal/cleanable/ash{
+	pixel_x = 5;
+	pixel_y = 4
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/power)
 "jn" = (
 /obj/item/stack/material/steel,
+/obj/structure/lattice,
+/obj/structure/grille/broken,
 /turf/space,
 /area/ship/scrap/maintenance/power)
 "jo" = (
@@ -4794,7 +4715,6 @@
 /area/ship/scrap/command/bridge)
 "ly" = (
 /obj/structure/lattice,
-/obj/gibspawner/human,
 /turf/space,
 /area/ship/scrap/crew/hallway/starboard)
 "lC" = (
@@ -4805,11 +4725,16 @@
 "lX" = (
 /obj/item/stack/material/steel,
 /obj/structure/lattice,
+/obj/structure/girder/displaced,
 /turf/space,
 /area/ship/scrap/maintenance/power)
 "nj" = (
 /obj/structure/lattice,
-/obj/gibspawner/human,
+/obj/decal/cleanable/blood/gibs/limb{
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/structure/grille/broken,
 /turf/space,
 /area/ship/scrap/crew/hallway/port)
 "nS" = (
@@ -4842,14 +4767,6 @@
 	},
 /turf/simulated/wall/r_titanium,
 /area/ship/scrap/command/captain)
-"so" = (
-/obj/paint/sfv_arbiter,
-/turf/simulated/wall/r_titanium,
-/area/ship/scrap/crew/medbay)
-"sy" = (
-/obj/structure/lattice,
-/turf/simulated/floor/warhammer/plating,
-/area/ship/scrap/maintenance/atmos)
 "sM" = (
 /obj/paint/sfv_arbiter,
 /obj/machinery/pointdefense{
@@ -4916,7 +4833,7 @@
 /obj/structure/closet/secure_closet/engineering_electrical/demeter,
 /obj/item/cell/device/standard,
 /obj/item/cell/device/standard,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 8
 	},
 /obj/item/device/radio/intercom/map_preset/demeter{
@@ -5123,7 +5040,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/engine/aft)
 "RZ" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /obj/structure/cable/green,
@@ -5218,7 +5135,295 @@
 /obj/decal/cleanable/ash,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/atmos)
+"ae" = (
+/obj/paint/sfv_arbiter,
+/turf/simulated/wall/r_titanium,
+/area/ship/scrap/dock/cargo)
+"al" = (
+/obj/floor_decal/industrial/outline/yellow,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"ar" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"aC" = (
+/obj/machinery/power/apc/derelict/demeter{
+	cell_type = /obj/item/cell/standard;
+	dir = 8;
+	name = "Cargo Shuttle Bay APC"
+	},
+/obj/structure/cable/green{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"aD" = (
+/obj/machinery/light/small,
+/obj/floor_decal/industrial/outline/yellow,
+/obj/structure/closet/crate,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"aG" = (
+/obj/machinery/light,
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"bi" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/obj/machinery/door/airlock/glass{
+	name = "Loading Lock"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/dock/cargo)
+"bJ" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	level = 2
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"bK" = (
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"bP" = (
+/obj/machinery/door/airlock/autoname/demeter,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"bX" = (
+/obj/floor_decal/industrial/warning,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/dock/cargo)
+"cb" = (
+/obj/landmark/genestealer,
+/obj/item/device/radio/intercom/map_preset/demeter{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"ck" = (
+/obj/paint/sfv_arbiter,
+/turf/simulated/wall/r_titanium,
+/area/ship/demeter_lighter)
+"cB" = (
+/obj/machinery/portable_atmospherics/canister/air,
+/obj/machinery/light/small,
+/obj/structure/sign/warning/hot_exhaust{
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"cP" = (
+/obj/machinery/door/airlock/glass{
+	name = "Cargo Hold"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"da" = (
+/obj/floor_decal/industrial/outline/yellow,
+/obj/structure/closet/crate,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"db" = (
+/obj/shuttle_landmark/demeter_lighter,
+/obj/overmap/visitable/ship/landable/demeter_lighter,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"dv" = (
+/obj/machinery/computer/shuttle_control/explore/demeter_lighter,
+/obj/machinery/power/apc/debug/demeter{
+	cell_type = /obj/item/cell/hyper;
+	dir = 1;
+	pixel_y = 24
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"dw" = (
+/obj/floor_decal/industrial/outline/yellow,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"dB" = (
+/obj/structure/bed/chair/shuttle/black{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"dR" = (
+/obj/machinery/computer/ship/sensors{
+	dir = 8;
+	req_access = list("access_demeter")
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"eb" = (
+/obj/machinery/computer/ship/helm{
+	dir = 8;
+	req_access = list("access_demeter")
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"eq" = (
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"eA" = (
+/obj/wallframe_spawn/reinforced,
+/obj/paint/sfv_arbiter,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/demeter_lighter)
+"dC" = (
+/obj/machinery/computer/ship/engines{
+	dir = 2;
+	req_access = list("access_demeter")
+	},
+/obj/machinery/light{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
+"dD" = (
+/obj/machinery/ion_engine{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating{
+	map_airless = 1
+	},
+/area/ship/demeter_lighter)
+"cr" = (
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/hatch{
+	name = "Cargo Shuttle Bay"
+	},
+/obj/machinery/door/firedoor,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/dock/cargo)
+"dO" = (
+/obj/machinery/door/airlock/external/glass{
+	name = "Demeter Cargo Hatch"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/dock/cargo)
+"dP" = (
+/obj/machinery/door/airlock/external/glass{
+	name = "Lighter Aft Hatch"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/demeter_lighter)
+"dQ" = (
+/obj/machinery/button/alternate/demeter_boarding{
+	pixel_y = 28
+	},
+/obj/floor_decal/industrial/warning,
+/obj/structure/sign/warning/vacuum{
+	name = "EVA - HARD VACUUM. An open hatch can eject you into space";
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/dock/cargo)
+"ee" = (
+/obj/machinery/button/alternate/demeter_boarding{
+	pixel_x = -32;
+	pixel_y = 28
+	},
+/obj/floor_decal/industrial/warning,
+/obj/structure/sign/warning/vacuum{
+	name = "EVA - HARD VACUUM. An open hatch can eject you into space";
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
 
+"Aa" = (
+/obj/structure/lattice,
+/obj/structure/girder/displaced,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/atmos)
+"Ab" = (
+/obj/item/material/shard,
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/atmos)
+"Ac" = (
+/obj/decal/cleanable/ash{
+	pixel_x = -5;
+	pixel_y = -7
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/atmos)
+"Ad" = (
+/obj/structure/lattice,
+/obj/structure/grille/broken,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/atmos)
+"Ae" = (
+/obj/decal/cleanable/blood/oil{
+	pixel_x = -4;
+	pixel_y = -2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/atmos)
+"Af" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/atmos)
+"Ag" = (
+/obj/item/stack/material/plasteel,
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/power)
+"Ah" = (
+/obj/machinery/constructable_frame/machine_frame/deconstruct,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/power)
+"Ai" = (
+/obj/item/stack/material/rods{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/turf/space,
+/area/space)
+"Ak" = (
+/obj/paint/sfv_arbiter,
+/obj/paint_stripe/yellow,
+/turf/simulated/wall/r_titanium,
+/area/ship/demeter_lighter)
+"Al" = (
+/obj/paint/sfv_arbiter,
+/obj/paint_stripe/white,
+/turf/simulated/wall/r_titanium,
+/area/ship/demeter_lighter)
+"Am" = (
+/obj/structure/sign/warning/hot_exhaust{
+	pixel_y = 32
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/demeter_lighter)
 (1,1,1) = {"
 aa
 aa
@@ -10911,7 +11116,7 @@ aa
 aa
 aa
 aa
-sy
+Ad
 aa
 aa
 aa
@@ -11030,7 +11235,7 @@ aa
 aa
 gY
 vs
-sy
+Aa
 hM
 id
 Eq
@@ -11152,8 +11357,8 @@ gx
 FI
 gY
 gY
-hx
-hx
+Ac
+Eq
 oD
 iQ
 hw
@@ -11275,12 +11480,12 @@ FI
 gY
 hh
 hx
-hN
+Ab
 ie
 hN
-hx
+Ae
 iQ
-hx
+Af
 hw
 gY
 aa
@@ -12967,12 +13172,12 @@ Ul
 Ul
 dd
 Ul
-so
-so
-fj
-ev
-so
-so
+ae
+ae
+ae
+cr
+ae
+ae
 fw
 fP
 fw
@@ -13089,12 +13294,12 @@ Ul
 cN
 de
 dt
-so
-dO
-ee
-ew
-eO
-so
+ae
+aD
+aC
+ar
+al
+ae
 fx
 fQ
 gb
@@ -13211,12 +13416,12 @@ cC
 cO
 df
 du
-dC
-dP
-ef
-ex
-eP
-so
+bP
+bK
+bJ
+bi
+aG
+ae
 fy
 fR
 gc
@@ -13231,7 +13436,7 @@ ib
 in
 iC
 hg
-iN
+Ag
 jn
 lX
 aa
@@ -13333,12 +13538,12 @@ cD
 dg
 dg
 oa
-so
-dQ
-eg
-ey
-eQ
-so
+ae
+cb
+ae
+bX
+ae
+ae
 fz
 fS
 gd
@@ -13352,7 +13557,7 @@ he
 ic
 he
 he
-iN
+Ah
 jc
 jo
 ts
@@ -13455,12 +13660,12 @@ Ul
 Ul
 dh
 Ul
-so
-so
-so
-ez
-so
-so
+ae
+ae
+ae
+dQ
+ae
+ae
 fA
 fT
 fA
@@ -13477,7 +13682,7 @@ he
 aa
 aa
 jp
-jB
+Ai
 aa
 aa
 aa
@@ -13577,11 +13782,11 @@ Ul
 Ul
 Kj
 Ul
-so
+ae
 aa
-aa
-aa
-aa
+ae
+dO
+ae
 aa
 fC
 fU
@@ -13700,11 +13905,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+dD
+ck
+dP
+ck
+dD
 fC
 RZ
 fC
@@ -13822,11 +14027,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+Ak
+Am
+ee
+cB
+Ak
 fC
 fC
 fC
@@ -13944,11 +14149,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+Ak
+ck
+cP
+ck
+Ak
 aa
 aa
 aa
@@ -14066,11 +14271,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+ck
+dv
+db
+da
+ck
 aa
 aa
 aa
@@ -14188,11 +14393,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+ck
+dC
+dB
+dw
+ck
 aa
 aa
 aa
@@ -14310,11 +14515,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+Al
+eq
+eb
+dR
+Al
 aa
 aa
 aa
@@ -14432,11 +14637,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
+ck
+Al
+eA
+Al
+ck
 aa
 aa
 aa

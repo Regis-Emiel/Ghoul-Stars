@@ -1,4 +1,5 @@
 /mob/living/simple_animal/zygote
+	hud_type = /datum/hud/animal/monster
 	strike_style = "claw"
 	attack_sound = 'sound/voice/zygote/shriek.ogg'
 	deathsound = 'sound/voice/zygote/death.ogg'
@@ -116,6 +117,9 @@
 	else if(kind == DAMAGE_TOXIN)
 		toxin_wounds += amount
 	health -= amount
+	if(healths)
+		var/datum/hud/animal/monster/display = hud_used
+		display?.update_monster_health()
 	if(health <= 0)
 		death()
 		return
@@ -241,6 +245,8 @@
 	stop_voice()
 	release_all()
 	health = 0
+	if(healths)
+		healths.icon_state = "health7"
 	if(!gibbed && isturf(loc))
 		spill_zygote_remains(loc, !isnull(exhausted_at))
 	. = ..()

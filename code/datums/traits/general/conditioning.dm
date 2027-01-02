@@ -77,15 +77,31 @@
 
 /singleton/trait/general/jungle_fighter
 	name = "Jungle Fighter"
-	description = "You gain 4 Strength and 8 Dexterity. You slip past grasping vines, hit harder and have a stronger grip. You tolerate toxins and extreme temperatures better, but need more food."
+	description = "You gain 4 Strength and 4 Dexterity. You slip past grasping vines, hit harder and have a stronger grip. You tolerate toxins and extreme temperatures better, but need more food."
 
 /singleton/trait/general/jungle_fighter/New()
 	..()
 	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list(
-		"attributes" = list(SKILL_STRENGTH = 4, SKILL_DEXTERITY = 8),
+		"attributes" = list(SKILL_STRENGTH = 4, SKILL_DEXTERITY = 4),
 		"melee_damage" = 1.10, "strength" = 1.15, "toxins" = 0.80, "hunger" = 1.15,
 		"cold_exposure" = 0.85, "heat_exposure" = 0.75
 	))
+
+/singleton/trait/general/jungle_veteran
+	name = "Jungle Veteran"
+	description = "You gain 2 Willpower and are harder to shake."
+
+/singleton/trait/general/jungle_veteran/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("attributes" = list(SKILL_WILLPOWER = 2), "disturbance" = 0.85))
+
+/singleton/trait/general/bush_fighting
+	name = "Bush Fighting"
+	description = "You gain 2 Blade Lore and a stronger grip."
+
+/singleton/trait/general/bush_fighting/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("attributes" = list(SKILL_COMBAT = 2), "strength" = 1.10))
 
 /singleton/trait/general/devil
 	name = "Devil"
@@ -173,6 +189,67 @@
 	description = "You can secure a hold more quickly and keep a struggling prisoner in your grip."
 	grapple_modifiers = list("duration" = 0.90, "strength" = 1.10)
 
+/singleton/trait/general/arbites_suppression
+	name = "Arbites Suppression"
+	description = "You can tighten a hold quickly. Prisoners have a harder time breaking your grip."
+	grapple_modifiers = list("duration" = 0.85, "strength" = 1.15, "resistance" = 1.10)
+
+/singleton/trait/general/ordo_training
+	name = "Inquisitorial Conditioning"
+	description = "You resist mental intrusion and are less likely to suffer disturbances."
+
+/singleton/trait/general/ordo_training/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("mental_resistance" = 5, "disturbance" = 0.85))
+
+/singleton/trait/general/commissariat_drill
+	name = "Commissariat Discipline"
+	description = "You are less likely to suffer disturbances."
+
+/singleton/trait/general/commissariat_drill/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("disturbance" = 0.80))
+
+/singleton/trait/general/mordian_drill
+	name = "Mordian Volley Drill"
+	description = "You shoot more accurately."
+
+/singleton/trait/general/mordian_drill/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("ranged_accuracy_points" = 2))
+
+/singleton/trait/general/kasrkin_endurance
+	name = "Kasrkin Endurance"
+	description = "You spend less stamina sprinting."
+
+/singleton/trait/general/kasrkin_endurance/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("sprint_cost" = 0.85))
+
+/singleton/trait/general/penitent_fury
+	name = "Penitent Fury"
+	description = "You gain 2 Blade Lore and spend less stamina sprinting."
+
+/singleton/trait/general/penitent_fury/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("attributes" = list(SKILL_COMBAT = 2), "sprint_cost" = 0.90))
+
+/singleton/trait/general/sacred_rose_drill
+	name = "Sacred Rose Composure"
+	description = "You resist mental intrusion and shoot more accurately."
+
+/singleton/trait/general/sacred_rose_drill/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("mental_resistance" = 5, "ranged_accuracy_points" = 1))
+
+/singleton/trait/general/tempestus_drill
+	name = "Tempestus Weapons Drill"
+	description = "You steady a newly drawn gun more quickly."
+
+/singleton/trait/general/tempestus_drill/New()
+	..()
+	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("wield_delay" = 0.80))
+
 /singleton/trait/general/rationing
 	name = "Rationing"
 	description = "You can go longer between meals."
@@ -196,6 +273,10 @@
 /singleton/trait/general/close_combat/New()
 	..()
 	modifiers_by_level = list("[TRAIT_LEVEL_EXISTS]" = list("attributes" = list(SKILL_COMBAT = 2), "melee_damage" = 1.08))
+
+/singleton/trait/general/legend
+	name = "Legend"
+	description = "You received 8 extra attribute points and 10 extra combat points when you joined."
 
 /singleton/trait/general/fieldcraft
 	name = "Fieldcraft"

@@ -106,12 +106,12 @@
 	icon_state = "scatter"
 
 /datum/map_template/groomlake/city_hab
-	name = "Upper hab"
-	mappaths = list("maps/random_ruins/exoplanet_ruins/city/hab_upper.dmm")
+	name = "Hab basement"
+	mappaths = list("maps/random_ruins/exoplanet_ruins/city/hab_basement.dmm")
 	base_turf_for_zs = /turf/simulated/floor/plating
 
 /area/city_hab
-	name = "Upper hab"
+	name = "Hab basement"
 	always_unpowered = TRUE
 
 /turf/unsimulated/mineral/hab_rubble

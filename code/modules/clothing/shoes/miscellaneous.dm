@@ -326,6 +326,7 @@
 // Astartes Stuff
 
 /obj/item/clothing/shoes/jackboots/astartes
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/astartes
 	name = "Astartes Mark VII combat boots"
 	desc = "A pair of armoured boots for a Mark VII suit. Each sole is as broad as a man's handspan."
@@ -373,6 +374,7 @@
 
 // Sororitas
 /obj/item/clothing/shoes/jackboots/sisterofbattle
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	name = "Sacred Rose power boots"
 	desc = "White armoured boots of the Order of the Sacred Rose."
@@ -394,6 +396,7 @@
 	)
 
 /obj/item/clothing/shoes/jackboots/sisterofbattle/repentia
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/leather
 	name = "Repentia sandals"
 	desc = "Worn sandals issued to Sisters Repentia."
@@ -588,6 +591,7 @@
 	)
 
 /obj/item/clothing/shoes/scion
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/carapace
 	name = "Tempestus Scion Boots"
 	desc = "Armoured boots belonging to the elite Tempestus Scions."

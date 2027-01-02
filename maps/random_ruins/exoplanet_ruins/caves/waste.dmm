@@ -1,0 +1,51 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile2"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"d" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile4"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/obj/structure/barricade/barrels/three,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/obj/structure/hivedecor/xenos/barrel/red,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"h" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "trash_pile2"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/obj/decal/pit/residue,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"j" = (/obj/decal/cleanable/blood/oil,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"k" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "trash_pile1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"l" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile5"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"m" = (/obj/structure/grille/warhammer,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"n" = (/obj/floor_decal/field/scrap,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"p" = (/obj/decal/pit/rust,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"q" = (/obj/item/exploration_loot/chem_package{pixel_x = 3; pixel_y = -4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"t" = (/obj/structure/grille/warhammer,/obj/structure/sign/warning/toxic_material{pixel_x = -32},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"u" = (/obj/structure/rubble/house,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"v" = (/obj/structure/hivedecor/xenos/barrel/green,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"w" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "technical_pile3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"x" = (/obj/structure/sewers/brokenpipe,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/structure/closet/crate/warhammer/biohazard,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"z" = (/obj/floor_decal/field/rust,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"A" = (/obj/floor_decal/field/stone{icon = 'icons/map_project/furniture_and_decor.dmi'; icon_state = "junk_pile3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"B" = (/obj/floor_decal/industrial/warning,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"C" = (/obj/random/loot/planet_scrap{pixel_x = 4; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"D" = (/obj/floor_decal/field/ruts,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"E" = (/obj/decal/pit/gear{pixel_x = 2; pixel_y = 3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"F" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"G" = (/obj/decal/cleanable/dirt,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"H" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaabbbbbbaaa
+aaaaaabbcdefgbbaa
+aaaaabbhijkglbaaa
+aaaabbmnopoqrbbaa
+aaabstuoovwxbbaaa
+aaabsyooozAbbaaaa
+aabbsooBombbaaaaa
+aabCoyommbaaaaaaa
+aaabDoEFbaaaaaaaa
+aaaaDGHaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+"}

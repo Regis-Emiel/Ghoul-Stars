@@ -27,8 +27,10 @@
 	var/obj/screen/lingchemdisplay
 	var/obj/screen/r_hand_hud_object
 	var/obj/screen/l_hand_hud_object
+	var/obj/screen/inventory/mech_hand_hud_object
 	var/obj/screen/swaphands_hud_object
 	var/obj/screen/action_intent
+	var/fixed_intent_loc
 	var/obj/screen/move_intent
 	var/obj/screen/stamina/stamina_bar
 	var/obj/screen/poise/poise_bar
@@ -55,6 +57,7 @@
 	lingchemdisplay = null
 	r_hand_hud_object = null
 	l_hand_hud_object = null
+	mech_hand_hud_object = null
 	action_intent = null
 	move_intent = null
 	adding = null
@@ -100,8 +103,8 @@
 							S.overlays += "hud_fill"
 			if(slot_s_store)
 				if(H.s_store)
-					for(var/obj/screen/S in all_inv)
-						if(S.name == "back2")
+					for(var/obj/screen/inventory/S in all_inv)
+						if(S.slot_id == slot_s_store)
 							S.overlays += "hud_fill"
 			/* if(slot_tie) no neck slot
 				if(H.tie_slot)
@@ -163,6 +166,11 @@
 			if(10 to 20)			stamina_bar.icon_state = "stamina9"
 			else					stamina_bar.icon_state = "stamina10"
 
+/datum/hud/proc/gear_screen_loc(list/gear)
+	if(mech_hand_hud_object && gear["loc"] == ui_mech_hand)
+		return ui_mech_gear
+	return gear["loc"]
+
 /datum/hud/proc/hidden_inventory_update()
 	if(!mymob) return
 	if(ishuman(mymob))
@@ -172,7 +180,7 @@
 			if(inventory_shown && hud_shown)
 				switch(hud_data["slot"])
 					if(slot_head)
-						if(H.head)      H.head.screen_loc =      hud_data["loc"]
+						if(H.head)      H.head.screen_loc =      gear_screen_loc(hud_data)
 					if(slot_shoes)
 						if(H.shoes)     H.shoes.screen_loc =     hud_data["loc"]
 					if(slot_l_ear)
@@ -186,9 +194,9 @@
 					if(slot_w_uniform)
 						if(H.w_uniform) H.w_uniform.screen_loc = hud_data["loc"]
 					if(slot_wear_suit)
-						if(H.wear_suit) H.wear_suit.screen_loc = hud_data["loc"]
+						if(H.wear_suit) H.wear_suit.screen_loc = gear_screen_loc(hud_data)
 					if(slot_wear_mask)
-						if(H.wear_mask) H.wear_mask.screen_loc = hud_data["loc"]
+						if(H.wear_mask) H.wear_mask.screen_loc = gear_screen_loc(hud_data)
 			else
 				switch(hud_data["slot"])
 					if(slot_head)
@@ -292,8 +300,10 @@
 		if(!full)
 			src.client.screen += src.hud_used.l_hand_hud_object	//we want the hands to be visible
 			src.client.screen += src.hud_used.r_hand_hud_object	//we want the hands to be visible
+			if(hud_used.mech_hand_hud_object)
+				client.screen += hud_used.mech_hand_hud_object
 			src.client.screen += src.hud_used.action_intent		//we want the intent swticher visible
-			src.hud_used.action_intent.screen_loc = ui_acti_alt	//move this to the alternative position, where zone_select usually is.
+			src.hud_used.action_intent.screen_loc = hud_used.fixed_intent_loc || ui_acti_alt
 		else
 			src.client.screen -= src.healths
 			src.client.screen -= src.internals
@@ -317,7 +327,7 @@
 		if(src.gun_setting_icon)
 			src.client.screen |= src.gun_setting_icon
 
-		src.hud_used.action_intent.screen_loc = ui_acti //Restore intent selection to the original position
+		src.hud_used.action_intent.screen_loc = hud_used.fixed_intent_loc || ui_acti
 		src.client.screen += src.zone_sel				//This one is a special snowflake
 
 	hud_used.hidden_inventory_update()
@@ -355,7 +365,7 @@
 			src.client.screen += src.hud_used.hotkeybuttons
 		if(src.internals)
 			src.client.screen |= src.internals
-		src.hud_used.action_intent.screen_loc = ui_acti //Restore intent selection to the original position
+		src.hud_used.action_intent.screen_loc = hud_used.fixed_intent_loc || ui_acti
 
 	hud_used.hidden_inventory_update()
 	hud_used.persistant_inventory_update()

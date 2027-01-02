@@ -327,14 +327,14 @@ This saves us from having to call add_fingerprint() any time something is put in
 		if(slot_l_hand)
 			src.l_hand = W
 			W.equipped(src, slot)
-			W.screen_loc = ui_lhand
+			W.screen_loc = species.hud.left_hand_loc
 			update_inv_l_hand(redraw_mob)
 			if(hand)
 				W.on_active_hand(src)
 		if(slot_r_hand)
 			src.r_hand = W
 			W.equipped(src, slot)
-			W.screen_loc = ui_rhand
+			W.screen_loc = species.hud.right_hand_loc
 			update_inv_r_hand(redraw_mob)
 			if(!hand)
 				W.on_active_hand(src)
@@ -450,7 +450,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 	for(var/s in species.hud.gear)
 		var/list/gear = species.hud.gear[s]
 		if(gear["slot"] == slot)
-			W.screen_loc = gear["loc"]
+			W.screen_loc = hud_used ? hud_used.gear_screen_loc(gear) : gear["loc"]
 	if(W.action_button_name)
 		update_action_buttons()
 
@@ -558,6 +558,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 		to_chat(src, SPAN_WARNING("You need a mechanical arm and working mechadendrites."))
 		return
 	mech_selected = TRUE
+	hud_used?.show_mech_hand(TRUE)
 	if(hud_used?.l_hand_hud_object && hud_used.r_hand_hud_object)
 		hud_used.l_hand_hud_object.icon_state = "l_hand_inactive"
 		hud_used.r_hand_hud_object.icon_state = "r_hand_inactive"
@@ -574,7 +575,9 @@ This saves us from having to call add_fingerprint() any time something is put in
 		hand = !hand
 		var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()
 		M?.refresh_action_button()
-	return ..()
+	. = ..()
+	if(hud_used?.mech_hand_hud_object)
+		hud_used.show_mech_hand(FALSE)
 
 /mob/living/carbon/human/activate_hand(selhand)
 	if(mech_selected)
@@ -605,7 +608,7 @@ This saves us from having to call add_fingerprint() any time something is put in
 	mech_hand = I
 	I.canremove = FALSE
 	I.equipped(src, slot_mech_hand)
-	I.screen_loc = "WEST,SOUTH"
+	I.screen_loc = ui_mech_hand
 	I.add_fingerprint(src)
 	I.on_active_hand(src)
 	var/obj/item/organ/internal/augment/mechadendrites/M = mech_array()

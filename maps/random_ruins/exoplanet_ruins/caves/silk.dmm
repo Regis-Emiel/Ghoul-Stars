@@ -1,0 +1,38 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/obj/decal/cleanable/zygote_entrails{pixel_x = -3; pixel_y = 3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"d" = (/mob/living/simple_animal/hostile/meat/horrorminer/pit/driller,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/obj/decal/pit/ore,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/turf/simulated/mineral/random/high_chance/pass,/area/template_noop)
+"h" = (/obj/structure/mine_support/buckled,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/obj/decal/cleanable/blood/drip{pixel_x = 4; pixel_y = -2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"j" = (/obj/decal/pit/gear{pixel_x = 3; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"k" = (/obj/structure/mine_support,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"l" = (/obj/decal/pit/spalls,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"m" = (/obj/structure/closet/crate/warhammer/mining,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/structure/mine_support/snapped,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/decal/pit,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/obj/structure/closet/crate/warhammer/mining,/obj/decal/pit,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"q" = (/obj/decal/pit,/obj/decal/pit/wreck,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/decal/pit,/obj/decal/cleanable/blood/tracks/body/zygote{entry_dir = 0; dir = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/obj/random/loot/pod_ore{pixel_x = -4; pixel_y = 3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/decal/pit/tailings{pixel_x = -2; pixel_y = 3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/decal/cleanable/blood/tracks/body/zygote{entry_dir = 2; dir = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"v" = (/obj/decal/cleanable/blood/tracks/body/zygote{entry_dir = 2; dir = 0},/obj/decal{icon = 'icons/obj/clothing/obj_feet.dmi'; icon_state = "workboots"; color = "#91877a"; pixel_x = 5; pixel_y = -3; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaabbbbbbaaaaaa
+aaaaaaabbcdefgbaaaaa
+aaabbbhbbebbijkbbbaa
+aablekeelemeeeeenbaa
+aaooooooopqrooooooaa
+aabbkeebsbtuekehbaaa
+aaaabbeebbbueeebaaaa
+aaaaabbeeeeveelbaaaa
+aaaaaabbbbbbbbaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+"}

@@ -45,6 +45,7 @@
 
 /obj/item/shovel/examine(mob/user, distance)
 	. = ..()
+	to_chat(user, SPAN_NOTICE("Use in hand to switch between digging and tilling. Shovel empty tilled soil to level it."))
 	to_chat(user, SPAN_NOTICE("Ctrl-click soft ground to dig a trench, or a trench to fill it."))
 	to_chat(user, SPAN_NOTICE("Ctrl-Shift-click soft ground to raise a parapet. Use the shovel on cloth over loose earth to fill sandbags."))
 

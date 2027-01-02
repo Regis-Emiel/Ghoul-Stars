@@ -10,25 +10,29 @@
 /area/outpost/abandoned)
 "ag" = (
 /obj/structure/table/rack,
-/obj/random/tech_supply,
-/obj/random/bomb_supply,
+/obj/random/loot/tech2,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "ah" = (
 /obj/structure/table/rack,
-/obj/random/tech_supply,
+/obj/random/loot/rarearmorbundle,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "ai" = (
 /obj/random/loot/archeotech/specialist/reactor,
 /obj/structure/table/steel_reinforced,
-/obj/random/loot/frontier_cache/industrial,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "ak" = (
 /obj/structure/table/rack,
-/obj/item/cell/hyper,
-/obj/item/cell/hyper,
+/obj/item/cell/hyper{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/item/cell/hyper{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "am" = (
@@ -40,21 +44,30 @@
 	dir = 4
 	},
 /obj/machinery/door/window/brigdoor/southleft,
-/obj/random/loot/lootcontraband,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "an" = (
-/obj/random/loot/archeotech/vault/forge,
 /obj/machinery/mech_recharger,
 /obj/machinery/door/window/brigdoor/southright,
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/random/loot/tech2,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "ap" = (
 /obj/structure/table,
+/obj/item/screwdriver{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/obj/item/stock_parts/circuitboard/broken{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/wirecutters{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/abandoned)
 "aq" = (
@@ -81,7 +94,14 @@
 /area/outpost/abandoned)
 "aw" = (
 /obj/structure/table/glass,
-/obj/item/newspaper,
+/obj/item/newspaper{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2{
+	pixel_x = 7;
+	pixel_y = -5
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "ax" = (
@@ -97,10 +117,6 @@
 /area/outpost/abandoned)
 "aB" = (
 /obj/machinery/papershredder,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/outpost/abandoned)
-"aC" = (
-/obj/structure/table/glass,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "aD" = (
@@ -141,7 +157,14 @@
 /area/outpost/abandoned)
 "aM" = (
 /obj/structure/table/glass,
-/obj/item/pen,
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -3
+	},
+/obj/item/paper{
+	pixel_x = -4;
+	pixel_y = 2
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "aN" = (
@@ -174,23 +197,22 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/abandoned)
-"aT" = (
-/obj/random/tool,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/outpost/abandoned)
-"aU" = (
-/obj/random/material,
-/turf/simulated/floor/warhammer/plating,
-/area/outpost/abandoned)
 "aV" = (
 /obj/machinery/constructable_frame/computerframe,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "aW" = (
 /obj/structure/table/glass,
-/obj/item/paper_bin,
+/obj/item/paper_bin{
+	pixel_x = -5;
+	pixel_y = 3
+	},
 /obj/machinery/light/small{
 	dir = 8
+	},
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
@@ -204,9 +226,16 @@
 /area/outpost/abandoned)
 "aZ" = (
 /obj/structure/table/glass,
-/obj/item/paper_bin,
+/obj/item/paper_bin{
+	pixel_x = 5;
+	pixel_y = 3
+	},
 /obj/machinery/light/small{
 	dir = 4
+	},
+/obj/item/reagent_containers/glass/beaker{
+	pixel_x = -6;
+	pixel_y = -3
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
@@ -230,11 +259,14 @@
 /area/outpost/abandoned)
 "bf" = (
 /obj/structure/table/glass,
-/obj/item/cell/potato,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/outpost/abandoned)
-"bg" = (
-/obj/item/pen,
+/obj/item/device/multitool{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/cell/standard{
+	pixel_x = 7;
+	pixel_y = -4
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "bh" = (
@@ -245,6 +277,7 @@
 /area/outpost/abandoned)
 "bi" = (
 /obj/structure/table/rack,
+/obj/random/loot/lootcontraband,
 /turf/simulated/floor/tiled/freezer,
 /area/outpost/abandoned)
 "bj" = (
@@ -261,7 +294,7 @@
 /area/outpost/abandoned)
 "bm" = (
 /obj/structure/table/steel_reinforced,
-/obj/random/loot/rarearmorbundle,
+/obj/random/loot/archeotech/vault/forge,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "bn" = (
@@ -281,10 +314,6 @@
 "bq" = (
 /obj/machinery/door/airlock/glass/science,
 /obj/structure/barricade,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/outpost/abandoned)
-"br" = (
-/obj/structure/table/steel,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "bv" = (
@@ -341,6 +370,7 @@
 /area/outpost/abandoned)
 "bG" = (
 /obj/structure/table/steel,
+/obj/random/tech_supply,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "bI" = (
@@ -408,6 +438,7 @@
 	dir = 5
 	},
 /obj/decal/cleanable/dirt,
+/obj/random/loot/frontier_cache/medical,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "cc" = (
@@ -438,13 +469,12 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
-"cf" = (
-/obj/random/loot/randomcolonyitems,
-/turf/simulated/floor/warhammer/darkwood,
-/area/outpost/abandoned)
 "cg" = (
 /obj/decal/cleanable/dirt,
-/obj/item/ammo_casing/magnum,
+/obj/item/ammo_casing/magnum{
+	pixel_x = -4;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "ch" = (
@@ -497,17 +527,27 @@
 "co" = (
 /obj/structure/table/woodentable,
 /obj/decal/cleanable/dirt,
-/obj/random/trash,
 /obj/random/loot/valuableloot,
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "cp" = (
 /obj/structure/table/woodentable,
-/obj/item/board,
+/obj/item/board{
+	pixel_x = -3;
+	pixel_y = 1
+	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "cq" = (
 /obj/structure/table/woodentable,
+/obj/item/storage/box/checkers{
+	pixel_x = -6;
+	pixel_y = 1
+	},
+/obj/item/reagent_containers/food/drinks/glass2{
+	pixel_x = 7;
+	pixel_y = 3
+	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "cr" = (
@@ -646,13 +686,12 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "cZ" = (
-/obj/random/loot/archeotech/forge,
 /obj/decal/cleanable/dirt,
 /obj/random/loot/frontier_cache/industrial,
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "da" = (
-/obj/structure/sign/poster{
+/obj/structure/sign/mechanicus{
 	pixel_y = -32
 	},
 /obj/decal/cleanable/dirt,
@@ -762,7 +801,7 @@
 "dx" = (
 /obj/floor_decal/spline/fancy/wood,
 /obj/structure/table/woodentable,
-/obj/random/loot/randomcolonyitems,
+/obj/random/loot/frontier_cache/survival,
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "dA" = (
@@ -822,7 +861,7 @@
 "dJ" = (
 /obj/decal/cleanable/liquid_fuel,
 /obj/structure/table/steel,
-/obj/random/bomb_supply,
+/obj/random/loot/frontier_cache/industrial,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "dK" = (
@@ -856,7 +895,7 @@
 /area/outpost/abandoned)
 "dP" = (
 /obj/structure/closet/crate/large,
-/obj/random/loot/randomcolonyitems,
+/obj/random/loot/frontier_cache/industrial,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "dQ" = (
@@ -869,6 +908,14 @@
 "dR" = (
 /obj/structure/table/woodentable{
 	icon_state = "solid_flip0"
+	},
+/obj/item/paper{
+	pixel_x = -2;
+	pixel_y = 4
+	},
+/obj/item/device/radio/off{
+	pixel_x = 7;
+	pixel_y = -5
 	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
@@ -944,7 +991,10 @@
 /area/outpost/abandoned)
 "eg" = (
 /obj/decal/cleanable/cobweb2,
-/obj/item/ammo_magazine/pistol/small,
+/obj/item/ammo_magazine/pistol/small{
+	pixel_x = 4;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "eh" = (
@@ -1048,12 +1098,7 @@
 /area/outpost/abandoned)
 "eB" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/red,
-/obj/item/ammo_magazine/pistol/small,
 /turf/simulated/floor/warhammer/plating,
-/area/outpost/abandoned)
-"eC" = (
-/obj/item/ammo_magazine/pistol/small,
-/turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "eD" = (
 /obj/decal/cleanable/blood,
@@ -1215,20 +1260,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/red,
 /turf/simulated/floor/warhammer/plating,
 /area/outpost/abandoned)
-"fc" = (
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/blood,
-/obj/item/ammo_magazine/pistol/small,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/outpost/abandoned)
 "fd" = (
 /obj/decal/cleanable/blood,
-/obj/item/ammo_magazine/pistol/small,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/outpost/abandoned)
-"fi" = (
-/obj/item/pen,
-/obj/decal/cleanable/dirt,
+/obj/item/ammo_magazine/pistol/small{
+	pixel_x = -5;
+	pixel_y = 4
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fj" = (
@@ -1289,18 +1326,13 @@
 "fv" = (
 /obj/decal/cleanable/dirt,
 /obj/decal/remains,
+/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fw" = (
 /obj/decal/cleanable/dirt,
 /obj/random/trash,
 /turf/simulated/floor/warhammer/plating,
-/area/outpost/abandoned)
-"fx" = (
-/obj/decal/cleanable/dirt,
-/obj/decal/cleanable/dirt,
-/obj/item/ammo_magazine/pistol/small,
-/turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fy" = (
 /obj/floor_decal/asteroid,
@@ -1318,7 +1350,6 @@
 /area/outpost/abandoned)
 "fB" = (
 /obj/structure/table/steel,
-/obj/item/paper_bin,
 /obj/machinery/door/window/northleft,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
@@ -1327,7 +1358,10 @@
 /obj/structure/window/reinforced{
 	dir = 1
 	},
-/obj/item/gun/energy/taser,
+/obj/item/gun/projectile/pistol/holdout{
+	pixel_x = -3;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fD" = (
@@ -1335,6 +1369,14 @@
 	dir = 1
 	},
 /obj/structure/table,
+/obj/item/ammo_magazine/pistol/small{
+	pixel_x = -5;
+	pixel_y = -2
+	},
+/obj/item/ammo_magazine/pistol/small{
+	pixel_x = 5;
+	pixel_y = 1
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fE" = (
@@ -1382,7 +1424,6 @@
 	pixel_y = -32;
 	reason_broken = 1
 	},
-/mob/living/simple_animal/hostile/daemon/zygote,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fO" = (
@@ -1424,7 +1465,14 @@
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/reagent_containers/food/drinks/flask/vacuumflask,
+/obj/item/reagent_containers/food/drinks/flask/vacuumflask{
+	pixel_x = 3;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2{
+	pixel_x = -6;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
 "fV" = (
@@ -2106,7 +2154,10 @@
 	dir = 4
 	},
 /obj/decal/cleanable/dirt,
-/obj/item/ammo_casing/magnum,
+/obj/item/ammo_casing/magnum{
+	pixel_x = 3;
+	pixel_y = 6
+	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "rb" = (
@@ -2117,7 +2168,10 @@
 /obj/decal/cleanable/dirt,
 /obj/decal/cleanable/dirt,
 /obj/decal/cleanable/dirt,
-/obj/item/ammo_casing/magnum,
+/obj/item/ammo_casing/magnum{
+	pixel_x = 5;
+	pixel_y = -2
+	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "sb" = (
@@ -2128,6 +2182,7 @@
 /obj/machinery/button/blast_door{
 	id_tag = "mars_blast"
 	},
+/obj/random/loot/archeotech/forge,
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 "tb" = (
@@ -2208,6 +2263,14 @@
 "XS" = (
 /obj/floor_decal/spline/fancy/wood,
 /obj/structure/table/woodentable,
+/obj/item/trash/snack_bowl{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/material/kitchen/utensil/fork{
+	pixel_x = 7;
+	pixel_y = 0
+	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/outpost/abandoned)
 
@@ -2223,6 +2286,70 @@
 /obj/decal/cleanable/dirt,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/outpost/abandoned)
+"za" = (
+/obj/structure/table/woodentable,
+/obj/random/loot/frontier_cache/civilian,
+/turf/simulated/floor/warhammer/darkwood,
+/area/outpost/abandoned)
+"zb" = (
+/obj/structure/table/woodentable{
+	icon_state = "solid_flip0"
+	},
+/obj/item/ammo_magazine/pistol/small{
+	pixel_x = -6;
+	pixel_y = -3
+	},
+/obj/item/ammo_magazine/pistol/small{
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/outpost/abandoned)
+"zc" = (
+/obj/structure/table/woodentable{
+	icon_state = "solid_flip0"
+	},
+/obj/item/paper_bin{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = -5
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/outpost/abandoned)
+"zd" = (
+/obj/structure/table,
+/obj/random/tool,
+/turf/simulated/floor/warhammer/plating,
+/area/outpost/abandoned)
+"ze" = (
+/obj/structure/table,
+/obj/random/material,
+/turf/simulated/floor/warhammer/plating,
+/area/outpost/abandoned)
+"zf" = (
+/obj/decal/cleanable/dirt,
+/obj/item/ammo_casing/magnum{
+	pixel_x = -7;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/outpost/abandoned)
+"zg" = (
+/obj/structure/table/glass,
+/obj/item/reagent_containers/glass/beaker{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/glass/beaker{
+	pixel_x = 5;
+	pixel_y = 4
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/outpost/abandoned)
+
 (1,1,1) = {"
 aa
 aa
@@ -14231,11 +14358,11 @@ af
 af
 af
 af
-br
+bG
 bG
 bx
 bW
-cg
+zf
 qb
 cZ
 cG
@@ -14835,7 +14962,7 @@ af
 ay
 bx
 bx
-bg
+bx
 af
 bQ
 bQ
@@ -15655,9 +15782,9 @@ af
 af
 af
 ef
-eC
-fc
-fx
+bx
+bN
+bL
 bL
 bQ
 bQ
@@ -15842,10 +15969,10 @@ aa
 aa
 aa
 af
-aC
+ax
 aM
 aZ
-ax
+zg
 af
 aA
 bx
@@ -19491,7 +19618,7 @@ af
 cN
 cQ
 cQ
-dR
+zc
 el
 eJ
 bx
@@ -19679,10 +19806,10 @@ aa
 aa
 aa
 af
-ap
+ze
 ap
 aS
-ap
+zd
 gm
 af
 aA
@@ -19690,7 +19817,7 @@ bx
 aA
 bx
 af
-cq
+za
 wb
 cQ
 dS
@@ -19883,7 +20010,7 @@ aa
 af
 aq
 gm
-aT
+bx
 bx
 aa
 aa
@@ -20296,13 +20423,13 @@ aa
 bx
 bQ
 af
-cf
 cQ
 cQ
-dR
+cQ
+zb
 af
 bx
-fi
+bQ
 bQ
 bx
 bx
@@ -20489,7 +20616,7 @@ aa
 af
 at
 gm
-aU
+gm
 bx
 gm
 af

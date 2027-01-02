@@ -8,6 +8,37 @@
 	prefix = "maps/away/"
 	skip_main_unit_tests = "Is an away site."
 
+// Fixed encounters. Unmarked guards and ambushers wait for contact.
+/datum/map_template/ruin/away_site/proc/setup_patrols(list/atoms)
+	var/datum/ai_hordes/patrols = new
+	for(var/mob/living/simple_animal/hostile/M in atoms)
+		var/datum/ai_holder/brain = M.ai_holder
+		if(!brain)
+			continue
+		brain.run_hearing = 0
+		var/obj/landmark/away_patrol/mark = locate() in M.loc
+		if(mark)
+			patrols.join(brain, mark.type)
+		else
+			brain.shot_hearing = 0
+	for(var/obj/landmark/away_patrol/mark in atoms)
+		qdel(mark)
+
+/obj/landmark/away_patrol
+	icon = 'icons/effects/crayondecal.dmi'
+
+/obj/landmark/away_patrol/altar
+	name = "Altar guards"
+	icon_state = "a"
+
+/obj/landmark/away_patrol/relay
+	name = "Relay beasts"
+	icon_state = "r"
+
+/obj/landmark/away_patrol/voidsuits
+	name = "Voidsuit storage brood"
+	icon_state = "v"
+
 /datum/map_template/ruin/away_site/after_load(z)
 	var/obj/overmap/visitable/sector/site = map_sectors["[z]"]
 	if(istype(site) && !istype(site, /obj/overmap/visitable/sector/exoplanet))
@@ -64,8 +95,10 @@
 		site.berth_level = level
 
 // Lighting overlays can remain in vacuum after a shuttle has left.
-/proc/space_berth_obstructed(turf/T, obj/shuttle_landmark/marker)
+/proc/space_berth_obstructed(turf/T, obj/shuttle_landmark/marker, shared_dock = FALSE)
 	for(var/atom/movable/obstacle in T)
+		if(shared_dock && istype(obstacle, /obj/shuttle_landmark) && !istype(obstacle, /obj/shuttle_landmark/space_berth))
+			continue
 		if(obstacle != marker && !isobserver(obstacle) && !istype(obstacle, /atom/movable/lighting_overlay))
 			return TRUE
 	return FALSE

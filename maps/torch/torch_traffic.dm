@@ -7,10 +7,24 @@
 /obj/overmap/visitable/ship/proc/exterior_berth(obj/shuttle_landmark/point)
 	return point && map_sectors["[point.z]"] == src && (istype(point, /obj/shuttle_landmark/space_berth/vessel) || istype(point, /obj/shuttle_landmark/demeter/start/berth))
 
+/obj/overmap/visitable/ship/torch/proc/accepts_arrival(datum/shuttle/craft, obj/shuttle_landmark/point)
+	if(!grounded)
+		return TRUE
+	// Lifts and escape pods also use shuttle landmarks.
+	if(istype(craft, /datum/shuttle/autodock/ferry/escape_pod))
+		return TRUE
+	if(istype(craft, /datum/shuttle/autodock/ferry) && istype(point, /obj/shuttle_landmark/lift))
+		return TRUE
+	if(craft == SSshuttle.shuttles["Charon"])
+		return point.landmark_tag == "nav_hangar_charon"
+	if(craft == SSshuttle.shuttles["Guppy"])
+		return point.landmark_tag == "nav_hangar_guppy"
+	return FALSE
+
 /obj/overmap/visitable/ship/torch/exterior_berth(obj/shuttle_landmark/point)
 	if(!point || map_sectors["[point.z]"] != src)
 		return FALSE
-	if(istype(point, /obj/shuttle_landmark/dauntless_berth) || istype(point, /obj/shuttle_landmark/demeter/start/berth))
+	if(istype(point, /obj/shuttle_landmark/dauntless_exterior) || istype(point, /obj/shuttle_landmark/dauntless_berth) || istype(point, /obj/shuttle_landmark/demeter/start/berth))
 		return TRUE
 	// The aft airlock is the one public physical dock.
 	return (point in generic_waypoints) && point.landmark_tag != "nav_vox_raider_dock" && !point.docking_controller

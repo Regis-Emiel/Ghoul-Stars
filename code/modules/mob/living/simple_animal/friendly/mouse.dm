@@ -113,10 +113,13 @@
 	desc = "Captain General. King of card games."
 	maxhealth = 300
 	health = 300
-	blocky = 35
-	dodgey = 40
 	natural_weapon = /obj/item/natural_weapon/claws/strong
-	ai_holder = /datum/ai_holder/simple_animal/melee/champion
+	ai_holder = /datum/ai_holder/simple_animal/melee/champion/kitten
+
+/datum/ai_holder/simple_animal/melee/champion/kitten
+	can_breakthrough = FALSE
+	violent_breakthrough = FALSE
+	destructive = FALSE
 
 /mob/living/simple_animal/passive/mouse/rat
 	icon = 'icons/map_project/port/temperance_fauna.dmi'
@@ -127,10 +130,7 @@
 	maxhealth = 20
 	health = 20
 
-	ai_holder = /datum/ai_holder/simple_animal/melee/evasive
-
 /mob/living/simple_animal/passive/mouse/rat/chill
-	ai_holder = /datum/ai_holder/simple_animal/passive/mouse
 
 /datum/ai_holder/simple_animal/passive/mouse
 	speak_chance = 1

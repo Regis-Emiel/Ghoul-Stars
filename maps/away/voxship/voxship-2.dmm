@@ -23,7 +23,7 @@
 /turf/simulated/wall/r_wall/hull/vox,
 /area/voxship/thrusters)
 "af" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 8
 	},
 /turf/simulated/floor/reinforced{
@@ -135,7 +135,7 @@
 /turf/simulated/wall/r_wall/hull/vox,
 /area/voxship/fore)
 "as" = (
-/obj/paint/meatstation/lab,
+/obj/paint/vox,
 /obj/machinery/pointdefense{
 	initial_id_tag = "Xenos"
 	},
@@ -169,9 +169,6 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "ax" = (
-/obj/machinery/ion_engine{
-	dir = 8
-	},
 /obj/paint/vox,
 /turf/simulated/wall/r_wall/hull/vox,
 /area/voxship/fore)
@@ -220,16 +217,31 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "aJ" = (
-/obj/structure/table/rack,
-/obj/item/gun/energy/darkmatter,
-/obj/item/gun/launcher/alien/spikethrower,
-/obj/item/gun/launcher/alien/slugsling,
+/obj/structure/table/rack/dark,
+/obj/item/gun/energy/darkmatter{
+	pixel_x = -1;
+	pixel_y = 7
+	},
+/obj/item/gun/launcher/alien/spikethrower{
+	pixel_x = 1;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "aK" = (
-/obj/structure/table/rack,
-/obj/item/slugegg,
-/obj/item/slugegg,
+/obj/structure/table/rack/dark,
+/obj/item/gun/launcher/alien/slugsling{
+	pixel_x = -2;
+	pixel_y = 6
+	},
+/obj/item/slugegg{
+	pixel_x = -8;
+	pixel_y = -8
+	},
+/obj/item/slugegg{
+	pixel_x = 8;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "aL" = (
@@ -425,21 +437,38 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bi" = (
-/obj/structure/table/rack,
-/obj/item/clothing/head/helmet/space/vox/pressure,
-/obj/item/clothing/mask/gas/swat/vox,
-/obj/item/clothing/suit/space/vox/pressure,
+/obj/structure/table/rack/dark,
+/obj/item/clothing/suit/space/vox/pressure{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/item/clothing/head/helmet/space/vox/pressure{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/clothing/mask/gas/swat/vox{
+	pixel_x = 8;
+	pixel_y = -8
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bj" = (
-/obj/random/junk,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bk" = (
-/obj/structure/table/rack,
-/obj/item/clothing/head/helmet/space/vox/carapace,
-/obj/item/clothing/mask/gas/swat/vox,
-/obj/item/clothing/suit/space/vox/carapace,
+/obj/structure/table/rack/dark,
+/obj/item/clothing/suit/space/vox/carapace{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/item/clothing/head/helmet/space/vox/carapace{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/clothing/mask/gas/swat/vox{
+	pixel_x = 8;
+	pixel_y = -8
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bl" = (
@@ -457,7 +486,6 @@
 /area/voxship/scavship)
 "bm" = (
 /obj/decal/cleanable/filth,
-/obj/submap_landmark/spawnpoint/captive,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "bn" = (
@@ -471,8 +499,7 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "bo" = (
-/obj/decal/cleanable/filth,
-/obj/submap_landmark/spawnpoint/captivecatachan,
+/obj/submap_landmark/spawnpoint/voxship_crew,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "bp" = (
@@ -627,10 +654,19 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bJ" = (
-/obj/structure/table/rack,
-/obj/item/clothing/head/helmet/space/vox/stealth,
-/obj/item/clothing/mask/gas/swat/vox,
-/obj/item/clothing/suit/space/vox/stealth,
+/obj/structure/table/rack/dark,
+/obj/item/clothing/suit/space/vox/stealth{
+	pixel_x = -5;
+	pixel_y = 0
+	},
+/obj/item/clothing/head/helmet/space/vox/stealth{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/clothing/mask/gas/swat/vox{
+	pixel_x = 8;
+	pixel_y = -8
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bK" = (
@@ -642,20 +678,40 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bM" = (
-/obj/structure/table/rack,
-/obj/item/clothing/head/helmet/space/vox/medic,
-/obj/item/clothing/mask/gas/swat/vox,
-/obj/item/clothing/suit/space/vox/medic,
+/obj/structure/table/rack/dark,
+/obj/item/tank/oxygen{
+	pixel_x = -7;
+	pixel_y = 1
+	},
+/obj/item/tank/oxygen{
+	pixel_x = 7;
+	pixel_y = 1
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bN" = (
-/obj/decal/cleanable/filth,
+/obj/structure/table/steel_reinforced,
+/obj/item/weldingtool/mini{
+	pixel_x = -5;
+	pixel_y = -6
+	},
+/obj/item/stack/cable_coil{
+	pixel_x = 6;
+	pixel_y = 5
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "bO" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/item/paper/abductor/note_1,
-/obj/decal/remains,
+/obj/structure/table/steel_reinforced,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/device/multitool{
+	pixel_x = 7;
+	pixel_y = -8
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "bP" = (
@@ -710,7 +766,6 @@
 /area/voxship/fore)
 "bX" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/random/junk,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "bY" = (
@@ -739,15 +794,21 @@
 /area/voxship/scavship)
 "cd" = (
 /obj/structure/table/reinforced,
-/obj/item/screwdriver,
-/obj/item/crowbar,
-/obj/machinery/recharger,
-/obj/decal/cleanable/cobweb,
-/obj/gibspawner/robot,
+/obj/item/screwdriver{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/obj/item/crowbar{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/obj/machinery/recharger{
+	pixel_y = 7
+	},
 /turf/simulated/floor/plating/vox,
 /area/voxship/scavship)
 "ce" = (
-/obj/structure/table/reinforced,
+/obj/structure/closet/crate/warhammer/xenos,
 /obj/random/single/color/cable_coil,
 /obj/random/single/color/cable_coil,
 /obj/random/single/color/cable_coil,
@@ -833,19 +894,20 @@
 /turf/simulated/floor/warhammer/necro1,
 /area/voxship/thrusters)
 "cs" = (
-/obj/machinery/computer/ship/engines,
+/obj/structure/virology/console_broken,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/engineering)
 "ct" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/machinery/computer/shuttle_control/explore/vox_ship,
+/obj/item/material/shard{
+	pixel_x = -6;
+	pixel_y = 5
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "cu" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/decal/cleanable/filth,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/gibspawner/robot,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "cv" = (
@@ -1036,7 +1098,6 @@
 	},
 /obj/structure/catwalk,
 /obj/machinery/door/airlock/warhammer/engineering,
-/obj/structure/barricade/boards,
 /turf/simulated/floor/plating/vox,
 /area/voxship/engineering)
 "cK" = (
@@ -1168,7 +1229,7 @@
 	pixel_x = -26;
 	pixel_y = -8
 	},
-/obj/machinery/computer/ship/engines,
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "cV" = (
@@ -1183,8 +1244,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/random/drinkbottle,
-/obj/item/reagent_containers/food/drinks/glass2/flute,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "cW" = (
@@ -1207,7 +1266,6 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/obj/shuttle_landmark/vox_base/hangar/vox_ship,
 /obj/machinery/hologram/holopad/longrange,
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
@@ -1261,7 +1319,6 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/warhammer/command/ancient,
-/obj/structure/barricade/boards,
 /turf/simulated/floor/plating/vox,
 /area/voxship/fore)
 "db" = (
@@ -1322,7 +1379,7 @@
 	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/item/pyre/self_lit/church,
+/obj/structure/closet/crate/warhammer/freezer/rations/scavenged,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "dh" = (
@@ -1391,15 +1448,12 @@
 	dir = 1
 	},
 /obj/item/archaeological_find/remains/xeno,
-/obj/item/gun/energy/sonic,
 /obj/decal/cleanable/blood/xeno,
 /obj/item/clothing/gloves/vox,
 /turf/simulated/floor/warhammer/necro1,
 /area/voxship/thrusters)
 "dq" = (
-/obj/machinery/computer/ship/sensors/vox{
-	dir = 1
-	},
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
 /obj/machinery/alarm/vox{
 	dir = 4;
 	pixel_x = -16
@@ -1460,25 +1514,14 @@
 /obj/floor_decal/borderfloorblack{
 	dir = 8
 	},
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "NW"
-	},
-/obj/item/remains/xeno,
-/obj/decal/cleanable/blood/xeno,
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "dw" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "N"
-	},
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "dx" = (
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "SE"
-	},
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "dy" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -1587,7 +1630,7 @@
 /area/voxship/fore)
 "dS" = (
 /obj/structure/bed,
-/obj/item/bedsheet/mime,
+/obj/item/bedsheet/purple,
 /obj/structure/curtain/open/bed,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
@@ -1604,10 +1647,7 @@
 /obj/floor_decal/borderfloorblack/corner{
 	dir = 1
 	},
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "W"
-	},
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "dV" = (
 /obj/machinery/atmospherics/pipe/vent/high_volume{
@@ -1619,22 +1659,11 @@
 /area/voxship/scavship)
 "dW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/effect/floor_decal/warhammer/sigil,
-/obj/item/remains/xeno,
-/obj/decal/cleanable/blood/xeno,
-/obj/fake_fire/bluespace{
-	lifetime = 1000;
-	pressure = 500;
-	name = "chaos fire"
-	},
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "dX" = (
 /obj/random/loot/randomsupply/engineering,
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "E"
-	},
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "dY" = (
 /obj/decal/cleanable/filth,
@@ -1754,7 +1783,7 @@
 /area/voxship/thrusters)
 "el" = (
 /obj/structure/bed,
-/obj/item/bedsheet/hos,
+/obj/item/bedsheet/green,
 /obj/structure/curtain/open/bed,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
@@ -1769,11 +1798,9 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "eo" = (
-/obj/decal/cleanable/cobweb,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/kitchenspike,
-/obj/decal/cleanable/blood,
-/obj/gibspawner/human,
+/obj/structure/table/steel_reinforced,
+/obj/item/storage/firstaid/surgery,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/voxship/fore)
 "ep" = (
@@ -1801,10 +1828,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "S"
-	},
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "eu" = (
 /obj/random/junk,
@@ -2109,7 +2133,7 @@
 /area/voxship/thrusters)
 "fh" = (
 /obj/structure/bed,
-/obj/item/bedsheet/rd,
+/obj/item/bedsheet/brown,
 /obj/structure/curtain/open/bed,
 /obj/item/bikehorn/rubberducky,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
@@ -2243,8 +2267,6 @@
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/voxship/fore)
 "fz" = (
-/obj/decal/cleanable/blood/xeno,
-/obj/item/remains/xeno,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/voxship/fore)
 "fA" = (
@@ -2347,7 +2369,7 @@
 /turf/space,
 /area/space)
 "fT" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/space,
@@ -2418,15 +2440,6 @@
 	},
 /turf/simulated/floor/plating/vox,
 /area/voxship/engineering)
-"gd" = (
-/obj/overmap/visitable/ship/landable/vox_ship,
-/turf/space,
-/area/space)
-"ge" = (
-/obj/structure/fuel_port,
-/obj/paint/vox,
-/turf/simulated/wall/r_wall/hull/vox,
-/area/voxship/engineering)
 "gf" = (
 /obj/structure/cable{
 	d1 = 4;
@@ -2436,9 +2449,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/obj/machinery/computer/ship/helm{
-	dir = 4
-	},
+/obj/structure/virology/console_broken,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/fore)
 "gg" = (
@@ -2542,7 +2553,7 @@
 	},
 /area/voxship/engineering)
 "gr" = (
-/obj/submap_landmark/spawnpoint/captiveheretek,
+/obj/submap_landmark/spawnpoint/voxship_crew,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "gs" = (
@@ -2554,7 +2565,6 @@
 /area/voxship/fore)
 "gu" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/decal/cleanable/filth,
 /obj/structure/cable{
 	d1 = 1;
 	d2 = 2;
@@ -2616,7 +2626,9 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/machinery/door/airlock/warhammer/command,
+/obj/machinery/door/airlock/warhammer/command{
+	welded = 1
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "gC" = (
@@ -2719,7 +2731,7 @@
 	},
 /area/voxship/shuttle)
 "gL" = (
-/obj/paint/meatstation/lab,
+/obj/paint/vox,
 /turf/simulated/wall/ocp_wall,
 /area/voxship/shuttle)
 "gM" = (
@@ -2755,6 +2767,10 @@
 	icon_state = "4-8"
 	},
 /obj/item/stock_parts/micro_laser/ultra,
+/obj/item/tank/oxygen_emergency_double,
+/obj/item/tank/oxygen_emergency_double,
+/obj/item/tank/oxygen_emergency_double,
+
 /obj/item/stock_parts/matter_bin/adv,
 /obj/item/stock_parts/circuitboard/biogenerator,
 /obj/item/stock_parts/matter_bin/super,
@@ -2767,7 +2783,6 @@
 /obj/item/solar_assembly,
 /obj/item/solar_assembly,
 /obj/structure/closet/crate/warhammer/xenos,
-/obj/item/clothing/suit/armor/grim/storage/hooded/mechanicus/bondsman,
 /obj/item/tank/jetpack/carbondioxide,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
@@ -2828,9 +2843,6 @@
 	pixel_y = -32
 	},
 /obj/structure/closet/crate/warhammer/freezer/rations/scavenged,
-/obj/item/tank/oxygen_emergency_double,
-/obj/item/tank/oxygen_emergency_double,
-/obj/item/tank/oxygen_emergency_double,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
 	},
@@ -2957,12 +2969,11 @@
 /obj/floor_decal/industrial/outline/yellow,
 /obj/machinery/light/spot,
 /obj/random/loot/sidearmbundle,
-/obj/random/clothing,
-/obj/random/clothing,
+/obj/item/clothing/under/vox/vox_casual,
+/obj/item/clothing/under/vox/vox_robes,
 /obj/random/loot/tech2,
 /obj/item/clothing/suit/armor/seolarmor,
 /obj/structure/closet/crate/warhammer/xenos,
-/obj/item/clothing/suit/armor/grim/storage/hooded/mechanicus/bondsman,
 /obj/item/tank/jetpack/carbondioxide,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
@@ -3094,18 +3105,23 @@
 	},
 /area/voxship/shuttle)
 "iK" = (
-/obj/item/device/radio/hailing,
-/obj/item/device/radio/hailing,
-/obj/item/device/radio/hailing,
-/obj/item/device/radio/hailing,
-/obj/item/device/radio/hailing,
-/obj/item/paper_bin,
-/obj/item/welder_tank/huge,
-/obj/structure/table/warhammer/shrine,
+/obj/item/device/radio/hailing{
+	pixel_x = -8;
+	pixel_y = 5
+	},
+/obj/item/device/radio/hailing{
+	pixel_x = 8;
+	pixel_y = 5
+	},
+/obj/item/device/scanner/gas{
+	pixel_x = 0;
+	pixel_y = -7
+	},
+/obj/structure/table/steel_reinforced,
 /turf/simulated/floor/seolite,
 /area/voxship/shuttle)
 "iM" = (
-/obj/paint/meatstation/lab,
+/obj/paint/vox,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
@@ -3235,10 +3251,6 @@
 "kL" = (
 /obj/floor_decal/industrial/outline/yellow,
 /obj/structure/cable/cyan,
-/obj/machinery/camera/network/exploration_shuttle{
-	c_tag = "Charon - Cockpit";
-	dir = 1
-	},
 /obj/structure/handrail{
 	dir = 1
 	},
@@ -3284,7 +3296,7 @@
 	dir = 1;
 	pixel_y = 24
 	},
-/obj/structure/table/warhammer/shrine,
+/obj/structure/table/steel_reinforced,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
 	},
@@ -3306,15 +3318,12 @@
 	},
 /area/voxship/shuttle)
 "ny" = (
-/obj/item/storage/belt/utility/full,
-/obj/item/storage/box/glowsticks,
 /obj/structure/table/rack/dark,
-/obj/item/clothing/accessory/armor_plate/bodyglove,
-/obj/item/clothing/accessory/armor_plate/bodyglove,
-/obj/item/clothing/accessory/armor_plate/bodyglove,
-/obj/item/clothing/accessory/armor_plate/bodyglove,
-/obj/item/clothing/accessory/armor_plate/bodyglove,
-/obj/item/clothing/accessory/armor_plate/bodyglove,
+/obj/item/gun/energy/sonic,
+/obj/item/storage/box/glowsticks{
+	pixel_x = -8;
+	pixel_y = -7
+	},
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
 	},
@@ -3447,6 +3456,15 @@
 /area/voxship/shuttle)
 "sm" = (
 /obj/decal/cleanable/dirt,
+/obj/item/storage/belt/utility/full,
+/obj/item/storage/toolbox/mechanical,
+/obj/item/weldingtool/mini,
+/obj/random/tech_supply,
+/obj/random/tech_supply,
+/obj/random/tech_supply,
+/obj/random/tech_supply,
+/obj/random/tech_supply,
+
 /obj/item/storage/briefcase/inflatable,
 /obj/item/storage/briefcase/inflatable,
 /obj/item/device/geiger,
@@ -3519,7 +3537,6 @@
 /obj/item/book/manual/engineering_construction,
 /obj/item/stack/material/steel/ten,
 /obj/structure/closet/crate/warhammer/xenos,
-/obj/item/clothing/suit/armor/grim/storage/hooded/mechanicus/bondsman,
 /obj/item/tank/jetpack/carbondioxide,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
@@ -3536,7 +3553,14 @@
 /area/voxship/shuttle)
 "ua" = (
 /obj/structure/table/steel,
-/obj/item/storage/box/ammo/flashshells,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle{
+	pixel_x = 7;
+	pixel_y = 5
+	},
+/obj/random/mre{
+	pixel_x = -6;
+	pixel_y = -4
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/voxship/scavship)
 "wj" = (
@@ -3634,6 +3658,13 @@
 	},
 /area/voxship/shuttle)
 "xu" = (
+/obj/random/firstaid,
+/obj/random/medical,
+/obj/random/medical,
+/obj/random/medical,
+/obj/random/medical,
+/obj/random/medical,
+/obj/random/medical,
 /obj/item/storage/pill_bottle/antidexafen,
 /obj/item/storage/med_pouch/radiation,
 /obj/item/storage/pill_bottle/assorted,
@@ -3750,17 +3781,18 @@
 /obj/machinery/cell_charger{
 	pixel_y = 8
 	},
-/obj/structure/table/warhammer/shrine,
+/obj/structure/table/steel_reinforced,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
 	},
 /area/voxship/shuttle)
 "zV" = (
 /obj/structure/closet/warhammer/emcloset,
-/obj/item/clothing/suit/space/emergency,
+/obj/item/clothing/suit/space/vox/stealth,
 /obj/item/tank/oxygen_emergency_double,
-/obj/item/clothing/head/helmet/space/emergency,
+/obj/item/clothing/head/helmet/space/vox/stealth,
 /obj/item/storage/briefcase/inflatable,
+/obj/item/clothing/mask/gas/swat/vox,
 /obj/item/device/suit_cooling_unit,
 /obj/item/crowbar,
 /obj/item/tank/oxygen_emergency_double,
@@ -3784,11 +3816,7 @@
 	},
 /area/voxship/shuttle)
 "AG" = (
-/obj/effect/floor_decal/warhammer/sigil{
-	icon_state = "NE"
-	},
-/obj/decal/cleanable/blood/xeno,
-/turf/simulated/floor/warhammer/ceramic/blackstone,
+/turf/simulated/floor/selfestructgrid,
 /area/voxship/scavship)
 "AQ" = (
 /obj/item/device/radio,
@@ -3888,7 +3916,6 @@
 /obj/item/clothing/suit/armor/seolarmor,
 /obj/random/loot/frontier_cache/scrap,
 /obj/structure/closet/crate/warhammer/xenos,
-/obj/item/clothing/suit/armor/grim/storage/hooded/mechanicus/bondsman,
 /obj/item/tank/jetpack/carbondioxide,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
@@ -3906,9 +3933,6 @@
 	},
 /area/voxship/shuttle)
 "Fq" = (
-/obj/machinery/ion_engine{
-	dir = 8
-	},
 /turf/simulated/wall/r_wall/hull/vox,
 /area/voxship/fore)
 "Gd" = (
@@ -4000,11 +4024,6 @@
 /area/voxship/shuttle)
 "Hq" = (
 /obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
 /obj/item/module/power_control,
 /obj/random/powercell,
 /obj/item/device/radio/intercom{
@@ -4014,8 +4033,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/item/storage/toolbox/mechanical,
-/obj/item/weldingtool/mini,
 /obj/machinery/fabricator/hacked,
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
@@ -4311,16 +4328,15 @@
 /obj/structure/closet/medical_wall/filled{
 	pixel_x = 32
 	},
-/obj/random/firstaid,
-/obj/random/medical,
-/obj/random/medical,
-/obj/random/medical,
-/obj/random/medical,
-/obj/random/medical,
-/obj/random/medical,
 /obj/structure/table/steel_reinforced,
-/obj/item/bodybag/cryobag,
-/obj/item/storage/firstaid/surgery,
+/obj/item/bodybag/cryobag{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/item/storage/firstaid/surgery{
+	pixel_x = -6;
+	pixel_y = -5
+	},
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
 	},
@@ -4411,10 +4427,15 @@
 /obj/machinery/light/spot{
 	dir = 1
 	},
-/obj/item/device/drone_designator{
-	network = "torch_transport"
+/obj/item/device/radio/map_preset/voxship{
+	pixel_x = -6;
+	pixel_y = 4
 	},
-/obj/structure/table/warhammer/shrine,
+/obj/item/device/gps{
+	pixel_x = 7;
+	pixel_y = -4
+	},
+/obj/structure/table/steel_reinforced,
 /turf/simulated/floor/seolite,
 /area/voxship/shuttle)
 "Rh" = (
@@ -4522,9 +4543,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/structure/fuel_port{
-	pixel_x = 32
-	},
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
 	},
@@ -4538,8 +4556,9 @@
 	},
 /area/voxship/shuttle)
 "Uz" = (
-/obj/structure/closet/secure_closet/explo_gun{
-	pixel_x = -32
+/obj/item/clothing/gloves/vox{
+	pixel_x = -8;
+	pixel_y = 1
 	},
 /obj/machinery/recharger,
 /obj/structure/table/warhammer/reinf_table,
@@ -4562,7 +4581,6 @@
 "VH" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/door/airlock/warhammer/command/ancient,
-/obj/structure/barricade/boards,
 /turf/simulated/floor/tiled/techmaint/vox,
 /area/voxship/fore)
 "VL" = (
@@ -4625,9 +4643,10 @@
 /area/voxship/shuttle)
 "Yi" = (
 /obj/structure/closet/warhammer/emcloset,
-/obj/item/clothing/suit/space/emergency,
+/obj/item/clothing/suit/space/vox/medic,
 /obj/item/tank/oxygen_emergency_double,
-/obj/item/clothing/head/helmet/space/emergency,
+/obj/item/clothing/head/helmet/space/vox/medic,
+/obj/item/clothing/mask/gas/swat/vox,
 /obj/item/device/suit_cooling_unit,
 /obj/item/crowbar,
 /obj/item/tank/oxygen_emergency_double,
@@ -4659,6 +4678,443 @@
 /obj/random/firstaid,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/voxship/fore)
+"ay" = (
+/obj/machinery/door/airlock/warhammer/command{
+	welded = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/voxship/scavship)
+"az" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/plating,
+/area/voxship/scavship)
+"aH" = (
+/obj/structure/inflatable/door,
+/turf/simulated/floor/plating,
+/area/voxship/scavship)
+"bZ" = (
+/obj/structure/inflatable/wall,
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"cg" = (
+/obj/structure/virology/console_broken,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"dF" = (
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"dH" = (
+/obj/structure/bed,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"dI" = (
+/obj/structure/table/steel,
+/obj/item/stack/medical/bruise_pack{
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"dM" = (
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"dR" = (
+/obj/structure/table/steel,
+/obj/item/device/healthanalyzer{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/hemostat{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"en" = (
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"eC" = (
+/turf/simulated/floor/warhammer/necro3{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"fj" = (
+/turf/simulated/floor/warhammer/necro2{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"fE" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"gd" = (
+/obj/structure/table/steel,
+/obj/item/scalpel{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/obj/item/retractor{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"gv" = (
+/obj/item/material/shard{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/necro2{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"gw" = (
+/obj/structure/bed/chair/shuttle/blue{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hj" = (
+/obj/item/material/shard{
+	pixel_x = 3;
+	pixel_y = -8
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hm" = (
+/obj/structure/nurgle/maw{
+	color = "#ffffff";
+	icon = 'icons/map_project/eldritch/Flesh_Ground.dmi';
+	icon_state = "flesh_floor-3"
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hn" = (
+/obj/structure/grille/broken,
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"ho" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hp" = (
+/obj/item/stack/cable_coil{
+	pixel_x = 4;
+	pixel_y = -5
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hq" = (
+/obj/structure/table/steel,
+/obj/item/stack/cable_coil{
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hr" = (
+/obj/structure/rubble/lab{
+	emptyprob = 100
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hs" = (
+/obj/structure/grille/broken,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"ht" = (
+/obj/item/material/shard{
+	pixel_x = 6;
+	pixel_y = -5
+	},
+/turf/simulated/floor/warhammer/necro2{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hu" = (
+/obj/structure/girder,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hv" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/obj/item/material/shard{
+	pixel_x = 4;
+	pixel_y = 6
+	},
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hw" = (
+/obj/item/material/shard{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hx" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hy" = (
+/obj/item/stack/material/rods{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hz" = (
+/obj/structure/grille/broken,
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hA" = (
+/obj/item/stack/material/rods{
+	pixel_x = -4;
+	pixel_y = -2
+	},
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hB" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/turf/simulated/floor/warhammer/necro2{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hC" = (
+/obj/structure/virology/console_broken,
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hD" = (
+/obj/structure/table/steel,
+/obj/item/screwdriver{
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hE" = (
+/obj/item/material/shard{
+	pixel_x = 7;
+	pixel_y = 2
+	},
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hF" = (
+/obj/structure/table/steel,
+/obj/item/stack/cable_coil{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/wirecutters{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hG" = (
+/obj/structure/bed/chair/shuttle/black{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hH" = (
+/obj/structure/table/steel,
+/obj/item/wrench{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hI" = (
+/obj/item/crowbar{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hJ" = (
+/obj/effect/floor_decal/warhammer/lfloorscorched1,
+/obj/item/material/shard{
+	pixel_x = -4;
+	pixel_y = 6
+	},
+/turf/simulated/floor/warhammer/necro1{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hK" = (
+/obj/structure/table/rack,
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hL" = (
+/obj/structure/table/rack,
+/obj/item/tank/oxygen{
+	pixel_x = -3;
+	pixel_y = 1
+	},
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hM" = (
+/obj/structure/table/rack,
+/obj/item/stack/material/rods{
+	pixel_x = -2;
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hN" = (
+/obj/item/material/shard{
+	pixel_x = -4;
+	pixel_y = 7
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hO" = (
+/obj/structure/girder,
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hP" = (
+/obj/item/material/shard{
+	pixel_x = -4;
+	pixel_y = 7
+	},
+/turf/simulated/floor/plating{
+	initial_gas = null;
+	temperature = 2.7
+	},
+/area/voxship/breach)
+"hQ" = (
+/obj/item/stack/material/rods{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/turf/space,
+/area/space)
+"hR" = (
+/obj/item/material/shard{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/turf/space,
+/area/space)
 
 (1,1,1) = {"
 fX
@@ -7582,6 +8038,23 @@ fX
 fX
 fX
 fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+hN
+fX
+fX
+fX
+fX
+fX
 fH
 fI
 fX
@@ -7594,23 +8067,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -7685,6 +8141,23 @@ fX
 fX
 fX
 fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+hQ
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fI
 gh
 fH
@@ -7698,23 +8171,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -7767,7 +8223,7 @@ fX
 fX
 ca
 co
-gd
+fX
 fX
 fX
 be
@@ -7775,6 +8231,23 @@ ar
 fX
 fX
 fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+dM
 fX
 fX
 fX
@@ -7801,23 +8274,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -7892,6 +8348,23 @@ fX
 fX
 fX
 fX
+fX
+aa
+ho
+fP
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fS
 fG
 fG
@@ -7903,23 +8376,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -7985,6 +8441,23 @@ fX
 fX
 fX
 fX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fP
+fP
+ho
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8005,23 +8478,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8087,6 +8543,23 @@ fX
 fX
 fX
 fX
+aa
+cg
+dF
+dH
+dI
+dH
+dM
+fX
+fP
+dM
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8107,23 +8580,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8189,6 +8645,23 @@ fX
 fX
 fX
 fX
+aa
+dR
+dM
+en
+eC
+fj
+en
+en
+fE
+ho
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8209,23 +8682,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8291,6 +8747,23 @@ fX
 fX
 fX
 fX
+aa
+gd
+dM
+dF
+gv
+eC
+dF
+en
+dM
+fX
+fX
+fX
+fX
+fX
+dM
+fX
+fX
 fX
 fX
 fX
@@ -8311,23 +8784,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8393,6 +8849,23 @@ fX
 fX
 fX
 fX
+aa
+gw
+hj
+en
+eC
+hm
+fj
+en
+fP
+fX
+fX
+hO
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8413,23 +8886,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8492,6 +8948,23 @@ at
 fX
 fX
 fX
+aa
+aa
+aa
+aa
+en
+eC
+en
+fj
+eC
+fj
+dF
+fX
+dF
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8515,23 +8988,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8593,6 +9049,23 @@ ar
 ar
 ar
 fX
+aa
+aa
+dF
+eC
+fj
+eC
+fj
+dF
+en
+fj
+en
+hn
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8616,23 +9089,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8695,6 +9151,23 @@ fM
 ar
 fX
 fX
+aa
+dF
+dF
+en
+eC
+hm
+eC
+dF
+dM
+dM
+dF
+fP
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8718,23 +9191,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8798,6 +9254,23 @@ ar
 ar
 ar
 ax
+dF
+dF
+aa
+aa
+fj
+dF
+en
+dM
+ho
+fP
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8820,23 +9293,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8899,6 +9355,23 @@ fV
 ar
 fX
 fX
+aa
+en
+hp
+aa
+aa
+hq
+en
+en
+dF
+dM
+fX
+ho
+hs
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -8922,23 +9395,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -8988,7 +9444,7 @@ ar
 ar
 bk
 bM
-bJ
+bM
 ar
 ar
 cZ
@@ -9001,6 +9457,23 @@ fp
 ar
 ar
 fX
+aa
+fj
+fj
+aa
+aa
+hr
+dM
+dF
+fE
+hs
+fX
+dF
+fX
+fE
+dF
+fP
+fX
 fX
 fX
 fX
@@ -9023,23 +9496,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9100,6 +9556,21 @@ aa
 aa
 aa
 aa
+bZ
+aa
+aa
+aa
+ht
+fj
+aa
+aa
+hu
+hv
+dM
+dM
+fP
+fP
+ho
 aa
 fX
 fX
@@ -9109,6 +9580,8 @@ fX
 fX
 fX
 fX
+fX
+fX
 fG
 fG
 fG
@@ -9125,23 +9598,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9200,13 +9656,30 @@ dT
 eq
 eA
 eY
+ay
+az
+aH
+dF
+hw
+eC
+fj
+fj
 aa
 aa
+aa
+aa
+dM
+dM
+fX
+fX
+fP
 fX
 fX
 fX
 fX
 fX
+fX
+hP
 fX
 fX
 fX
@@ -9227,23 +9700,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9304,6 +9760,21 @@ ua
 fe
 aa
 aa
+bZ
+dF
+en
+hx
+en
+en
+aa
+fX
+fX
+aa
+hy
+dM
+fX
+fX
+fP
 fX
 fX
 fX
@@ -9312,6 +9783,8 @@ fX
 fX
 fX
 fX
+fX
+hQ
 fX
 fG
 fG
@@ -9329,23 +9802,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9406,6 +9862,23 @@ eV
 fe
 aa
 aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fX
+fX
+aa
+dM
+hz
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -9431,23 +9904,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9517,6 +9973,23 @@ fX
 fX
 fX
 fX
+aa
+dF
+fP
+fX
+hO
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fG
 fG
 fG
@@ -9533,23 +10006,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9619,6 +10075,23 @@ fX
 fX
 fX
 fX
+aa
+dM
+fX
+fP
+dM
+fX
+fX
+dF
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fG
 fG
 fG
@@ -9635,23 +10108,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9721,6 +10177,23 @@ fX
 fX
 fX
 fX
+aa
+dM
+fE
+fP
+dF
+ho
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fG
 fG
 fG
@@ -9737,23 +10210,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9816,6 +10272,23 @@ aa
 fX
 fX
 fX
+aa
+aa
+aa
+aa
+aa
+aa
+fX
+aa
+dM
+dM
+fX
+fP
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -9839,23 +10312,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -9917,6 +10373,23 @@ aa
 aa
 fD
 fD
+aa
+bZ
+dF
+en
+fj
+en
+aa
+aa
+aa
+dM
+hA
+fX
+fX
+fX
+fE
+fX
+fX
 fX
 fX
 fX
@@ -9941,23 +10414,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10019,7 +10475,24 @@ gj
 gk
 gl
 gB
+az
+aH
+dF
+hB
+eC
+fj
+aa
+aa
+hu
+dF
+dM
+dM
+fP
 fX
+dF
+fX
+fX
+hz
 fX
 fX
 fX
@@ -10043,23 +10516,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10121,6 +10577,23 @@ aa
 aa
 gp
 fD
+aa
+bZ
+aa
+aa
+fj
+eC
+aa
+aa
+hC
+en
+en
+dF
+hn
+fP
+dF
+ho
+fX
 fX
 fX
 fX
@@ -10144,23 +10617,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10226,8 +10682,25 @@ fX
 fX
 fX
 fX
+aa
+fj
+fj
+aa
+aa
+hD
+dF
+fj
+fj
+en
+fP
 fX
 fX
+fX
+fX
+fX
+fX
+fX
+hR
 fX
 fX
 fX
@@ -10246,23 +10719,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10328,6 +10784,23 @@ fX
 fX
 fX
 fX
+aa
+fj
+en
+aa
+aa
+fj
+eC
+hm
+dF
+fj
+dM
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -10348,23 +10821,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10430,6 +10886,23 @@ fX
 fX
 fX
 fX
+aa
+hE
+dF
+aa
+aa
+en
+fj
+eC
+fj
+en
+fE
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -10449,23 +10922,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10532,6 +10988,23 @@ fX
 fX
 fX
 fX
+aa
+dF
+ho
+dF
+dM
+en
+en
+dF
+en
+dF
+en
+fX
+hP
+dM
+fX
+fX
+fP
 fX
 fX
 fX
@@ -10548,23 +11021,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10616,7 +11072,7 @@ Mp
 fX
 fX
 ac
-ge
+ac
 ac
 bu
 ac
@@ -10634,6 +11090,23 @@ fX
 fX
 fX
 fX
+aa
+aa
+dF
+dF
+dM
+dF
+dM
+en
+dF
+hB
+fP
+fX
+fX
+dF
+hu
+fX
+fX
 fX
 fX
 fX
@@ -10647,23 +11120,6 @@ fG
 fG
 fG
 fG
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10737,6 +11193,23 @@ fX
 fX
 fX
 fX
+aa
+aa
+aa
+aa
+dM
+dM
+fj
+eC
+hm
+fj
+fX
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
@@ -10748,23 +11221,6 @@ fX
 fX
 fX
 fS
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -10842,21 +11298,21 @@ fX
 fX
 fX
 fX
+aa
+hF
+hG
+en
+eC
+eC
+fj
+hx
+dM
 fX
 fX
 fX
 fX
 fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
+dF
 fX
 fX
 fX
@@ -10944,15 +11400,15 @@ fX
 fX
 fX
 fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
+aa
+hH
+dM
+hI
+en
+eC
+hJ
+en
+dF
 fX
 fX
 fX
@@ -11046,15 +11502,15 @@ fX
 fX
 fX
 fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
+aa
+hK
+hL
+hM
+dM
+hr
+hu
+dF
+fP
 fX
 fX
 fX
@@ -11148,28 +11604,28 @@ fX
 fX
 fX
 fX
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+fP
+fX
+ho
+fE
+fX
+fX
+fX
+fX
+fX
+fX
 fX
 fX
 fX
 fX
 fI
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
-fX
 fX
 fX
 fX
@@ -11259,10 +11715,10 @@ fX
 fX
 fX
 fX
+fP
+aa
 fX
-fX
-fX
-fX
+fP
 fX
 fX
 fX
@@ -11362,8 +11818,8 @@ fX
 fX
 fX
 fX
-fX
-fX
+ho
+fP
 fX
 fX
 fX
@@ -11465,9 +11921,9 @@ fX
 fX
 fX
 fX
+dM
 fX
-fX
-fX
+hz
 fX
 fX
 fX
@@ -11674,7 +12130,7 @@ fX
 fX
 fX
 fX
-fX
+hR
 fX
 fX
 fX

@@ -31,11 +31,20 @@
 "am" = (
 /obj/machinery/light,
 /obj/floor_decal/corner/brown/half,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/device/flashlight/lantern{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/device/drone_designator{
+	network = "torch_transport";
+	pixel_x = 7;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "an" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/fore)
 "ar" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -313,7 +322,7 @@
 /turf/simulated/wall/titanium,
 /area/guppy_hangar/start)
 "aZ" = (
-/obj/machinery/atmospherics/unary/engine,
+/obj/machinery/ion_engine/hull,
 /obj/structure/window/reinforced,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/guppy_hangar/start)
@@ -683,7 +692,10 @@
 /area/maintenance/fifthdeck/aftstarboard)
 "bR" = (
 /obj/machinery/ion_engine{
-	dir = 1
+	burn_cost = 375;
+	dir = 1;
+	generated_thrust = 1.75;
+	idle_power_usage = 50
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/exploration_shuttle/fuel)
@@ -863,17 +875,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/door/firedoor,
 /turf/simulated/floor/warhammer/plating,
-/area/exploration_shuttle/crew)
-"cp" = (
-/obj/paint/sun,
-/obj/machinery/pointdefense{
-	initial_id_tag = "charon"
-	},
-/obj/structure/cable/cyan{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/simulated/wall/titanium,
 /area/exploration_shuttle/crew)
 "cq" = (
 /obj/paint/sfv_arbiter,
@@ -1144,7 +1145,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "da" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/hallway/primary/fifthdeck/aft)
 "db" = (
 /obj/structure/stairs/west,
@@ -1616,6 +1617,7 @@
 /area/exploration_shuttle/cargo)
 "ek" = (
 /obj/machinery/oxygen_pump{
+	color = "#9ba6aa";
 	pixel_y = 32
 	},
 /obj/structure/handrail,
@@ -1690,6 +1692,7 @@
 	},
 /obj/structure/handrail,
 /obj/machinery/oxygen_pump{
+	color = "#9ba6aa";
 	pixel_y = 32
 	},
 /obj/floor_decal/techfloor{
@@ -1849,6 +1852,9 @@
 "fa" = (
 /obj/machinery/door/airlock/external{
 	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
 	frequency = 1331;
 	id_tag = "charon_shuttle_outer";
 	name = "Charon External Access"
@@ -1878,6 +1884,9 @@
 "ff" = (
 /obj/machinery/door/airlock/external{
 	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
 	frequency = 1331;
 	id_tag = "charon_shuttle_inner";
 	name = "Charon External Access"
@@ -2061,6 +2070,7 @@
 	dir = 1
 	},
 /obj/machinery/oxygen_pump{
+	color = "#9ba6aa";
 	pixel_y = -32
 	},
 /obj/floor_decal/techfloor,
@@ -2150,7 +2160,7 @@
 /turf/simulated/floor/warhammer/metal/southeast,
 /area/quartermaster/hangar)
 "fU" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air/department,
 /turf/simulated/floor/warhammer/newsteel/dark2,
 /area/hallway/primary/fifthdeck/aft)
 "fW" = (
@@ -2216,7 +2226,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/atmos)
 "gl" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/universal{
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan{
 	dir = 4
 	},
 /obj/floor_decal/industrial/warning/corner{
@@ -2229,8 +2239,8 @@
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/atmos)
 "gm" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 6
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan{
+	dir = 10
 	},
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 1
@@ -2256,9 +2266,6 @@
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/atmos)
 "go" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -2279,7 +2286,7 @@
 /area/quartermaster/expedition/storage)
 "gq" = (
 /obj/structure/stairs/east,
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/storage)
 "gr" = (
 /obj/machinery/power/smes/buildable/preset/torch/shuttle{
@@ -2344,9 +2351,6 @@
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/airlock)
 "gz" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 4
-	},
 /obj/machinery/door/airlock/hatch,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -2462,7 +2466,9 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "gY" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /turf/simulated/wall/titanium,
 /area/exploration_shuttle/cockpit)
 "hc" = (
@@ -2482,9 +2488,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
-	dir = 1
-	},
 /obj/structure/cable/cyan{
 	d1 = 2;
 	d2 = 8;
@@ -2500,9 +2503,6 @@
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "he" = (
-/obj/machinery/atmospherics/binary/pump{
-	dir = 8
-	},
 /obj/floor_decal/industrial/warning/corner{
 	dir = 1
 	},
@@ -2567,13 +2567,10 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "hs" = (
-/obj/machinery/portable_atmospherics/canister/carbon_dioxide/engine_setup{
-	start_pressure = 7498
-	},
-/obj/machinery/atmospherics/portables_connector{
-	dir = 8
-	},
-/obj/floor_decal/industrial/outline/orange,
+/obj/item/cell/standard,
+/obj/structure/closet/crate/warhammer/cargo,
+/obj/item/stack/material/uranium/ten,
+/obj/item/taperoll/engineering,
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "ht" = (
@@ -2676,10 +2673,6 @@
 /obj/item/device/scanner/xenobio,
 /obj/item/device/scanner/plant,
 /obj/item/storage/plants,
-/obj/item/device/scanner/xenobio,
-/obj/item/device/scanner/plant,
-/obj/item/storage/plants,
-/obj/item/clothing/glasses/science,
 /obj/item/clothing/glasses/science,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
@@ -2812,7 +2805,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/machinery/vending/coffee{
+/obj/machinery/vending/coffee/dauntless{
 	dir = 4
 	},
 /turf/simulated/floor/warhammer/plating,
@@ -2970,15 +2963,9 @@
 /area/command/pilot)
 "iJ" = (
 /obj/item/storage/briefcase/inflatable,
-/obj/item/storage/briefcase/inflatable,
 /obj/item/storage/box/lights/tubes,
 /obj/item/storage/box/lights/bulbs,
 /obj/item/device/flashlight/flare/glowstick/random,
-/obj/item/device/flashlight/flare/glowstick/random,
-/obj/item/device/flashlight/flare/glowstick/random,
-/obj/item/device/flashlight,
-/obj/item/device/flashlight,
-/obj/item/device/flashlight,
 /obj/item/device/flashlight,
 /obj/item/device/flashlight,
 /obj/structure/closet/crate/warhammer/cargo,
@@ -3221,15 +3208,12 @@
 	pixel_y = 4
 	},
 /obj/item/stack/nanopaste,
-/obj/structure/closet/crate/warhammer/xenos,
+/obj/structure/closet/crate/warhammer/secure,
 /turf/simulated/floor/warhammer/metal/south,
 /area/quartermaster/storage)
 "jn" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stack/material/cardboard/fifty,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
 /obj/item/tape_roll,
 /obj/machinery/light/spot,
 /turf/simulated/floor/warhammer/metal/southwest,
@@ -3250,7 +3234,7 @@
 /area/maintenance/fifthdeck/fore)
 "jp" = (
 /obj/machinery/light/spot,
-/obj/structure/closet/crate/warhammer/xenos,
+/obj/structure/closet/crate/warhammer/secure,
 /turf/simulated/floor/warhammer/metal/southeast,
 /area/quartermaster/storage)
 "jq" = (
@@ -3292,7 +3276,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/quartermaster/hangar)
 "ju" = (
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire,
 /turf/simulated/floor/tiled/techfloor,
 /area/quartermaster/hangar)
 "jv" = (
@@ -3486,7 +3470,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/shuttlefuel)
 "jT" = (
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire/equipped,
 /obj/floor_decal/industrial/warning/corner,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/shuttlefuel)
@@ -3528,52 +3512,18 @@
 	pixel_x = -24
 	},
 /obj/structure/table/steel,
-/obj/item/stack/flag/green{
-	pixel_x = 10;
-	pixel_y = 11
-	},
-/obj/item/stack/flag/green{
-	pixel_x = 7;
-	pixel_y = 8
-	},
-/obj/item/stack/flag/yellow{
-	pixel_x = 1;
-	pixel_y = 10
-	},
-/obj/item/stack/flag/yellow{
-	pixel_x = -2;
-	pixel_y = 8
-	},
-/obj/item/stack/flag/red{
-	pixel_x = -8;
-	pixel_y = 10
-	},
-/obj/item/stack/flag/red{
-	pixel_x = -10;
-	pixel_y = 8
-	},
-/obj/item/shuttle_beacon{
-	pixel_x = 5;
+/obj/item/storage/backpack/expedition_kit{
+	pixel_x = -7;
 	pixel_y = -3
 	},
-/obj/item/shuttle_beacon{
-	pixel_y = -2
+/obj/item/storage/backpack/expedition_kit{
+	pixel_x = 7;
+	pixel_y = 4
 	},
-/obj/item/shuttle_beacon{
-	pixel_x = -5;
-	pixel_y = -1
-	},
-/obj/item/device/binoculars,
-/obj/item/device/binoculars,
-/obj/item/device/binoculars,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
 "jX" = (
 /obj/structure/largecrate,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
 /turf/simulated/floor/tiled/techfloor,
 /area/quartermaster/hangar)
 "jY" = (
@@ -3698,7 +3648,11 @@
 /obj/structure/torchwall{
 	dir = 4
 	},
-/obj/machinery/suit_storage_unit/explorer,
+/obj/machinery/suit_storage_unit/explorer{
+	name = "EVA suit storage";
+	suit = /obj/item/clothing/suit/space;
+	helmet = /obj/item/clothing/head/helmet/space
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kp" = (
@@ -3714,7 +3668,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/quartermaster/exploration)
 "kr" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/storage/box/ammo/flashshells{
 	pixel_x = -6;
 	pixel_y = 6
@@ -3785,7 +3739,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/quartermaster/hangar)
 "ky" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/device/scanner/mining{
 	pixel_x = -7;
 	pixel_y = 5
@@ -3802,7 +3756,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kz" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/device/scanner/xenobio{
 	pixel_x = -7;
 	pixel_y = -6
@@ -3819,13 +3773,21 @@
 /area/quartermaster/exploration)
 "kA" = (
 /obj/structure/table/steel,
-/obj/item/pen/blue{
-	pixel_x = 5;
-	pixel_y = 3
-	},
 /obj/item/paper{
-	pixel_x = -4;
-	pixel_y = 0
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/pen/blue{
+	pixel_x = 6;
+	pixel_y = 8
+	},
+/obj/item/device/radio/headset/exploration{
+	pixel_x = -6;
+	pixel_y = -7
+	},
+/obj/item/device/radio/headset/exploration/alt{
+	pixel_x = 7;
+	pixel_y = -6
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
@@ -3942,11 +3904,15 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kM" = (
-/obj/machinery/suit_storage_unit/explorer,
+/obj/machinery/suit_storage_unit/explorer{
+	name = "EVA suit storage";
+	suit = /obj/item/clothing/suit/space;
+	helmet = /obj/item/clothing/head/helmet/space
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "kP" = (
-/obj/structure/closet/crate/warhammer/xenos/chest3{
+/obj/structure/closet/crate/warhammer/secure{
 	req_access = list("ACCESS_DAUNTLESS");
 	name = "secure chest"
 	},
@@ -4076,7 +4042,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /obj/structure/railing/mapped,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/fifthdeck/aft)
@@ -4142,7 +4108,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/storage)
 "lr" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/structure/window/reinforced{
 	dir = 8
 	},
@@ -4362,19 +4328,10 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/atmos)
 "mb" = (
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/item/module/power_control,
-/obj/random/powercell,
-/obj/random/toolbox,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/machinery/fabricator/hacked,
+/obj/machinery/fabricator,
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "mc" = (
@@ -4620,11 +4577,10 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
 	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
+	name = "Mechanicus Turret";
+	start_armed = 0
 	},
 /turf/simulated/wall/prepainted,
 /area/quartermaster/hangar)
@@ -5085,7 +5041,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "nA" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "nB" = (
@@ -5242,11 +5198,10 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
 	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
+	name = "Mechanicus Turret";
+	start_armed = 0
 	},
 /turf/simulated/wall/prepainted,
 /area/quartermaster/hangar)
@@ -5282,6 +5237,9 @@
 	},
 /obj/machinery/door/airlock/external{
 	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
 	frequency = 1331;
 	id_tag = "charon_cargo_inner";
 	name = "Charon Cargo Bay"
@@ -5315,11 +5273,10 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
 	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
+	name = "Mechanicus Turret";
+	start_armed = 0
 	},
 /turf/simulated/wall/prepainted,
 /area/quartermaster/hangar)
@@ -5415,6 +5372,9 @@
 	},
 /obj/machinery/door/airlock/external{
 	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
 	frequency = 1331;
 	id_tag = "charon_cargo_inner";
 	name = "Charon Cargo Bay"
@@ -5766,13 +5726,10 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/quartermaster/hangar)
 "oQ" = (
-/obj/machinery/vending/cola{
-	dir = 8
-	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/fifthdeck/aft)
 "oR" = (
-/obj/machinery/vending/mredispenser,
+/obj/machinery/vending/mredispenser/dauntless,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/fifthdeck/aft)
 "oS" = (
@@ -5927,7 +5884,7 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/maintenance/fifthdeck/aftport)
 "pv" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/loot/randomsupply,
 /turf/simulated/floor/tiled/techfloor,
 /area/maintenance/fifthdeck/aftport)
@@ -6032,28 +5989,20 @@
 "pK" = (
 /obj/structure/table/steel,
 /obj/item/storage/belt/utility{
-	pixel_x = -4;
-	pixel_y = 16
-	},
-/obj/item/storage/belt/utility{
-	pixel_x = -6;
-	pixel_y = 12
+	pixel_x = -7;
+	pixel_y = 7
 	},
 /obj/item/wrench{
+	pixel_x = 6;
+	pixel_y = 7
+	},
+/obj/item/screwdriver{
 	pixel_x = -7;
 	pixel_y = -6
 	},
-/obj/item/screwdriver{
-	pixel_x = -2;
-	pixel_y = -1
-	},
 /obj/item/weldingtool/largetank{
-	pixel_x = 12;
-	pixel_y = 1
-	},
-/obj/item/device/flashlight/lantern{
-	pixel_x = -14;
-	pixel_y = 2
+	pixel_x = 7;
+	pixel_y = -7
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
@@ -6066,7 +6015,7 @@
 /turf/simulated/floor/warhammer/surgerynew,
 /area/vacant/infirmary)
 "pN" = (
-/obj/structure/closet/crate/plastic,
+/obj/structure/closet/crate/warhammer/is12/field,
 /obj/item/bodybag,
 /turf/simulated/floor/warhammer/surgerynew,
 /area/vacant/infirmary)
@@ -6076,44 +6025,25 @@
 /area/vacant/infirmary)
 "pP" = (
 /obj/structure/table/steel,
-/obj/item/device/scanner/gas{
-	pixel_x = 6;
-	pixel_y = -5
-	},
-/obj/item/device/scanner/gas{
-	pixel_x = 6;
-	pixel_y = -6
-	},
-/obj/item/storage/excavation{
-	pixel_x = -8;
-	pixel_y = 11
-	},
-/obj/item/device/measuring_tape{
-	pixel_x = 9;
-	pixel_y = 13
-	},
 /obj/machinery/light{
 	dir = 8
 	},
-/obj/item/device/scanner/mining{
-	pixel_x = -11;
-	pixel_y = -6
+/obj/item/device/scanner/gas{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/device/drone_designator{
+	network = "torch_transport";
+	pixel_x = 7;
+	pixel_y = 6
 	},
 /obj/item/device/scanner/mining{
-	pixel_x = -10;
+	pixel_x = -7;
 	pixel_y = -7
 	},
 /obj/item/clothing/glasses/meson{
-	pixel_y = -8
-	},
-/obj/item/clothing/glasses/meson{
-	pixel_y = -4
-	},
-/obj/item/device/drone_designator{
-	network = "torch_transport"
-	},
-/obj/item/device/drone_designator{
-	network = "torch_transport"
+	pixel_x = 7;
+	pixel_y = -7
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
@@ -6200,9 +6130,6 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "qb" = (
-/obj/structure/fuel_port{
-	pixel_x = 32
-	},
 /obj/machinery/portable_atmospherics/canister/air/airlock{
 	start_pressure = 6000
 	},
@@ -6227,26 +6154,28 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "qe" = (
-/obj/structure/closet/toolcloset/excavation,
+/obj/structure/closet/toolcloset/excavation/dauntless,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
 "qf" = (
-/obj/structure/closet/secure_closet/secure_closet/xenoarchaeologist_torch,
+/obj/structure/closet/secure_closet/secure_closet/xenoarchaeologist_torch/expedition,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
 "qg" = (
-/obj/structure/table/rack/dark,
-/obj/item/shovel{
-	pixel_x = -5
-	},
+/obj/structure/table/rack/dauntless/forge,
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/item/pickaxe,
-/obj/item/shovel,
-/obj/item/pickaxe,
+/obj/item/shovel{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/pickaxe{
+	pixel_x = 6;
+	pixel_y = -5
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
 "qh" = (
@@ -6257,17 +6186,24 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
 "qi" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless/forge,
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/item/storage/ore,
-/obj/item/storage/ore,
-/obj/item/storage/ore,
-/obj/item/storage/belt/archaeology,
-/obj/item/storage/firstaid/radiation,
+/obj/item/storage/ore{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/storage/belt/archaeology{
+	pixel_x = 7;
+	pixel_y = 5
+	},
+/obj/item/storage/firstaid/radiation{
+	pixel_x = 0;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition)
 "qj" = (
@@ -6285,7 +6221,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "qm" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/tank/jetpack/carbondioxide,
 /obj/item/tank/jetpack/carbondioxide,
 /obj/item/tank/jetpack/carbondioxide,
@@ -6302,7 +6238,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "qp" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/device/suit_cooling_unit,
 /obj/item/device/suit_cooling_unit,
 /obj/item/device/suit_cooling_unit,
@@ -6372,7 +6308,7 @@
 /obj/structure/closet/crate/warhammer/xenos/droppod,
 /obj/item/storage/belt/holster/tau,
 /obj/item/material/twohanded/ravenor/knife/tau,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/aftstarboard)
 "qA" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
@@ -6397,7 +6333,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire,
 /turf/simulated/floor/warhammer/newsteel/dark2,
 /area/hallway/primary/fifthdeck/aft)
 "qE" = (
@@ -6965,7 +6901,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/fore)
 "rF" = (
 /obj/machinery/power/smes/buildable/preset/torch/hangar{
@@ -7316,7 +7252,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/fifthdeck/fore)
 "so" = (
-/obj/structure/closet/hydrant{
+/obj/structure/closet/warhammer/fire/wall{
 	pixel_y = 32
 	},
 /obj/structure/torchwall{
@@ -7420,9 +7356,6 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/structure/fuel_port{
-	pixel_x = 32
-	},
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "sI" = (
@@ -7481,7 +7414,7 @@
 /turf/simulated/floor/warhammer/surgerynew,
 /area/vacant/infirmary)
 "sQ" = (
-/obj/structure/closet/secure_closet/medical2,
+/obj/structure/closet/secure_closet/medical2/abandoned,
 /obj/item/defibrillator/loaded,
 /turf/simulated/floor/warhammer/surgerynew,
 /area/vacant/infirmary)
@@ -7751,9 +7684,6 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
 "tw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 6
-	},
 /obj/machinery/atmospherics/unary/tank/air{
 	dir = 1;
 	start_pressure = 4559.63
@@ -8159,7 +8089,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
 "ux" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance,
 /obj/random/maintenance,
 /obj/random/maintenance,
@@ -8293,9 +8223,6 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "uN" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 9
-	},
 /obj/machinery/pipedispenser{
 	anchored = 1
 	},
@@ -8531,7 +8458,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
 "wc" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/tech_supply,
 /obj/random/tech_supply,
 /turf/simulated/floor/tiled/techfloor,
@@ -8573,7 +8500,7 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/maintenance/fifthdeck/aftport)
 "ws" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/aftport)
 "wt" = (
 /obj/floor_decal/industrial/warning{
@@ -8641,23 +8568,29 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "wI" = (
-/obj/machinery/atmospherics/unary/tank/carbon_dioxide{
-	dir = 1;
-	start_pressure = 1013.25
+/obj/structure/table/steel_reinforced,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -3;
+	pixel_y = 2
 	},
-/obj/floor_decal/industrial/outline/orange,
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "wM" = (
-/obj/floor_decal/industrial/outline/orange,
-/obj/machinery/atmospherics/unary/tank/carbon_dioxide{
-	dir = 1;
-	start_pressure = 1013.25
+/obj/structure/table/steel_reinforced,
+/obj/item/module/power_control{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/wrench{
+	pixel_x = 0;
+	pixel_y = 2
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "wR" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /obj/structure/cable/cyan{
 	d1 = 1;
 	d2 = 4;
@@ -8725,8 +8658,7 @@
 /turf/simulated/floor/tiled/steel_grid,
 /area/hallway/primary/fifthdeck/aft)
 "xm" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel,
-/obj/machinery/meter,
+/obj/floor_decal/industrial/outline/orange,
 /turf/simulated/floor/warhammer/plating,
 /area/exploration_shuttle/fuel)
 "xn" = (
@@ -8746,12 +8678,9 @@
 /turf/simulated/floor/warhammer/metal/north,
 /area/quartermaster/hangar)
 "xu" = (
-/obj/structure/shuttle/engine/heater,
+/obj/structure/shuttle/engine/router,
 /obj/structure/window/reinforced{
 	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/fuel{
-	dir = 6
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/exploration_shuttle/atmos)
@@ -8759,16 +8688,6 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
-"xw" = (
-/obj/structure/shuttle/engine/heater,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible/fuel{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/exploration_shuttle/atmos)
 "xz" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	id_tag = "charon_cargo_pump_out_internal"
@@ -8791,21 +8710,17 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/exploration_shuttle/airlock)
 "xF" = (
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
 	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
+	name = "Mechanicus Turret";
+	start_armed = 0
 	},
 /turf/simulated/floor/warhammer/metal/north,
 /area/quartermaster/hangar)
 "xJ" = (
-/obj/structure/shuttle/engine/heater,
+/obj/structure/shuttle/engine/router,
 /obj/structure/window/reinforced{
 	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/manifold/visible/fuel{
-	dir = 8
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/exploration_shuttle/fuel)
@@ -8837,19 +8752,14 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
-"xR" = (
-/obj/structure/shuttle/engine/heater,
-/obj/structure/window/reinforced{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/visible/fuel{
-	dir = 10
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/exploration_shuttle/fuel)
 "xW" = (
-/obj/machinery/atmospherics/unary/engine{
-	dir = 1
+/obj/machinery/ion_engine{
+	burn_cost = 375;
+	density = 1;
+	dir = 1;
+	generated_thrust = 1.75;
+	idle_power_usage = 50;
+	opacity = 1
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/exploration_shuttle/atmos)
@@ -8955,6 +8865,9 @@
 /obj/machinery/shield_diffuser,
 /obj/machinery/door/airlock/external{
 	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
 	frequency = 1331;
 	id_tag = "charon_cargo_outer";
 	name = "Charon External Access"
@@ -9015,7 +8928,7 @@
 /obj/structure/closet/crate/warhammer/xenos/droppod,
 /obj/item/remains/xeno,
 /obj/item/clothing/head/helmet/tau,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/aftstarboard)
 "yM" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
@@ -9069,13 +8982,20 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "zg" = (
-/obj/machinery/atmospherics/unary/engine{
-	dir = 1
+/obj/machinery/ion_engine{
+	burn_cost = 375;
+	density = 1;
+	dir = 1;
+	generated_thrust = 1.75;
+	idle_power_usage = 50;
+	opacity = 1
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/exploration_shuttle/fuel)
 "zh" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /turf/simulated/wall/titanium,
 /area/exploration_shuttle/fuel)
 "zn" = (
@@ -9132,7 +9052,9 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/bar)
 "zT" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /obj/structure/cable/cyan{
 	d1 = 1;
 	d2 = 2;
@@ -9243,7 +9165,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "BC" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/rnd/canister)
 "BG" = (
 /obj/machinery/atmospherics/valve/shutoff/supply{
@@ -9443,7 +9365,7 @@
 /obj/machinery/light{
 	dir = 1
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "Ds" = (
@@ -9633,7 +9555,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "ET" = (
-/obj/structure/closet/medical_wall{
+/obj/structure/closet/medical_wall/dressing/burn{
 	pixel_y = 32
 	},
 /turf/simulated/floor/warhammer/surgerynew,
@@ -9648,7 +9570,9 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "Fd" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /turf/simulated/wall/titanium,
 /area/exploration_shuttle/medical)
 "Fe" = (
@@ -9707,19 +9631,8 @@
 	},
 /turf/space,
 /area/space)
-"FT" = (
-/obj/paint/sun,
-/obj/machinery/pointdefense{
-	initial_id_tag = "charon"
-	},
-/obj/structure/cable/cyan{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/simulated/wall/titanium,
-/area/exploration_shuttle/cockpit)
 "FZ" = (
-/obj/structure/closet/hydrant{
+/obj/structure/closet/warhammer/fire/wall{
 	pixel_y = 32
 	},
 /turf/simulated/floor/warhammer/metal/south,
@@ -10046,7 +9959,9 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/fore)
 "IS" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /turf/simulated/wall/titanium,
 /area/exploration_shuttle/crew)
 "IU" = (
@@ -10082,13 +9997,12 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/machinery/turretid/stun{
-	enabled = 0;
-	name = "Hangar Sterilization Protocoal";
+/obj/machinery/button/sentry{
+	name = "Hangar sentry switch";
+	linked_area = /area/quartermaster/hangar;
 	pixel_x = 32;
 	req_access = list("ACCESS_RESTRICTED_COMMAND");
-	layer = 4;
-	lethal = 1
+	layer = 4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
@@ -10187,7 +10101,9 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/quartermaster/hangar)
 "KE" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /turf/simulated/wall/titanium,
 /area/exploration_shuttle/atmos)
 "KF" = (
@@ -10426,7 +10342,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
 "Mw" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance,
 /obj/random/maintenance,
 /turf/simulated/floor/tiled/techmaint,
@@ -10464,7 +10380,7 @@
 "MG" = (
 /obj/structure/closet/crate/warhammer/xenos/droppod,
 /obj/random/loot/frontier_cache/scrap,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/fore)
 "MO" = (
 /obj/structure/cable/green{
@@ -10497,10 +10413,10 @@
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/fifthdeck/fore)
 "MS" = (
-/turf/simulated/floor/tiled/monotile,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/storage)
 "MW" = (
-/obj/structure/closet/medical_wall/filled{
+/obj/structure/closet/medical_wall/dressing/burn{
 	pixel_y = 32
 	},
 /turf/simulated/floor/warhammer/metal/north,
@@ -10676,7 +10592,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
 "Qd" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/vacant/bar)
 "Qg" = (
 /obj/structure/cable{
@@ -10859,7 +10775,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/atmos)
 "RQ" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/vacant/infirmary)
 "Sc" = (
 /obj/structure/catwalk,
@@ -10942,7 +10858,7 @@
 /area/quartermaster/expedition/atmos)
 "SF" = (
 /obj/machinery/reagent_temperature,
-/obj/structure/table/rack/xenos,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/vacant/infirmary)
 "SJ" = (
@@ -11190,7 +11106,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftport)
 "VN" = (
-/obj/structure/closet/hydrant{
+/obj/structure/closet/warhammer/fire/wall{
 	pixel_x = -32
 	},
 /obj/machinery/camera/network/fifth_deck{
@@ -11311,7 +11227,15 @@
 /area/maintenance/fifthdeck/aftstarboard)
 "WH" = (
 /obj/floor_decal/corner/brown/half,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/storage/excavation{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/device/measuring_tape{
+	pixel_x = 7;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/expedition/eva)
 "WU" = (
@@ -11451,7 +11375,10 @@
 /area/guppy_hangar/start)
 "Yh" = (
 /obj/machinery/ion_engine{
-	dir = 1
+	burn_cost = 375;
+	dir = 1;
+	generated_thrust = 1.75;
+	idle_power_usage = 50
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/exploration_shuttle/atmos)
@@ -11654,7 +11581,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
 "ZG" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/aftstarboard)
 "ZN" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -11673,11 +11600,13 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/fifthdeck/aftstarboard)
 "ZY" = (
-/obj/paint/sun,
+/obj/paint{
+	color = "#754046"
+	},
 /turf/simulated/wall/titanium,
 /area/exploration_shuttle/cargo)
 "ak" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 2;
@@ -11718,13 +11647,13 @@
 /obj/machinery/atmospherics/pipe/cap/hidden{
 	dir = 1
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/aftstarboard)
 "bX" = (
 /obj/machinery/atmospherics/pipe/cap/hidden/supply{
 	dir = 1
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/fifthdeck/aftstarboard)
 
 "Qz" = (
@@ -11748,6 +11677,2052 @@
 /obj/floor_decal/industrial/outline/orange,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/quartermaster/exploration)
+"co" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/machinery/cryopod/dauntless{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"ct" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/cyan{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/atmos)
+"cw" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan,
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/atmos)
+"cz" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"cC" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"cN" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/machinery/computer/cryopod{
+	pixel_y = 25
+	},
+/obj/structure/closet/crate/warhammer/floorsafe,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"cP" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/computer/ship/sensors{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"cX" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/computer/ship/engines{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/item/device/radio/intercom/hailing{
+	pixel_y = 22
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"df" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/atmos)
+"dq" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/atmos)
+"ds" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"dH" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/power/apc/shuttle/charon,
+/obj/structure/cable/cyan,
+/obj/machinery/camera/network/exploration_shuttle{
+	c_tag = "Charon - Cockpit";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"dI" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"dO" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/computer/ship/helm{
+	req_access = list("ACCESS_RESTRICTED")
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"dQ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan,
+/obj/structure/handrail{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/atmos)
+"dS" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan,
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/floor_decal/industrial/warning/corner{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/obj/machinery/power/apc/hyper/shuttle/charon{
+	dir = 4;
+	pixel_x = 26
+	},
+/obj/structure/cable/cyan,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/atmos)
+"eB" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/table/steel_reinforced,
+/obj/machinery/button/blast_door{
+	id_tag = "charon_shutters";
+	name = "Protective Shutters Control";
+	pixel_y = -25
+	},
+/obj/item/device/drone_designator{
+	network = "torch_transport";
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/paper{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"eD" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"eG" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/computer/shuttle_control/explore/exploration_shuttle,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"eJ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"eL" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"eO" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/light{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"eP" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"eS" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/floor_decal/industrial/warning,
+/obj/structure/handrail{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"eU" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_l"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"eV" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"eW" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"eX" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/universal{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"fc" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_l"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"fg" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/multi_tile/glass,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"fh" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_l"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4;
+	level = 2
+	},
+/obj/shuttle_landmark/torch/hangar/exploration_shuttle,
+/obj/overmap/visitable/ship/landable/exploration_shuttle,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"fk" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"fs" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"ft" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"fv" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_l"
+	},
+/obj/machinery/power/apc/shuttle/charon{
+	dir = 8
+	},
+/obj/structure/cable/cyan{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"fw" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/multi_tile/glass,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"fA" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"fC" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"fD" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/floor_decal/industrial/warning,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/handrail{
+	dir = 8
+	},
+/obj/machinery/access_button/airlock_interior{
+	frequency = 1331;
+	master_tag = "charon_cargo";
+	pixel_x = 24;
+	pixel_y = -10
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"fE" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_r"
+	},
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"fF" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"fG" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/handrail{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"fV" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/machinery/access_button/airlock_interior{
+	frequency = 1331;
+	master_tag = "charon_shuttle";
+	pixel_x = 21;
+	pixel_y = 21
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"ga" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_r"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/handrail{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/power/apc/shuttle/charon{
+	dir = 4
+	},
+/obj/structure/cable/cyan,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/airlock)
+"ge" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gf" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_r"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gh" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gi" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gn" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gt" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_r"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gu" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/door/firedoor,
+/obj/machinery/light/spot{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gv" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gA" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gH" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/machinery/hologram/holopad/longrange/voxcaster,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gJ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gL" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gN" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"gP" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/exploration_shuttle/cargo)
+"gQ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/machinery/computer/ship/navigation/telescreen{
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gR" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gS" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/obj/structure/table/rack/dauntless,
+/obj/item/device/radio{
+	pixel_x = -8;
+	pixel_y = 5
+	},
+/obj/item/device/radio{
+	pixel_x = 0;
+	pixel_y = 3
+	},
+/obj/item/device/radio{
+	pixel_x = 8;
+	pixel_y = 5
+	},
+/obj/item/shuttle_beacon{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/shuttle_beacon{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"gV" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/handrail{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/fuel)
+"gW" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/floor_decal/industrial/warning/corner{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/machinery/power/apc/hyper/shuttle/charon{
+	dir = 8;
+	pixel_x = -27
+	},
+/obj/structure/cable/cyan,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/fuel)
+"gX" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1;
+	level = 2
+	},
+/obj/machinery/light,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"gZ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"ha" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/table/steel_reinforced,
+/obj/machinery/power/apc/shuttle/charon{
+	dir = 1;
+	name = "north bump";
+	pixel_y = 24
+	},
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/random_multi/single_item/boombox,
+/obj/machinery/cell_charger,
+/obj/machinery/light_switch{
+	dir = 4;
+	pixel_x = -22;
+	pixel_y = -10
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"hb" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hh" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/cable{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hi" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/closet/crate/warhammer/is12/metal{
+	name = "field repairs";
+	setup = 1;
+	req_access = list("ACCESS_RESTRICTED")
+	},
+/obj/item/stack/material/steel{
+	amount = 10
+	},
+/obj/item/stack/material/glass{
+	amount = 5
+	},
+/obj/item/device/multitool,
+/obj/item/storage/belt/utility/full,
+/obj/item/cell/device/high,
+/obj/floor_decal/industrial/outline/orange,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hj" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/closet/crate/warhammer/is12/field{
+	name = "hazard equipment";
+	setup = 1;
+	req_access = list("ACCESS_RESTRICTED")
+	},
+/obj/item/device/geiger,
+/obj/item/device/scanner/gas,
+/obj/item/storage/med_pouch/radiation,
+/obj/item/storage/briefcase/inflatable,
+/obj/floor_decal/industrial/outline/orange,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hl" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/bed/chair/comfy/brown{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"hr" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = -8;
+	pixel_y = 5
+	},
+/obj/item/deck/cards{
+	pixel_x = 5;
+	pixel_y = -4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"hw" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/bed/chair/comfy/brown{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"hx" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/fuel)
+"hB" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/fuel)
+"hC" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/recharge_station{
+	icon = 'icons/map_project/port/charon_chargers.dmi'
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"hD" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/floor_decal/industrial/warning/corner{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"hH" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/floor_decal/industrial/warning{
+	dir = 4;
+	icon_state = "warning"
+	},
+/obj/machinery/radio_beacon,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"hJ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/field_refiner{
+	anchored = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hK" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/mech_recharger,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hQ" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/button/blast_door{
+	id_tag = "charon_shutters";
+	name = "Protective Shutters Control";
+	pixel_y = 25
+	},
+/obj/machinery/power/port_gen/pacman/super,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"hU" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/item/book/manual/chef_recipes{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2/mug{
+	pixel_x = 8;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"hX" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/power/apc/shuttle/charon{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/bed/chair/comfy/brown{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"ib" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/fuel)
+"ic" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/fuel)
+"id" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/cable/yellow,
+/obj/machinery/power/ship_reactor,
+/obj/item/stack/material/uranium/ten,
+/obj/item/stack/material/uranium/ten,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"ig" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable/cyan{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/floor_decal/industrial/warning{
+	dir = 1;
+	icon_state = "warning"
+	},
+/obj/structure/cable/yellow{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"ii" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/power/smes/buildable/preset/torch/shuttle{
+	RCon_tag = "Shuttle - Charon"
+	},
+/obj/structure/cable/cyan{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/power)
+"ij" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/closet/crate/warhammer/is12/metal{
+	name = "landing equipment";
+	setup = 1;
+	color = "#b6ccbf"
+	},
+/obj/item/device/flashlight/lantern,
+/obj/item/storage/box/glowsticks,
+/obj/item/clothing/under/overalls,
+/obj/item/clothing/under/serviceoveralls,
+/obj/floor_decal/industrial/outline/orange,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"ik" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/floodlight,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"in" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/machinery/conveyor_switch/oneway{
+	id = "cargobay";
+	name = "mining conveyor"
+	},
+/obj/machinery/alarm{
+	pixel_y = 24;
+	req_access = list("ACCESS_DAUNTLESS")
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"io" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/light,
+/obj/machinery/computer/modular/preset/dock{
+	dir = 8;
+	icon_state = "console"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"is" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/computer/air_control{
+	dir = 8;
+	name = "Atmospheric Sensors";
+	sensor_tag = "charon_out"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/crew)
+"ah" = (
+/obj/paint{
+	color = "#754046"
+	},
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/ship_gun/las{
+	dir = 1;
+	id_tag = "charon_gunnery"
+	},
+/turf/simulated/wall/titanium,
+/area/exploration_shuttle/cockpit)
+"aj" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/machinery/sleeper,
+/obj/machinery/light{
+	dir = 1
+	},
+/obj/machinery/alarm{
+	pixel_x = 28;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"ap" = (
+/obj/machinery/light,
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"aq" = (
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/paint/sfv_arbiter,
+/turf/simulated/wall/titanium,
+/area/exploration_shuttle/medical)
+"ax" = (
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/paint/sfv_arbiter,
+/obj/structure/sign/medical1,
+/turf/simulated/wall/titanium,
+/area/exploration_shuttle/medical)
+"ay" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/cable/cyan,
+/obj/machinery/power/apc/shuttle/charon{
+	name = "south bump";
+	pixel_y = -28
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"az" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/machinery/computer/ship/gunnery{
+	id_tag = "charon_gunnery"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cockpit)
+"aG" = (
+/obj/paint{
+	color = "#754046"
+	},
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/ship_gun/las{
+	dir = 1;
+	id_tag = "charon_gunnery"
+	},
+/turf/simulated/wall/titanium,
+/area/exploration_shuttle/crew)
+"aT" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/structure/bed/padded/charon,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"aU" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/item/stack/medical/bruise_pack{
+	amount = 4;
+	pixel_x = -8;
+	pixel_y = 7
+	},
+/obj/item/stack/medical/ointment{
+	amount = 3;
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/structure/table/steel_reinforced,
+/obj/item/bodybag/cryobag{
+	pixel_x = 3;
+	pixel_y = -8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"aV" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/table/steel_reinforced,
+/obj/item/storage/firstaid/radiation{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/charon_chargers.dmi';
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"bb" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/obj/structure/table/steel_reinforced,
+/obj/item/paper{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/obj/item/flora/pottedplantsmall/leaf{
+	pixel_x = -8;
+	pixel_y = 2
+	},
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/charon_chargers.dmi';
+	pixel_x = 6;
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"bc" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/structure/closet/secure_closet/explo_gun/charon{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"be" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_surgery"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/closet/medical_wall{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/obj/item/stack/medical/splint{
+	amount = 2
+	},
+/obj/item/storage/pill_bottle/paracetamol,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/medical)
+"bl" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/obj/structure/closet/crate/warhammer/is12{
+	name = "field rations";
+	setup = 1
+	},
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/storage/mre/random,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle,
+/obj/floor_decal/industrial/outline/orange,
+/turf/simulated/floor/warhammer/plating,
+/area/exploration_shuttle/cargo)
+"ad" = (
+/obj/machinery/shipsensors,
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"ae" = (
+/obj/paint{
+	color = "#763438"
+	},
+/turf/simulated/wall/titanium,
+/area/guppy_hangar/start)
+"af" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/guppy{
+	dir = 4;
+	id_tag = "guppy_shuttle_pump_out_external"
+	},
+/obj/structure/handrail{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"ai" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/guppy{
+	dir = 4;
+	id_tag = "guppy_shuttle_pump_out_external"
+	},
+/obj/structure/handrail,
+/obj/machinery/airlock_sensor{
+	frequency = 1431;
+	id_tag = "guppy_shuttle_exterior_sensor";
+	pixel_y = 24
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"bn" = (
+/obj/machinery/power/apc/hyper{
+	name = "east bump";
+	pixel_y = -24;
+	req_access = list()
+	},
+/obj/structure/cable/green{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/obj/machinery/computer/ship/sensors{
+	dir = 4;
+	req_access = list("ACCESS_TORCH_GUP_HELM")
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"bs" = (
+/obj/structure/bed/chair/shuttle/charon/folding{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"bt" = (
+/obj/paint{
+	color = "#763438"
+	},
+/obj/structure/sign/mechanicus,
+/turf/simulated/wall/titanium,
+/area/guppy_hangar/start)
+"bu" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden,
+/obj/machinery/door/airlock/external{
+	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
+	req_access = list("ACCESS_TORCH_GUP");
+	frequency = 1431;
+	id_tag = "guppy_shuttle_outer";
+	name = "Guppy External Access"
+	},
+/obj/machinery/shield_diffuser,
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"bP" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 1
+	},
+/obj/machinery/door/airlock/external{
+	autoset_access = 0;
+	door_color = null;
+	fill_file = null;
+	icon = 'icons/map_project/port/charon_airlock.dmi';
+	req_access = list("ACCESS_TORCH_GUP");
+	frequency = 1431;
+	id_tag = "guppy_shuttle_outer";
+	name = "Guppy External Access"
+	},
+/obj/machinery/shield_diffuser,
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"bQ" = (
+/obj/machinery/power/ship_reactor,
+/obj/structure/cable/green{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"cj" = (
+/obj/floor_decal/industrial/outline/orange,
+/obj/machinery/recharge_station{
+	icon = 'icons/map_project/port/charon_chargers.dmi'
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"ck" = (
+/obj/machinery/ion_engine{
+	burn_cost = 375;
+	dir = 2;
+	generated_thrust = 1.75;
+	idle_power_usage = 50
+	},
+/obj/structure/window/reinforced,
+/turf/simulated/floor/warhammer/tunnelchess,
+/area/guppy_hangar/start)
+"cp" = (
+/obj/machinery/computer/ship/helm{
+	dir = 1;
+	req_access = list("ACCESS_TORCH_GUP_HELM")
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"cx" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"dr" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/guppy{
+	dir = 1;
+	id_tag = "guppy_shuttle_pump_out_scrubber";
+	power_rating = 15000;
+	scrubbing = "siphon"
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"dt" = (
+/obj/machinery/atmospherics/pipe/simple/hidden,
+/obj/structure/handrail{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"dC" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_l"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"dD" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden,
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_port"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"dX" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/guppy{
+	id_tag = "guppy_shuttle_pump_out_scrubber";
+	power_rating = 15000;
+	scrubbing = "siphon"
+	},
+/obj/structure/handrail{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"ej" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/green{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"ep" = (
+/obj/structure/cable/green{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"ev" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 2
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"ex" = (
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_plates"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"eI" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/guppy{
+	dir = 8;
+	id_tag = "guppy_shuttle_pump_out_internal"
+	},
+/obj/shuttle_landmark/torch/hangar/guppy,
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_mark_r"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"eR" = (
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/guppy{
+	dir = 8;
+	id_tag = "guppy_shuttle_pump_out_internal"
+	},
+/obj/overmap/visitable/ship/landable/guppy,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_starboard"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"hI" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"it" = (
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/floor_decal{
+	icon = 'icons/map_project/port/charon.dmi';
+	icon_state = "charon_bay"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"iE" = (
+/obj/machinery/power/smes/buildable/preset/torch/shuttle{
+	RCon_tag = "Shuttle - Guppy"
+	},
+/obj/structure/cable/green{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"iF" = (
+/obj/machinery/computer/ship/engines{
+	dir = 8;
+	req_access = list("ACCESS_TORCH_GUP_HELM")
+	},
+/obj/machinery/button/blast_door{
+	id_tag = "guppy_window";
+	name = "Window Shutter Control";
+	pixel_x = 24;
+	pixel_y = -8;
+	req_access = list("ACCESS_TORCH_GUP")
+	},
+/obj/machinery/button/blast_door{
+	id_tag = "guppy_hatch";
+	name = "Rear Hatch Control";
+	pixel_x = 24;
+	pixel_y = 8;
+	req_access = list("ACCESS_TORCH_GUP")
+	},
+/obj/item/device/radio/intercom/hailing{
+	dir = 1;
+	pixel_y = -28
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"iN" = (
+/obj/structure/bed/chair/shuttle/charon/folding{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"iP" = (
+/obj/machinery/embedded_controller/radio/airlock/tin_can{
+	dir = 8;
+	req_access = list("ACCESS_TORCH_GUP");
+	frequency = 1431;
+	id_tag = "guppy_shuttle";
+	pixel_x = 24
+	},
+/obj/floor_decal/industrial/warning/corner{
+	dir = 4;
+	icon_state = "warningcorner"
+	},
+/obj/item/stack/material/uranium/ten,
+/obj/structure/closet/crate/secure/shuttle{
+	name = "Guppy EVA and repair supplies";
+	req_access = list("ACCESS_TORCH_GUP")
+	},
+/obj/item/clothing/suit/space,
+/obj/item/clothing/suit/space,
+/obj/item/clothing/head/helmet/space,
+/obj/item/clothing/head/helmet/space,
+/obj/item/tank/oxygen,
+/obj/item/tank/oxygen,
+/obj/item/clothing/mask/breath,
+/obj/item/clothing/mask/breath,
+/obj/item/device/drone_designator{
+	network = "torch_transport"
+	},
+/obj/item/device/radio,
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"iR" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 4
+	},
+/obj/structure/table/steel_reinforced,
+/obj/machinery/recharger{
+	icon = 'icons/map_project/port/charon_chargers.dmi';
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/storage/belt/utility/full{
+	pixel_x = -1;
+	pixel_y = 0
+	},
+/obj/item/cell/device/high{
+	pixel_x = -8;
+	pixel_y = 8
+	},
+/obj/item/device/radio{
+	pixel_x = 9;
+	pixel_y = -5
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"iT" = (
+/obj/machinery/atmospherics/valve/open{
+	name = "air supply valve";
+	open = 0
+	},
+/obj/machinery/airlock_sensor{
+	frequency = 1431;
+	id_tag = "guppy_shuttle_interior_sensor";
+	pixel_x = 24
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"jb" = (
+/obj/machinery/portable_atmospherics/canister/air/airlock{
+	start_pressure = 6000
+	},
+/obj/machinery/atmospherics/portables_connector,
+/obj/floor_decal/industrial/outline/blue,
+/turf/simulated/floor/warhammer/splate,
+/area/guppy_hangar/start)
+"jh" = (
+/obj/machinery/door/blast/regular{
+	dir = 4;
+	id_tag = "guppy_hatch";
+	name = "Rear Hatch"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/guppy_hangar/start)
+"jC" = (
+/obj/paint{
+	color = "#763438"
+	},
+/obj/machinery/button/blast_door{
+	id_tag = "guppy_hatch";
+	name = "Rear Hatch Control";
+	req_access = list("ACCESS_TORCH_GUP")
+	},
+/turf/simulated/wall/titanium,
+/area/guppy_hangar/start)
 (1,1,1) = {"
 aa
 aa
@@ -27799,10 +29774,10 @@ gY
 bo
 bo
 gY
-cr
-cO
-dg
-dx
+co
+aT
+aU
+aV
 cq
 cq
 es
@@ -27996,26 +29971,26 @@ lZ
 EC
 ih
 ee
-FT
+ah
 wR
-bv
-bT
+cX
+cP
 gY
-cs
-cO
-cO
-cO
-dU
+cN
+cC
+cC
+cz
+bb
 cq
 et
 fb
 fJ
 fZ
 gk
-hW
-mr
+cw
+ct
 tw
-xw
+xu
 xW
 fS
 aX
@@ -28199,23 +30174,23 @@ hY
 ih
 ee
 aA
-aR
-bw
-bV
+dO
+dI
+dH
 ag
-cu
-cQ
-dh
-dy
-dV
+aj
+bc
+be
+ds
+ap
 cq
 ew
 fd
 fK
 fZ
 gl
-ia
-mA
+dq
+df
 uN
 fZ
 Yh
@@ -28401,23 +30376,23 @@ md
 ih
 ee
 aA
-bf
-bx
-bW
+eG
+eD
+eB
 ag
-cv
-cR
-di
-dz
-dW
+cq
+cq
+aq
+ax
+ay
 cq
 ey
 fe
 fL
 fZ
 gm
-iM
-mG
+dS
+dQ
 vs
 fZ
 ym
@@ -28603,15 +30578,15 @@ md
 ih
 ee
 gY
-bg
-by
-bg
+az
+eP
+eO
 ag
 cq
-AW
-dj
-cq
-cq
+eJ
+eL
+eJ
+cz
 cq
 ez
 ff
@@ -28805,22 +30780,22 @@ fS
 ih
 ee
 IS
-JR
-bz
-bY
-cm
-cD
-cS
-dk
-dA
-dY
-el
-eA
-fm
-fM
-gb
-gx
-jv
+fA
+fC
+fA
+fw
+fv
+ft
+fs
+fk
+fh
+fg
+fc
+eX
+eW
+eV
+eU
+eS
 nT
 wh
 xz
@@ -29007,22 +30982,22 @@ fS
 ih
 ee
 IS
-bj
-bA
-bZ
-cn
-cE
-dc
-dl
-dB
-dZ
-em
-eC
-fn
-fN
-gg
-gy
-ke
+gH
+gA
+gv
+gu
+gt
+gn
+gi
+gh
+gf
+ge
+ga
+fV
+fG
+fF
+fE
+fD
 oc
 ww
 xC
@@ -29209,15 +31184,15 @@ fS
 ih
 ee
 aP
-bk
-bB
-ca
-Fe
-cI
-dd
-dm
-dK
-ea
+gS
+gR
+gQ
+aB
+gP
+gN
+gL
+gL
+gJ
 eh
 eE
 fo
@@ -29411,23 +31386,23 @@ fS
 ih
 ee
 aP
-bh
-bB
-cb
+hw
+hr
+hl
 aB
-cJ
-de
-dv
-dJ
-eb
+hj
+hb
+hi
+hh
+hb
 eh
-eF
-fp
-fO
+ha
+gZ
+gX
 pX
 hd
-km
-qk
+gW
+gV
 wI
 pX
 yM
@@ -29613,23 +31588,23 @@ FZ
 ih
 ee
 IS
-bm
-bC
-cc
+hX
+hU
+hl
 aB
-cK
-de
-dv
-sq
-ed
+hQ
+hK
+hJ
+hb
+bl
 eh
-eK
-fq
-fP
+hH
+hD
+hC
 pX
 he
-kK
-rs
+hB
+hx
 wM
 pX
 bR
@@ -29814,24 +31789,24 @@ aJ
 gw
 fB
 ee
-cp
+aG
 zT
-bE
-cl
+is
+io
 IS
-cL
-de
-dw
-BQ
-eg
+in
+ik
+hb
+hb
+ij
 eh
-eQ
-fr
-fQ
+ii
+ig
+id
 pX
 hs
-le
-sB
+ic
+ib
 xm
 xJ
 zg
@@ -30035,7 +32010,7 @@ zh
 mb
 sH
 xn
-xR
+xJ
 zg
 fS
 Bm
@@ -31026,16 +33001,16 @@ aJ
 kd
 ee
 ba
-aY
-aY
-aY
-iq
-Cm
-aY
-aY
-aY
-aY
-Gq
+ae
+ae
+ae
+ai
+af
+ae
+ae
+ae
+ae
+ad
 fS
 ih
 ee
@@ -31227,16 +33202,16 @@ Ge
 aJ
 aX
 ee
-aZ
-bG
-bH
-aY
-sJ
-Rd
-aY
-Ko
-lU
-aY
+ck
+cj
+bQ
+ae
+bP
+bu
+bt
+bs
+bn
+ae
 aY
 fS
 ih
@@ -31429,16 +33404,16 @@ Ea
 aJ
 aX
 ee
-aZ
-br
-bI
-cg
-Zn
-cF
-cT
-do
-dE
-dM
+ck
+ep
+ej
+dX
+dD
+dC
+dt
+dr
+cx
+cp
 ef
 fS
 ih
@@ -31631,15 +33606,15 @@ CB
 aJ
 aX
 ee
-aZ
-gr
-bJ
-ch
-cA
-cG
-cU
-dp
-dF
+ck
+iE
+it
+hI
+eR
+eI
+ex
+ex
+ev
 dN
 ef
 fS
@@ -31833,16 +33808,16 @@ Ea
 aJ
 aX
 ee
-aZ
-qb
-bK
-ci
+ck
+jb
+iT
+iR
 kF
 cH
-cV
-Yc
-dG
-aY
+iP
+iN
+iF
+ae
 aY
 fS
 ih
@@ -32036,15 +34011,15 @@ aJ
 kd
 ee
 aY
-aY
-aY
-Dc
-Gg
-Gg
-aY
-aY
-aY
-aY
+ae
+ae
+jC
+jh
+jh
+ae
+ae
+ae
+ae
 bi
 fS
 ih

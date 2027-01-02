@@ -277,8 +277,14 @@
 		return "buzzes, \"Patient's chest is obstructed. Operation aborted.\""
 
 /obj/item/shockpaddles/proc/can_revive(mob/living/carbon/human/H) //This is checked right before attempting to revive
-	if(H.stat == DEAD)
-		return "buzzes, \"Resuscitation failed - Severe neurological decay makes recovery of patient impossible. Further attempts futile.\""
+	if(H.stat == DEAD || H.handle_death_check())
+		return "buzzes, \"Patient deceased. Shock withheld.\""
+	if(H.should_have_organ(BP_HEART) && H.get_blood_volume() < BLOOD_VOLUME_SURVIVE)
+		return "buzzes, \"Insufficient blood volume. Transfuse before attempting a shock.\""
+	if(!H.can_resuscitate(defibrillating = TRUE))
+		return "buzzes, \"Injuries incompatible with resuscitation. Shock withheld.\""
+	if(!H.restartable_heart(BP_HEART) && !H.restartable_heart(BP_SECONDARY_HEART))
+		return "buzzes, \"No shockable heart detected.\""
 
 /obj/item/shockpaddles/proc/check_contact(mob/living/carbon/human/H)
 	if(!combat)
@@ -291,7 +297,7 @@
 	if(!H.should_have_organ(BP_HEART))
 		return FALSE
 	var/obj/item/organ/internal/heart/heart = H.get_circulating_heart()
-	if(!heart || H.get_blood_volume() < BLOOD_VOLUME_SURVIVE)
+	if(!heart || H.get_blood_volume() < BLOOD_VOLUME_CRITICAL)
 		return TRUE
 	return FALSE
 
@@ -357,7 +363,18 @@
 	if(!do_after(user, chargetime, H, DO_MEDICAL | DO_USER_UNIQUE_ACT))
 		return
 
-	//deduct charge here, in case the base unit was EMPed or something during the delay time
+	deliver_shock(H, user)
+
+/obj/item/shockpaddles/proc/deliver_shock(mob/living/carbon/human/H, mob/living/user)
+	var/error = can_defib(H)
+	if(!error)
+		error = can_revive(H)
+	if(error)
+		make_announcement(error, "warning")
+		playsound(get_turf(src), 'sound/machines/defib_failed.ogg', 50, 0)
+		return
+
+	// Recheck the cell after charging.
 	if(!checked_use(chargecost))
 		make_announcement("buzzes, \"Insufficient charge.\"", "warning")
 		playsound(get_turf(src), 'sound/machines/defib_failed.ogg', 50, 0)
@@ -368,20 +385,13 @@
 	playsound(get_turf(src), 'sound/machines/defib_zap.ogg', 50, 1, -1)
 	set_cooldown(cooldowntime)
 
-	error = can_revive(H)
-	if(error)
-		make_announcement(error, "warning")
-		playsound(get_turf(src), 'sound/machines/defib_failed.ogg', 50, 0)
-		return
 	if(!user.skill_check(SKILL_MEDICAL, SKILL_BASIC) && !lowskill_revive(H, user))
 		return
-	H.apply_damage(burn_damage_amt, DAMAGE_BURN, BP_CHEST)
-
-	var/restarted = H.resuscitate()
-	if(H.should_have_organ(BP_SECONDARY_HEART) && !restarted)
+	if(!H.resuscitate(defibrillating = TRUE))
 		make_announcement("buzzes, \"No heart restarted.\"", "warning")
 		return
-	make_announcement("pings, \"Resuscitation successful.\"", "notice")
+	H.apply_damage(burn_damage_amt * 0.2, DAMAGE_BURN, BP_CHEST)
+	make_announcement("pings, \"Heart restarted.\"", "notice")
 	playsound(get_turf(src), 'sound/machines/defib_success.ogg', 50, 0)
 	var/obj/item/organ/internal/cell/potato = H.internal_organs_by_name[BP_CELL]
 	if(istype(potato) && potato.cell)

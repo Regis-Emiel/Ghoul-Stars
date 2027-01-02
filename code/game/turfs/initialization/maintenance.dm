@@ -33,7 +33,8 @@
 	if(prob(oil_probability))
 		new /obj/decal/cleanable/blood/oil(T)
 
-	if(prob(clutter_probability))
+	// Closets collect loose items on their tile during late initialization.
+	if(prob(clutter_probability) && !locate(/obj/structure/closet, T))
 		var/new_junk = get_random_junk_type()
 		new new_junk(T)
 

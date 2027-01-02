@@ -165,16 +165,6 @@
 	item_state = "voxswat"
 	body_parts_covered = EYES
 	species_restricted = list(SPECIES_VOX)
-	filtered_gases = list(
-		GAS_OXYGEN,
-		GAS_PHORON,
-		GAS_N2O,
-		GAS_CHLORINE,
-		GAS_AMMONIA,
-		GAS_CO,
-		GAS_METHYL_BROMIDE,
-		GAS_METHANE
-		)
 	item_flags = ITEM_FLAG_BLOCK_GAS_SMOKE_EFFECT | ITEM_FLAG_AIRTIGHT | ITEM_FLAG_INVALID_FOR_CHAMELEON
 
 /obj/item/clothing/mask/gas/aquabreather

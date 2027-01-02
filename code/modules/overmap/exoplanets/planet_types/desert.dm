@@ -5,13 +5,33 @@
 	planetary_area = /area/exoplanet/desert
 	rock_colors = list(COLOR_BEIGE, COLOR_PALE_YELLOW, COLOR_GRAY80, COLOR_BROWN)
 	plant_colors = list("#efdd6f","#7b4a12","#e49135","#ba6222","#5c755e","#420d22")
+	surface_layouts = list(
+		/datum/surface_layout/template/desert/crescent_dunes,
+		/datum/surface_layout/template/desert/dry_wash,
+		/datum/surface_layout/template/desert/salt_pans,
+		/datum/surface_layout/template/desert/oasis_chain,
+		/datum/surface_layout/template/desert/tablelands,
+		/datum/surface_layout/template/desert/rift,
+		/datum/surface_layout/template/desert/caldera,
+		/datum/surface_layout/template/desert/alluvial_fans
+	)
 	map_generators = list(/datum/random_map/noise/exoplanet/desert, /datum/random_map/noise/ore/rich)
 	surface_color = "#d6cca4"
 	water_color = null
 	has_trees = FALSE
 	habitability_weight = HABITABILITY_LOCKED
-	fauna_types = list(/mob/living/simple_animal/thinbug, /mob/living/simple_animal/hostile/retaliate/beast/antlion, /mob/living/simple_animal/hostile/human/heretic/trooper, /mob/living/simple_animal/hostile/retaliate/beast/antlion/mega)
-	megafauna_types = list(/mob/living/simple_animal/hostile/human/heretic/bloodpact, /mob/living/simple_animal/hostile/human/heretic/bloodpact/commando)
+	fauna_types = list(
+		/mob/living/simple_animal/planetary/mite,
+		/mob/living/simple_animal/planetary/shellback,
+		/mob/living/simple_animal/planetary/dunegrazer,
+		/mob/living/simple_animal/planetary/scorpion,
+		/mob/living/simple_animal/planetary/stalker,
+		/mob/living/simple_animal/hostile/retaliate/beast/antlion
+	)
+	megafauna_types = list(
+		/mob/living/simple_animal/planetary/wyrm,
+		/mob/living/simple_animal/hostile/retaliate/beast/antlion/mega
+	)
 
 /obj/overmap/visitable/sector/exoplanet/desert/generate_map()
 	if(prob(70))
@@ -36,9 +56,49 @@
 		S.set_trait(TRAIT_CARNIVOROUS,2)
 	S.set_trait(TRAIT_SPREAD,0)
 
+/obj/overmap/visitable/sector/exoplanet/desert/plant_catalogue()
+	return list(
+		wild_plant("colocynth", "vine", "treefruit", "#ddd071", list(/datum/reagent/toxin = list(6), /datum/reagent/nutriment = list(1))),
+		wild_plant("benne", "stalk", "nuts", "#dec090", list(/datum/reagent/nutriment = list(5)), growth = "grain"),
+		wild_plant("safflower", "flower3", "flower3", "#f79539", list(/datum/reagent/nutriment = list(1), /datum/reagent/kelotane = list(1))),
+		wild_plant("senna", "bush5", "ambrosia", "#adc35e", list(/datum/reagent/nutriment/tea = list(1))),
+		wild_plant("squill", "flower2", "bulb", "#bc6260", list(/datum/reagent/toxin = list(8)), growth = "root"),
+		wild_plant("myrrh", "bush6", "resin", "#c07442", list(/datum/reagent/resinpulp = list(3)), growth = "shrub"),
+		wild_plant("mastic", "bush3", "resin", "#f3d394", list(/datum/reagent/resinpulp = list(5)), growth = "shrub"),
+		wild_plant("mandrake", "carrot2", "carrot2", "#b48a5c", list(/datum/reagent/drugs/psilocybin = list(2), /datum/reagent/soporific = list(2)), 1, growth = "root"),
+		wild_plant("cumin", "stalk2", "rice", "#b69556", list(/datum/reagent/nutriment = list(2), /datum/reagent/blackpepper = list(1))),
+		wild_plant("savine", "bush4", "nettles", "#608265", list(/datum/reagent/toxin = list(3), /datum/reagent/toxin/irritanttoxin = list(2)), growth = "shrub"),
+		wild_plant("rue", "flower", "ambrosia", "#95a77b", list(/datum/reagent/dylovene = list(1))),
+		wild_plant("balsam of Gilead", "bush2", "resin", "#d3a258", list(/datum/reagent/resinpulp = list(3)), growth = "shrub"),
+		wild_plant("saffron", "flower4", "flower4", "#df6346", list(/datum/reagent/cinnamon = list(1)), 1),
+		wild_plant("samphire", "grass", "stalk", "#92b060", list(/datum/reagent/water = list(5), /datum/reagent/sodiumchloride = list(1), /datum/reagent/nutriment = list(2))),
+		wild_plant("burra gookeroo", "vine2", "berry", "#bdab50", list(/datum/reagent/tramadol = list(1))),
+		wild_plant("sumbul", "carrot", "carrot", "#ae885f", list(/datum/reagent/soporific = list(2)), growth = "root"),
+		wild_plant("tragacanth", "bush7", "resin", "#eee5bd", list(/datum/reagent/resinpulp = list(4)), growth = "shrub"),
+		wild_plant("psyllium", "stalk3", "rice", "#99674c", list(/datum/reagent/nutriment = list(4)), growth = "grain")
+	)
+
+/obj/overmap/visitable/sector/exoplanet/desert/select_predators()
+	var/maw_count = rand(1, 2)
+	add_predators(/mob/living/simple_animal/xenoflora/vine, 60, rand(2, 3), list(
+		/mob/living/simple_animal/xenoflora/vine/light = list("cuscuta", 20),
+		/mob/living/simple_animal/xenoflora/vine/pressure = list("bryonia", 15),
+		/mob/living/simple_animal/xenoflora/vine/tired = list("convolvulus", 15),
+		/mob/living/simple_animal/xenoflora/vine/blood = list("smilax", 10)
+	))
+	add_predators(/mob/living/simple_animal/xenoflora, 25, maw_count, list(
+		/mob/living/simple_animal/xenoflora/heel = list("dionaea", 10),
+		/mob/living/simple_animal/xenoflora/blood = list("drosera", 8),
+		/mob/living/simple_animal/xenoflora/still = list("aldrovanda", 7)
+	))
+	add_predators(/mob/living/simple_animal/xenoflora/spore, 15, rand(1, 3 - maw_count), list(
+		/mob/living/simple_animal/xenoflora/spore/light = list("lycoperdon", 7),
+		/mob/living/simple_animal/xenoflora/spore/contact = list("geastrum", 5),
+		/mob/living/simple_animal/xenoflora/spore/rush = list("battarrea", 3)
+	))
+
 /datum/random_map/noise/exoplanet/desert
 	descriptor = "desert exoplanet"
-	smoothing_iterations = 4
 	land_type = /turf/simulated/floor/exoplanet/desert
 
 	flora_prob = 5
@@ -46,7 +106,8 @@
 	ground_detail_prob = 25
 
 /datum/random_map/noise/exoplanet/desert/get_additional_spawns(value, turf/T)
-	..()
+	if(..())
+		return
 	var/v = noise2value(value)
 	if(v > 6 && prob(2))
 		new/obj/quicksand(T)
@@ -154,3 +215,27 @@
 		if(!exposed)
 			expose()
 		to_chat(L, SPAN_DANGER("You fall into \the [src]!"))
+
+/datum/surface_layout/template/desert/crescent_dunes
+	terrain_file = 'maps/planets/desert/crescent_dunes.txt'
+
+/datum/surface_layout/template/desert/dry_wash
+	terrain_file = 'maps/planets/desert/dry_wash.txt'
+
+/datum/surface_layout/template/desert/salt_pans
+	terrain_file = 'maps/planets/desert/salt_pans.txt'
+
+/datum/surface_layout/template/desert/oasis_chain
+	terrain_file = 'maps/planets/desert/oasis_chain.txt'
+
+/datum/surface_layout/template/desert/tablelands
+	terrain_file = 'maps/planets/desert/tablelands.txt'
+
+/datum/surface_layout/template/desert/rift
+	terrain_file = 'maps/planets/desert/rift.txt'
+
+/datum/surface_layout/template/desert/caldera
+	terrain_file = 'maps/planets/desert/caldera.txt'
+
+/datum/surface_layout/template/desert/alluvial_fans
+	terrain_file = 'maps/planets/desert/alluvial_fans.txt'

@@ -1,0 +1,42 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"d" = (/turf/simulated/mineral/random/high_chance/pass,/area/template_noop)
+"e" = (/obj/structure/closet/warhammer/metal,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"f" = (/obj/structure/table/rack,/obj/item/shovel{pixel_x = -5; pixel_y = 4},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"g" = (/obj/structure/table/rack,/obj/item/pickaxe{pixel_x = 5; pixel_y = 5},/obj/structure/pit_fixture{pixel_y = 32},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"h" = (/obj/structure/table/rack,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"i" = (/obj/structure/table/rack,/obj/decal{icon = 'icons/obj/structures/mining.dmi'; icon_state = "steel_ingot"; pixel_y = 1; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"j" = (/obj/structure/closet/warhammer/metal,/obj/structure/sign/double/pit{pixel_y = 32},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"k" = (/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"l" = (/obj/structure/grille/warhammer,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"m" = (/obj/structure/closet/crate/warhammer/mining,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/structure/bed/chair/warhammer/stoolw,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"o" = (/obj/floor_decal/field/ruts,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/obj/structure/table/steel,/obj/item/crowbar{pixel_x = -5; pixel_y = 5},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"q" = (/obj/structure/table/steel,/obj/item/paper{name = "tool returns"; info = "Lower gallery. Two picks returned with the heads loose. Send both to the smith."; pixel_x = -4; pixel_y = 4},/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "clipboard"; pixel_x = 7; pixel_y = -2; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"r" = (/obj/structure/table/steel,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"s" = (/obj/structure/closet/crate/warhammer/is12,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/floor_decal/field/timber,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/floor_decal/field/scrap,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"v" = (/obj/structure/table/rack,/obj/decal{icon = 'icons/obj/structures/mining.dmi'; icon_state = "iron2"; pixel_x = -7; pixel_y = 2; layer = 3.01; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/obj/structures/mining.dmi'; icon_state = "iron3"; pixel_x = 7; pixel_y = -2; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"w" = (/obj/decal/cleanable/dirt,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"x" = (/obj/decal/pit/gear{pixel_x = 4; pixel_y = -2},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"y" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"z" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa
+aaaabcccccccbaa
+aaabdefghijcbaa
+aabbckkkkkklbaa
+aabmlkllknklbaa
+aabolklpqrllbaa
+aabkkkkkkkksbaa
+aaabtokuklvbaaa
+aaaabbbwxmybaaa
+aaaaaazyaaaaaaa
+aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa
+"}

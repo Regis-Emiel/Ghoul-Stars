@@ -9,6 +9,24 @@
 /obj/item/reagent_containers/food/snacks/soylentgreen,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/engineering)
+"ab" = (
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/glass{
+	name = "Medical Compartment"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/factory_floor,
+/area/chaosship/shuttle)
 "ac" = (
 /obj/paint/meatstation,
 /obj/machinery/ion_engine{
@@ -16,6 +34,56 @@
 	},
 /turf/simulated/wall/r_wall/hull/vox,
 /area/chaosship/engineering)
+"ad" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/chaosship/shuttle)
+"ae" = (
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/device/oxycandle,
+/obj/item/reagent_containers/glass/paint/random,
+/obj/random/powercell,
+/obj/random/powercell,
+/obj/item/book/manual/engineering_construction,
+/obj/item/stack/material/steel/ten,
+/obj/structure/closet/crate/warhammer/xenos,
+/obj/item/tank/jetpack/carbondioxide,
+/obj/item/clothing/suit/armor/grim/cult/bloodpact/masterwork,
+/obj/item/clothing/head/helmet/flak/chaos/bloodpact/masterwork,
+/obj/item/clothing/mask/gas/security/bloodpact,
+/obj/item/clothing/shoes/jackboots/bloodpact,
+/obj/item/clothing/gloves/thick/swat/combat/bloodpact,
+/obj/item/gun/energy/lasgun/laspistol/militarum/bloodpact,
+/turf/simulated/floor/warhammer/factory_floor,
+/area/chaosship/shuttle)
+"af" = (
+/obj/structure/closet/crate/warhammer/freezer/rations/scavenged,
+/obj/item/tank/oxygen_emergency_double,
+/obj/item/tank/oxygen_emergency_double,
+/obj/item/tank/oxygen_emergency_double,
+/turf/simulated/wall/ocp_wall{
+	paint_color = "#7a3034";
+	stripe_color = "#bc8754"
+	},
+/area/chaosship/shuttle)
 "ag" = (
 /obj/machinery/atmospherics/pipe/vent/high_volume{
 	dir = 4
@@ -24,6 +92,15 @@
 	map_airless = 1
 	},
 /area/chaosship/engineering)
+"ah" = (
+/obj/structure/closet/crate/warhammer/xenos,
+/obj/random/loot/lootstructureartifact,
+/obj/random/loot/lootstructureartifact,
+/turf/simulated/wall/ocp_wall{
+	paint_color = "#7a3034";
+	stripe_color = "#bc8754"
+	},
+/area/chaosship/shuttle)
 "aj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
@@ -107,11 +184,13 @@
 /turf/simulated/wall/r_wall/hull/vox,
 /area/chaosship/fore)
 "as" = (
-/obj/paint/meatstation/lab,
 /obj/machinery/pointdefense{
-	initial_id_tag = "Xenos"
+	initial_id_tag = "Blood-Ra"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall{
+	paint_color = "#7a3034";
+	stripe_color = "#bc8754"
+	},
 /area/chaosship/shuttle)
 "at" = (
 /turf/simulated/wall/r_wall/hull/vox,
@@ -359,11 +438,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/engineering)
-"bV" = (
-/obj/paint/meatstation,
-/obj/structure/fuel_port,
-/turf/simulated/wall/r_wall/hull/vox,
-/area/chaosship/fore)
 "bY" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/decal/cleanable/filth,
@@ -835,7 +909,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/raidership)
 "dm" = (
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "dq" = (
 /obj/machinery/computer/ship/sensors/vox{
@@ -1216,7 +1290,7 @@
 /turf/space,
 /area/space)
 "fT" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/space,
@@ -1277,8 +1351,11 @@
 /obj/machinery/atmospherics/portables_connector{
 	dir = 8
 	},
-/obj/floor_decal/industrial/outline/orange,
-/turf/simulated/floor/warhammer/metal/northeast,
+/obj/structure/sign/banner_count/warhammer/red{
+	pixel_x = 0;
+	pixel_y = 30
+	},
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gh" = (
 /obj/structure/lattice,
@@ -1386,10 +1463,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/universal{
 	dir = 4
 	},
-/obj/floor_decal/industrial/warning/corner{
-	dir = 4
+/obj/structure/sign/banner_count/warhammer/red{
+	pixel_x = 0;
+	pixel_y = 30
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gy" = (
 /obj/machinery/door/airlock/hatch,
@@ -1408,10 +1486,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "gz" = (
-/obj/structure/handrail{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "gA" = (
 /obj/structure/cable/cyan{
@@ -1426,7 +1501,10 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "gC" = (
 /obj/structure/handrail{
@@ -1436,44 +1514,50 @@
 	dir = 4;
 	pixel_x = -21
 	},
-/obj/item/clothing/head/helmet/space/void,
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 2
+	},
+/obj/machinery/airlock_sensor{
+	frequency = 1331;
+	id_tag = "blood_ra_interior_sensor";
+	pixel_x = -21
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "gD" = (
 /obj/structure/cable/cyan{
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "gE" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden,
 /obj/machinery/shield_diffuser,
 /obj/machinery/door/airlock/external{
-	frequency = 1380;
-	id_tag = "crashedpodWest_exterior_door"
+	frequency = 1331;
+	id_tag = "blood_ra_exterior_door"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gF" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/obj/structure/handrail{
-	dir = 1
-	},
-/obj/floor_decal/industrial/outline/yellow,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "gG" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 6
 	},
 /obj/machinery/door/airlock/external{
-	frequency = 1380;
-	id_tag = "crashedpodWest_interior_door"
+	frequency = 1331;
+	id_tag = "blood_ra_interior_door"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gH" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
@@ -1481,7 +1565,7 @@
 	},
 /obj/machinery/meter,
 /obj/item/inflatable/door,
-/turf/simulated/floor/warhammer/metal/northwest,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gI" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1498,51 +1582,96 @@
 /obj/machinery/door/airlock/glass{
 	name = "Cockpit"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "gJ" = (
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "gK" = (
 /obj/machinery/sleeper,
 /obj/machinery/light{
 	dir = 1
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "gL" = (
-/obj/paint/meatstation/lab,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall{
+	paint_color = "#7a3034";
+	stripe_color = "#bc8754"
+	},
 /area/chaosship/shuttle)
 "gM" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "charon_cargo_pump_out_internal"
+	id_tag = "blood_ra_pump_out_internal"
 	},
 /obj/structure/handrail{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gN" = (
 /obj/machinery/portable_atmospherics/canister/air,
 /obj/machinery/atmospherics/portables_connector,
-/turf/simulated/floor/warhammer/metal/northwest,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gO" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4;
 	level = 2
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "gP" = (
 /obj/structure/cable{
 	d1 = 4;
 	d2 = 8;
 	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/factory_floor,
+/area/chaosship/shuttle)
+"gQ" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/structure/cable/cyan,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/turf/simulated/floor/warhammer/catwalkdark,
+/area/chaosship/shuttle)
+"gR" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
+	dir = 9
+	},
+/obj/machinery/pipedispenser{
+	anchored = 1
+	},
+/turf/simulated/floor/warhammer/catwalkdark,
+/area/chaosship/shuttle)
+"gS" = (
+/obj/floor_decal/industrial/hatch/yellow,
+/obj/structure/cable{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/cable/cyan{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/chaosship/shuttle)
+"gT" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
 	},
 /obj/item/stock_parts/micro_laser/ultra,
 /obj/item/stock_parts/matter_bin/adv,
@@ -1564,67 +1693,20 @@
 /obj/item/clothing/shoes/jackboots/bloodpact,
 /obj/item/clothing/gloves/thick/swat/combat/bloodpact,
 /obj/item/gun/energy/lasgun/laspistol/militarum/bloodpact,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/shuttle)
-"gQ" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
-	dir = 8
-	},
-/obj/floor_decal/industrial/warning/corner{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/obj/structure/cable/cyan,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/turf/simulated/floor/warhammer/metal/west,
-/area/chaosship/shuttle)
-"gR" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 9
-	},
-/obj/machinery/pipedispenser{
-	anchored = 1
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/shuttle)
-"gS" = (
-/obj/floor_decal/industrial/hatch/yellow,
-/obj/structure/cable{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/structure/cable/cyan{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/warhammer/metal/northeast,
-/area/chaosship/shuttle)
-"gT" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "gU" = (
 /obj/machinery/computer/ship/navigation/telescreen{
 	pixel_y = -32
 	},
-/obj/structure/closet/crate/warhammer/freezer/rations/scavenged,
-/obj/item/tank/oxygen_emergency_double,
-/obj/item/tank/oxygen_emergency_double,
-/obj/item/tank/oxygen_emergency_double,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "gV" = (
-/obj/structure/bed/chair/shuttle/blue,
 /obj/machinery/computer/cryopod{
 	pixel_y = 25
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/obj/structure/bed/chair/shuttle/charon,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "gW" = (
 /turf/simulated/floor/warhammer/metal/alt,
@@ -1641,19 +1723,19 @@
 	},
 /obj/decal/cleanable/blood,
 /obj/decal/cleanable/remains,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "gY" = (
 /obj/machinery/computer/ship/sensors{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/southwest,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "gZ" = (
 /obj/machinery/cryopod{
 	dir = 2
 	},
-/turf/simulated/floor/warhammer/metal/northwest,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "ha" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -1672,7 +1754,7 @@
 	d2 = 4;
 	icon_state = "1-4"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "hb" = (
 /obj/structure/cable/cyan{
@@ -1691,17 +1773,20 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "hc" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	dir = 8;
-	id_tag = "charon_cargo_pump_out_external"
+	id_tag = "blood_ra_pump_out_external"
 	},
 /obj/structure/handrail{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/machinery/air_sensor{
+	id_tag = "blood_ra_out"
+	},
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "hd" = (
 /obj/machinery/light{
@@ -1710,19 +1795,22 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "he" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/structure/bed/chair/shuttle/blue{
+/obj/structure/bed/chair/shuttle/charon{
 	dir = 1
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/structure/sign/chaos{
+	pixel_x = 0;
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "hf" = (
-/obj/floor_decal/industrial/outline/yellow,
 /obj/machinery/light/spot,
 /obj/random/loot/sidearmbundle,
 /obj/random/clothing,
@@ -1737,12 +1825,9 @@
 /obj/item/clothing/shoes/jackboots/bloodpact,
 /obj/item/clothing/gloves/thick/swat/combat/bloodpact,
 /obj/item/gun/energy/lasgun/laspistol/militarum/bloodpact,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "hg" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 1
-	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -1754,7 +1839,10 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "hh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1781,15 +1869,15 @@
 	density = 0;
 	dir = 4;
 	icon_state = "pdoor0";
-	id_tag = "col_shutters";
+	id_tag = "blood_ra_shutters";
 	name = "Protective Shutters";
 	opacity = 0
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "hk" = (
 /obj/machinery/mech_recharger,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "hl" = (
 /obj/structure/cable/cyan{
@@ -1799,12 +1887,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/shuttle)
-"hS" = (
-/obj/decal/cleanable/dirt,
-/obj/item/toy/figure/engineer,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "ib" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -1814,7 +1897,7 @@
 	dir = 1;
 	start_pressure = 4559.63
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "ip" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -1838,14 +1921,14 @@
 	pixel_x = -10;
 	pixel_y = 22
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "ir" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/cyan{
 	dir = 8
 	},
 /obj/random/loot/heavymelee,
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "iK" = (
 /obj/item/device/radio/hailing,
@@ -1858,14 +1941,16 @@
 /obj/item/paper_bin,
 /obj/item/welder_tank/huge,
 /obj/structure/table/warhammer/shrine,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "iM" = (
-/obj/paint/meatstation/lab,
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall{
+	paint_color = "#7a3034";
+	stripe_color = "#bc8754"
+	},
 /area/chaosship/shuttle)
 "iN" = (
 /obj/machinery/computer/ship/helm,
@@ -1873,11 +1958,11 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/warhammer/metal/northwest,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "iS" = (
 /obj/machinery/atmospherics/unary/vent_pump/on,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "jt" = (
 /obj/structure/cable/cyan{
@@ -1891,7 +1976,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "jW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -1909,7 +1994,7 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "ke" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -1917,12 +2002,15 @@
 	dir = 8
 	},
 /obj/machinery/access_button/airlock_interior{
-	frequency = 1380;
-	master_tag = "crashedpodEast";
+	frequency = 1331;
+	master_tag = "blood_ra";
 	pixel_x = 22;
 	pixel_y = -20
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "kg" = (
 /obj/machinery/power/terminal{
@@ -1946,7 +2034,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/floor/warhammer/metal/east,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "kh" = (
 /obj/item/device/multitool,
@@ -1978,23 +2066,15 @@
 /obj/item/spacecash/bundle/thrones/hundred,
 /obj/item/spacecash/bundle/thrones/hundred,
 /obj/item/spacecash/bundle/thrones/hundred,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "kL" = (
-/obj/floor_decal/industrial/outline/yellow,
 /obj/structure/cable/cyan,
-/obj/machinery/camera/network/exploration_shuttle{
-	c_tag = "Charon - Cockpit";
-	dir = 1
-	},
-/obj/structure/handrail{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/metal/south,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "lU" = (
-/obj/structure/bed/chair/shuttle/blue,
-/turf/simulated/floor/warhammer/metal/north,
+/obj/structure/bed/chair/shuttle/charon,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "mi" = (
 /obj/structure/cable/cyan{
@@ -2008,7 +2088,10 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "mF" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
@@ -2029,7 +2112,7 @@
 	pixel_y = 24
 	},
 /obj/structure/table/warhammer/shrine,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "mI" = (
 /obj/structure/cable/cyan{
@@ -2043,7 +2126,7 @@
 /obj/machinery/door/airlock/glass{
 	name = "Medical Compartment"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "ny" = (
 /obj/item/storage/belt/utility/full,
@@ -2055,7 +2138,7 @@
 /obj/item/clothing/accessory/armor_plate/bodyglove,
 /obj/item/clothing/accessory/armor_plate/bodyglove,
 /obj/item/clothing/accessory/armor_plate/bodyglove,
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "oc" = (
 /obj/machinery/door/firedoor,
@@ -2069,24 +2152,27 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "pD" = (
-/turf/simulated/floor/warhammer/metal/east,
+/obj/item/storage/pill_bottle/antidexafen,
+/obj/item/storage/med_pouch/radiation,
+/obj/item/storage/pill_bottle/assorted,
+/obj/structure/closet/crate/warhammer/xenos,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "pE" = (
-/obj/structure/bed/chair/shuttle/blue,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/obj/structure/bed/chair/shuttle/charon,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "pN" = (
 /obj/machinery/computer/shuttle_control/explore/chaos_lander,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "qe" = (
-/obj/decal/cleanable/dirt,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -2100,7 +2186,7 @@
 /obj/structure/handrail{
 	dir = 8
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "ri" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2119,26 +2205,26 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "rl" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	dir = 1;
-	id_tag = "charon_cargo_pump"
+	id_tag = "blood_ra_pump"
 	},
 /obj/machinery/embedded_controller/radio/airlock/airlock_controller{
 	cycle_to_external_air = 1;
-	frequency = 1380;
-	id_tag = "crashedpodWest";
-	tag_airpump = "crashedpodWest_pump";
-	tag_chamber_sensor = "crashedpodWest_sensor_chamber";
-	tag_exterior_door = "crashedpodWest_exterior_door";
-	tag_exterior_sensor = "crashedpodWest_sensor_external";
-	tag_interior_door = "crashedpodWest_interior_door";
+	frequency = 1331;
+	id_tag = "blood_ra";
+	tag_airpump = "blood_ra_pump";
+	tag_chamber_sensor = "blood_ra_sensor_chamber";
+	tag_exterior_door = "blood_ra_exterior_door";
+	tag_exterior_sensor = "blood_ra_exterior";
+	tag_interior_door = "blood_ra_interior_door";
 	dir = 8;
 	pixel_x = 19
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "ro" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2159,11 +2245,9 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/obj/decal/cleanable/dirt,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "sm" = (
-/obj/decal/cleanable/dirt,
 /obj/item/storage/briefcase/inflatable,
 /obj/item/storage/briefcase/inflatable,
 /obj/item/device/geiger,
@@ -2172,14 +2256,22 @@
 /obj/random/powercell,
 /obj/random/powercell,
 /obj/structure/closet/crate/warhammer/xenos,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "sp" = (
-/obj/structure/bed/chair/shuttle/blue,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/obj/structure/table/warhammer/reinf_table,
+/obj/item/fluff_items/skull{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/flame/candle{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "sT" = (
 /obj/floor_decal/industrial/hatch/orange,
@@ -2189,7 +2281,7 @@
 	icon_state = "0-4"
 	},
 /obj/machinery/power/smes/batteryrack,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "tm" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -2204,45 +2296,14 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "tM" = (
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/device/oxycandle,
-/obj/item/reagent_containers/glass/paint/random,
-/obj/random/powercell,
-/obj/random/powercell,
-/obj/item/book/manual/engineering_construction,
-/obj/item/stack/material/steel/ten,
-/obj/structure/closet/crate/warhammer/xenos,
-/obj/item/tank/jetpack/carbondioxide,
-/obj/item/clothing/suit/armor/grim/cult/bloodpact/masterwork,
-/obj/item/clothing/head/helmet/flak/chaos/bloodpact/masterwork,
-/obj/item/clothing/mask/gas/security/bloodpact,
-/obj/item/clothing/shoes/jackboots/bloodpact,
-/obj/item/clothing/gloves/thick/swat/combat/bloodpact,
-/obj/item/gun/energy/lasgun/laspistol/militarum/bloodpact,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "tS" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	dir = 1;
-	id_tag = "charon_cargo_pump"
+	id_tag = "blood_ra_pump"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "wj" = (
 /obj/machinery/light,
@@ -2250,21 +2311,27 @@
 	dir = 8;
 	icon_state = "console"
 	},
-/turf/simulated/floor/warhammer/metal/east,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "wp" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
 	dir = 4;
-	id_tag = "charon_cargo_pump_out_external"
+	id_tag = "blood_ra_pump_out_external"
 	},
 /obj/structure/handrail{
 	dir = 8
 	},
 /obj/machinery/airlock_sensor{
 	frequency = 1331;
-	id_tag = "charon_cargo_exterior";
+	id_tag = "blood_ra_exterior";
 	pixel_x = 24;
 	pixel_y = 8
+	},
+/obj/machinery/access_button/airlock_exterior{
+	frequency = 1331;
+	master_tag = "blood_ra";
+	pixel_x = 22;
+	pixel_y = -10
 	},
 /turf/simulated/floor/plating,
 /area/chaosship/shuttle)
@@ -2285,7 +2352,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "wP" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
@@ -2295,18 +2362,8 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/engineering)
 "wQ" = (
-/obj/item/storage/backpack/dufflebag/eng,
 /obj/machinery/portable_atmospherics/powered/pump/filled,
-/obj/random/cash,
-/obj/random/cash,
-/obj/random/cash,
-/turf/simulated/floor/warhammer/metal/northeast,
-/area/chaosship/shuttle)
-"xh" = (
-/obj/structure/bed/chair/shuttle/black{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "xj" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
@@ -2316,24 +2373,8 @@
 	dir = 4
 	},
 /obj/item/inflatable/door,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
-"xu" = (
-/obj/item/storage/pill_bottle/antidexafen,
-/obj/item/storage/med_pouch/radiation,
-/obj/item/storage/pill_bottle/assorted,
-/obj/structure/closet/crate/warhammer/xenos,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/shuttle)
-"xC" = (
-/obj/machinery/access_button/airlock_interior{
-	frequency = 1380;
-	master_tag = "crashedpodEast";
-	pixel_x = -5;
-	pixel_y = 21
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/engineering)
 "yA" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 4
@@ -2351,42 +2392,38 @@
 	icon_state = "4-8"
 	},
 /obj/machinery/door/firedoor,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "yN" = (
-/obj/structure/bed/chair/shuttle/blue,
-/obj/random/loot/lootstructureartifact,
 /obj/structure/cable/cyan{
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/obj/structure/bed/chair/shuttle/charon,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "yR" = (
 /obj/machinery/light,
 /obj/machinery/recharger,
 /obj/structure/table/warhammer/reinf_table,
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/structure/sign/chaos{
+	pixel_x = 0;
+	pixel_y = -32
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "zd" = (
 /obj/machinery/atmospherics/binary/pump{
 	dir = 8
 	},
-/obj/floor_decal/industrial/warning/corner{
-	dir = 1
-	},
 /obj/machinery/alarm{
 	pixel_y = 24
 	},
 /obj/machinery/portable_atmospherics/canister/hydrogen,
-/obj/floor_decal/industrial/outline/orange,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "ze" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/floor_decal/industrial/warning/corner{
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2396,7 +2433,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
 	dir = 9
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "zr" = (
 /obj/machinery/computer/ship/engines{
@@ -2408,7 +2445,7 @@
 /obj/item/device/radio/intercom/hailing{
 	pixel_y = 22
 	},
-/turf/simulated/floor/warhammer/metal/northwest,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "zH" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2417,14 +2454,18 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 9
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "zP" = (
 /obj/machinery/cell_charger{
 	pixel_y = 8
 	},
 /obj/structure/table/warhammer/shrine,
-/turf/simulated/floor/warhammer/metal/south,
+/obj/machinery/camera/network/exploration_shuttle{
+	c_tag = "Blood-Ra - Cockpit";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "zV" = (
 /obj/structure/closet/warhammer/emcloset,
@@ -2439,6 +2480,9 @@
 /obj/item/tank/oxygen_emergency_extended,
 /obj/random/drinkbottle,
 /obj/random/exploration,
+/obj/item/clothing/head/helmet/space/void,
+/obj/item/storage/briefcase/inflatable,
+/obj/item/tank/oxygen_emergency_double,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Ae" = (
@@ -2448,7 +2492,7 @@
 /obj/machinery/atmospherics/binary/pump/on{
 	name = "starboard thrust pump"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "AQ" = (
 /obj/item/device/radio,
@@ -2457,7 +2501,7 @@
 /obj/item/shuttle_beacon,
 /obj/item/shuttle_beacon,
 /obj/structure/table/rack/dark,
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "AS" = (
 /obj/structure/cable/cyan{
@@ -2473,13 +2517,23 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 1
+	},
+/obj/structure/sign/banner_count/warhammer/red{
+	pixel_x = 31;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "AV" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/obj/machinery/pointdefense_control{
+	initial_id_tag = "Blood-Ra"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Bf" = (
 /obj/structure/cable/cyan{
@@ -2487,22 +2541,13 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/shuttle)
-"Bk" = (
-/obj/floor_decal/industrial/outline/orange,
-/obj/machinery/atmospherics/unary/tank/carbon_dioxide{
-	dir = 1;
-	start_pressure = 1013.25
-	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "BL" = (
-/obj/structure/bed/chair/shuttle/black{
+/obj/structure/bed/chair/shuttle/charon/folding{
 	dir = 4
 	},
-/obj/decal/cleanable/vomit,
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Cc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2511,17 +2556,16 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "DX" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/glass{
 	name = "Medical Compartment"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "DY" = (
-/obj/floor_decal/industrial/outline/yellow,
 /obj/random/loot/tech1,
 /obj/random/loot/basicarmorbundle,
 /obj/random/loot/raresidearmbundle,
@@ -2537,7 +2581,7 @@
 /obj/item/clothing/shoes/jackboots/bloodpact,
 /obj/item/clothing/gloves/thick/swat/combat/bloodpact,
 /obj/item/gun/energy/lasgun/laspistol/militarum/bloodpact,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "Fm" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2546,7 +2590,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "Fq" = (
 /obj/machinery/ion_engine{
@@ -2590,7 +2634,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "GQ" = (
 /obj/structure/cable/cyan{
@@ -2599,20 +2643,17 @@
 	icon_state = "2-4"
 	},
 /obj/machinery/radio_beacon,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Hg" = (
 /obj/machinery/shipsensors/upgraded,
 /turf/simulated/floor/plating,
 /area/chaosship/shuttle)
 "Hh" = (
-/obj/structure/bed/chair/shuttle/black{
+/obj/structure/bed/chair/shuttle/charon{
 	dir = 4
 	},
-/obj/machinery/pointdefense_control{
-	initial_id_tag = "Xenos"
-	},
-/turf/simulated/floor/warhammer/metal/northwest,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Hn" = (
 /obj/structure/cable/cyan{
@@ -2651,7 +2692,7 @@
 /obj/item/storage/toolbox/mechanical,
 /obj/item/weldingtool/mini,
 /obj/machinery/fabricator/hacked,
-/turf/simulated/floor/warhammer/metal/northeast,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Ia" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -2661,7 +2702,7 @@
 	dir = 4
 	},
 /obj/machinery/button/blast_door{
-	id_tag = "col_shutters";
+	id_tag = "blood_ra_shutters";
 	name = "Protective Shutters Control";
 	pixel_y = -23;
 	pixel_x = 5
@@ -2671,7 +2712,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "Ie" = (
 /obj/structure/cable/cyan{
@@ -2686,7 +2727,7 @@
 	dir = 8;
 	pixel_x = 21
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "Ii" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2698,7 +2739,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 10
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Ji" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -2714,16 +2755,16 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/external{
-	frequency = 1380;
-	id_tag = "crashedpodWest_interior_door"
+	frequency = 1331;
+	id_tag = "blood_ra_interior_door"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "JW" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "JY" = (
 /obj/structure/cable/cyan{
@@ -2740,13 +2781,7 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/obj/machinery/access_button/airlock_interior{
-	frequency = 1331;
-	master_tag = "charon_shuttle";
-	pixel_x = 21;
-	pixel_y = 21
-	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "Kf" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
@@ -2756,30 +2791,21 @@
 	name = "port thrust pump"
 	},
 /obj/item/inflatable/door,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Kh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan,
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
 	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/chaosship/shuttle)
-"KM" = (
-/obj/structure/bed/chair/shuttle/blue,
-/obj/structure/cable/cyan{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/random/loot/lootstructureartifact,
-/turf/simulated/floor/warhammer/metal/northeast,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "KY" = (
 /obj/machinery/portable_atmospherics/canister/empty,
 /obj/machinery/atmospherics/portables_connector{
 	dir = 1
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Lj" = (
 /turf/simulated/wall/r_titanium,
@@ -2789,16 +2815,22 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Lx" = (
-/obj/floor_decal/industrial/outline/yellow,
 /obj/machinery/floodlight,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "LF" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
 	},
 /obj/overmap/visitable/ship/landable/chaosshuttle,
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal/industrial/hatch/red{
+	dir = 1
+	},
+/obj/structure/sign/banner_count/warhammer/red{
+	pixel_x = -31;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "Mh" = (
 /obj/floor_decal/industrial/hatch/yellow,
@@ -2811,11 +2843,11 @@
 	d2 = 8;
 	icon_state = "0-8"
 	},
-/turf/simulated/floor/warhammer/metal/northeast,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Mn" = (
 /obj/machinery/portable_atmospherics/canister/air,
-/turf/simulated/floor/warhammer/metal/east,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "Mp" = (
 /obj/machinery/ion_engine{
@@ -2826,7 +2858,7 @@
 "Mv" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel,
 /obj/machinery/meter,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Nm" = (
 /obj/structure/cable/cyan{
@@ -2845,18 +2877,14 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "NM" = (
-/obj/floor_decal/industrial/outline{
-	color = "#55007f";
-	name = "purple outline"
-	},
 /obj/machinery/light{
 	dir = 4
 	},
 /obj/structure/reagent_dispensers/watertank,
-/turf/simulated/floor/warhammer/metal/east,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Oi" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
@@ -2866,11 +2894,11 @@
 	dir = 4
 	},
 /obj/machinery/meter,
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "OP" = (
 /obj/structure/bed/padded,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "Ps" = (
 /obj/paint/meatstation,
@@ -2884,8 +2912,7 @@
 	dir = 1;
 	start_pressure = 1013.25
 	},
-/obj/floor_decal/industrial/outline/orange,
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "PG" = (
 /obj/structure/cable/cyan{
@@ -2900,7 +2927,7 @@
 	dir = 4
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "PH" = (
 /obj/structure/closet/medical_wall/filled{
@@ -2916,11 +2943,7 @@
 /obj/structure/table/steel_reinforced,
 /obj/item/bodybag/cryobag,
 /obj/item/storage/firstaid/surgery,
-/turf/simulated/floor/warhammer/metal/northeast,
-/area/chaosship/shuttle)
-"PR" = (
-/obj/structure/closet/crate/warhammer/xenos,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "PW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -2937,30 +2960,28 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "Qj" = (
-/obj/decal/cleanable/dirt,
-/obj/item/reagent_containers/food/drinks/cans/speer,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 10
 	},
 /obj/machinery/portable_atmospherics/powered/scrubber,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "Ql" = (
 /obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	id_tag = "charon_cargo_pump_out_internal"
+	id_tag = "blood_ra_pump_out_internal"
 	},
 /obj/structure/handrail{
 	dir = 8
 	},
 /obj/machinery/airlock_sensor{
-	frequency = 1380;
-	id_tag = "crashedpodWest_sensor_chamber";
+	frequency = 1331;
+	id_tag = "blood_ra_sensor_chamber";
 	pixel_x = 22
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Qn" = (
 /obj/structure/cable/cyan{
@@ -2980,11 +3001,11 @@
 /obj/machinery/door/blast/regular/open{
 	density = 0;
 	icon_state = "pdoor0";
-	id_tag = "col_shutters";
+	id_tag = "blood_ra_shutters";
 	name = "Protective Shutters";
 	opacity = 0
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "QK" = (
 /obj/machinery/light/spot{
@@ -2994,11 +3015,16 @@
 	network = "torch_transport"
 	},
 /obj/structure/table/warhammer/shrine,
-/turf/simulated/floor/warhammer/metal/north,
+/obj/machinery/button/blast_door{
+	id_tag = "blood_ra_shutters";
+	name = "Protective Shutters Control";
+	pixel_y = 25
+	},
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "Rh" = (
 /obj/machinery/power/port_gen/pacman/super,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "Ru" = (
 /obj/structure/cable/cyan{
@@ -3010,8 +3036,7 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/supply{
 	dir = 4
 	},
-/obj/item/clothing/head/helmet/space/void,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "Rz" = (
 /obj/structure/shuttle/engine/heater,
@@ -3027,9 +3052,7 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
-/obj/item/storage/briefcase/inflatable,
-/obj/item/tank/oxygen_emergency_double,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "Ta" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/fuel{
@@ -3054,7 +3077,7 @@
 	pixel_y = 22
 	},
 /obj/decal/cleanable/blood/drip,
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Tt" = (
 /obj/structure/cable/cyan{
@@ -3068,8 +3091,7 @@
 /obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
 	dir = 4
 	},
-/obj/floor_decal/industrial/warning/corner,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "Ul" = (
 /obj/structure/cable/cyan{
@@ -3081,22 +3103,19 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "Ut" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8
 	},
-/obj/structure/fuel_port{
-	pixel_x = 32
-	},
-/turf/simulated/floor/warhammer/metal/east,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "Uw" = (
 /obj/structure/cable/cyan,
 /obj/structure/table/steel_reinforced,
 /obj/item/storage/firstaid/radiation,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "Uz" = (
 /obj/structure/closet/secure_closet/explo_gun{
@@ -3104,7 +3123,7 @@
 	},
 /obj/machinery/recharger,
 /obj/structure/table/warhammer/reinf_table,
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/chaosship/shuttle)
 "UM" = (
 /obj/machinery/atmospherics/unary/tank/air{
@@ -3114,7 +3133,7 @@
 /obj/machinery/light{
 	dir = 8
 	},
-/turf/simulated/floor/warhammer/metal/west,
+/turf/simulated/floor/warhammer/catwalkdark,
 /area/chaosship/shuttle)
 "VH" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -3122,16 +3141,11 @@
 /turf/simulated/floor/tiled/techmaint/vox,
 /area/chaosship/fore)
 "VL" = (
-/obj/machinery/button/blast_door{
-	id_tag = "col_shutters";
-	name = "Protective Shutters Control";
-	pixel_y = 25
-	},
 /obj/structure/handrail,
 /obj/machinery/firealarm{
 	pixel_y = 24
 	},
-/turf/simulated/floor/warhammer/metal/north,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "Wc" = (
 /obj/structure/cable/cyan{
@@ -3145,7 +3159,7 @@
 /obj/machinery/door/airlock/glass{
 	name = "Medical Compartment"
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/newsteel/dark,
 /area/chaosship/shuttle)
 "WT" = (
 /obj/structure/shuttle/engine/heater,
@@ -3161,9 +3175,9 @@
 /obj/machinery/computer/air_control{
 	dir = 8;
 	name = "Atmospheric Sensors";
-	sensor_tag = "charon_out"
+	sensor_tag = "blood_ra_out"
 	},
-/turf/simulated/floor/warhammer/metal/northeast,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/chaosship/shuttle)
 "XY" = (
 /obj/structure/shuttle/engine/heater,
@@ -3185,21 +3199,22 @@
 /obj/item/tank/oxygen_emergency_double,
 /obj/item/tank/oxygen_emergency_extended,
 /obj/random/drinkbottle,
+/obj/item/clothing/head/helmet/space/void,
+/obj/item/toy/figure/engineer,
+/obj/item/reagent_containers/food/drinks/cans/speer,
+/obj/item/storage/backpack/dufflebag/eng,
+/obj/random/cash,
+/obj/random/cash,
+/obj/random/cash,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/chaosship/shuttle)
 "YD" = (
 /obj/machinery/portable_atmospherics/canister/phoron,
-/turf/simulated/floor/warhammer/metal/east,
-/area/chaosship/shuttle)
-"Zg" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 "ZD" = (
 /obj/machinery/radio_beacon,
-/turf/simulated/floor/warhammer/metal/northeast,
+/turf/simulated/floor/warhammer/factory_floor,
 /area/chaosship/shuttle)
 
 (1,1,1) = {"
@@ -7532,7 +7547,7 @@ bJ
 bJ
 bJ
 ar
-bV
+ar
 cZ
 ar
 fk
@@ -8024,7 +8039,7 @@ AQ
 gL
 gL
 Hh
-xh
+BL
 BL
 gL
 gL
@@ -8120,14 +8135,14 @@ zr
 gY
 gL
 gV
-gW
-gW
-gW
+dm
+dm
+dm
 Uz
 gL
 AV
 rs
-hS
+gW
 gL
 gH
 Kh
@@ -8427,7 +8442,7 @@ gL
 gL
 gL
 oc
-Hn
+ab
 gL
 gL
 gL
@@ -8441,7 +8456,7 @@ gL
 gL
 gL
 iM
-xC
+cI
 Ps
 fe
 fe
@@ -8528,7 +8543,7 @@ ha
 gJ
 DX
 gD
-Zg
+Sz
 jt
 gz
 gO
@@ -8834,7 +8849,7 @@ wH
 gU
 gL
 QK
-gW
+tM
 sT
 tM
 hf
@@ -8931,14 +8946,14 @@ fX
 fX
 fX
 Qt
-KM
+yN
 Bf
-gW
+ad
 gL
 VL
-gW
+tM
 kh
-PR
+tM
 DY
 gL
 GQ
@@ -8948,7 +8963,7 @@ gL
 zd
 Ii
 Cc
-Bk
+Pu
 gL
 gL
 fX
@@ -9033,14 +9048,14 @@ fX
 fX
 fX
 gL
-gL
+af
 XE
 wj
 gL
 iK
-gW
+ae
 Rh
-xu
+tM
 Lx
 gL
 gS
@@ -9143,7 +9158,7 @@ ZD
 pD
 YD
 Mn
-gL
+ah
 gL
 gL
 gL

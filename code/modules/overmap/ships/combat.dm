@@ -209,7 +209,9 @@ GLOBAL_LIST_EMPTY(ship_guns)
 /obj/structure/ship_gun
 	name = "heavy bolter turret"
 	desc = "A pair of belt-fed heavy bolters in a low armoured mount."
-	icon = 'icons/map_project/port/ship_turrets.dmi'
+	icon = 'icons/map_project/port/naval_mounts.dmi'
+	pixel_x = -16
+	pixel_y = -16
 	icon_state = "boltgun"
 	anchored = TRUE
 	density = TRUE
@@ -510,7 +512,7 @@ GLOBAL_LIST_EMPTY(ship_guns)
 	var/turf/start = get_turf(src)
 	var/turf/end = local_fire_end()
 	var/angle = dir2angle(dir)
-	var/muzzle_offset = 12
+	var/muzzle_offset = 30
 	var/obj/temp_visual/ship_fire/flash = new(start)
 	flash.icon_state = muzzle_state
 	flash.transform = matrix().Update(rotation = angle - 90)

@@ -30,7 +30,8 @@
 		"help_alt" = list("Help (alternate)", "CTRL+1", "a-intent help"),
 		"disarm_alt" = list("Disarm (alternate)", "CTRL+2", "a-intent disarm"),
 		"grab_alt" = list("Grab (alternate)", "CTRL+3", "a-intent grab"),
-		"harm_alt" = list("Harm (alternate)", "CTRL+4", "a-intent harm")
+		"harm_alt" = list("Harm (alternate)", "CTRL+4", "a-intent harm"),
+		"timed_defence" = list("Timed defence", "V", ".timed-defence")
 	)
 	return actions
 
@@ -57,6 +58,12 @@
 		var/binding = saved[id]
 		if(isnull(binding))
 			binding = actions[id][2]
+			// Older layouts may already use V. Keep their bindings intact.
+			if(id == "timed_defence" && (binding in used))
+				for(var/key in hotkey_choices())
+					if(!(key in used))
+						binding = key
+						break
 		if(!(binding in hotkey_choices()) || (binding in used))
 			return list()
 		used += binding

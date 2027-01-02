@@ -1,6 +1,5 @@
 /datum/random_map/noise/desert
 	descriptor = "desert"
-	smoothing_iterations = 3
 
 /datum/random_map/noise/desert/replace_space
 	descriptor = "desert (replacement)"

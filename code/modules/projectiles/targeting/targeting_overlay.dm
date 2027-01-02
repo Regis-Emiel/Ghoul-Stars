@@ -24,17 +24,7 @@
 	loc = null
 	verbs.Cut()
 
-/obj/aiming_overlay/proc/toggle_permission(perm, silent)
-
-	if (target_permissions & perm)
-		target_permissions &= ~perm
-	else
-		target_permissions |= perm
-
-	if (silent)
-		return
-
-	// Update HUD icons.
+/obj/aiming_overlay/proc/update_permission_icons()
 	if (owner.gun_move_icon)
 		if (!(target_permissions & TARGET_CAN_MOVE))
 			owner.gun_move_icon.icon_state = "no_walk0"
@@ -58,6 +48,18 @@
 		else
 			owner.radio_use_icon.icon_state = "no_radio1"
 			owner.radio_use_icon.SetName("Disallow Radio Use")
+
+/obj/aiming_overlay/proc/toggle_permission(perm, silent)
+
+	if (target_permissions & perm)
+		target_permissions &= ~perm
+	else
+		target_permissions |= perm
+
+	if (silent)
+		return
+
+	update_permission_icons()
 
 	var/message = "no longer permitted to "
 	var/use_span = "warning"

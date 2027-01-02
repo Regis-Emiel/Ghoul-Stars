@@ -1,0 +1,44 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"d" = (/obj/structure/morgue{dir = 2},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"e" = (/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"f" = (/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "closed"; pixel_x = 2; layer = 2.05; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "bodybag_label"; pixel_x = 7; pixel_y = 3; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"g" = (/obj/structure/hygiene/sink,/obj/structure/zygote_fixture/lamp/surgery{pixel_y = 32},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"h" = (/obj/structure/table/steel,/obj/decal{icon = 'icons/map_project/port/zygote.dmi'; icon_state = "jar"; pixel_x = -4; pixel_y = 4; layer = 3.01; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/map_project/port/zygote.dmi'; icon_state = "samples"; pixel_x = 6; pixel_y = 4; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"i" = (/obj/structure/closet/warhammer/metal,/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"j" = (/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "closed"; pixel_x = -2; pixel_y = 2; layer = 2.05; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "bodybag_label"; pixel_x = -6; pixel_y = 6; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"k" = (/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "closed"; pixel_x = 3; pixel_y = -2; layer = 2.05; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "bodybag_label"; pixel_x = 6; pixel_y = -2; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"l" = (/obj/structure/grille/warhammer,/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"m" = (/obj/machinery/optable,/obj/decal{icon = 'icons/obj/closets/bodybag.dmi'; icon_state = "open"; pixel_x = 1; pixel_y = 1; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"n" = (/obj/structure/zygote_trolley,/obj/item/stack/medical/bruise_pack{pixel_x = -3; pixel_y = 5},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"o" = (/obj/structure/curtain/open/bed,/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"p" = (/obj/decal/cleanable/blood/zygote_spill{pixel_x = 3},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"q" = (/mob/living/simple_animal/hostile/daemon/headcrab,/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"r" = (/obj/decal{icon = 'icons/map_project/port/zygote.dmi'; icon_state = "jar"; pixel_x = 4; pixel_y = 1; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"s" = (/obj/structure/closet/crate/warhammer/biohazard,/obj/structure/sign/warning/biohazard{pixel_y = 32},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"t" = (/obj/structure/table/steel,/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "clipboard"; pixel_x = -3; pixel_y = 3; layer = 3.01; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "permit_sealed"; pixel_x = 6; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"u" = (/obj/structure/bed/chair/warhammer/stoolw,/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"v" = (/obj/floor_decal/industrial/firstaid,/turf/simulated/floor/warhammer/ceramic/surgery2,/area/template_noop)
+"w" = (/obj/structure/rubble/house,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"x" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaa
+aaaabcccccbbaaaaaa
+aaabcdddcddcbbbaaa
+aaabceeeceeccccbaa
+aaabcfeeeeecghicaa
+aaabcjeeceeeeeecaa
+aaabckeccleemencaa
+aaaabcoecbbeeepcaa
+aaaaabeeecceleqcaa
+aaaaabreeseecllcaa
+aaaaabtuevecbbbaaa
+aaaaabbcweewbaaaaa
+aaaaaaabwxyaaaaaaa
+aaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaa
+"}

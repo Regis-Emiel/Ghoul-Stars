@@ -41,7 +41,7 @@
 /obj/item/device/encryptionkey/bridgeofficer
 	name = "bridge officer's encryption key"
 	icon_state = "com_cypherkey"
-	channels = list("Medicae" = 1, "Militarum" = 1, "Command" = 1, "Hailing" = 1)
+	channels = list("Medicae" = 1, "Militarum" = 1, "Command" = 1, "Mechanicus" = 1, "Explorator" = 1, "Hailing" = 1)
 
 /obj/item/device/encryptionkey/heads/ai_integrated
 	name = "integrated machine vox key"
@@ -57,7 +57,7 @@
 /obj/item/device/encryptionkey/headset_pilot
 	name = "pilot radio encryption key"
 	icon_state = "srv_cypherkey"
-	channels = list("Medicae" = 1, "Militarum" = 1, "Command" = 1, "Hailing" = 1)
+	channels = list("Medicae" = 1, "Militarum" = 1, "Command" = 1, "Explorator" = 1, "Hailing" = 1)
 
 /obj/item/device/encryptionkey/headset_mining
 	name = "prospector's vox key"
@@ -72,7 +72,7 @@
 /obj/item/device/encryptionkey/pathfinder
 	name = "pathfinder's encryption key"
 	icon_state = "com_cypherkey"
-	channels = list("Medicae" = 1, "Militarum" = 1, "Command" = 1, "Hailing" = 1)
+	channels = list("Medicae" = 1, "Militarum" = 1, "Command" = 1, "Explorator" = 1, "Hailing" = 1)
 
 /obj/item/storage/box/radiokeys
 	name = "box of vox keys"

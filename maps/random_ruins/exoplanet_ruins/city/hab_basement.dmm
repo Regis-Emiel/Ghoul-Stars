@@ -1,0 +1,2180 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/unsimulated/mineral/hab_rubble,
+/area/city_hab)
+"ab" = (
+/turf/simulated/mineral/hab,
+/area/city_hab)
+"ac" = (
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"ad" = (
+/obj/structure/closet,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"ae" = (
+/obj/structure/bed/chair,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "1";
+	color = "#60312a";
+	name = "drips of blood"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"af" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "cobweb1";
+	dir = 4;
+	name = "cobweb"
+	},
+/obj/decal/cleanable/dirt,
+/obj/item/stack/medical/ointment,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"ag" = (
+/obj/structure/hygiene/toilet{
+	pixel_y = 12
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"ah" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken0";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"ai" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"aj" = (
+/obj/structure/bed/delta/blanket,
+/obj/structure/sewers/smallpipe{
+	pixel_x = -1;
+	pixel_y = 35
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "cobweb2";
+	name = "cobweb"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"ak" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "1";
+	color = "#60312a";
+	name = "drips of blood"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"al" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "mfloor1";
+	color = "#60312a";
+	name = "blood"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"am" = (
+/obj/structure/curtain/open/shower,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/city_hab)
+"an" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 4
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"ao" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken1";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"ap" = (
+/obj/structure/window/reinforced/full,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/city_hab)
+"aq" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/closet,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"ar" = (
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "mfloor1";
+	color = "#60312a";
+	name = "blood"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"as" = (
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "1";
+	color = "#60312a";
+	name = "drips of blood"
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 8;
+	name = "light fixture"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"at" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"au" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"av" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2"
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"aw" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 8
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 1
+	},
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "pisssardine_empty";
+	name = "debris"
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "cobweb1";
+	name = "cobweb"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"ax" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 8
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"ay" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 8
+	},
+/obj/decal/cleanable/dirt,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 8;
+	name = "light fixture"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"az" = (
+/obj/structure/rubble,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken4";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"aA" = (
+/obj/structure/bed/chair/warhammer/delta,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aB" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/item/deck/cards,
+/obj/item/dice,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aC" = (
+/obj/structure/bed/chair/warhammer/delta{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aD" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 4
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"aF" = (
+/obj/structure/bed/delta/blanket,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aG" = (
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "1";
+	color = "#60312a";
+	name = "drips of blood"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aH" = (
+/obj/structure/bed/chair/warhammer/delta,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aI" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/random/loot/city_salvage,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aJ" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 1
+	},
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "shards";
+	name = "clutter"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"aK" = (
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "cigarbutt";
+	name = "debris"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"aL" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"aM" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"aN" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken5";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"aO" = (
+/obj/structure/bed/chair/warhammer/delta{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aP" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"aQ" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/hygiene/sink{
+	dir = 4;
+	pixel_x = 12
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"aR" = (
+/obj/structure/bed/delta/blanket,
+/obj/structure/delta_ruin/open{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "sancposter6";
+	pixel_y = 31;
+	name = "faded poster"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aS" = (
+/obj/structure/bed/chair/warhammer/delta{
+	dir = 8
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"aT" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating1";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"aU" = (
+/obj/machinery/door/unpowered/inn,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/city_hab)
+"aV" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "fire0";
+	name = "broken fire alarm"
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 6
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"aW" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "rusty_ship2";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"aX" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"aY" = (
+/obj/landmark/needlewort,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating-corner";
+	dir = 1
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"aZ" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 8
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"ba" = (
+/obj/structure/rubble,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken2";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"bb" = (
+/obj/structure/curtain/open/privacy{
+	pixel_y = 32;
+	color = "#acd1e9"
+	},
+/obj/structure/closet,
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 8;
+	name = "light fixture"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bc" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 8
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 1
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "tray";
+	name = "debris"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bd" = (
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 8;
+	name = "light fixture"
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 8
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"be" = (
+/obj/decal/cleanable/dirt,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating-corner";
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bf" = (
+/obj/decal/cleanable/dirt,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating-corner"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bg" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 4
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bh" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken3";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"bi" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "rusty_ship2";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"bj" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating-corner"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bk" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bl" = (
+/obj/decal/cleanable/dirt,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bm" = (
+/obj/decal/cleanable/dirt,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating-corner";
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bn" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken6";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"bo" = (
+/obj/effect/map_effect/portal/cave_stairs/up,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"bp" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"bq" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating1";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"br" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "fire0";
+	name = "broken fire alarm"
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2"
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 9
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 9
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"bs" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 5
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 4
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"bt" = (
+/obj/structure/curtain/open/shower,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/city_hab)
+"bu" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "fire0";
+	name = "broken fire alarm"
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 4
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 10
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"bv" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 1
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bw" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 9
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"bx" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 5
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"by" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/bed/delta/blanket,
+/obj/structure/sewers/smallpipe{
+	pixel_x = -1;
+	pixel_y = 35
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bz" = (
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 8;
+	name = "light fixture"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bA" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bB" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2"
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 4
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"bC" = (
+/obj/structure/hygiene/sink{
+	dir = 1;
+	pixel_y = 20
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"bD" = (
+/obj/structure/closet,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"bE" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating";
+	dir = 1
+	},
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "molten";
+	name = "gooey grey mass"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bG" = (
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken0";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"bH" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bI" = (
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "nasty";
+	name = "mark of nurgle"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bJ" = (
+/obj/structure/window/reinforced/full,
+/obj/structure/delta_ruin/boards{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "wood";
+	name = "boards"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/city_hab)
+"bK" = (
+/obj/structure/curtain/open/privacy{
+	pixel_y = 32;
+	color = "#acd1e9"
+	},
+/obj/structure/closet,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bL" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "shards";
+	name = "clutter"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bM" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "ratmeat_empty";
+	name = "debris"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bN" = (
+/obj/structure/bed/delta/blanket,
+/obj/structure/sewers/smallpipe{
+	pixel_x = -1;
+	pixel_y = 35
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bO" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "tray";
+	name = "debris"
+	},
+/obj/item/spacecash/bundle/c20,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bP" = (
+/obj/structure/closet,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bQ" = (
+/obj/structure/sewers/smallpipe{
+	pixel_x = -1;
+	pixel_y = 35
+	},
+/obj/structure/bed/delta/blanket,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bR" = (
+/obj/structure/bed/chair,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bS" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"bT" = (
+/obj/structure/rubble,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "rusty_ship2";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"bU" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/structure/delta_ruin/open{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "linenbin-full";
+	name = "linen bin"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"bV" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/decal/cleanable/dirt,
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	name = "light fixture"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bX" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/wood.dmi';
+	icon_state = "wood_broken4";
+	name = "broken floorboards"
+	},
+/area/city_hab)
+"bY" = (
+/obj/decal/cleanable/dirt,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "coralgranite";
+	name = "coral granite floor"
+	},
+/area/city_hab)
+"bZ" = (
+/obj/structure/curtain/open/shower,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"ca" = (
+/obj/structure/rubble,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating1";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"cb" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/bed/delta/blanket,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"cc" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/curtain/open/shower,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/city_hab)
+"cd" = (
+/obj/structure/hygiene/sink{
+	pixel_y = 26
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"ce" = (
+/obj/structure/hygiene/shower{
+	pixel_y = 20
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"cf" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "1";
+	color = "#60312a";
+	name = "drips of blood"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"cg" = (
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 8;
+	name = "light fixture"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"ch" = (
+/obj/structure/bed/chair{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"ci" = (
+/obj/decal/cleanable/dirt,
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"cj" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/hygiene/sink{
+	pixel_y = 26
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"ck" = (
+/obj/structure/hygiene/shower{
+	pixel_y = 20
+	},
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "1";
+	color = "#60312a";
+	name = "drips of blood"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"cl" = (
+/obj/structure/hygiene/shower{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"cm" = (
+/obj/structure/hygiene/shower{
+	dir = 8
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"cn" = (
+/obj/structure/bed/chair,
+/obj/effect/delta_detail{
+	icon = 'icons/obj/lighting.dmi';
+	icon_state = "bulb0";
+	dir = 4;
+	name = "light fixture"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"co" = (
+/obj/structure/curtain/open/privacy{
+	pixel_x = 32;
+	color = "#acd1e9"
+	},
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"cp" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/hygiene/toilet{
+	pixel_y = 10
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_hab)
+"cq" = (
+/obj/structure/bed/chair,
+/obj/decal/cleanable/dirt,
+/obj/structure/curtain/open/privacy{
+	pixel_x = 32;
+	color = "#acd1e9"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"cr" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/decal/cleanable/dirt,
+/obj/item/wirecutters,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"cs" = (
+/obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "troom3";
+	name = "decrepit wooden floor"
+	},
+/area/city_hab)
+"ct" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2";
+	dir = 1
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 5
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"cu" = (
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_2"
+	},
+/obj/effect/delta_trim{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_04";
+	dir = 6
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+"cv" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "reinf_table2";
+	name = "table"
+	},
+/obj/random/loot/frontier_cache/industrial{
+	max_items = 1;
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating1";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"cw" = (
+/obj/structure/bed/chair{
+	dir = 2
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "plating1";
+	name = "exposed plating"
+	},
+/area/city_hab)
+"cx" = (
+/obj/effect/delta_detail{
+	icon = 'icons/map_project/port/delta_hab.dmi';
+	icon_state = "fire0";
+	name = "broken fire alarm"
+	},
+/turf/simulated/wall/warhammer/delta,
+/area/city_hab)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ad
+ae
+af
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+ac
+ag
+ah
+ai
+ac
+aj
+ak
+al
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+am
+ac
+an
+aU
+an
+an
+an
+ap
+ap
+ap
+ac
+ab
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+aq
+ar
+as
+at
+au
+av
+aw
+ax
+ax
+ay
+az
+aA
+aB
+aC
+aD
+ab
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+av
+aF
+aG
+at
+aH
+aI
+av
+aJ
+aK
+aL
+aM
+aN
+au
+aO
+au
+ap
+ab
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+aa
+ab
+ac
+ac
+ag
+aP
+aQ
+ac
+aR
+au
+at
+au
+aS
+av
+aT
+aL
+aL
+aM
+au
+au
+cs
+au
+ap
+ab
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+aa
+ab
+ac
+ac
+ac
+am
+ac
+ac
+an
+an
+aU
+an
+an
+aV
+aW
+aX
+aX
+aY
+ax
+ax
+ax
+aZ
+ap
+ab
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+ab
+ac
+ba
+bb
+at
+aF
+av
+bc
+ax
+ax
+bd
+ax
+ax
+be
+aX
+aX
+bf
+bg
+bg
+ao
+bh
+aD
+ab
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+ab
+ac
+ac
+aj
+au
+at
+aU
+bi
+bj
+bg
+bg
+bg
+bk
+bl
+bg
+bm
+aM
+bi
+bn
+bo
+bp
+aD
+ab
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+av
+bq
+aM
+br
+bs
+bt
+bt
+bs
+bu
+bv
+aM
+bw
+bx
+bx
+bx
+ac
+ab
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+ab
+ac
+by
+bz
+at
+at
+av
+bA
+aM
+bB
+bC
+ai
+aP
+bD
+bB
+bE
+aM
+aU
+bG
+bH
+bI
+ac
+ab
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+ab
+bJ
+bK
+at
+bH
+at
+aU
+bv
+bL
+bB
+bC
+ai
+aT
+bD
+bB
+aJ
+bM
+aD
+bN
+bO
+bP
+ac
+ab
+ab
+ab
+aa
+"}
+(16,1,1) = {"
+aa
+ab
+ac
+bQ
+bR
+bS
+at
+av
+bT
+bi
+bB
+bC
+ai
+aP
+bU
+bB
+bi
+bV
+aD
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+aa
+"}
+(17,1,1) = {"
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+av
+bv
+bY
+bB
+ac
+bZ
+bZ
+ac
+bB
+ca
+aM
+aD
+cb
+at
+at
+cc
+ai
+ac
+ab
+aa
+"}
+(18,1,1) = {"
+aa
+ab
+ac
+ac
+cd
+bt
+at
+aU
+bv
+aM
+bB
+ce
+cf
+ai
+cg
+ac
+aJ
+aM
+aU
+bX
+at
+ch
+ci
+cj
+ac
+ab
+aa
+"}
+(19,1,1) = {"
+aa
+ab
+ac
+ac
+ag
+ac
+at
+av
+aT
+bi
+bB
+ck
+cl
+cm
+cm
+bB
+aT
+bi
+aD
+bQ
+cn
+co
+ac
+cp
+ac
+ab
+aa
+"}
+(20,1,1) = {"
+aa
+ab
+ac
+ac
+ac
+ac
+at
+ac
+aU
+aU
+ct
+an
+an
+an
+an
+cu
+aU
+aU
+ac
+ac
+ac
+bJ
+ac
+ac
+ac
+ab
+aa
+"}
+(21,1,1) = {"
+aa
+ab
+ac
+ac
+bK
+bz
+bH
+ac
+bv
+aL
+ac
+aW
+bq
+aT
+bi
+cx
+aT
+aL
+cw
+cv
+ac
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(22,1,1) = {"
+aa
+ab
+ac
+ac
+bQ
+cq
+cr
+ac
+bT
+aT
+bq
+aT
+aW
+aW
+bq
+bq
+aW
+bi
+aW
+aT
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

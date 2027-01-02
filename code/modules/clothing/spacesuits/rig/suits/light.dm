@@ -65,6 +65,7 @@
 	req_access = list(access_syndicate)
 
 	airtight = 0
+	min_pressure_protection = null
 	seal_delay = 5 //not being vaccum-proof has an upside I guess
 
 	helm_type = /obj/item/clothing/head/lightrig/hacker

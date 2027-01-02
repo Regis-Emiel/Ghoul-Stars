@@ -1,14 +1,8 @@
-/**
-* Donk Pockets are a food item that is a reference to a mass market
-* brand of turnovers. They come with various "fillings" and can be
-* cooked (or self-heat in some cases) to cause them to temporarily
-* become more useful.
-*/
-
 /obj/item/reagent_containers/food/snacks/donkpocket
 	abstract_type = /obj/item/reagent_containers/food/snacks/donkpocket
-	name = "donk-pocket"
-	icon_state = "donkpocket"
+	name = "packaged hand pie"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie_packed"
 	filling_color = "#dedeab"
 	center_of_mass = "x=16;y=10"
 	bitesize = 3
@@ -117,8 +111,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/donkpocket/protein
-	name = "protein donk-pocket"
-	desc = "A mass produced shelf-stable turnover. Allegedly contains mixed meat product."
+	name = "packaged meat hand pie"
+	desc = "A folded pie sealed in a ration wrapper."
 	filling_options = list(
 		/datum/reagent/nutriment/protein,
 		/datum/reagent/drink/porksoda
@@ -126,8 +120,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/donkpocket/vegetable
-	name = "vegetable donk-pocket"
-	desc = "A mass produced shelf-stable turnover. Allegedly contains plant based nutrients."
+	name = "vegetable hand pie"
+	desc = "A folded pie sealed in a ration wrapper."
 	filling_options = list(
 		list(
 			/datum/reagent/drink/juice/potato,
@@ -142,8 +136,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/donkpocket/fruit
-	name = "fruit donk-pocket"
-	desc = "A mass produced shelf-stable turnover. Allegedly contains fruit derivatives."
+	name = "fruit hand pie"
+	desc = "A folded pie sealed in a ration wrapper."
 	filling_options = list(
 		/datum/reagent/drink/juice/apple,
 		/datum/reagent/drink/juice/berry,
@@ -154,8 +148,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/donkpocket/dessert
-	name = "dessert donk-pocket"
-	desc = "A mass produced shelf-stable turnover. Allegedly contains unnatural delights."
+	name = "dessert hand pie"
+	desc = "A folded pie sealed in a ration wrapper."
 	filling_options = list(
 		/datum/reagent/drink/milk/chocolate,
 		/datum/reagent/drink/milk/cream,
@@ -170,8 +164,8 @@
 
 
 /obj/item/reagent_containers/food/snacks/donkpocket/premium
-	name = "premium donk-pocket"
-	desc = "A \"premium\" shelf-stable turnover. Possibly contains \"real\" fruit paste. Crush the packaging to cook it on the go!"
+	name = "self-heating hand pie"
+	desc = "A hand pie in a self-heating wrapper."
 	filling_color = "#6d6d00"
 	can_self_heat = TRUE
 	nutriment_amt = 4
@@ -189,10 +183,10 @@
 
 
 /obj/random/donkpocket
-	name = "random donk-pocket"
-	desc = "This is a random donk-pocket."
-	icon = 'icons/obj/food/food.dmi'
-	icon_state = "donkpocket"
+	name = "random hand pie"
+	desc = "This is a random hand pie."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie_packed"
 
 
 /obj/random/donkpocket/spawn_choices()
@@ -208,7 +202,7 @@
 
 
 /obj/item/storage/box/donkpocket_protein
-	name = "box of protein donk-pockets"
+	name = "box of meat hand pies"
 	desc = "Heat in microwave. Product will cool if not eaten within seven minutes. Contains meat."
 	icon_state = "donk_kit"
 	startswith = list(
@@ -217,7 +211,7 @@
 
 
 /obj/item/storage/box/donkpocket_vegetable
-	name = "box of vegetable donk-pockets"
+	name = "box of vegetable hand pies"
 	desc = "Heat in microwave. Product will cool if not eaten within seven minutes. Suitable for vegetarians."
 	icon_state = "donk_kit"
 	startswith = list(
@@ -226,7 +220,7 @@
 
 
 /obj/item/storage/box/donkpocket_fruit
-	name = "box of fruit donk-pockets"
+	name = "box of fruit hand pies"
 	desc = "Heat in microwave. Product will cool if not eaten within seven minutes. Contains plant sugars."
 	icon_state = "donk_kit"
 	startswith = list(
@@ -235,7 +229,7 @@
 
 
 /obj/item/storage/box/donkpocket_dessert
-	name = "box of dessert donk-pockets"
+	name = "box of dessert hand pies"
 	desc = "Heat in microwave. Product will cool if not eaten within seven minutes. Contains animal products."
 	icon_state = "donk_kit"
 	startswith = list(
@@ -244,7 +238,7 @@
 
 
 /obj/item/storage/box/donkpocket_premium
-	name = "box of premium donk-pockets"
+	name = "box of self-heating hand pies"
 	desc = "Heat in microwave or crush packaging in hand. Product will cool if not eaten within seven minutes. Suitable for vegetarians. Contains plant sugars."
 	icon_state = "donk_kit"
 	startswith = list(
@@ -252,9 +246,9 @@
 	)
 
 
-// Mixed donk pocket boxes gives you a couple of extras for taking a chance
+// Mixed boxes contain two extra pies.
 /obj/item/storage/box/donkpocket_mixed
-	name = "box of mixed donk-pockets"
+	name = "box of mixed hand pies"
 	desc = "Heat in microwave or crush packaging in hand. Product will cool if not eaten within seven minutes. Check packaged products for individual safety."
 	icon_state = "donk_kit"
 	startswith = list(
@@ -265,8 +259,8 @@
 
 
 /obj/random/donkpocket_box
-	name = "random box of donk-pockets"
-	desc = "This is a random box of donk-pockets."
+	name = "random box of hand pies"
+	desc = "This is a random box of hand pies."
 	icon = 'icons/obj/boxes.dmi'
 	icon_state = "donk_kit"
 

@@ -1,8 +1,21 @@
 GLOBAL_LIST_EMPTY(skills)
 
-/proc/sheet_attributes()
-	var/static/list/attributes = list(SKILL_STRENGTH, SKILL_VIGOR, SKILL_WILLPOWER, SKILL_COMBAT, SKILL_GUNS, SKILL_DEXTERITY)
-	return attributes
+/proc/sheet_groups()
+	var/static/list/groups = list(
+		"Attributes" = list(SKILL_STRENGTH, SKILL_VIGOR, SKILL_WILLPOWER, SKILL_DEXTERITY),
+		"Combat" = list(SKILL_COMBAT, SKILL_GUNS)
+	)
+	return groups
+
+/proc/alphabetical_training_skills()
+	var/static/list/skills
+	if(!skills)
+		skills = list()
+		for(var/singleton/hierarchy/skill/S in GLOB.skills)
+			if(S.trainable && S.training_pool() == "Skills")
+				skills += S
+		sortTim(skills, GLOBAL_PROC_REF(cmp_name_asc))
+	return skills
 
 /proc/attribute_rank_name(score)
 	if(score >= ATTRIBUTE_GODLIKE)
@@ -66,8 +79,39 @@ GLOBAL_LIST_EMPTY(skills)
 	for(var/score = start, score < target, score++)
 		. += point_price(score)
 
-/datum/job/proc/training_budget()
-	return skill_points * ATTRIBUTE_PER_RANK
+/singleton/hierarchy/skill/proc/training_pool()
+	var/list/groups = sheet_groups()
+	for(var/pool in groups)
+		if(type in groups[pool])
+			return pool
+	return "Skills"
+
+// Use the job floor so partial confirmations cannot raise the ceiling.
+/datum/job/proc/training_limit(singleton/hierarchy/skill/S)
+	var/limit = starting_skill(max_skill, S.type) || SKILL_MAX
+	var/static/list/professions = list(
+		SKILL_CONSTRUCTION, SKILL_ELECTRICAL, SKILL_ENGINES, SKILL_COMPUTER, SKILL_DEVICES,
+		SKILL_MEDICAL, SKILL_ANATOMY, SKILL_CHEMISTRY, SKILL_PILOT, SKILL_FORENSICS, SKILL_FINANCE
+	)
+	if(!(S.type in professions) || (S.type in training_specialties))
+		return limit
+	var/base = get_min_skill(S)
+	if(base >= SKILL_MASTER)
+		return limit
+	return min(limit, base >= SKILL_EXPERIENCED ? SKILL_MASTER : SKILL_EXPERIENCED)
+
+/datum/job/proc/training_budget(alt_title)
+	var/list/pools = training_pools(alt_title)
+	return pools["Attributes"] + pools["Combat"] + pools["Skills"]
+
+/datum/job/proc/training_pools(alt_title)
+	var/list/pools = list("Attributes" = attribute_points, "Combat" = combat_points, "Skills" = skill_points)
+	var/list/profile = title_training?[alt_title]
+	if(profile)
+		for(var/pool in pools)
+			if(isnum(profile[pool]))
+				pools[pool] = profile[pool]
+	return pools
 
 /singleton/hierarchy/skill/proc/update_special_effects(mob/mob, level)
 
@@ -164,17 +208,6 @@ GLOBAL_LIST_EMPTY(skills)
 						"Master"		= "You move as readily outside the hull as you do on deck.<br>- You no longer get floored when re-entering gravity.<br>- You reach your full speed bonus in zero-G.")
 	difficulty = SKILL_EASY
 
-/singleton/hierarchy/skill/general/EVA/mech
-	ID = "exosuit"
-	name = "Augmetic Armour Proficiency"
-	desc = "The operation of powered exosuits used for heavy labour and shipboard service."
-	levels = list( "Unskilled"			= "You have no experience with the controls.",
-						"Basic"				= "You can operate a labour exosuit, though the controls are unfamiliar.",
-						"Trained"			= "You can operate an exosuit without the usual handling penalties.")
-	prerequisites = list(SKILL_EVA = SKILL_TRAINED)
-	training_cap = SKILL_TRAINED
-	difficulty = SKILL_EASY
-
 /singleton/hierarchy/skill/general/pilot
 	ID = "pilot"
 	name = "Helmsmanship"
@@ -236,7 +269,7 @@ GLOBAL_LIST_EMPTY(skills)
 		"Primaris" = "Your strength and endurance are exceptional even by the standards of augmented humans.",
 		"Demigod" = "Ordinary measures of human exertion are of little use in describing what you can endure."
 	)
-	difficulty = SKILL_HARD
+	difficulty = SKILL_AVERAGE
 
 /singleton/hierarchy/skill/general/computer
 	ID = "computer"
@@ -344,24 +377,14 @@ GLOBAL_LIST_EMPTY(skills)
 						"Experienced"		= "You are familiar with the control circuits of heavy machinery.<br>- You can place remote signaling devices.",
 						"Master"		= "You can read a panel that has undergone centuries of alterations.<br>- You can examine most wires in hacking panels.")
 	difficulty = SKILL_AVERAGE
-/singleton/hierarchy/skill/engineering/atmos
-	ID = "atmos"
-	name = "Atmospheric Systems"
-	desc = "Air supply, pressure control and the network of pipes that serves the hab decks."
-	levels = list( "Unskilled"			= "You can read a pressure gauge but have little experience laying pipe.<br>- A rapid piping device (RPD) can dispense the wrong fitting.",
-						"Basic"				= "You can carry out routine work on the air lines.<br>- You can recompress pipes with the RPD, though you may dispense the wrong fitting.",
-						"Trained"			= "You can maintain the air supply to an occupied compartment.<br>- You can use the RPD safely.",
-						"Experienced"		= "You can trace a pressure loss through several adjoining decks.<br>- You can dispense a larger selection of pipes from the RPD.",
-						"Master"		= "You can plan the air supply for a new section of the ship.")
-	difficulty = SKILL_EASY
 /singleton/hierarchy/skill/engineering/engines
 	ID = "engines"
 	name = "Astro Engineering"
-	desc = "The operation of the ship's power plant and the interpretation of its instruments."
-	levels = list( "Unskilled"			= "The enginarium gauges are difficult to read.<br>- Supermatter monitor readings can be off by up to 40%.",
-						"Basic"				= "You can follow the readings on a routine engine watch.<br>- Supermatter monitor readings can be off by up to 20%.",
-						"Trained"			= "You can supervise the running of a power plant.<br>- Supermatter monitor readings are accurate.",
-						"Experienced"		= "You can recognise a developing fault from changes in the instrument readings.<br>- You can judge a supermatter crystal's condition and estimate its power by eye.",
+	desc = "The operation of the ship's power plant, air supply and pressure systems."
+	levels = list( "Unskilled"			= "You struggle with engine gauges and pipe fittings.<br>- Supermatter monitor readings can be off by up to 40%.",
+						"Basic"				= "You can recompress pipes and follow a routine engine watch. The rapid piping device may dispense the wrong fitting.<br>- Supermatter monitor readings can be off by up to 20%.",
+						"Trained"			= "You can supervise the running of a power plant.<br>- Supermatter monitor readings are accurate. You can use the rapid piping device safely.",
+						"Experienced"		= "You can recognise a developing fault from changes in the instrument readings.<br>- You can judge a supermatter crystal's condition and estimate its power by eye. More pipe fittings are available.",
 						"Master"		= "You can judge the condition of an engine whose instruments disagree.<br>- Your power estimates become more accurate with further training.")
 	difficulty = SKILL_AVERAGE
 
@@ -370,23 +393,14 @@ GLOBAL_LIST_EMPTY(skills)
 /singleton/hierarchy/skill/research/devices
 	ID = "devices"
 	name = "Tech Devices"
-	desc = "The assembly and repair of precision machinery, augmetics and cogitator components."
+	desc = "The repair of precision machinery and augmetics, laboratory analysis and planetary surveys."
 	levels = list( "Unskilled"			= "You can recognise a defective component more readily than you can repair it.",
-						"Basic"				= "You can assemble simple devices from a workshop pattern.",
-						"Trained"			= "You can service an exosuit or a mechanical limb.<br>- Robotic work calls for Trained Tech Devices. Fitting augmetics to living tissue calls for Basic Tech Devices and Trained Chirurgery.",
-						"Experienced"		= "You can examine an unfamiliar device and reproduce parts in the workshop.",
-						"Master"		= "You can reconstruct the workings of a machine from an incomplete pattern and a handful of surviving parts.")
+						"Basic"				= "You can assemble simple devices and identify an atmosphere, plant life and animal life on planetary scans.",
+						"Trained"			= "You can service an exosuit or a mechanical limb, analyse tier 6 and 7 samples and identify atmospheric composition and artificial structures on scans.<br>- Robotic work calls for Trained Tech Devices. Fitting augmetics to living tissue calls for Basic Tech Devices and Trained Chirurgery.",
+						"Experienced"		= "You can reproduce unfamiliar parts and analyse samples of tier 8 and above.<br>- You have a 20% chance of knowing Seolite script.",
+						"Master"		= "You can reconstruct the workings of a machine from an incomplete pattern and a handful of surviving parts.<br>- Your chance of knowing Seolite script rises to 35% and increases by 15 percentage points per further rank.")
 	difficulty = SKILL_EASY
-/singleton/hierarchy/skill/research/science
-	ID = "science"
-	name = "Data Scrutiny"
-	desc = "The interpretation of survey data, laboratory reports and the records of earlier expeditions."
-	levels = list( "Unskilled"			= "You can copy a survey return into the appropriate ledger.",
-						"Basic"				= "You can read the broad features of a planetary survey.<br>- You can detect flora, fauna, and atmosphere when scanning exoplanets.",
-						"Trained"			= "You can interpret the returns of an orbital survey in detail.<br>- You can determine atmospheric composition, detect artificial structures and analyse tier 6 and 7 samples.",
-						"Experienced"		= "You can compare conflicting reports and identify what a second survey needs to establish.<br>- You can analyse samples of tier 8 and above. You have a 20% chance of knowing Seolite script.",
-						"Master"		= "You can reconstruct the findings of an expedition from fragmentary records.<br>- Your chance of knowing Seolite script rises to 35%, plus 15 percentage points per rank above Master.")
-	difficulty = SKILL_AVERAGE
+
 // Category: Medical
 
 /singleton/hierarchy/skill/medical/medical

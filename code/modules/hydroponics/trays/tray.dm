@@ -173,7 +173,7 @@
 
 /obj/machinery/portable_atmospherics/hydroponics/LateInitialize(mapload)
 	..()
-	if(locate(/obj/item/seeds) in get_turf(src))
+	if(!istype(src, /obj/machinery/portable_atmospherics/hydroponics/soil/tilled) && (locate(/obj/item/seeds) in get_turf(src)))
 		plant()
 
 /obj/machinery/portable_atmospherics/hydroponics/bullet_act(obj/item/projectile/Proj)
@@ -281,16 +281,19 @@
 		if(user) to_chat(user, "You can't harvest from the plant while the lid is shut.")
 		return
 
+	var/crop = is_cultivated_crop()
+	var/bonus = crop ? min(yield_mod, 2) : yield_mod
 	if(user)
-		. = seed.harvest(user,yield_mod)
+		. = seed.harvest(user,bonus)
 	else
-		. = seed.harvest(get_turf(src),yield_mod)
+		. = seed.harvest(get_turf(src),bonus)
 	// Reset values.
 	harvest = 0
 	lastproduce = age
 
-	if(!seed.get_trait(TRAIT_HARVEST_REPEAT))
+	if(crop || !seed.get_trait(TRAIT_HARVEST_REPEAT))
 		yield_mod = 0
+	if(!seed.get_trait(TRAIT_HARVEST_REPEAT))
 		seed = null
 		dead = 0
 		age = 0
@@ -418,7 +421,7 @@
 	if (O.is_open_container())
 		return FALSE
 
-	if(O.edge && O.w_class < ITEM_SIZE_NORMAL && user.a_intent != I_HURT)
+	if(!istype(O, /obj/item/material/minihoe) && O.edge && O.w_class < ITEM_SIZE_NORMAL && user.a_intent != I_HURT)
 		if(!seed)
 			to_chat(user, SPAN_WARNING("There is nothing to take a sample from in \the [src]."))
 			return TRUE
@@ -592,6 +595,12 @@
 			to_chat(user, SPAN_DANGER("The [seed.display_name] is dead."))
 		else if(health <= (seed.get_trait(TRAIT_ENDURANCE)/ 2))
 			to_chat(user, "The [seed.display_name] looks [SPAN_DANGER("unhealthy")].")
+
+	if(Adjacent(user) && is_cultivated_crop())
+		if(seed.get_trait(TRAIT_REQUIRES_WATER) && waterlevel < 10)
+			to_chat(user, SPAN_WARNING("The plant needs water to grow."))
+		if(seed.get_trait(TRAIT_REQUIRES_NUTRIENTS) && nutrilevel < 2)
+			to_chat(user, SPAN_WARNING("The plant needs nutrients to grow."))
 
 	if(mechanical && Adjacent(user))
 		var/turf/T = loc

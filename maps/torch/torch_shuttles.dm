@@ -1,5 +1,6 @@
 //Some helpers because so much copypasta for pods
 /datum/shuttle/autodock/ferry/escape_pod/torchpod
+	requires_ion_drive = TRUE
 	category = /datum/shuttle/autodock/ferry/escape_pod/torchpod
 	sound_takeoff = 'sound/effects/rocket.ogg'
 	knockdown = FALSE
@@ -47,6 +48,7 @@ TORCH_ESCAPE_POD(17)
 
 //Ninja Shuttle.
 /datum/shuttle/autodock/multi/antag/ninja
+	requires_ion_drive = TRUE
 	destination_tags = list(
 		"nav_ninja_deck1",
 		"nav_ninja_deck2",
@@ -63,7 +65,6 @@ TORCH_ESCAPE_POD(17)
 		"nav_smugglers_antag",
 		"nav_magshield_antag",
 		"nav_casino_antag",
-		"nav_yacht_antag",
 		"nav_slavers_base_antag"
 		)
 
@@ -94,6 +95,7 @@ TORCH_ESCAPE_POD(17)
 //Admin
 
 /datum/shuttle/autodock/ferry/administration
+	requires_ion_drive = TRUE
 	name = "Administration"
 	warmup_time = 10	//want some warmup time so people can cancel.
 	shuttle_area = /area/shuttle/administration/centcom
@@ -116,6 +118,7 @@ TORCH_ESCAPE_POD(17)
 //Transport
 
 /datum/shuttle/autodock/ferry/centcom
+	requires_ion_drive = TRUE
 	name = "Centcom"
 	location = 1
 	warmup_time = 10
@@ -199,6 +202,7 @@ TORCH_ESCAPE_POD(17)
 //NT Rescue Shuttle
 
 /datum/shuttle/autodock/multi/antag/rescue
+	requires_ion_drive = TRUE
 	destination_tags = list(
 		"nav_ert_deck1",
 		"nav_ert_deck2",
@@ -216,7 +220,6 @@ TORCH_ESCAPE_POD(17)
 		"nav_smugglers_antag",
 		"nav_magshield_antag",
 		"nav_casino_antag",
-		"nav_yacht_antag",
 		"nav_slavers_base_antag",
 		)
 
@@ -247,6 +250,7 @@ TORCH_ESCAPE_POD(17)
 //SCGMC Assault Pod
 
 /datum/shuttle/autodock/ferry/specops/ert
+	requires_ion_drive = TRUE
 	name = "Special Operations"
 	warmup_time = 10
 	shuttle_area = /area/shuttle/specops/centcom
@@ -267,6 +271,7 @@ TORCH_ESCAPE_POD(17)
 //Cargo drone
 
 /datum/shuttle/autodock/ferry/supply/drone
+	requires_ion_drive = TRUE
 	name = "Supply Drone"
 	location = 1
 	warmup_time = 10
@@ -292,7 +297,6 @@ TORCH_ESCAPE_POD(17)
 	current_location = "nav_hangar_charon"
 	landmark_transition = "nav_transit_charon"
 	range = 1
-	fuel_consumption = 0.5
 	logging_home_tag = "nav_hangar_charon"
 	logging_access = access_expedition_shuttle_helm
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling/torch
@@ -337,7 +341,6 @@ TORCH_ESCAPE_POD(17)
 	landmark_transition = "nav_transit_guppy"
 	sound_takeoff = 'sound/effects/rocket.ogg'
 	sound_landing = 'sound/effects/rocket_backwards.ogg'
-	fuel_consumption = 0.5
 	logging_home_tag = "nav_hangar_guppy"
 	logging_access = access_guppy_helm
 	skill_needed = SKILL_BASIC

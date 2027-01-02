@@ -10,6 +10,16 @@
 /datum/job/submap/proc/can_draft(mob/new_player/player, datum/species/species)
 	return is_available(player.client) && is_gender_allowed(player.client.prefs) && is_species_allowed(species) && !is_character_too_young(player.client.prefs)
 
+/datum/job/submap/proc/spawn_drafted_player(mob/new_player/player, obj/submap_landmark/spawnpoint/point)
+	var/turf/spawn_turf = get_turf(point)
+	if(!spawn_turf || !(point in spawnpoints))
+		return FALSE
+	spawnpoints -= point
+	if(owner.spawn_crew_member(player, src, spawn_turf))
+		return TRUE
+	spawnpoints += point
+	return FALSE
+
 /datum/submap/Topic(href, href_list)
 	. = ..()
 	if(!.)
@@ -92,7 +102,7 @@
 			character = other_mob
 
 		var/mob/living/carbon/human/user_human
-		var/unspent_points
+		var/list/unspent_points
 		if(ishuman(character))
 			user_human = character
 			if(job.branch && GLOB.mil_branches)
@@ -101,7 +111,7 @@
 
 			if(!job.drafted_only && character.skillset.skills_transferable)
 				character.skillset.obtain_from_job(job)
-				unspent_points = job.training_budget()
+				unspent_points = job.training_pools()
 			job.equip(character, character.mind?.role_alt_title, user_human.char_branch, user_human.char_rank)
 			if(job.field_id_type)
 				job.issue_field_slate(user_human)
@@ -141,7 +151,7 @@
 		if(character.cannot_stand()) equip_wheelchair(character)
 		job.post_equip_rank(character, character.mind?.role_alt_title || job.title)
 		user_human?.bind_issued_vox_headsets()
-		if(user_human && (job.drafted_only || unspent_points > 0))
+		if(user_human && (job.drafted_only || unspent_points))
 			user_human.skillset.start_job_skill_selection(job, unspent_points)
 		qdel(joining)
 

@@ -30,6 +30,9 @@
 	grapple_modifiers = list("strength" = 1.25, "resistance" = 1.20)
 	unarmed_types = list(/datum/unarmed_attack/stomp/strong, /datum/unarmed_attack/kick/strong, /datum/unarmed_attack/punch/strong, /datum/unarmed_attack/bite)
 	total_health = 300
+	trauma_survival = 105 SECONDS
+	arrest_survival = 65 SECONDS
+	exsanguination_survival = 35 SECONDS
 	las_brain_multiplier = 1.65
 	blood_volume = 800
 	slowdown = 1

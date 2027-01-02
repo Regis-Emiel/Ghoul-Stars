@@ -344,6 +344,8 @@
 // ECCLESIARCHY
 
 /obj/item/clothing/suit/armor/sister/sacredrosepower
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "Sacred Rose power armour"
@@ -368,6 +370,8 @@
 	)
 
 /obj/item/clothing/suit/armor/sister/martyredpower
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "Martyred Lady power armour"
@@ -392,6 +396,8 @@
 	)
 
 /obj/item/clothing/suit/armor/sister/bloodyrosepower
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "Bloody Rose power armour"
@@ -730,6 +736,19 @@
 		bullet = ARMOR_BALLISTIC_FLAK,
 		laser = ARMOR_LASER_FLAK,
 		energy = ARMOR_ENERGY_TEN,
+		bio = ARMOR_BIO_THIRTY,
+		rad = ARMOR_RAD_THIRTY,
+		bomb = ARMOR_BOMB_TEN-7
+	)
+
+/obj/item/clothing/suit/armor/feudal/holyplate/crusader
+	name = "crusader half-plate"
+	desc = "Overlapping plasteel plates cover the chest and shoulders. A flak lining runs beneath the cuirass."
+	armor = list(
+		melee = ARMOR_MELEE_CARAPACE+1,
+		bullet = ARMOR_BALLISTIC_CARAPACE-1,
+		laser = ARMOR_LASER_CARAPACE-1,
+		energy = ARMOR_ENERGY_TEN+5,
 		bio = ARMOR_BIO_THIRTY,
 		rad = ARMOR_RAD_THIRTY,
 		bomb = ARMOR_BOMB_TEN-7

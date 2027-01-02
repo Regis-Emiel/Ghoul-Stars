@@ -81,7 +81,7 @@
 	},
 /area/crew_quarters/heads/office/ce)
 "aj" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/tcommsat/chamber)
 "ak" = (
 /obj/structure/table/warhammer/shrine,
@@ -146,27 +146,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/medical/morgue)
 "at" = (
-/obj/machinery/button/blast_door{
-	desc = "A switch made to open the vent from the core into space. Use to vent all gasses from the engine core.";
-	id_tag = "EngineVent";
-	name = "Emergency Core Vent Control";
-	pixel_x = -24;
-	pixel_y = 9
-	},
-/obj/machinery/button/blast_door{
-	desc = "A switch designed to vent all gasses from the engine room into space. Press it if there is a fire in the engine room.";
-	id_tag = "engineroomvent";
-	name = "Emergency Engine Room Vents";
-	pixel_x = -24;
-	pixel_y = -9
-	},
 /obj/floor_decal/industrial/hatch/red,
-/obj/machinery/button/mass_driver{
-	desc = "A switch used to remotely eject the engine core into space. The vent must be opened to eject the core, otherwise it will explode while still in the ship, causing monumental damage. Only press if core is about to explode.";
-	id_tag = "enginecore";
-	name = "Emergency Core Eject";
-	pixel_x = -24
-	},
 /obj/structure/sign/warning{
 	desc = "A warning plate reads 'TRAINED PERSONNEL ONLY. DO NOT OPERATE WITHOUT AUTHORISATION.'";
 	dir = 1;
@@ -177,17 +157,46 @@
 	desc = "A switch made to open the engine access hatch.";
 	id_tag = "EngineAccess";
 	name = "Engine Access Hatch";
-	pixel_x = -36
+	pixel_x = -39
+	},
+/obj/machinery/button/blast_door{
+	desc = "A switch made to open the vent from the core into space. Use to vent all gasses from the engine core.";
+	id_tag = "EngineVent";
+	name = "Emergency Core Vent Control";
+	pixel_x = -25;
+	pixel_y = 7
+	},
+/obj/machinery/button/blast_door{
+	desc = "A switch designed to vent all gasses from the engine room into space. Press it if there is a fire in the engine room.";
+	id_tag = "engineroomvent";
+	name = "Emergency Engine Room Vents";
+	pixel_x = -25;
+	pixel_y = -7
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "au" = (
-/obj/structure/table/rack/dark,
-/obj/item/storage/box/lights/mixed,
-/obj/item/storage/box/lights/mixed,
-/obj/item/device/lightreplacer,
-/obj/item/clothing/gloves/thick,
-/obj/item/clothing/gloves/thick,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/storage/box/lights/mixed{
+	pixel_x = -7;
+	pixel_y = 7
+	},
+/obj/item/storage/box/lights/mixed{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/device/lightreplacer{
+	pixel_x = 0;
+	pixel_y = -2
+	},
+/obj/item/clothing/gloves/thick{
+	pixel_x = -8;
+	pixel_y = -8
+	},
+/obj/item/clothing/gloves/thick{
+	pixel_x = 8;
+	pixel_y = -8
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "av" = (
@@ -304,7 +313,6 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/disposal)
 "aJ" = (
-/obj/machinery/vending/generic,
 /obj/floor_decal/industrial/outline/grey,
 /obj/machinery/power/apc{
 	dir = 8;
@@ -341,11 +349,11 @@
 /obj/item/stock_parts/circuitboard/shield_generator,
 /obj/item/stock_parts/circuitboard/shield_generator,
 /obj/item/stock_parts/circuitboard/shield_generator,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "aN" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/helm,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
@@ -363,13 +371,13 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "aP" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/borgupload,
 /obj/item/stock_parts/circuitboard/aiupload,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "aQ" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/caution,
 /obj/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/warhammer/plating,
@@ -399,7 +407,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/medical/morgue)
 "aV" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/rcd,
 /obj/item/rcd_ammo,
 /obj/item/rcd_ammo,
@@ -458,7 +466,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/forestarboard)
 "be" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/forestarboard)
@@ -724,7 +732,7 @@
 /turf/simulated/floor/warhammer/splate,
 /area/maintenance/seconddeck/central)
 "bU" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/robotics,
 /obj/machinery/light/small{
 	dir = 4
@@ -1052,7 +1060,7 @@
 /area/assembly/robotics)
 "cs" = (
 /obj/floor_decal/industrial/outline/grey,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "ct" = (
@@ -1139,7 +1147,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/aftstarboard)
 "cF" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/machinery/door/window/brigdoor/northleft{
 	name = "War Gear locker"
 	},
@@ -1180,7 +1188,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/maintenance/seconddeck/forestarboard)
 "cK" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/structure/window/reinforced,
 /obj/random/maintenance/solgov,
 /obj/machinery/door/window/brigdoor/northleft{
@@ -1204,7 +1212,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/forestarboard)
 "cM" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/machinery/door/window/brigdoor/northleft{
 	name = "War Gear locker"
 	},
@@ -1280,7 +1288,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "cT" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /obj/structure/sign/warning/fire{
 	dir = 8;
 	pixel_x = 32
@@ -1309,15 +1317,21 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/central)
 "cZ" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless/forge,
 /obj/item/stack/material/plasteel{
-	amount = 10
+	amount = 10;
+	pixel_x = -4;
+	pixel_y = 3
 	},
 /obj/item/stack/material/plasteel{
-	amount = 10
+	amount = 10;
+	pixel_x = 0;
+	pixel_y = 1
 	},
 /obj/item/stack/material/plasteel{
-	amount = 10
+	amount = 10;
+	pixel_x = 4;
+	pixel_y = -3
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
@@ -1342,7 +1356,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "de" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/material/twohanded/jack,
 /obj/item/clothing/gloves/insulated,
 /obj/item/storage/toolbox/electrical{
@@ -1358,7 +1372,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "df" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/computer/tesla_link,
 /obj/item/stock_parts/computer/processor_unit,
 /obj/item/stock_parts/computer/nano_printer,
@@ -1383,14 +1397,14 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "dh" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/autolathe,
 /obj/item/stock_parts/circuitboard/unary_atmos/cooler,
 /obj/item/stock_parts/circuitboard/unary_atmos/heater,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
+/obj/item/stock_parts/circuitboard/engine/ion/hull,
+/obj/item/stock_parts/circuitboard/engine/ion/hull,
+/obj/item/stock_parts/circuitboard/engine/ion/hull,
+/obj/item/stock_parts/circuitboard/engine/ion/hull,
 /obj/item/stock_parts/circuitboard/oxyregenerator,
 /obj/structure/sign/warning/engineering_access{
 	pixel_y = 32
@@ -1398,7 +1412,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "di" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/rdserver,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
@@ -1448,7 +1462,7 @@
 /area/hallway/primary/seconddeck/elevator)
 "do" = (
 /obj/decal/cleanable/cobweb2,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/maintenance/seconddeck/aftstarboard)
@@ -1463,7 +1477,7 @@
 /turf/simulated/floor/seolite,
 /area/vacant/chapel)
 "ds" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/clothing/suit/armor/grim/cult/nurgle,
 /turf/simulated/floor/seolite,
 /area/vacant/chapel)
@@ -1882,7 +1896,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/storage/tech)
 "el" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/airlock_electronics/brace,
 /obj/item/airlock_electronics/brace,
 /obj/item/airlock_electronics/brace,
@@ -1892,7 +1906,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "em" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/airlock_electronics,
 /obj/item/airlock_electronics,
 /obj/item/airlock_electronics,
@@ -1901,7 +1915,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "en" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/module/power_control,
 /obj/item/module/power_control,
 /obj/item/module/power_control,
@@ -1909,7 +1923,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "eo" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/atmos_alert,
 /obj/item/stock_parts/circuitboard/powermonitor,
 /obj/item/stock_parts/circuitboard/stationalert,
@@ -1924,7 +1938,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/storage/medical)
 "er" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/rig/medical/equipped,
 /obj/machinery/light/small{
 	dir = 4
@@ -2163,7 +2177,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/storage/medical)
 "eQ" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/device/flashlight,
 /obj/item/device/flashlight,
 /obj/item/device/flashlight,
@@ -2204,7 +2218,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/assembly/robotics)
 "eS" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/defibrillator/compact,
 /turf/simulated/floor/warhammer/plating,
 /area/storage/medical)
@@ -2240,10 +2254,19 @@
 /area/assembly/robotics)
 "eW" = (
 /obj/structure/disposalpipe/segment,
-/obj/structure/table/rack/dark,
-/obj/item/stack/material/aluminium/fifty,
-/obj/item/stack/material/aluminium/fifty,
-/obj/item/stack/material/ocp/fifty,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/stack/material/aluminium/fifty{
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/obj/item/stack/material/aluminium/fifty{
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/obj/item/stack/material/ocp/fifty{
+	pixel_x = 4;
+	pixel_y = -4
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "eX" = (
@@ -2359,7 +2382,7 @@
 /turf/simulated/wall/warhammer/techno,
 /area/engineering/storage)
 "fs" = (
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire/equipped,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "ft" = (
@@ -2452,7 +2475,6 @@
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/forestarboard)
 "fC" = (
-/obj/machinery/vending/lavatory,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/forestarboard)
 "fD" = (
@@ -2575,7 +2597,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/foreport)
 "fT" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/space)
 "fU" = (
 /turf/simulated/wall/r_titanium,
@@ -2907,7 +2929,7 @@
 /area/hallway/primary/seconddeck)
 "gE" = (
 /obj/structure/sign/warning/radioactive,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/space)
 "gF" = (
 /obj/machinery/power/smes/buildable/preset/torch/substation{
@@ -2960,7 +2982,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/shuttle/escape_pod11/station)
 "gL" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 4
 	},
 /turf/simulated/wall/r_titanium,
@@ -3012,7 +3034,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/forestarboard)
 "gT" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov,
@@ -3355,26 +3377,23 @@
 /turf/simulated/floor/warhammer/metal/south,
 /area/engineering/engineering_bay)
 "hW" = (
-/obj/structure/table/rack/dark,
-/obj/item/device/flashlight/lantern,
-/obj/item/device/radio/off{
-	pixel_x = 6;
-	pixel_y = 4
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/device/flashlight/lantern{
+	pixel_x = -8;
+	pixel_y = 6
 	},
-/obj/item/device/radio/off{
-	pixel_x = 6;
-	pixel_y = 4
+/obj/item/tape_roll{
+	pixel_x = -8;
+	pixel_y = -7
 	},
-/obj/item/device/radio/off{
-	pixel_x = 6;
-	pixel_y = 4
+/obj/item/tape_roll{
+	pixel_x = 2;
+	pixel_y = -8
 	},
-/obj/item/device/radio/off{
-	pixel_x = 6;
-	pixel_y = 4
+/obj/item/storage/box/large/forge_radios{
+	pixel_x = 7;
+	pixel_y = 5
 	},
-/obj/item/tape_roll,
-/obj/item/tape_roll,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "hX" = (
@@ -3457,7 +3476,7 @@
 /obj/machinery/atmospherics/pipe/simple/visible/cyan{
 	dir = 4
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/engine_room)
 "ij" = (
 /obj/machinery/atmospherics/pipe/simple/heat_exchanging/junction{
@@ -3522,9 +3541,8 @@
 /obj/machinery/sleeper{
 	dir = 1
 	},
-/obj/machinery/vending/wallmed1{
+/obj/machinery/vending/wallmed1/dauntless{
 	dir = 1;
-	name = "Emergency NanoMed";
 	pixel_y = -32
 	},
 /turf/simulated/floor/warhammer/splate,
@@ -3940,13 +3958,13 @@
 /area/engineering/bluespacebay)
 "jE" = (
 /obj/structure/cable/cyan,
-/obj/machinery/power/smes/buildable/preset/torch/hangar{
-	RCon_tag = "Substation - BSD";
-	name = "Drive Containment"
-	},
 /obj/structure/cable/cyan{
 	d2 = 8;
 	icon_state = "0-8"
+	},
+/obj/machinery/power/smes/buildable/preset/torch/hangar/drive{
+	RCon_tag = "Substation - BSD";
+	name = "Drive Containment"
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/bluespacebay)
@@ -4059,7 +4077,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "jZ" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/warhammer/plating,
 /area/teleporter/seconddeck)
 "kb" = (
@@ -4360,14 +4378,16 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_room)
 "kK" = (
-/obj/structure/table/rack/dark,
-/obj/item/clothing/glasses/welding,
-/obj/item/clothing/glasses/welding,
-/obj/item/clothing/glasses/welding,
-/obj/item/clothing/head/welding,
-/obj/item/clothing/head/welding,
-/obj/item/clothing/head/welding,
+/obj/structure/table/rack/dauntless/forge,
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/item/clothing/glasses/welding{
+	pixel_x = -7;
+	pixel_y = -5
+	},
+/obj/item/clothing/head/welding{
+	pixel_x = 6;
+	pixel_y = 4
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "kL" = (
@@ -4485,7 +4505,7 @@
 /turf/space,
 /area/space)
 "kW" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/engine_control,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "kY" = (
@@ -4495,7 +4515,6 @@
 	icon_state = "1-2"
 	},
 /obj/structure/closet/radiation,
-/obj/item/clothing/glasses/meson,
 /obj/item/clothing/glasses/meson,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
@@ -4691,29 +4710,26 @@
 /obj/floor_decal/techfloor{
 	dir = 9
 	},
-/obj/structure/table/steel,
+/obj/structure/closet/secure_closet/forge_grenades,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "lz" = (
 /obj/structure/table/steel,
-/obj/item/hand_labeler,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
 	},
-/obj/item/cell/device/high/mechanicus,
-/obj/item/cell/device/high/mechanicus,
-/obj/item/cell/device/high/melta,
-/obj/item/cell/device/high/melta,
-/obj/item/cell/device/high/laspack/hotshot,
-/obj/item/cell/device/high/laspack/hotshot,
-/obj/item/cell/device/high/laspack/hotshot,
-/obj/item/cell/device/high/laspack/hotshot,
-/obj/item/cell/device/high/laspack,
-/obj/item/cell/device/high/laspack,
-/obj/item/cell/device/high/laspack,
-/obj/item/cell/device/high/laspack,
-/obj/item/cell/device/high/laspack,
-/obj/item/cell/device/high/laspack,
+/obj/item/storage/box/laspacks{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/storage/box/power_cells{
+	pixel_x = 8;
+	pixel_y = 6
+	},
+/obj/item/hand_labeler{
+	pixel_x = 1;
+	pixel_y = -6
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "lA" = (
@@ -5041,10 +5057,19 @@
 /turf/simulated/floor/bluegrid,
 /area/tcommsat/chamber)
 "mw" = (
-/obj/structure/table/rack/dark,
-/obj/item/device/paint_sprayer,
-/obj/item/device/paint_sprayer,
-/obj/item/reagent_containers/spray/cleaner,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/device/paint_sprayer{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/device/paint_sprayer{
+	pixel_x = 0;
+	pixel_y = -6
+	},
+/obj/item/reagent_containers/spray/cleaner{
+	pixel_x = 8;
+	pixel_y = 5
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "mx" = (
@@ -5102,7 +5127,6 @@
 	dir = 4;
 	pixel_x = -32
 	},
-/obj/machinery/power/emitter/gyrotron,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "mJ" = (
@@ -5183,19 +5207,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engine_room)
 "mR" = (
-/obj/structure/table/rack/dark,
-/obj/item/stack/material/rods{
-	amount = 50
-	},
-/obj/item/stack/material/rods{
-	amount = 50
-	},
-/obj/item/stack/material/rods{
-	amount = 50
-	},
-/obj/item/stack/material/rods{
-	amount = 50
-	},
+/obj/structure/table/rack/dauntless/forge,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 4
 	},
@@ -5204,6 +5216,26 @@
 	d1 = 4;
 	d2 = 8;
 	icon_state = "4-8"
+	},
+/obj/item/stack/material/rods{
+	amount = 50;
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/obj/item/stack/material/rods{
+	amount = 50;
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/obj/item/stack/material/rods{
+	amount = 50;
+	pixel_x = 1;
+	pixel_y = -1
+	},
+/obj/item/stack/material/rods{
+	amount = 50;
+	pixel_x = 3;
+	pixel_y = -3
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
@@ -5280,7 +5312,7 @@
 /obj/floor_decal/floordetail/edgedrain{
 	dir = 5
 	},
-/obj/machinery/vending/wallmed1{
+/obj/machinery/vending/wallmed1/dauntless{
 	pixel_y = 32
 	},
 /obj/structure/table/steel,
@@ -5392,7 +5424,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "nA" = (
-/obj/structure/closet/medical_wall/filled{
+/obj/structure/closet/medical_wall/dressing{
 	pixel_y = -32
 	},
 /obj/item/storage/med_pouch/radiation,
@@ -5519,12 +5551,9 @@
 /obj/structure/sign/warning/radioactive{
 	dir = 4
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/engine_room)
 "nN" = (
-/obj/machinery/power/smes/buildable/preset/torch/substation{
-	RCon_tag = "Substation - Shield Generator"
-	},
 /obj/structure/cable/cyan{
 	d2 = 8;
 	icon_state = "0-8"
@@ -5532,6 +5561,9 @@
 /obj/structure/cable/cyan{
 	d2 = 4;
 	icon_state = "0-4"
+	},
+/obj/machinery/power/smes/buildable/preset/torch/substation/auxiliary{
+	RCon_tag = "Substation - Shield Generator"
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/engineering/shieldbay)
@@ -5661,10 +5693,9 @@
 /turf/simulated/floor/warhammer/metal/east,
 /area/engineering/engineering_bay)
 "ot" = (
-/obj/structure/closet/hydrant{
+/obj/structure/closet/warhammer/fire/wall/equipped{
 	pixel_x = -32
 	},
-/obj/machinery/power/emitter/gyrotron,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "ou" = (
@@ -5801,7 +5832,7 @@
 /obj/structure/sign/warning/vent_port{
 	dir = 1
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/engine_room)
 "oU" = (
 /obj/structure/cable{
@@ -5893,7 +5924,7 @@
 /turf/space,
 /area/space)
 "po" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov,
@@ -5915,7 +5946,10 @@
 	dir = 8
 	},
 /obj/random_multi/single_item/memo_engineering,
-/obj/item/storage/firstaid/radiation,
+/obj/item/storage/firstaid/radiation{
+	pixel_x = -4;
+	pixel_y = 3
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "pq" = (
@@ -5988,12 +6022,10 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/foyer)
 "px" = (
-/obj/machinery/turretid/stun{
-	enabled = 0;
+/obj/machinery/button/sentry{
 	name = "Turret Protocol Activate";
 	pixel_x = 32;
-	req_access = list("ACCESS_RESTRICTED_COMMAND");
-	lethal = 1
+	req_access = list("ACCESS_RESTRICTED_COMMAND")
 	},
 /obj/structure/table/steel_reinforced,
 /obj/item/fluff_items/paperwork,
@@ -6061,17 +6093,26 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/engineering/engineering_bay)
 "pE" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/aiModule/reset,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "pG" = (
-/obj/structure/table/rack/dark,
-/obj/item/clothing/head/hardhat,
-/obj/item/clothing/head/hardhat,
-/obj/item/clothing/head/hardhat,
 /obj/machinery/light{
 	dir = 1
+	},
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/clothing/head/hardhat{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/clothing/head/hardhat{
+	pixel_x = 6;
+	pixel_y = 4
+	},
+/obj/item/clothing/head/hardhat{
+	pixel_x = 0;
+	pixel_y = -6
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/foyer)
@@ -6504,7 +6545,7 @@
 	dir = 4
 	},
 /obj/structure/catwalk,
-/obj/structure/closet/hydrant{
+/obj/structure/closet/warhammer/fire/wall{
 	pixel_y = 32
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/cyan{
@@ -6889,18 +6930,26 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/aftport)
 "rq" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless/forge,
 /obj/item/stack/material/steel{
-	amount = 50
+	amount = 50;
+	pixel_x = -5;
+	pixel_y = 3
 	},
 /obj/item/stack/material/steel{
-	amount = 50
+	amount = 50;
+	pixel_x = -2;
+	pixel_y = 1
 	},
 /obj/item/stack/material/steel{
-	amount = 50
+	amount = 50;
+	pixel_x = 1;
+	pixel_y = -1
 	},
 /obj/item/stack/material/steel{
-	amount = 50
+	amount = 50;
+	pixel_x = 4;
+	pixel_y = -3
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
@@ -7008,11 +7057,6 @@
 	pixel_x = 8;
 	pixel_y = -24
 	},
-/obj/item/paper{
-	desc = "";
-	info = "To turn on burn mode, toggle the fuel mode then wait 15 seconds and press the ignition switch. If indicator light turns red, press the corresponding vent button. When disabling burn mode, vent all chambers to prevent a blowout.";
-	name = "Burn mode instructions"
-	},
 /turf/simulated/floor/warhammer/metal/southeast,
 /area/engineering/engineering_bay)
 "rA" = (
@@ -7075,7 +7119,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/atmos)
 "rO" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/seconddeck)
 "rP" = (
@@ -7138,13 +7182,7 @@
 "sf" = (
 /obj/machinery/button/toggle/valve{
 	id_tag = "fuelmode";
-	name = "fuel mode control";
-	pixel_x = 6;
-	pixel_y = -26
-	},
-/obj/machinery/button/ignition{
-	id_tag = "engines";
-	pixel_x = -6;
+	name = "Chamber Gas Control";
 	pixel_y = -26
 	},
 /obj/machinery/computer/ship/engines{
@@ -7156,17 +7194,25 @@
 /obj/machinery/light{
 	dir = 8
 	},
+/obj/machinery/button/mass_driver{
+	desc = "A switch used to remotely eject the engine core into space. The vent must be opened to eject the core, otherwise it will explode while still in the ship, causing monumental damage. Only press if core is about to explode.";
+	id_tag = "enginecore";
+	name = "Emergency Core Eject";
+	pixel_x = -32
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "sk" = (
 /obj/structure/table/steel_reinforced,
-/obj/item/storage/firstaid/toxin,
-/obj/item/storage/med_pouch/radiation,
 /obj/machinery/power/apc/super/critical{
 	name = "south bump";
 	pixel_y = -24
 	},
 /obj/structure/cable/cyan,
+/obj/item/storage/med_pouch/radiation{
+	pixel_x = 4;
+	pixel_y = 3
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
 "sl" = (
@@ -7291,7 +7337,7 @@
 	dir = 8;
 	pixel_x = 32
 	},
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/engine_control,
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/bluespacebay)
 "sE" = (
@@ -7413,6 +7459,13 @@
 "sY" = (
 /obj/machinery/light,
 /obj/structure/table/steel_reinforced,
+/obj/item/paper{
+	desc = "";
+	info = "The ion thrusters draw power from the ship. The chamber gas switch does not control thrust. If an indicator turns red, use the vent for the affected chamber.";
+	name = "Nacelle controls";
+	pixel_x = 4;
+	pixel_y = 2
+	},
 /turf/simulated/floor/warhammer/metal/south,
 /area/engineering/engineering_bay)
 "sZ" = (
@@ -7492,7 +7545,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "tj" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/junk,
 /obj/random/junk,
 /turf/simulated/floor/warhammer/plating,
@@ -7622,13 +7675,16 @@
 /area/engineering/foyer)
 "tz" = (
 /obj/structure/table/steel_reinforced,
-/obj/item/book/manual/supermatter_engine,
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 8
 	},
 /obj/machinery/camera/network/engineering{
 	c_tag = "Engineering - Volkite Monitoring";
 	dir = 1
+	},
+/obj/item/book/manual/supermatter_engine{
+	pixel_x = -5;
+	pixel_y = 4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_monitoring)
@@ -7660,7 +7716,6 @@
 /area/engineering/engine_monitoring)
 "tD" = (
 /obj/structure/table/steel,
-/obj/random/maintenance/solgov,
 /obj/machinery/camera/network/engineering{
 	c_tag = "Engineering - Drive Monitoring";
 	dir = 4
@@ -7691,7 +7746,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/atmos)
 "tL" = (
-/obj/structure/closet/secure_closet/atmos_torch,
+/obj/structure/closet/secure_closet/atmos_torch/main,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -7777,7 +7832,7 @@
 /turf/simulated/floor/reinforced/carbon_dioxide,
 /area/engineering/atmos)
 "tX" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/aftport)
@@ -7902,7 +7957,7 @@
 /turf/simulated/floor/tiled/steel_grid,
 /area/engineering/foyer)
 "us" = (
-/obj/structure/closet/secure_closet/atmos_torch,
+/obj/structure/closet/secure_closet/atmos_torch/main,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -7953,7 +8008,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/atmos)
 "uz" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/protolathe,
 /obj/item/stock_parts/circuitboard/destructive_analyzer,
 /obj/item/stock_parts/circuitboard/rdconsole,
@@ -8558,8 +8613,7 @@
 /area/shuttle/escape_pod10/station)
 "wn" = (
 /obj/machinery/sleeper,
-/obj/machinery/vending/wallmed1{
-	name = "Emergency NanoMed";
+/obj/machinery/vending/wallmed1/dauntless{
 	pixel_y = 32
 	},
 /turf/simulated/floor/warhammer/splate,
@@ -8574,7 +8628,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/shuttle/escape_pod10/station)
 "wp" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 4
 	},
 /turf/simulated/wall/r_titanium,
@@ -8610,7 +8664,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/engineering/prototype/engine)
 "ww" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/foreport)
@@ -8725,7 +8779,6 @@
 	deployed = 1;
 	icon_state = "beartrap1"
 	},
-/obj/item/reagent_containers/food/snacks/poo,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/forestarboard)
 "wN" = (
@@ -8784,7 +8837,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/seconddeck/fore)
 "wU" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/seconddeck/aftport)
 "wW" = (
 /obj/machinery/atmospherics/pipe/manifold/visible/green{
@@ -9033,7 +9086,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/atmos)
 "xO" = (
-/obj/machinery/vending/engineering,
+/obj/machinery/vending/engineering/dauntless,
 /obj/machinery/light{
 	dir = 1
 	},
@@ -9066,7 +9119,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engine_room)
 "xU" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/subspace/treatment,
 /obj/item/stock_parts/subspace/treatment,
 /obj/item/stock_parts/subspace/analyzer,
@@ -9176,7 +9229,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/medical)
 "yq" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /obj/floor_decal/industrial/outline/grey,
 /obj/random/maintenance/solgov,
@@ -9297,9 +9350,8 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/atmos)
 "yL" = (
-/obj/machinery/porta_turret{
-	dir = 8;
-	lethal = 1
+/obj/machinery/field_turret/emplacement{
+	dir = 8
 	},
 /turf/simulated/floor/selfestructgrid{
 	name = "xenos plating"
@@ -9444,7 +9496,7 @@
 /obj/item/stock_parts/subspace/crystal,
 /obj/item/stock_parts/subspace/filter,
 /obj/item/stock_parts/subspace/transmitter,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/machinery/light/small{
 	dir = 8
 	},
@@ -9471,7 +9523,7 @@
 /obj/item/stock_parts/circuitboard/telecomms/server,
 /obj/item/stock_parts/circuitboard/telecomms/bus,
 /obj/item/stock_parts/circuitboard/telecomms/broadcaster,
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)
 "zi" = (
@@ -10277,7 +10329,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/atmos)
 "BG" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/tech_supply,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/aftport)
@@ -10373,7 +10425,6 @@
 /obj/machinery/door/window/brigdoor/eastleft{
 	name = "Requisitions"
 	},
-/obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "BR" = (
@@ -10398,35 +10449,26 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "BU" = (
-/obj/structure/table/rack/dark,
-/obj/random/action_figure,
-/obj/random/action_figure,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
+/obj/structure/table/rack/dauntless,
+/obj/random/single{
+	spawn_object = /obj/item/material/clipboard
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/vacant/cargo)
 "BV" = (
-/obj/structure/table/rack/dark,
-/obj/random/bomb_supply,
-/obj/random/bomb_supply,
-/obj/random/bomb_supply,
-/obj/random/bomb_supply,
-/obj/random/bomb_supply,
-/obj/random/maintenance/solgov,
-/obj/random/loot/randomsupply/engineering,
+/obj/structure/table/rack/dauntless,
+/obj/random/tool,
 /turf/simulated/floor/warhammer/plating,
 /area/vacant/cargo)
 "BW" = (
-/obj/structure/table/rack/dark,
-/obj/random/junk,
-/obj/random/maintenance/solgov,
+/obj/structure/table/rack/dauntless,
+/obj/random/single{
+	spawn_object = /obj/item/clothing/gloves/thick
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/vacant/cargo)
 "BX" = (
-/obj/structure/table/rack/dark,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/warhammer/plating,
 /area/vacant/cargo)
 "BY" = (
@@ -10508,7 +10550,7 @@
 	},
 /area/engineering/engine_room)
 "Cl" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/console_screen,
 /obj/item/stock_parts/matter_bin,
 /obj/item/stock_parts/matter_bin,
@@ -10568,13 +10610,8 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "Ct" = (
-/obj/structure/table/rack/dark,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
+/obj/structure/table/rack/dauntless,
+/obj/random/tool,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "Cu" = (
@@ -10583,7 +10620,6 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/random/junk,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "Cv" = (
@@ -10593,9 +10629,6 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/vacant/cargo)
 "Cw" = (
-/obj/random/torchcloset,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
 /obj/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
@@ -10650,7 +10683,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "CD" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stack/material/steel/fifty,
 /obj/item/stack/material/steel/fifty,
 /obj/item/stack/material/glass/fifty,
@@ -10678,7 +10711,7 @@
 	name = "east bump";
 	pixel_x = 24
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/storage/box/monkeycubes/stokcubes,
 /obj/item/storage/box/monkeycubes/neaeracubes,
 /obj/item/storage/box/monkeycubes/farwacubes,
@@ -10797,40 +10830,36 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/aftport)
 "CU" = (
-/obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "CV" = (
 /obj/structure/closet/secure_closet/crew,
-/obj/random/maintenance/solgov/clean,
-/obj/random/maintenance/solgov/clean,
-/obj/random/maintenance/solgov/clean,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "CW" = (
-/obj/structure/table/rack/dark,
-/obj/random/junk,
-/obj/random/maintenance/solgov,
+/obj/structure/table/rack/dauntless,
+/obj/random/single{
+	spawn_object = /obj/item/tape_roll
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "CX" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/structure/cable/green,
 /obj/machinery/power/apc{
 	name = "south bump";
 	pixel_y = -24
 	},
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/loot/rigloot,
+/obj/random/single{
+	spawn_object = /obj/item/stack/package_wrap/cargo_wrap
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "CY" = (
-/obj/structure/table/rack/dark,
-/obj/random/single/cola,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
+/obj/structure/table/rack/dauntless,
+/obj/random/single{
+	spawn_object = /obj/item/folder/yellow
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/vacant/cargo)
 "CZ" = (
@@ -10866,7 +10895,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/storage/research)
 "Dh" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/storage/box/beakers,
 /obj/item/storage/box/bodybags,
 /obj/item/storage/box/masks,
@@ -10925,7 +10954,7 @@
 /area/engineering/atmos)
 "Dp" = (
 /obj/structure/sign/warning/fire,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/seconddeck/foreport)
 "Dq" = (
 /turf/simulated/floor/reinforced,
@@ -11039,7 +11068,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/atmos)
 "DH" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/junk,
 /obj/random/maintenance/solgov,
 /obj/item/storage/fancy/matches/matchbox,
@@ -11672,8 +11701,14 @@
 	icon_state = "2-8"
 	},
 /obj/structure/table/steel,
-/obj/item/storage/toolbox/electrical,
-/obj/item/paper/newrust,
+/obj/item/storage/toolbox/electrical{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/paper/newrust{
+	pixel_x = 7;
+	pixel_y = -5
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/prototype/control)
 "Fj" = (
@@ -11918,7 +11953,7 @@
 /obj/structure/sign/warning/radioactive{
 	dir = 1
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/space)
 "Gb" = (
 /obj/shuttle_landmark/torch/deck3/guppy{
@@ -12145,11 +12180,10 @@
 /turf/simulated/floor/shuttle/black,
 /area/maintenance/seconddeck/central)
 "GL" = (
-/obj/machinery/turretid/stun{
+/obj/machinery/button/sentry{
 	name = "Server Control Turrets";
 	pixel_x = 32;
-	req_access = list("ACCESS_RESTRICTED_COMMAND");
-	lethal = 1
+	req_access = list("ACCESS_RESTRICTED_COMMAND")
 	},
 /turf/simulated/wall/warhammer/techno,
 /area/tcommsat/chamber)
@@ -12194,7 +12228,7 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/tcommsat/chamber)
 "GW" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/medical/morgue)
 "GX" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -12299,7 +12333,11 @@
 /obj/machinery/light/small{
 	dir = 8
 	},
-/turf/simulated/floor/warhammer/metal/alt,
+/obj/floor_decal{
+	color = "#505963";
+	icon_state = "edge"
+	},
+/turf/simulated/floor/warhammer/splate,
 /area/engineering/prototype/control)
 "Hk" = (
 /obj/structure/cable/yellow{
@@ -12541,7 +12579,7 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/tcommsat/chamber)
 "HU" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/tunnelchess,
@@ -12726,7 +12764,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/central)
 "Iv" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/aftstarboard)
@@ -12781,7 +12819,7 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/engineering/engine_monitoring)
 "IE" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/seconddeck/aftstarboard)
 "II" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green,
@@ -13044,7 +13082,7 @@
 /obj/machinery/light{
 	dir = 4
 	},
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air/department,
 /obj/structure/railing/mapped{
 	dir = 1;
 	icon_state = "railing0-1"
@@ -13100,11 +13138,10 @@
 /area/hallway/primary/seconddeck/elevator)
 "Jv" = (
 /obj/structure/closet/secure_closet/engineering_torch,
-/obj/item/book/manual/engineering_construction,
-/obj/item/book/manual/engineering_construction,
 /obj/item/clothing/accessory/armor_plate/bodyglovebio,
 /obj/random/loot/sidearmbundle,
 /obj/random/loot/heavymelee,
+/obj/item/book/manual/engineering_construction,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "Jx" = (
@@ -13133,7 +13170,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/bluespace)
 "JF" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/fuelbay)
 "JG" = (
 /obj/structure/table/warhammer/rusty_table,
@@ -13200,7 +13237,7 @@
 /turf/simulated/open,
 /area/maintenance/seconddeck/aftport)
 "JX" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/seconddeck/forestarboard)
 "JY" = (
 /turf/simulated/wall/warhammer/techno,
@@ -13342,7 +13379,6 @@
 /area/maintenance/seconddeck/central)
 "Kv" = (
 /obj/structure/railing/mapped,
-/obj/item/reagent_containers/food/snacks/poo,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/forestarboard)
 "Kx" = (
@@ -13370,7 +13406,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/shieldbay)
 "KE" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov,
 /obj/floor_decal/industrial/outline/grey,
@@ -13555,7 +13591,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/storage)
 "Lz" = (
-/obj/machinery/vending/engivend,
+/obj/machinery/vending/engivend/dauntless,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "LD" = (
@@ -13639,7 +13675,6 @@
 /turf/simulated/floor/reinforced/oxygen,
 /area/engineering/atmos)
 "LZ" = (
-/obj/machinery/vending/tool,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "Ma" = (
@@ -13674,7 +13709,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engine_room)
 "Me" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/device/scanner/gas,
 /obj/item/device/scanner/gas,
 /obj/item/device/scanner/plant,
@@ -13744,7 +13779,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/engineering/prototype/engine)
 "Mk" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/storage/toolbox/mechanical{
 	pixel_x = 2;
 	pixel_y = 3
@@ -13775,7 +13810,7 @@
 /obj/floor_decal/industrial/warning{
 	dir = 1
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/technology_scanner,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/aftport)
@@ -13880,7 +13915,7 @@
 /area/maintenance/seconddeck/aftstarboard)
 "ME" = (
 /obj/structure/sign/warning/vent_port,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/engine_room)
 "MI" = (
 /obj/machinery/atmospherics/pipe/zpipe/down/fuel{
@@ -13889,17 +13924,16 @@
 /turf/simulated/open,
 /area/maintenance/seconddeck/aftport)
 "MJ" = (
-/obj/structure/table/rack/dark,
-/obj/item/airlock_electronics,
-/obj/item/airlock_electronics,
-/obj/item/airlock_electronics,
-/obj/item/airlock_electronics,
-/obj/item/airlock_electronics,
-/obj/item/module/power_control,
-/obj/item/module/power_control,
-/obj/item/airalarm_electronics,
-/obj/item/airalarm_electronics,
+/obj/structure/table/rack/dauntless/forge,
 /obj/machinery/atmospherics/unary/vent_pump/on,
+/obj/item/storage/box/large/forge_airlocks{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/storage/box/large/forge_controls{
+	pixel_x = 7;
+	pixel_y = -5
+	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "MK" = (
@@ -13925,7 +13959,7 @@
 	},
 /area/engineering/engine_room)
 "MW" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/holodeckcontrol,
 /obj/item/stock_parts/circuitboard/mech_recharger,
 /obj/item/stock_parts/circuitboard/solar_control,
@@ -14473,7 +14507,7 @@
 /area/maintenance/seconddeck/central)
 "OB" = (
 /obj/structure/sign/warning/vent_port,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/space)
 "OC" = (
 /obj/floor_decal/industrial/warning{
@@ -14525,7 +14559,7 @@
 	dir = 4;
 	pixel_x = -32
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/machinery/door/window/brigdoor/northleft{
 	dir = 4;
 	name = "engineering front desk"
@@ -14814,13 +14848,13 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/storage)
 "PC" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/storage/tech)
 "PD" = (
 /turf/simulated/wall/warhammer/techno,
 /area/maintenance/disposal)
 "PF" = (
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire,
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/seconddeck)
 "PH" = (
@@ -14840,8 +14874,6 @@
 	pixel_x = -24
 	},
 /obj/structure/table/steel,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
 /obj/structure/cable/green,
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/shieldbay)
@@ -14855,7 +14887,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
 "PM" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 2;
@@ -15078,9 +15110,8 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/storage)
 "QA" = (
-/obj/machinery/vending/robotics{
-	dir = 4;
-	products = list(/obj/item/reagent_containers/food/drinks/bottle/oiljug=5,/obj/item/stack/cable_coil=6,/obj/item/device/flash/synthetic=4,/obj/item/cell/standard=4,/obj/item/device/scanner/health=2,/obj/item/scalpel/basic=1,/obj/item/circular_saw=1,/obj/item/tank/anesthetic=2,/obj/item/clothing/mask/breath/medical=5,/obj/item/screwdriver=2,/obj/item/crowbar=2)
+/obj/machinery/vending/robotics/dauntless{
+	dir = 4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/assembly/robotics)
@@ -15165,7 +15196,7 @@
 /obj/structure/sign/warning/vent_port{
 	dir = 1
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/space)
 "QV" = (
 /obj/structure/bed/chair/warhammer/wood/fancy{
@@ -15384,6 +15415,10 @@
 /obj/machinery/light{
 	dir = 1
 	},
+/obj/item/clothing/glasses/welding,
+/obj/item/clothing/glasses/welding,
+/obj/item/clothing/head/welding,
+/obj/item/clothing/head/welding,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "RH" = (
@@ -15448,7 +15483,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/engineering/shieldbay)
 "RO" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/maintenance/solgov,
 /obj/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/warhammer/plating,
@@ -15634,7 +15669,7 @@
 	dir = 4;
 	pixel_x = -32
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/machinery/door/window/brigdoor/northleft{
 	dir = 4;
 	name = "engineering front desk"
@@ -15688,11 +15723,10 @@
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/seconddeck/fore)
 "SA" = (
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
 	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
+	name = "Mechanicus Turret";
+	start_armed = 0
 	},
 /turf/simulated/wall/warhammer/techno,
 /area/maintenance/seconddeck/central)
@@ -16099,7 +16133,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/engineering/prototype/engine)
 "Ul" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/storage/belt/medical,
 /obj/item/storage/belt/medical,
 /obj/item/storage/belt/medical,
@@ -16223,7 +16257,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/engineering/foyer)
 "UQ" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/random/junk,
 /obj/random/junk,
 /obj/random/junk,
@@ -16287,15 +16321,9 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/atmos)
 "Ve" = (
-/obj/structure/table/rack/dark,
-/obj/item/stack/material/tritium{
-	amount = 50
-	},
-/obj/item/stack/material/deuterium/fifty,
 /obj/structure/window/reinforced{
 	dir = 8
 	},
-/obj/item/stack/material/deuterium/fifty,
 /obj/machinery/power/apc/super/critical{
 	dir = 1;
 	name = "north bump";
@@ -16304,6 +16332,20 @@
 /obj/structure/cable/green{
 	d2 = 2;
 	icon_state = "0-2"
+	},
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/stack/material/tritium{
+	amount = 50;
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/stack/material/deuterium/fifty{
+	pixel_x = 6;
+	pixel_y = 1
+	},
+/obj/item/stack/material/deuterium/fifty{
+	pixel_x = -5;
+	pixel_y = -6
 	},
 /turf/simulated/floor/reinforced{
 	map_airless = 1
@@ -16397,7 +16439,7 @@
 	},
 /area/engineering/engine_room)
 "Vq" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/wastetank)
 "Vr" = (
 /obj/floor_decal/industrial/warning{
@@ -16673,7 +16715,7 @@
 	},
 /area/engineering/engine_room)
 "Wp" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/seconddeck/foreport)
 "Wq" = (
 /obj/machinery/atmospherics/pipe/simple/visible/green,
@@ -16952,11 +16994,10 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/engineering/atmos)
 "WT" = (
-/obj/structure/table/rack/dark,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/maintenance/solgov,
-/obj/random/loot/randomcolonyitems,
+/obj/structure/table/rack/dauntless,
+/obj/random/single{
+	spawn_object = /obj/item/hand_labeler
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/vacant/cargo)
 "WU" = (
@@ -17127,7 +17168,6 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/atmos)
 "Xv" = (
-/obj/structure/table/rack/dark,
 /obj/item/clothing/mask/gas/half,
 /obj/item/clothing/mask/gas/half,
 /obj/item/clothing/mask/gas/half,
@@ -17141,6 +17181,7 @@
 /obj/item/tank/nitrogen,
 /obj/random/tank,
 /obj/random/tank,
+/obj/structure/closet/forge_tanks,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/engineering/engineering_bay)
 "Xy" = (
@@ -17161,7 +17202,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/hallway/primary/seconddeck/fore)
 "XB" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /obj/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/seconddeck/forestarboard)
@@ -17298,22 +17339,7 @@
 	},
 /area/engineering/prototype/engine)
 "Yg" = (
-/obj/structure/table/rack/dark,
-/obj/item/stack/material/glass/reinforced{
-	amount = 50
-	},
-/obj/item/stack/material/glass/reinforced{
-	amount = 50
-	},
-/obj/item/stack/material/glass/reinforced{
-	amount = 50
-	},
-/obj/item/stack/material/glass{
-	amount = 50
-	},
-/obj/item/stack/material/glass{
-	amount = 50
-	},
+/obj/structure/table/rack/dauntless/forge,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -17322,6 +17348,31 @@
 	d1 = 4;
 	d2 = 8;
 	icon_state = "4-8"
+	},
+/obj/item/stack/material/glass/reinforced{
+	amount = 50;
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/obj/item/stack/material/glass/reinforced{
+	amount = 50;
+	pixel_x = -3;
+	pixel_y = 2
+	},
+/obj/item/stack/material/glass/reinforced{
+	amount = 50;
+	pixel_x = -1;
+	pixel_y = 0
+	},
+/obj/item/stack/material/glass{
+	amount = 50;
+	pixel_x = 3;
+	pixel_y = -2
+	},
+/obj/item/stack/material/glass{
+	amount = 50;
+	pixel_x = 5;
+	pixel_y = -4
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/engineering/engineering_bay)
@@ -17634,7 +17685,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/forestarboard)
 "Zs" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/engineering/engine_room)
 "Zt" = (
 /obj/floor_decal/industrial/warning,
@@ -17665,7 +17716,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/seconddeck/foreport)
 "ZF" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/stock_parts/circuitboard/message_monitor,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/storage/tech)

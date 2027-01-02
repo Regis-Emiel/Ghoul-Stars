@@ -27,6 +27,15 @@
 	verbs += /mob/proc/toggle_antag_pool
 
 
+/mob/new_player/proc/roundstart_locked()
+	return GAME_STATE == RUNLEVEL_SETUP || (GAME_STATE == RUNLEVEL_LOBBY && SSticker.round_progressing && SSticker.lobby_time_remaining() <= 0)
+
+
+/mob/new_player/proc/set_ready(value)
+	if(GAME_STATE <= RUNLEVEL_LOBBY && !roundstart_locked())
+		ready = value
+
+
 /mob/new_player/proc/new_player_panel(force)
 	if (!client)
 		return
@@ -48,9 +57,12 @@
 	output += "</div><h2>Playing As</h2>"
 	output += "<a href='byond://?src=\ref[client.prefs];load=1;details=1'>[client.prefs.real_name || "(Random)"]</a><br>"
 	output += client.prefs.preferred_job_title()
-	output += "<div class='character-actions'><a href='byond://?src=\ref[src];observe=1'>Join As Observer</a>"
-	if (GAME_STATE == RUNLEVEL_SETUP)
-		output += "<strong>Round setup in progress...</strong>"
+	output += "<div class='character-actions'>"
+	var/locked = roundstart_locked()
+	if (!ready || !locked)
+		output += "<a href='byond://?src=\ref[src];observe=1'>Join As Observer</a>"
+	if (locked)
+		output += ready ? "<strong>Ready for round start.</strong>" : "<strong>Round setup in progress...</strong>"
 	else if (GAME_STATE == RUNLEVEL_GAME)
 		output += "<a class='character-primary' href='byond://?src=\ref[src];late_join=1'>Join As Selected</a>"
 		output += "<a href='byond://?src=\ref[src];special_menu=1'>Join Special Role</a>"
@@ -58,6 +70,8 @@
 			output += "</div><div class='character-actions'>"
 			output += special_link("human", "Human Special")
 			output += special_link("monster", "Monster Special")
+			if(SSticker.adventurers?.latejoin && SSticker.adventurers.first_vacancy())
+				output += special_link("adventurer", "Adventurer")
 			output += "<a href='byond://?src=\ref[src];refresh=1'>Refresh</a>"
 	else if (GAME_STATE <= RUNLEVEL_LOBBY)
 		output += "<a class='character-primary[ready ? " linkOn" : ""]' href='byond://?src=\ref[src];ready=[!ready]'>Round Start Join</a>"
@@ -86,7 +100,7 @@
 		stat("Round Extensions:", "[config.vote_autotransfer_interval] min, then [config.vote_autotransfer_second] min")
 
 		if(GAME_STATE <= RUNLEVEL_LOBBY)
-			stat("Time To Start:", "[round(SSticker.pregame_timeleft/10)][SSticker.round_progressing ? "" : " (DELAYED)"]")
+			stat("Time To Start:", "[ceil(max(0, SSticker.lobby_time_remaining())/10)][SSticker.round_progressing ? "" : " (DELAYED)"]")
 			stat("Players: [totalPlayers]", "Players Ready: [totalPlayersReady]")
 			totalPlayers = 0
 			totalPlayersReady = 0
@@ -129,19 +143,22 @@
 	if (href_list["show_lore"])
 		client.link_url(config.lore_url, "Lore", TRUE)
 		return 1
-	if (href_list["ready"] && GAME_STATE <= RUNLEVEL_LOBBY)
-		ready = text2num(href_list["ready"])
+	if (href_list["ready"])
+		set_ready(text2num(href_list["ready"]))
 	if (href_list["refresh"])
 		panel.close()
 		new_player_panel()
 
 	if(href_list["observe"])
+		if(ready && roundstart_locked())
+			return TOPIC_NOACTION
 		if(GAME_STATE < RUNLEVEL_LOBBY)
 			to_chat(src, SPAN_WARNING("Please wait for server initialization to complete..."))
 			return
 
 		if(!config.respawn_delay || client.holder || alert(src,"Are you sure you wish to observe? You will have to wait [config.respawn_delay] minute\s before being able to respawn!","Player Setup","Compliance","No") == "Compliance")
-			if(!client)	return 1
+			if(!client || client.mob != src || spawning || (ready && roundstart_locked()))
+				return TOPIC_NOACTION
 			var/mob/observer/ghost/observer = new()
 
 			spawning = 1
@@ -237,7 +254,33 @@
 
 /mob/new_player/proc/special_offers(category)
 	var/list/offers = list()
-	if(category != "monster" || !can_join_special())
+	if(!can_join_special())
+		return offers
+	if(category == "adventurer")
+		var/datum/adventuring_party/party = SSticker.adventurers
+		if(party?.latejoin && party.first_vacancy(src) && length(party.safe_sites()))
+			offers += party
+		return offers
+	if(category == "human")
+		var/datum/species/species = all_species[client.prefs.species]
+		if(!species || !check_species_allowed(species, FALSE) || jobban_isbanned(src, "Offstation Roles") || mind.chaos_oath || mind.has_conversion_conflict())
+			return offers
+		for(var/datum/submap/site as anything in SSticker.playable_submaps)
+			if(!site.archetype?.roles_open(round_duration_in_ticks))
+				continue
+			var/datum/antagonist/antag
+			if(istype(site.archetype, /singleton/submap_archetype/chaoscolony))
+				antag = GLOB.bloodpact
+			else if(istype(site.archetype, /singleton/submap_archetype/tzeentch) && istype(SSticker.mode, /datum/game_mode/tzeentch))
+				antag = GLOB.tzeentch_cult
+			if(!antag || !client.wishes_to_be_role(antag.id) || !antag.can_become_antag(mind, TRUE))
+				continue
+			for(var/title in site.jobs)
+				var/datum/job/submap/job = site.jobs[title]
+				if(job.drafted_only && length(job.spawnpoints) && job.can_draft(src, species))
+					offers += job
+		return offers
+	if(category != "monster")
 		return offers
 	var/datum/zygote_slot/slot = SSticker.mode.zygote_slot
 	if(slot?.available(src))
@@ -282,6 +325,13 @@
 		new_player_panel()
 		return
 	var/datum/offer = pick(offers)
+	if(istype(offer, /datum/adventuring_party))
+		var/datum/adventuring_party/party = offer
+		party.spawn_member(src, party.first_vacancy(src))
+		return
+	if(istype(offer, /datum/job/submap))
+		join_special_job(offer)
+		return
 	if(istype(offer, /datum/zygote_slot))
 		var/datum/zygote_slot/slot = offer
 		slot.open_picker(src)
@@ -309,6 +359,23 @@
 		return
 	log_admin("[key_name(joiner)] joined a special role through the lobby ([offer.type]).")
 	qdel(src)
+
+/mob/new_player/proc/join_special_job(datum/job/submap/job)
+	var/client/joiner = client
+	var/obj/submap_landmark/spawnpoint/point = pick(job.spawnpoints)
+	var/turf/spawn_turf = get_turf(point)
+	if(!spawn_turf || !SSjobs.check_latejoin_blockers(src, job) || !SSjobs.check_unsafe_spawn(src, spawn_turf))
+		return
+	// Another player may have taken the last place during the atmosphere warning.
+	if(QDELETED(src) || client != joiner || !(job in special_offers("human")) || get_turf(point) != spawn_turf)
+		return
+	var/old_faction = faction
+	if(!job.spawn_drafted_player(src, point))
+		mind.assigned_job = null
+		mind.assigned_role = null
+		mind.role_alt_title = null
+		faction = old_faction
+		new_player_panel()
 
 /mob/new_player/proc/AttemptLateSpawn(datum/job/job, spawning_at)
 
@@ -613,6 +680,11 @@
 	client.prefs.copy_to(new_character, spawn_species = spawn_species, spawn_origin = spawn_origin)
 	// Job equipment can add titles to the name.
 	new_character.service_name = new_character.real_name
+	if(istype(spawn_job, /datum/job/submap/adventurer))
+		var/datum/job/submap/adventurer/slot = spawn_job
+		if(!slot.prepare_member(new_character))
+			spawning = FALSE
+			return null
 
 	sound_to(src, sound(null, repeat = 0, wait = 0, volume = 85, channel = GLOB.lobby_sound_channel))// MAD JAMS cant last forever yo
 

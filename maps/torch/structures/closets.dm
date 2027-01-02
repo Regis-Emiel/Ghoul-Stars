@@ -28,6 +28,13 @@
 		/obj/item/shuttle_beacon
 	)
 
+/obj/structure/closet/toolcloset/excavation/dauntless
+	random_tools = FALSE
+
+/obj/structure/closet/toolcloset/excavation/dauntless/WillContain()
+	. = ..()
+	. -= list(/obj/item/device/flashlight/lantern, /obj/item/clothing/glasses/meson)
+
 /obj/structure/closet/wardrobe/ptgear
 	name = "pt gear wardrobe"
 	closet_appearance = /singleton/closet_appearance/wardrobe/white
@@ -43,29 +50,127 @@
 	desc = "This is a random closet."
 
 /obj/random/torchcloset/spawn_choices()
-	return list(/obj/structure/closet,
-				/obj/structure/closet/firecloset,
-				/obj/structure/closet/warhammer/emcloset,
-				/obj/structure/closet/jcloset_torch,
-				/obj/structure/closet/athletic_mixed,
-				/obj/structure/closet/toolcloset,
-				/obj/structure/closet/toolcloset/excavation,
-				/obj/structure/closet/l3closet/general,
-				/obj/structure/closet/cabinet,
-				/obj/structure/closet/crate,
-				/obj/structure/closet/crate/warhammer/freezer,
-				/obj/structure/closet/crate/warhammer/freezer/rations,
-				/obj/structure/closet/crate/internals,
-				/obj/structure/closet/crate/trashcart,
-				/obj/structure/closet/crate/medical,
-				/obj/structure/closet/boxinggloves,
-				/obj/structure/closet/secure_closet/crew,
-				/obj/structure/closet/secure_closet/crew/research,
-				/obj/structure/closet/secure_closet/guncabinet,
-				/obj/structure/largecrate,
-				/obj/structure/closet/wardrobe/xenos,
-				/obj/structure/closet/wardrobe/mixed,
-				/obj/structure/closet/wardrobe/suit)
+	return list(
+		/obj/structure/closet,
+		/obj/structure/closet/toolcloset,
+		/obj/structure/closet/jcloset_torch,
+		/obj/structure/closet/spare_wire,
+		/obj/structure/closet/warhammer/emcloset/air
+	)
+
+/obj/structure/closet/spare_wire/WillContain()
+	return list(/obj/random/single/color/cable_coil, /obj/item/wirecutters)
+
+/obj/structure/closet/warhammer/emcloset/air/WillContain()
+	return list(
+		/obj/item/tank/oxygen_emergency = 2,
+		/obj/item/clothing/mask/breath = 2
+	)
+
+/obj/structure/closet/warhammer/emcloset/air/department/WillContain()
+	. = ..()
+	. += list(
+		/obj/item/device/oxycandle,
+		/obj/item/crowbar,
+		pick(/obj/item/device/flashlight, /obj/item/device/flashlight/flare, /obj/item/device/flashlight/flare/glowstick/red)
+	)
+
+/obj/structure/closet/warhammer/fire
+	name = "fire cabinet"
+	desc = "A steel cabinet with a red enamel door."
+	icon = 'icons/map_project/port/dauntless_fire.dmi'
+	icon_state = "fire"
+	icon_closed = "fire"
+	icon_opened = "fire_open"
+	var/protective_gear = FALSE
+
+/obj/structure/closet/warhammer/fire/equipped
+	protective_gear = TRUE
+
+/obj/structure/closet/warhammer/fire/wall
+	icon_state = "wall"
+	icon_closed = "wall"
+	icon_opened = "wall_open"
+	anchored = TRUE
+	density = FALSE
+	wall_mounted = TRUE
+	storage_types = CLOSET_STORAGE_ITEMS
+	setup = 0
+
+/obj/structure/closet/warhammer/fire/wall/equipped
+	protective_gear = TRUE
+
+/obj/structure/closet/warhammer/fire/WillContain()
+	. = list(/obj/item/extinguisher)
+	if(protective_gear)
+		. += list(
+			/obj/item/clothing/accessory/armor_plate/bodyglovemech,
+			/obj/item/clothing/mask/gas,
+			/obj/item/clothing/head/hardhat/firefighter
+		)
+
+/obj/structure/closet/medical_wall/dressing/WillContain()
+	return list(/obj/item/stack/medical/bruise_pack)
+
+/obj/structure/closet/medical_wall/dressing/burn/WillContain()
+	return list(/obj/item/stack/medical/bruise_pack, /obj/item/storage/med_pouch/burn)
+
+/obj/item/storage/backpack/dufflebag/lounge
+	startswith = list(
+		/obj/item/gun/launcher/crossbow,
+		/obj/item/storage/pill_bottle/happy,
+		/obj/item/storage/pill_bottle/zoom,
+		/obj/item/storage/pill_bottle/methylphenidate
+	)
+
+/obj/item/storage/briefcase/galley
+	startswith = list(
+		/obj/item/gun/energy/toxgun,
+		/obj/item/gun/energy/confuseray,
+		/obj/item/device/chameleon
+	)
+
+/obj/item/storage/box/laspacks
+	w_class = ITEM_SIZE_LARGE
+	max_w_class = ITEM_SIZE_NORMAL
+	max_storage_space = 5 * BASE_STORAGE_COST(ITEM_SIZE_NORMAL)
+	contents_allowed = list(/obj/item/cell/device/high/laspack)
+	name = "laspack box"
+	startswith = list(
+		/obj/item/cell/device/high/laspack = 3,
+		/obj/item/cell/device/high/laspack/hotshot = 2
+	)
+
+/obj/item/storage/box/power_cells
+	max_w_class = ITEM_SIZE_NORMAL
+	max_storage_space = 2 * BASE_STORAGE_COST(ITEM_SIZE_NORMAL)
+	contents_allowed = list(/obj/item/cell/device/high/mechanicus, /obj/item/cell/device/high/melta)
+	name = "specialist power cell box"
+	startswith = list(/obj/item/cell/device/high/mechanicus, /obj/item/cell/device/high/melta)
+
+/obj/item/storage/backpack/expedition_kit
+	name = "survey pack"
+	startswith = list(
+		/obj/item/stack/flag/green,
+		/obj/item/stack/flag/yellow,
+		/obj/item/stack/flag/red,
+		/obj/item/shuttle_beacon,
+		/obj/item/device/binoculars
+	)
+
+/obj/item/storage/backpack/dufflebag/blue_team
+	name = "blue team kit"
+	startswith = list(
+		/obj/item/gun/energy/lasertag/blue = 2,
+		/obj/item/clothing/suit/bluetag = 2
+	)
+
+/obj/item/storage/backpack/dufflebag/red_team
+	name = "red team kit"
+	startswith = list(
+		/obj/item/gun/energy/lasertag/red = 2,
+		/obj/item/clothing/suit/redtag = 2
+	)
 
 /obj/structure/closet/secure_closet/brig/WillContain()
 	return null
