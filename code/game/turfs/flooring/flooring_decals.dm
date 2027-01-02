@@ -1594,7 +1594,13 @@ var/global/list/floor_decals = list()
 
 /obj/effect/floor_decal/warhammer/necro1
 	name = "infestation"
-	icon_state = "necro1"
+	icon = 'icons/map_project/eldritch/Flesh_Ground.dmi'
+	icon_state = "flesh_floor-1"
+
+/obj/effect/floor_decal/warhammer/necro1/Initialize()
+	if(icon == initial(icon) && icon_state == initial(icon_state))
+		icon_state = infestation_floor_state()
+	return ..()
 
 /obj/effect/floor_decal/warhammer/necro2
 	name = "infestation"

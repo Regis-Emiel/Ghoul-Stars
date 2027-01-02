@@ -14,6 +14,7 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 ))
 
 /mob/living/simple_animal/hostile/mimic
+	ai_holder = /datum/ai_holder/simple_animal/melee/mimic
 	name = "crate"
 	desc = "A rectangular steel crate."
 	icon = 'icons/obj/closets/bases/crate.dmi'
@@ -55,12 +56,11 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 		var/mob/living/simple_animal/hostile/mimic/M = holder
 		M.audible_emote("growls at [.]")
 
-/datum/ai_holder/simple_animal/melee/mimic/list_targets()
-	// Return a list of targets that isn't the creator
-	. = ..()
+/datum/ai_holder/simple_animal/melee/mimic/can_pursue(atom/movable/candidate)
 	var/mob/living/simple_animal/hostile/mimic/M = holder
-	if(M.creator)
-		return . - M.creator.resolve()
+	if(M.creator && M.creator.resolve() == candidate)
+		return FALSE
+	return ..()
 
 
 /mob/living/simple_animal/hostile/mimic/Initialize(mapload, obj/o, mob/living/creator)
@@ -124,20 +124,17 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 		qdel(src)
 
 /datum/ai_holder/simple_animal/melee/mimic/destroy_surroundings(direction, violent)
-	. = ..()
 	var/mob/living/simple_animal/hostile/mimic/M = holder
 	if(M.destroy_objects)
-		..()
+		return ..()
+	return FALSE
 
-/datum/ai_holder/simple_animal/melee/mimic/engage_target()
+/mob/living/simple_animal/hostile/mimic/apply_melee_effects(atom/A)
 	. = ..()
-	var/mob/living/simple_animal/hostile/mimic/M = holder
-	if(M.knockdown_people)
-		var/mob/living/L = .
-		if(istype(L))
-			if(prob(15))
-				L.Weaken(1)
-				L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
+	if(knockdown_people && isliving(A) && prob(15))
+		var/mob/living/L = A
+		L.Weaken(1)
+		L.visible_message(SPAN_DANGER("\the [src] knocks down \the [L]!"))
 
 /mob/living/simple_animal/hostile/mimic/Destroy()
 	copy_of = null
@@ -145,6 +142,7 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 	..()
 
 /mob/living/simple_animal/hostile/mimic/sleeping
+	ai_holder = /datum/ai_holder/simple_animal/melee/mimic/sleeping
 	var/awake = 0
 
 /mob/living/simple_animal/hostile/mimic/sleeping/Initialize()
@@ -152,7 +150,6 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 	set_AI_busy(TRUE)
 
 /datum/ai_holder/simple_animal/melee/mimic/sleeping/list_targets()
-	. = ..()
 	var/mob/living/simple_animal/hostile/mimic/sleeping/M = holder
 	if(!M.awake)
 		return null
@@ -165,7 +162,8 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 		awake = 1
 
 /mob/living/simple_animal/hostile/mimic/sleeping/adjustBruteLoss(damage)
-	trigger()
+	if(damage > 0)
+		trigger()
 	..(damage)
 
 /mob/living/simple_animal/hostile/mimic/sleeping/attack_hand()
@@ -175,4 +173,4 @@ GLOBAL_LIST_INIT(mimic_protected, list(
 /datum/ai_holder/simple_animal/melee/mimic/sleeping/destroy_surroundings(direction, violent)
 	var/mob/living/simple_animal/hostile/mimic/sleeping/M = holder
 	if(M.awake)
-		..()
+		return ..()

@@ -209,6 +209,9 @@
 
 /obj/item/clothing/examine(mob/user)
 	. = ..()
+	var/rating = vacuum_rating()
+	if(rating)
+		to_chat(user, SPAN_NOTICE("[rating]"))
 	var/datum/extension/armor/ablative/armor_datum = get_extension(src, /datum/extension/armor/ablative)
 	if(istype(armor_datum) && LAZYLEN(armor_datum.get_visible_damage()))
 		to_chat(user, SPAN_WARNING("It has some <a href='byond://?src=\ref[src];list_armor_damage=1'>damage</a>."))
@@ -390,7 +393,6 @@ BLIND     // can't see anything
 	w_class = ITEM_SIZE_SMALL
 	icon = 'icons/obj/clothing/obj_hands.dmi'
 	siemens_coefficient = 0.75
-	min_pressure_protection = 0
 	max_pressure_protection = LIGHT_RIG_MAX_PRESSURE
 	var/wired = 0
 	var/obj/item/cell/cell = 0
@@ -727,7 +729,6 @@ BLIND     // can't see anything
 	max_pressure_protection = LIGHT_RIG_MAX_PRESSURE
 	slot_flags = SLOT_FEET
 	item_flags = ITEM_FLAG_WASHER_ALLOWED
-	min_pressure_protection = 0
 	permeability_coefficient = 0.50
 	force = 5
 	species_restricted = list("exclude", SPECIES_VOX, SPECIES_KROOT)
@@ -763,6 +764,9 @@ BLIND     // can't see anything
 		QDEL_NULL(hidden_item)
 	if (attached_cuffs)
 		QDEL_NULL(attached_cuffs)
+
+/obj/item/clothing/shoes/base_armor_durability()
+	return max(50, ..())
 
 /obj/item/clothing/shoes/examine(mob/user)
 	. = ..()
@@ -1233,6 +1237,31 @@ BLIND     // can't see anything
 	species_restricted = list("exclude", SPECIES_DIONA)
 	var/undergloves = 1
 
+
+/obj/item/clothing/proc/vacuum_rating()
+	if(!min_cold_protection_temperature || min_cold_protection_temperature > TCMB)
+		return
+	var/coverage = body_parts_covered & cold_protection
+	if(!coverage || (isnull(min_pressure_protection) && !length(accessories)))
+		return
+	for(var/zone in list(HEAD, UPPER_TORSO, LOWER_TORSO, ARMS, LEGS, HANDS, FEET))
+		if((coverage & zone) && get_pressure_weakness(0, zone))
+			coverage &= ~zone
+	if(!coverage)
+		return
+	var/required = FULL_TORSO | ARMS | LEGS
+	if((coverage & required) != required)
+		return "Rated for space use as part of a sealed suit."
+	var/list/fittings = list()
+	if(!(coverage & HEAD))
+		fittings += "a sealed helm"
+	if((coverage & HANDS) != HANDS)
+		fittings += "gloves"
+	if((coverage & FEET) != FEET)
+		fittings += "boots"
+	if(length(fittings))
+		return "Rated for space use with [english_list(fittings)]."
+	return "Rated for space use."
 
 /obj/item/clothing/get_pressure_weakness(pressure,zone)
 	. = ..()

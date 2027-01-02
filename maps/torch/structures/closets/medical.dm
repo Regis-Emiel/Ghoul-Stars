@@ -113,3 +113,9 @@
 		/obj/item/clothing/shoes/white = 2,
 		/obj/item/clothing/mask/surgical = 2
 	)
+
+/obj/structure/closet/secure_closet/medical2/abandoned/WillContain()
+	return list(
+		/obj/item/tank/anesthetic,
+		/obj/item/clothing/mask/breath/medical
+	)

@@ -701,7 +701,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/map_template/ninja_dojo/dojo)
 "bU" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 1
 	},
 /turf/unsimulated/floor{

@@ -325,6 +325,13 @@
 	var/fuel_cost = 1
 	var/jet_type = /obj/item/projectile/promethium
 
+/obj/item/gun/flamer/kitchen
+	name = "kitchen flamer"
+	desc = "A cut-down Militarum flamer with a narrow burner and a fixed regulator."
+	can_autofire = FALSE
+	fire_delay = 10
+	jet_type = /obj/item/projectile/promethium/kitchen
+
 /obj/item/gun/flamer/astartes
 	name = "astartes heavy flamer"
 	default_quality = QUALITY_AVERAGE
@@ -355,6 +362,9 @@
 		var/available = 0
 		for(var/obj/item/clothing/suit/promethium_tank/tank in feed_tanks(user))
 			available += tank.fuel
+		if(jet_type == /obj/item/projectile/promethium/kitchen)
+			to_chat(user, SPAN_NOTICE("Internal reserve: [fuel]/[initial(fuel)]. External supply: [available]. The jet reaches two tiles and chars raw meat on contact."))
+			return
 		to_chat(user, SPAN_NOTICE("Internal reserve: [fuel]/[initial(fuel)]. External supply: [available]. It costs [fuel_cost] up close, plus one measure past two tiles and another past four."))
 
 /obj/item/gun/flamer/proc/draw_fuel(mob/user, amount)
@@ -393,8 +403,22 @@
 	damage_flags = DAMAGE_FLAG_LASER
 	armor_penetration = 16
 	var/wide_jet = FALSE
+	var/splash = TRUE
 	var/jet_length = 6
 	var/ignition_stacks = 8
+
+/obj/item/projectile/promethium/kitchen
+	damage = 10
+	armor_penetration = 10
+	jet_length = 2
+	ignition_stacks = 1
+	splash = FALSE
+
+/obj/item/projectile/promethium/kitchen/burn_tile(turf/T, list/struck)
+	..()
+	for(var/obj/item/reagent_containers/food/snacks/food in T)
+		if(istype(food, /obj/item/reagent_containers/food/snacks/meat) || istype(food, /obj/item/reagent_containers/food/snacks/rawcutlet))
+			food.char_meat()
 
 /obj/item/projectile/promethium/heavy
 	damage = 37
@@ -452,8 +476,11 @@
 		qdel(src)
 		return 1
 	firer = user
-	starting = start
 	shot_from = launcher.name
+	return launch_jet(start, aim, launcher, x_offset, y_offset)
+
+/obj/item/projectile/promethium/proc/launch_jet(turf/start, turf/aim, obj/item/gun/flamer/launcher = null, x_offset = 0, y_offset = 0)
+	starting = start
 	if(start == aim)
 		burn_tile(start, list())
 		qdel(src)
@@ -469,7 +496,7 @@
 		var/turf/next = locate(start.x + round(dx * i / distance, 1), start.y + round(dy * i / distance, 1), start.z)
 		if(!next || !can_spray(previous, next))
 			break
-		if((i == 3 || i == 5) && !launcher.draw_fuel(user, 1))
+		if(launcher && (i == 3 || i == 5) && !launcher.draw_fuel(firer, 1))
 			break
 		path += next
 		previous = next
@@ -501,7 +528,7 @@
 				covered += flank
 				burn_tile(flank, struck)
 
-	if(centre != start)
+	if(splash && centre != start)
 		for(var/dir in GLOB.alldirs)
 			var/turf/edge = get_step(centre, dir)
 			if(edge && !(edge in covered) && can_spray(centre, edge))
@@ -509,6 +536,8 @@
 	qdel(src)
 
 /obj/item/projectile/promethium/proc/burn_tile(turf/T, list/struck)
+	for(var/obj/structure/living_flesh/F in T)
+		F.damage_health(damage, DAMAGE_FIRE)
 	new /obj/temporary(T, 5, 'icons/effects/fire.dmi', "red_2")
 	for(var/mob/living/victim in T)
 		if(victim in struck)

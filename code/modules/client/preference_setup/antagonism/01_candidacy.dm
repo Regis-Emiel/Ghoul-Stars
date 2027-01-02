@@ -1,5 +1,6 @@
 /datum/preferences
 	var/list/be_special_role
+	var/be_adventurer = FALSE
 	var/list/known_antag_roles
 	var/allow_daemon_possession = TRUE
 
@@ -9,6 +10,7 @@
 
 /datum/category_item/player_setup_item/antagonism/candidacy/load_character(datum/pref_record_reader/R)
 	pref.be_special_role = R.read("be_special")
+	pref.be_adventurer = !!R.read("be_adventurer")
 	pref.known_antag_roles = R.read("known_antag_roles")
 	if(isnull(pref.known_antag_roles) && islist(pref.be_special_role))
 		// Older slots stored No by leaving the role out of both lists.
@@ -18,6 +20,7 @@
 
 /datum/category_item/player_setup_item/antagonism/candidacy/save_character(datum/pref_record_writer/W)
 	W.write("be_special", pref.be_special_role)
+	W.write("be_adventurer", pref.be_adventurer)
 	W.write("known_antag_roles", pref.known_antag_roles)
 	W.write("allow_daemon_possession", pref.allow_daemon_possession)
 
@@ -38,6 +41,7 @@
 	. = list()
 	var/possession_label = pref.allow_daemon_possession ? "Yes" : "No"
 	. += "Allow this character to be possessed? <a href='byond://?src=\ref[src];toggle_daemon_possession=1'>[possession_label]</a><br>"
+	. += "Be Adventurer <a title='Volunteer for a Human adventurer role at round start. Sisters of Battle require a female character aged 24 or older.' href='byond://?src=\ref[src];toggle_adventurer=1'>[pref.be_adventurer ? "Yes" : "No"]</a><br>"
 	. += "<b>Special Role Availability:</b><br>"
 	. += "<table>"
 	var/list/all_antag_types = GLOB.all_antag_types_
@@ -73,6 +77,9 @@
 	. = jointext(.,null)
 
 /datum/category_item/player_setup_item/antagonism/candidacy/OnTopic(href,list/href_list, mob/user)
+	if(href_list["toggle_adventurer"])
+		pref.be_adventurer = !pref.be_adventurer
+		return TOPIC_REFRESH
 	if(href_list["toggle_daemon_possession"])
 		pref.allow_daemon_possession = !pref.allow_daemon_possession
 		return TOPIC_REFRESH

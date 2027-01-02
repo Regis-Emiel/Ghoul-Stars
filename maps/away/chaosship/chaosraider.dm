@@ -48,7 +48,6 @@
 	current_location = "nav_hangar_chaosraider"
 	landmark_transition = "nav_transit_chaosraider"
 	range = 1
-	fuel_consumption = 0.5
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling
 	defer_initialisation = TRUE
 
@@ -63,6 +62,7 @@
 /obj/overmap/visitable/ship/landable/chaos_raider
 	name = "Alien Vessel"
 	shuttle = "Chaos Raider Ship"
+	initial_restricted_waypoints = list("Blood-Ra" = list("nav_hangar_chaosshuttle"))
 	desc = "Sensor array detects a medium-sized vessel of irregular shape. Unknown origin."
 	color = "#233012"
 	icon_state = "ship"
@@ -79,7 +79,6 @@
 	current_location = "nav_hangar_chaosshuttle"
 	landmark_transition = "nav_transit_chaosshuttle"
 	range = 1
-	fuel_consumption = 0.5
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling
 	defer_initialisation = TRUE
 	flags = SHUTTLE_FLAGS_PROCESS

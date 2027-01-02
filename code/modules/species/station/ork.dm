@@ -7,6 +7,9 @@
 	grapple_rank = 1
 	grapple_modifiers = list("strength" = 1.15, "resistance" = 1.12)
 	total_health = 284
+	trauma_survival = 120 SECONDS
+	arrest_survival = 75 SECONDS
+	exsanguination_survival = 45 SECONDS
 	las_brain_multiplier = 1.65
 	toxins_mod = 0.35
 	organ_stability = 85

@@ -25,7 +25,10 @@
 /singleton/audio/proc/get_info(with_meta = TRUE)
 	. = SPAN_GOOD("[title][!author?"":" by [author]"][!collection?"":" ([collection])"]")
 	if (with_meta)
-		. = "[.][!url?"":"\[<a href='[url]'>link</a>\]"]\[<a href='[license.url]'>license</a>\]" // this code give link to soundcloud
+		if(url)
+			. += "\[<a href='[url]'>link</a>\]"
+		if(license?.url)
+			. += "\[<a href='[license.url]'>license</a>\]"
 
 
 /singleton/audio/proc/get_sound(channel)

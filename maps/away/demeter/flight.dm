@@ -89,7 +89,7 @@
 			return landed
 		return
 	var/obj/overmap/visitable/sector/exoplanet/planet = locate() in vessel.loc
-	if(planet?.planetary_area?.base_turf && length(planet.map_z))
+	if(planet?.allows_demeter_landing())
 		return planet
 
 /datum/shuttle/autodock/overmap/demeter/proc/flight_problem(check_visitors = TRUE)

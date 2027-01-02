@@ -217,20 +217,6 @@
 	name = "steel floor"
 	},
 /area/template_noop)
-"at" = (
-/obj/effect/delta_detail{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "gshutter0";
-	dir = 8;
-	name = "grating"
-	},
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/tiles.dmi';
-	icon_state = "steel";
-	color = "grey";
-	name = "steel floor"
-	},
-/area/template_noop)
 "au" = (
 /obj/effect/delta_detail{
 	icon = 'icons/obj/lighting.dmi';
@@ -442,23 +428,6 @@
 	icon = 'icons/turf/flooring/decals.dmi';
 	icon_state = "shaft-ready";
 	name = "reinforced plating"
-	},
-/area/template_noop)
-"aH" = (
-/obj/floor_decal/delta{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "delta_plating"
-	},
-/obj/structure/table/rack/delta{
-	icon = 'icons/obj/objects.dmi';
-	icon_state = "rack";
-	name = "rack"
-	},
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/tiles.dmi';
-	icon_state = "steel";
-	color = "grey";
-	name = "steel floor"
 	},
 /area/template_noop)
 "aI" = (
@@ -861,17 +830,6 @@
 	name = "steel floor"
 	},
 /area/template_noop)
-"bl" = (
-/obj/structure/table/steel{
-	color = "grey"
-	},
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/tiles.dmi';
-	icon_state = "steel";
-	color = "grey";
-	name = "steel floor"
-	},
-/area/template_noop)
 "bm" = (
 /obj/floor_decal/delta{
 	icon = 'icons/map_project/port/delta_city.dmi';
@@ -931,14 +889,6 @@
 	icon_state = "steel";
 	color = "grey";
 	name = "steel floor"
-	},
-/area/template_noop)
-"bp" = (
-/obj/structure/rubble,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "surgery2";
-	name = "ceramic floor"
 	},
 /area/template_noop)
 "bq" = (
@@ -1024,26 +974,6 @@
 	name = "plating"
 	},
 /area/template_noop)
-"bv" = (
-/obj/structure/table/rack/delta{
-	icon = 'icons/obj/objects.dmi';
-	icon_state = "table1";
-	name = "table"
-	},
-/obj/floor_decal/delta{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "delta_plating"
-	},
-/obj/floor_decal/delta{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "delta_surgery2"
-	},
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "plating";
-	name = "plating"
-	},
-/area/template_noop)
 "bw" = (
 /obj/landmark/needlewort,
 /obj/decal/cleanable/dirt,
@@ -1063,6 +993,71 @@
 	name = "steel floor"
 	},
 /area/template_noop)
+"by" = (
+/obj/machinery/door/unpowered/inn,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "lev";
+	name = "plated floor"
+	},
+/area/template_noop)
+"at" = (
+/obj/structure/table/steel{
+	color = "grey"
+	},
+/obj/random/loot/frontier_cache/medical{
+	max_items = 1;
+	pixel_x = 4;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steel";
+	color = "grey";
+	name = "steel floor"
+	},
+/area/template_noop)
+"bl" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "table1";
+	name = "table"
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_surgery2"
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "plating";
+	name = "plating"
+	},
+/area/template_noop)
+"bv" = (
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_plating"
+	},
+/obj/structure/table/rack/delta{
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "rack";
+	name = "rack"
+	},
+/obj/random/medical/lite{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/tiles.dmi';
+	icon_state = "steel";
+	color = "grey";
+	name = "steel floor"
+	},
+/area/template_noop)
 
 (1,1,1) = {"
 aa
@@ -1073,9 +1068,9 @@ aa
 aa
 ab
 ac
-ad
-ae
-af
+ab
+ab
+ab
 ab
 ab
 ab
@@ -1083,7 +1078,6 @@ ab
 ab
 ac
 "}
-
 (2,1,1) = {"
 aa
 aa
@@ -1101,9 +1095,8 @@ aj
 aj
 aj
 ae
-ab
+af
 "}
-
 (3,1,1) = {"
 aa
 aa
@@ -1121,9 +1114,8 @@ aj
 ae
 an
 an
-ab
+by
 "}
-
 (4,1,1) = {"
 aa
 aa
@@ -1141,9 +1133,8 @@ ae
 am
 am
 am
-ab
+by
 "}
-
 (5,1,1) = {"
 aa
 aa
@@ -1163,7 +1154,6 @@ ap
 ap
 ab
 "}
-
 (6,1,1) = {"
 aa
 aa
@@ -1174,16 +1164,15 @@ aa
 ab
 af
 ad
-at
+by
 af
 ab
 ab
 ac
-ad
+by
 au
 ac
 "}
-
 (7,1,1) = {"
 aa
 aa
@@ -1203,7 +1192,6 @@ az
 aA
 ab
 "}
-
 (8,1,1) = {"
 ab
 ab
@@ -1223,7 +1211,6 @@ aD
 az
 ab
 "}
-
 (9,1,1) = {"
 ab
 ab
@@ -1236,14 +1223,13 @@ am
 aG
 am
 am
-aH
+bv
 ab
 ab
 ab
 ab
 ab
 "}
-
 (10,1,1) = {"
 ab
 aI
@@ -1263,7 +1249,6 @@ aM
 aN
 ab
 "}
-
 (11,1,1) = {"
 ab
 aK
@@ -1277,13 +1262,12 @@ am
 an
 al
 aQ
-aR
+by
 aR
 aS
 aR
 ab
 "}
-
 (12,1,1) = {"
 ab
 aT
@@ -1303,7 +1287,6 @@ aY
 aY
 ab
 "}
-
 (13,1,1) = {"
 ab
 am
@@ -1316,14 +1299,13 @@ aZ
 aQ
 ab
 ab
-aR
+by
 ab
 ab
 ab
 ab
 ab
 "}
-
 (14,1,1) = {"
 ab
 am
@@ -1343,7 +1325,6 @@ bf
 bg
 ab
 "}
-
 (15,1,1) = {"
 ab
 bh
@@ -1363,11 +1344,10 @@ bd
 bg
 ab
 "}
-
 (16,1,1) = {"
 ab
 bk
-bl
+at
 ab
 ab
 ab
@@ -1381,9 +1361,8 @@ be
 bd
 bd
 bo
-bp
+ab
 "}
-
 (17,1,1) = {"
 ab
 ac
@@ -1400,10 +1379,9 @@ bs
 be
 bt
 bu
-bv
+bl
 ac
 "}
-
 (18,1,1) = {"
 aa
 aa

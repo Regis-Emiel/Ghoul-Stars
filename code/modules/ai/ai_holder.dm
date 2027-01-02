@@ -124,6 +124,9 @@ if (!(datum.process_flags & AI_FASTPROCESSING)) { \
 	..()
 
 /datum/ai_holder/Destroy()
+	if(hordes)
+		hordes.members -= src
+		hordes = null
 	holder = null
 	manage_processing(AI_NO_PROCESS)
 	home_turf = null
@@ -386,7 +389,10 @@ if (!(datum.process_flags & AI_FASTPROCESSING)) { \
 			ai_log("handle_stance_tactical() : STANCE_DISABLED.", AI_LOG_TRACE)
 			if (!is_disabled())
 				ai_log("handle_stance_tactical() : No longer disabled.", AI_LOG_TRACE)
-				set_stance(STANCE_IDLE)
+				if(planet_wildlife)
+					remove_target()
+				else
+					set_stance(STANCE_IDLE)
 			else
 				handle_disabled()
 

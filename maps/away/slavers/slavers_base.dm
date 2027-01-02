@@ -29,6 +29,10 @@
 		/area/slavers_base/hangar = NO_SCRUBBER
 	)
 
+/datum/map_template/ruin/away_site/slavers/init_atoms(list/atoms)
+	..()
+	setup_patrols(atoms)
+
 /obj/shuttle_landmark/nav_slavers_base/nav1
 	name = "Slavers Base Navpoint #1"
 	landmark_tag = "nav_slavers_base_1"

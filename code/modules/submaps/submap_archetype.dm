@@ -1,6 +1,4 @@
 /singleton/submap_archetype
-	/// Explicit delays override the optional away-site rule, including zero for colonies.
-	var/latejoin_delay
 	var/map
 	var/descriptor = "generic ship archetype"
 	var/list/whitelisted_species = UNRESTRICTED_SPECIES
@@ -36,14 +34,8 @@
 		return 0
 	return slot_budget
 
-/singleton/submap_archetype/proc/roles_open(datum/game_mode/mode, elapsed)
-	if(elapsed < AWAY_JOB_OPENING_TIME)
-		return FALSE
-	if(!isnull(latejoin_delay))
-		return elapsed >= latejoin_delay
-	if(istype(mode, /datum/game_mode/extended) || (type in mode?.required_playable_sites))
-		return TRUE
-	return elapsed >= 5 MINUTES
+/singleton/submap_archetype/proc/roles_open(elapsed)
+	return elapsed >= AWAY_JOB_OPENING_TIME
 
 // Generic ships to populate the list.
 /singleton/submap_archetype/derelict

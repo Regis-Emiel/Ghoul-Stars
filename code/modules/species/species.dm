@@ -108,7 +108,10 @@ var/list/halloss_messages_self = list(
 
 	// Combat vars.
 	var/las_brain_multiplier = 1
-	var/total_health = 200                   // Point at which the mob will enter crit.
+	var/total_health = 200
+	var/trauma_survival = 90 SECONDS
+	var/arrest_survival = 60 SECONDS
+	var/exsanguination_survival = 30 SECONDS
 	var/list/unarmed_types = list(           // Possible unarmed attacks that the mob will use in combat,
 		/datum/unarmed_attack,
 		/datum/unarmed_attack/bite
@@ -549,9 +552,12 @@ The slots that you can use are found in items_clothing.dm and are the inventory 
 /datum/species/proc/handle_movement_delay_special(mob/living/carbon/human/H)
 	return 0
 
-// Used to update alien icons for aliens.
 /datum/species/proc/handle_login_special(mob/living/carbon/human/H)
-	return
+	if(!length(inherent_verbs) || H.chimera_coma)
+		return
+	// An observer can take over a body created before the client attached.
+	H.verbs -= inherent_verbs
+	add_inherent_verbs(H)
 
 // As above.
 /datum/species/proc/handle_logout_special(mob/living/carbon/human/H)

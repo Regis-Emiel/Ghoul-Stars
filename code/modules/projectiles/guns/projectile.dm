@@ -310,6 +310,9 @@
 
 /obj/item/gun/projectile/afterattack(atom/A, mob/living/user)
 	..()
+	check_auto_eject(user)
+
+/obj/item/gun/projectile/proc/check_auto_eject(mob/living/user)
 	if(auto_eject && ammo_magazine && ammo_magazine.stored_ammo && !length(ammo_magazine.stored_ammo))
 		ammo_magazine.dropInto(user.loc)
 		user.visible_message(

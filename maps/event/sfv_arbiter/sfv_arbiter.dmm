@@ -815,13 +815,9 @@
 /obj/machinery/light/spot{
 	dir = 1
 	},
-/obj/machinery/turretid/lethal{
-	ailock = 1;
-	check_arrest = 0;
-	check_records = 0;
-	enabled = 0;
+/obj/machinery/button/sentry{
 	pixel_x = -4;
-	pixel_y = 28;
+	pixel_y = 28
 	},
 /turf/simulated/floor/tiled/dark/monotile,
 /area/map_template/sfv_arbiter)
@@ -1723,7 +1719,8 @@
 /turf/simulated/floor/tiled/dark,
 /area/map_template/sfv_arbiter)
 "OJ" = (
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
+	start_armed = 0
 	},
 /turf/simulated/floor/plating{
 	map_airless = 1

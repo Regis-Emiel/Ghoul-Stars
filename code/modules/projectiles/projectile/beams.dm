@@ -443,7 +443,8 @@
 	sharp = FALSE
 	damage = 1//flavor burn! still not a laser, dmg will be reduce by energy resistance not laser resistances
 	damage_type = DAMAGE_BURN
-	eyeblur = 1//Some feedback that you've been hit
+	eyeblur = 1
+	blur_effect = EFFECT_SHOCK_BLUR
 	agony = 40
 	distance_falloff = 1.5
 	damage_falloff_list = list(

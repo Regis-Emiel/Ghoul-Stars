@@ -61,6 +61,7 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 	var/system_name = "Uncharted System"
 
 	var/list/map_admin_faxes = list()
+	var/allow_outgoing_admin_faxes = TRUE
 
 	var/shuttle_docked_message
 	var/shuttle_leaving_dock
@@ -290,12 +291,28 @@ var/global/const/MAP_HAS_RANK = 2		//Rank system, also togglable
 	return spawn_cost
 
 
+/datum/map/proc/round_planet_types()
+	var/list/choices = list()
+	for(var/obj/overmap/visitable/sector/exoplanet/planet as anything in subtypesof(/obj/overmap/visitable/sector/exoplanet))
+		// Temporarily out of round rotation.
+		if(ispath(planet, /obj/overmap/visitable/sector/exoplanet/ruined_city) || ispath(planet, /obj/overmap/visitable/sector/exoplanet/chlorine) || ispath(planet, /obj/overmap/visitable/sector/exoplanet/volcanic) || ispath(planet, /obj/overmap/visitable/sector/exoplanet/shrouded))
+			continue
+		choices[capitalize(initial(planet.name))] = planet
+	return choices
+
+/datum/map/proc/round_planet_type(index, list/choices)
+	var/selected = SSticker.round_plan?["planet"]
+	if(!index && selected && choices[selected])
+		return choices[selected]
+	return choices[pick(choices)]
+
 /datum/map/proc/prepare_planet_surfaces()
 	if(!use_overmap || prepared_planets)
 		return
 	prepared_planets = list()
+	var/list/choices = round_planet_types()
 	for(var/i = 0, i < num_exoplanets, i++)
-		var/exoplanet_type = pick(subtypesof(/obj/overmap/visitable/sector/exoplanet))
+		var/exoplanet_type = round_planet_type(i, choices)
 		var/obj/overmap/visitable/sector/exoplanet/planet = new exoplanet_type(null, planet_size[1], planet_size[2])
 		planet.prepare_surface()
 		prepared_planets += planet

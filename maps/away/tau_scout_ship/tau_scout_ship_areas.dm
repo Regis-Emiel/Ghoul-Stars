@@ -46,13 +46,13 @@
 	icon_state = "shuttlered"
 
 /area/ship/tauscoutshuttle
-	name = "\improper Tau Shuttle"
+	name = "\improper Dawnray"
 	icon_state = "bridge"
 	base_turf = /turf/simulated/floor/plating
 	area_flags = AREA_FLAG_RAD_SHIELDED | AREA_FLAG_ION_SHIELDED
 
 /area/ship/tauscoutshuttle2
-	name = "\improper Tau Shuttle"
+	name = "\improper Tidefall"
 	icon_state = "bridge"
 	base_turf = /turf/simulated/floor/plating
 	area_flags = AREA_FLAG_RAD_SHIELDED | AREA_FLAG_ION_SHIELDED

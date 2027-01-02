@@ -25,7 +25,9 @@
 #define ui_back "SOUTH-1,6"
 #define ui_rhand "SOUTH-1,1"
 #define ui_lhand "SOUTH-1,3"
-#define ui_equip "CENTER-1:16,SOUTH+1:5"
+#define ui_mech_hand "SOUTH-1,2"
+#define ui_mech_gear "SOUTH-1,14"
+#define ui_equip "SOUTH-2,8"
 #define ui_swaphand2 "8:16,2:5"
 #define ui_storage1 "SOUTH-2,4"
 #define ui_storage2 "SOUTH-2,5"
@@ -100,7 +102,7 @@
 #define ui_shoes "SOUTH-1,7"
 
 #define ui_iclothing "SOUTH-2,2"
-#define ui_oclothing "SOUTH-1,2"
+#define ui_oclothing ui_mech_hand
 #define ui_gloves "SOUTH-1,8"
 
 #define ui_glasses "SOUTH-1,12"

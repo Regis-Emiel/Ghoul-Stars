@@ -45,6 +45,7 @@
 	cold_protection = UPPER_TORSO | LOWER_TORSO | LEGS | FEET | ARMS
 
 /obj/item/clothing/gloves/wizard
+	min_pressure_protection = 0
 	name = "mystical gloves"
 	desc = "Reinforced, gem-studded gloves that radiate energy. They look like they go along with a matching voidsuit."
 	icon_state = "mystical"

@@ -17,7 +17,7 @@
 		"Guppy" = list("nav_hangar_guppy"),
 		"Aquila" = list("nav_hangar_aquila"),
 		"Tau Scout" = list("nav_tauscout_dock"), //restricts Skrell Scoutship specific docking waypoint on deck 4 portside
-		"Tau Shuttle" = list("nav_tauscoutsh_altdock"),
+		"Dawnray" = list("nav_tauscoutsh_altdock"),
 		"Rescue" = list("nav_ert_dock"), //restricts ERT Shuttle specific docking waypoint on deck 4 portside
 		"ITV The Reclaimer" = list("nav_hangar_gantry_torch"), //gantry shuttles
 		"ITV Vulcan" = list("nav_hangar_gantry_torch_two"),
@@ -154,6 +154,12 @@
 					.["Lower hull at [deck] Deck, upper hull at [upper] Deck"] = deck
 					break
 
+/obj/shuttle_landmark/dauntless_exterior/clear_tile(turf/T)
+	if(!T || T.type != /turf/space || T.loc != base_area || !isspace(T.loc))
+		return FALSE
+	// Several ships share the same airlock. Their fixed markers stay in place.
+	return !space_berth_obstructed(T, src, TRUE)
+
 /obj/shuttle_landmark/dauntless_berth
 	parent_type = /obj/shuttle_landmark/space_berth
 
@@ -222,7 +228,7 @@
 /obj/machinery/computer/shuttle_control/explore/aquila
 	name = "aquila control console"
 	shuttle_tag = "Aquila"
-	req_access = list(access_restricted)
+	req_access = list(access_aquila_helm)
 
 /obj/machinery/computer/shuttle_control/explore/exploration_shuttle
 	name = "shuttle control console"
@@ -232,4 +238,4 @@
 /obj/machinery/computer/shuttle_control/explore/guppy
 	name = "guppy control console"
 	shuttle_tag = "Guppy"
-	req_access = null
+	req_access = list(access_guppy_helm)

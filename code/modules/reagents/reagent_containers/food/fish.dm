@@ -1,6 +1,6 @@
 /obj/item/reagent_containers/food/snacks/fish
 	abstract_type = /obj/item/reagent_containers/food/snacks/fish
-	name = "base fish fillet"
+	name = "fish fillet"
 	desc = "A fillet of fish."
 	icon_state = "fishfillet"
 	color = "#ff4040"

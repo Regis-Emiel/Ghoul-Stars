@@ -84,7 +84,8 @@
 	agony = 50
 	damage = 2
 	damage_type = DAMAGE_BURN
-	eyeblur = 1//Some feedback that you've been hit
+	eyeblur = 1
+	blur_effect = EFFECT_SHOCK_BLUR
 	step_delay = 0.7
 	damage_falloff_list = list(
 		list(5, 0.97),

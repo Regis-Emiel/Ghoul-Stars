@@ -4,6 +4,7 @@
 	var/biofuel = 0
 	var/synthesis_power = 10
 	var/soylent = 0
+	var/accepts_soylent = TRUE
 	var/reserve_limit = 2000
 	icon = 'icons/obj/machines/dispensers.dmi'
 	icon_state = "dispenser"
@@ -51,6 +52,9 @@
 		to_chat(user, SPAN_NOTICE("Ten units of human blood or one whole cut of meat or fish gives 60 fuel. Burned food gives 20, animal organs 40, severed limbs 80 and human organs 100. Draw brew into an open bottle and Alt-click to remove it. Fuel [biofuel]/[reserve_limit]."))
 		return
 	if(formulae)
+		if(!accepts_soylent)
+			to_chat(user, "It holds [biofuel] units of biofuel. Load a beaker and select Refill to transfer biofuel, welding fuel or liquid nutriment.")
+			return
 		to_chat(user, "It holds [biofuel] units of biofuel and [soylent] units of Imperial Soylent. Load a beaker and select Refill to transfer either, welding fuel or liquid nutriment.")
 		return
 	to_chat(user, "It has [length(cartridges)] cartridges installed, and has space for [DISPENSER_MAX_CARTRIDGES - length(cartridges)] more.")
@@ -169,6 +173,7 @@
 	data["synthesis"] = !!formulae
 	if(formulae)
 		data["biofuel"] = round(biofuel, 0.1)
+		data["acceptsSoylent"] = accepts_soylent
 		data["soylent"] = round(soylent, 0.1)
 		for(var/label in formulae)
 			chemicals[LIST_PRE_INC(chemicals)] = list("label" = label, "amount" = "[fuel_cost(formulae[label])] fuel/u")
@@ -198,6 +203,8 @@
 			if(!refill_reserves())
 				to_chat(user, SPAN_WARNING("No usable feedstock or the tanks are full."))
 		else if(href_list["starch"])
+			if(!accepts_soylent)
+				return TOPIC_HANDLED
 			if(!print_starch())
 				to_chat(user, SPAN_WARNING("A ration needs 18 units of Imperial Soylent and 2 of biofuel."))
 		else

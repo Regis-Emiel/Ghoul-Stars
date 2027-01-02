@@ -1,6 +1,158 @@
 #define SUCCESS 1
 #define FAILURE 0
 
+/datum/unit_test/dual_wielding
+	name = "EQUIPMENT - Dual wielding"
+
+/datum/unit_test/dual_wielding/start_test()
+	var/turf/site = get_safe_turf()
+	var/turf/target = get_step(get_step(site, EAST), EAST)
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	var/obj/item/gun/energy/lasgun/laspistol/A = new(site)
+	var/obj/item/gun/energy/lasgun/laspistol/B = new(site)
+	var/obj/item/gun/energy/lasgun/kantrael/rifle = new(site)
+	var/obj/item/projectile/P = new(site)
+	var/list/errors = list()
+	H.zone_sel = new /obj/screen/zone_sel(null)
+	H.zone_sel.selecting = BP_CHEST
+	H.put_in_active_hand(A)
+	H.put_in_inactive_hand(B)
+	A.safety_state = FALSE
+	B.safety_state = FALSE
+	H.skillset.skill_list[SKILL_GUNS] = SKILL_EXPERIENCED
+	P.dual_wield_miss = H.dual_wield_miss_chance()
+	if(P.dual_wield_penalty(2) != 65)
+		errors += "Experienced penalty [P.dual_wield_miss]"
+	H.skillset.skill_list[SKILL_GUNS] = SKILL_MASTER
+	P.dual_wield_miss = H.dual_wield_miss_chance()
+	if(P.dual_wield_penalty(2) != 30 || P.dual_wield_penalty(7) != 55 || P.dual_wield_penalty(8) != 95)
+		errors += "Master penalties [P.dual_wield_penalty(2)]/[P.dual_wield_penalty(7)]/[P.dual_wield_penalty(8)]"
+	var/main = A.power_supply.charge
+	var/off = B.power_supply.charge
+	A.afterattack(target, H, FALSE)
+	if(A.power_supply.charge >= main || B.power_supply.charge != off)
+		errors += "disabled charges [A.power_supply.charge]/[B.power_supply.charge]"
+	H.toggle_dual_wielding()
+	A.next_fire_time = 0
+	main = A.power_supply.charge
+	A.afterattack(target, H, FALSE)
+	if(A.power_supply.charge >= main || B.power_supply.charge >= off)
+		errors += "paired charges [A.power_supply.charge]/[B.power_supply.charge]"
+	off = B.power_supply.charge
+	main = A.power_supply.charge
+	A.afterattack(target, H, FALSE)
+	if(A.power_supply.charge != main || B.power_supply.charge != off)
+		errors += "fired during cooldown"
+	B.has_safety = TRUE
+	B.safety_state = TRUE
+	A.next_fire_time = 0
+	B.next_fire_time = 0
+	A.afterattack(target, H, FALSE)
+	if(A.power_supply.charge >= main || B.power_supply.charge != off)
+		errors += "safety charges [A.power_supply.charge]/[B.power_supply.charge]"
+	H.drop_from_inventory(B)
+	H.put_in_inactive_hand(rifle)
+	rifle.safety_state = FALSE
+	off = rifle.power_supply.charge
+	A.next_fire_time = 0
+	main = A.power_supply.charge
+	A.afterattack(target, H, FALSE)
+	if(H.get_inactive_hand() != rifle || rifle.power_supply.charge != off || A.power_supply.charge >= main)
+		errors += "mixed charges [A.power_supply.charge]/[rifle.power_supply.charge]"
+	H.drop_from_inventory(rifle)
+	var/obj/item/gun/projectile/pistol/stub/talon/talon = new(site)
+	H.put_in_inactive_hand(talon)
+	talon.safety_state = FALSE
+	talon.jam_chance = 0
+	talon.calibrated = TRUE
+	var/obj/item/ammo_magazine/mag = talon.ammo_magazine
+	mag.stored_ammo.Cut(2)
+	A.next_fire_time = 0
+	A.afterattack(target, H, FALSE)
+	if(talon.ammo_magazine || mag.loc != site || length(mag.stored_ammo))
+		errors += "offhand magazine at [mag.loc] with [length(mag.stored_ammo)] rounds"
+	for(var/obj/item/gun/path as anything in list(/obj/item/gun/projectile/automatic/machine_pistol/boscelot, /obj/item/gun/energy/stunrevolver/rifle, /obj/item/gun/energy/lasgun/laspistol/striker, /obj/item/gun/energy/lasgun/laspistol/digital))
+		if(initial(path.dual_wield_pistol))
+			errors += "allowed [path]"
+	qdel(mag)
+	qdel(talon)
+	qdel(P)
+	qdel(A)
+	qdel(B)
+	qdel(rifle)
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Pistols checked.")
+
+
+/datum/unit_test/vacuum_rating
+	name = "EQUIPMENT: Suit vacuum rating"
+
+/datum/unit_test/vacuum_rating/start_test()
+	var/turf/site = get_safe_turf()
+	var/list/errors = list()
+	for(var/path in list(/obj/item/clothing/suit/armor/grim/cadian, /obj/item/clothing/suit/armor/grim/storage/pullover, /obj/item/clothing/suit/armor/astartes/scout, /obj/item/clothing/suit/armor/ancientpowerarmor, /obj/item/clothing/head/helmet, /obj/item/clothing/gloves, /obj/item/clothing/shoes/jackboots, /obj/item/clothing/accessory/armor_plate))
+		var/obj/item/clothing/C = new path(site)
+		if(C.vacuum_rating() || !C.get_pressure_weakness(0, C.body_parts_covered))
+			errors += "unsealed [path] rated"
+		qdel(C)
+
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	H.equip_to_slot(new /obj/item/clothing/suit/armor/knight(H), slot_wear_suit)
+	H.equip_to_slot(new /obj/item/clothing/head/helmet/knight(H), slot_head)
+	H.equip_to_slot(new /obj/item/clothing/gloves/knight(H), slot_gloves)
+	if(!H.get_pressure_weakness(0))
+		errors += "missing boots"
+	H.equip_to_slot(new /obj/item/clothing/shoes/knight(H), slot_shoes)
+	if(H.get_pressure_weakness(0) || H.get_cold_protection(TCMB) < 0.999)
+		errors += "Knight exposure [H.get_pressure_weakness(0)], insulation [H.get_cold_protection(TCMB)]"
+	for(var/obj/item/clothing/C in H.get_equipped_items())
+		if(!findtext(C.vacuum_rating(), "space"))
+			errors += "[C.type] missing space rating"
+	qdel(H)
+
+	var/obj/item/clothing/suit/armor/astartes/plate = new(site)
+	if(plate.vacuum_rating() != "Rated for space use with a sealed helm.")
+		errors += "Mark VII rating [plate.vacuum_rating()]"
+	plate.min_cold_protection_temperature = 200
+	if(plate.vacuum_rating())
+		errors += "insufficient insulation"
+	qdel(plate)
+
+	var/obj/item/clothing/suit/space/suit = new(site)
+	suit.can_breach = TRUE
+	suit.damage = 1
+	if(suit.vacuum_rating())
+		errors += "breach"
+	suit.damage = 0
+	if(!suit.vacuum_rating())
+		errors += "repair"
+	qdel(suit)
+
+	var/obj/item/rig/eva/rig = new(site)
+	if(!rig.space_rated())
+		errors += "EVA controller missing space rating"
+	rig.canremove = FALSE
+	rig.update_component_sealed()
+	if(!rig.chest.vacuum_rating() || !rig.helmet.vacuum_rating() || !rig.gloves.vacuum_rating() || !rig.boots.vacuum_rating())
+		errors += "sealed rig"
+	rig.chest.damage = 1
+	if(rig.space_rated())
+		errors += "breached rig"
+	rig.chest.damage = 0
+	rig.canremove = TRUE
+	rig.update_component_sealed()
+	if(rig.chest.vacuum_rating() || rig.helmet.vacuum_rating() || rig.gloves.vacuum_rating() || rig.boots.vacuum_rating())
+		errors += "open rig"
+	qdel(rig)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Space ratings checked.")
+	return TRUE
+
 
 /datum/unit_test/vision_glasses
 	name = "EQUIPMENT: Vision Template"
@@ -119,10 +271,10 @@
 	var/datum/tech/materials/M = locate() in A.files.known_tech
 	var/obj/item/rnd/eng5/chip = new(A)
 	A.loaded_item = chip
-	H.skillset.skill_list[SKILL_SCIENCE] = SKILL_BASIC
+	H.skillset.skill_list[SKILL_DEVICES] = SKILL_BASIC
 	if(A.analyze_loaded(H, chip, 20))
 		errors += "Basic analysed a level 6 chip"
-	H.skillset.skill_list[SKILL_SCIENCE] = SKILL_TRAINED
+	H.skillset.skill_list[SKILL_DEVICES] = SKILL_TRAINED
 	if(A.analyze_loaded(H, chip, 5) || M.level != 1 || A.loaded_item != chip)
 		errors += "Failed chip roll gave Materials [M.level] or lost the chip"
 	if(!A.analyze_loaded(H, chip, 6) || A.loaded_item || !QDELETED(chip))
@@ -132,7 +284,7 @@
 	var/before = M.level
 	if(A.analyze_loaded(H, pattern, 20))
 		errors += "Trained analysed a master pattern"
-	H.skillset.skill_list[SKILL_SCIENCE] = SKILL_EXPERIENCED
+	H.skillset.skill_list[SKILL_DEVICES] = SKILL_EXPERIENCED
 	if(A.analyze_loaded(H, pattern, 5) || M.level != before || A.loaded_item != pattern)
 		errors += "Failed pattern roll gave Materials [M.level] or lost the pattern"
 	pattern.forceMove(site)
@@ -143,10 +295,10 @@
 		errors += "Experienced pattern analysis gave Materials [M.level]"
 	var/datum/research/lab = new
 	var/obj/item/rnd/eng8/plans = new(site)
-	H.skillset.skill_list[SKILL_SCIENCE] = SKILL_TRAINED
+	H.skillset.skill_list[SKILL_DEVICES] = SKILL_TRAINED
 	if(lab.analyze_sample(H, plans, 20))
 		errors += "Trained analysed level 8 schematics"
-	H.skillset.skill_list[SKILL_SCIENCE] = SKILL_EXPERIENCED
+	H.skillset.skill_list[SKILL_DEVICES] = SKILL_EXPERIENCED
 	if(!lab.analyze_sample(H, plans, 6))
 		errors += "Experienced failed level 8 schematics at DC 8"
 	qdel(plans)
@@ -609,6 +761,8 @@
 	B.apply_hit_effect(T, H, BP_CHEST)
 	if(B.bcell.charge != 19 * B.hitcost || T.getBruteLoss())
 		errors += "Shock contact left [B.bcell.charge] charge and [T.getBruteLoss()] brute"
+	if(T.eye_blurry || !T.shock_blur)
+		errors += "Maul left [T.eye_blurry] eye blur and [T.shock_blur] shock blur"
 	qdel(T)
 	if(B.icon_state != "shockmaul_active" || B.item_state != "shockmaul_on" || !B.deductcharge(B.bcell.charge) || B.status || B.item_state != "shockmaul_off")
 		errors += "Maul activation or depletion"
@@ -903,7 +1057,7 @@
 		qdel(I)
 	qdel(suit)
 
-	var/obj/item/gun/energy/lasgun/laspistol/hellpistol/G = new(site)
+	var/obj/item/gun/energy/lasgun/kantrael/G = new(site)
 	for(var/invalid in list(0, 1.5, QUALITY_RELIC + 1, "Good"))
 		G.quality = invalid
 		if(G.quality_name() != "Unknown")
@@ -912,7 +1066,7 @@
 	var/obj/item/cell/cell = G.power_supply
 	cell.charge -= 10
 	var/charge = cell.charge
-	var/obj/machinery/porta_turret_construct/frame = new(site)
+	var/obj/machinery/sentry_frame/frame = new(site)
 	frame.build_step = 3
 	H.put_in_active_hand(G)
 	frame.use_tool(G, H)
@@ -921,14 +1075,16 @@
 		errors += "frame removal left [G] at [G.loc], grade [G.quality]"
 	H.put_in_active_hand(G)
 	frame.use_tool(G, H)
-	if(frame.installed_gun != G || G.loc != frame)
+	if(frame.field_weapon != G || G.loc != frame)
 		errors += "frame did not retain [G]"
 		qdel(frame)
 	else
-		var/obj/machinery/porta_turret/T = frame.finish_portable_turret()
-		if(T.installed_gun != G || G.loc != T || T.salvage_gun() != G || G.loc != site || G.quality != QUALITY_RELIC || G.power_supply != cell || cell.charge != charge || T.salvage_gun())
-			errors += "turret salvage returned [G.loc], grade [G.quality], charge [cell.charge] expected [charge]"
-		qdel(T)
+		var/obj/machinery/field_turret/T = frame.finish_field_turret()
+		if(T.weapon != G || G.loc != T || T.pack != cell)
+			errors += "Sentry lost its weapon or pack."
+		T.strip_mount()
+		if(G.loc != site || G.quality != QUALITY_RELIC || cell.loc != site || cell.charge != charge)
+			errors += "Sentry salvage returned [G.loc], grade [G.quality], charge [cell.charge] expected [charge]"
 	qdel(H)
 	qdel(G)
 
@@ -1260,6 +1416,59 @@
 		pass("Bundle limits enforced.")
 	return TRUE
 
+/datum/unit_test/timed_defence
+	name = "EQUIPMENT - Timed defence"
+
+/datum/unit_test/timed_defence/start_test()
+	var/turf/site = get_safe_turf()
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	var/mob/living/carbon/human/attacker = new(get_step(site, EAST), SPECIES_HUMAN)
+	var/obj/item/blade = new(site)
+	blade.base_parry_chance = 20
+	H.a_intent = I_HURT
+	var/base = blade.get_parry_chance(H, attacker)
+	var/evasion = H.get_projectile_evasion()
+	var/list/errors = list()
+	if(!H.begin_timed_defence() || H.defence_until != world.time + 0.8 SECONDS || H.defence_ready != H.defence_until + 2 SECONDS)
+		errors += "wrong defence window"
+	var/parry = blade.get_parry_chance(H, attacker) - base
+	var/dodge = round(5 * (H.get_projectile_evasion() - evasion))
+	if(parry < 5 || parry > 8 || dodge < 3 || dodge > 6)
+		errors += "parry [parry], evasion [dodge]"
+	if(H.begin_timed_defence() || H.timed_parry != parry || H.timed_evasion != dodge)
+		errors += "repeated activation rerolled defence"
+	H.a_intent = I_HELP
+	if(blade.get_parry_chance(H, attacker))
+		errors += "parried on Help"
+	H.a_intent = I_HURT
+	blade.base_parry_chance = 0
+	if(blade.get_parry_chance(H, attacker))
+		errors += "parried without a weapon bonus"
+	blade.base_parry_chance = 20
+	H.deflect_shots = TRUE
+	if(H.get_projectile_evasion() != evasion)
+		errors += "deflection gained evasion"
+	H.deflect_shots = FALSE
+	H.defence_until = world.time
+	if(blade.get_parry_chance(H, attacker) != base || H.get_projectile_evasion() != evasion)
+		errors += "bonus persisted"
+	if(H.begin_timed_defence())
+		errors += "retry during cooldown"
+	H.defence_ready = world.time + 1
+	if(H.begin_timed_defence() || H.defence_ready != world.time + 1)
+		errors += "press changed cooldown"
+	H.defence_ready = world.time
+	if(!H.begin_timed_defence() || H.defence_until != world.time + 0.8 SECONDS)
+		errors += "failed to recover"
+	qdel(blade)
+	qdel(H)
+	qdel(attacker)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Timing checked.")
+	return TRUE
+
 /datum/unit_test/weapon_defence
 	name = "EQUIPMENT - Parrying and powerfist force"
 
@@ -1407,8 +1616,21 @@
 	jet.scorch(target, 16)
 	if(target.fire_stacks != jet.ignition_stacks)
 		errors += "inactive shield blocked heat"
-	qdel(jet)
 	qdel(target)
+
+	var/obj/item/reagent_containers/food/snacks/meat/slab = new(site)
+	slab.reagents.add_reagent(/datum/reagent/water, 2)
+	jet.burn_tile(site, list())
+	if(QDELETED(slab))
+		errors += "infantry jet cooked meat"
+	var/obj/item/projectile/promethium/kitchen/cook = new(site)
+	cook.burn_tile(site, list())
+	var/obj/item/reagent_containers/food/snacks/plainsteak/charred/steak = locate() in site
+	if(!QDELETED(slab) || !steak || steak.reagents.get_reagent_amount(/datum/reagent/nutriment/protein) != 1 || steak.reagents.get_reagent_amount(/datum/reagent/water) != 2)
+		errors += "kitchen jet failed to char meat or lost additives"
+	qdel(steak)
+	qdel(cook)
+	qdel(jet)
 
 	var/mob/living/carbon/human/veteran = new(site, SPECIES_HUMAN)
 	var/baseline = veteran.FireBurn(vsc.fire_firelevel_multiplier, 2500, ONE_ATMOSPHERE)
@@ -3113,6 +3335,19 @@
 	if(tome_cost?[/obj/item/stack/material/cloth] != 1 || !length(tome.dat) || !(tome.icon_state in icon_states(tome.icon)))
 		errors += "Nurgle tome recipe, text or cover"
 	qdel(tome)
+	var/obj/item/paper/page = new(T)
+	var/obj/item/reagent_containers/glass/rag/rag = new(T)
+	var/list/binding = C.craft_materials(tome_cost, TRUE)
+	if(length(binding) != 1 || binding[1] != rag || C.craft_materials(recipes[/obj/item/stack/flesh_tiles], FALSE))
+		errors += "rag or paper accepted for wrong recipe or in wrong quantity"
+	qdel(rag)
+	binding = C.craft_materials(tome_cost, TRUE)
+	if(length(binding) != 1 || binding[1] != page)
+		errors += "paper offering"
+	page.holographic = TRUE
+	if(C.craft_materials(tome_cost, TRUE))
+		errors += "holographic paper"
+	qdel(page)
 	N.favour = 15
 	recipes = N.item_recipes()
 	if(length(recipes) != 13 || !recipes[/obj/item/plague_grenade] || recipes[/obj/item/material/twohanded/ritual_staff/plague])
@@ -3364,13 +3599,112 @@
 			qdel(P)
 		if(count != 2)
 			errors += "[path] cuttings [count]"
-	for(var/datum/A in list(ration, S, E, bar, R, H, K, D))
+	var/obj/item/organ/internal/heart/heart = new(T)
+	var/obj/item/organ/internal/brain/brain = new(T)
+	if(R.fuel_value(brain) || R.fuel_value(H.get_organ(BP_L_ARM)))
+		errors += "brain or attached limb accepted"
+	heart.status |= ORGAN_ROBOTIC
+	if(R.fuel_value(heart))
+		errors += "robotic heart accepted"
+	heart.status &= ~ORGAN_ROBOTIC
+	R.biofuel = 0
+	R.soylent = 0
+	var/obj/item/reagent_containers/food/snacks/organ/offal = new(T)
+	var/obj/item/reagent_containers/food/snacks/grown/potato = new(T, "potato")
+	for(var/obj/item/feed in list(heart, offal, potato))
+		if(!H.put_in_active_hand(feed) || !R.use_tool(feed, H) || !QDELETED(feed))
+			errors += "rejected [feed.type]"
+	if(R.biofuel != 48 || R.soylent)
+		errors += "organs and potato [R.biofuel] / [R.soylent]"
+	var/obj/decal/cleanable/blood/gibs/core/guts = new(T)
+	var/obj/decal/cleanable/blood/gibs/robot/scrap = new(T)
+	R.MouseDrop_T(scrap, H)
+	R.MouseDrop_T(guts, H)
+	if(QDELETED(scrap) || !QDELETED(guts) || R.biofuel != 63 || R.soylent)
+		errors += "remains [R.biofuel] / [R.soylent]"
+	var/obj/item/storage/plants/bag = new(T)
+	var/obj/item/seeds/potatoseed/seeds = new(bag)
+	new /obj/item/reagent_containers/food/snacks/grown(bag, "tomato")
+	new /obj/item/reagent_containers/food/snacks/grown(bag, "potato")
+	H.put_in_active_hand(bag)
+	R.biofuel = R.reserve_limit - 8
+	R.use_tool(bag, H)
+	if(R.biofuel != R.reserve_limit || length(bag.contents) != 2 || seeds.loc != bag)
+		errors += "satchel at capacity [R.biofuel], [length(bag.contents)] remaining"
+	R.biofuel = 0
+	R.use_tool(bag, H)
+	if(R.biofuel != 8 || length(bag.contents) != 1 || seeds.loc != bag || R.soylent)
+		errors += "satchel [R.biofuel] / [R.soylent], [length(bag.contents)] remaining"
+	for(var/datum/A in list(heart, brain, offal, potato, scrap, guts, bag, ration, S, E, bar, R, H, K, D))
 		if(!QDELETED(A))
 			qdel(A)
 	if(length(errors))
 		fail(jointext(errors, ", "))
 	else
 		pass("Reclamation passed.")
+
+/datum/unit_test/krak_muster
+	name = "EQUIPMENT - Guard missile specialists"
+
+/datum/unit_test/krak_muster/start_test()
+	var/list/errors = list()
+	var/datum/job/guardsman/job = SSjobs.get_by_path(/datum/job/guardsman)
+	var/turf/site = get_safe_turf()
+	for(var/role in (list(job.title) + job.alt_titles))
+		var/eligible = role == "Cadian Guardsman" || role == "Valhallan Guardsman"
+		if(("Missile Specialist" in job.specialities(role)) != eligible)
+			errors += "[role] muster options"
+		var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+		var/singleton/hierarchy/outfit/O = job.get_outfit(H, role)
+		O.equip(H, job.title, role, OUTFIT_ADJUSTMENT_SHIP_ID)
+		if(job.equip_guard_kit(H, role, "Missile Specialist") != eligible)
+			errors += "[role] kit eligibility"
+		if(eligible)
+			var/obj/item/gun/launcher/rocket/krak/tube = H.l_hand
+			var/obj/item/gun/energy/lasgun/laspistol/militarum/pistol = H.r_hand
+			var/obj/item/storage/pack = H.back
+			if(!istype(tube) || !istype(pistol) || !istype(pack) || !istype(H.belt, /obj/item/storage/belt/holster/security/guard))
+				errors += "[role] received [H.l_hand], [H.r_hand], [H.back], [H.belt]"
+			else
+				var/count = 0
+				for(var/obj/item/ammo_casing/rocket/krak/round in pack)
+					if(istype(round.BB, /obj/item/projectile/krak))
+						count++
+				var/obj/item/cell/device/high/laspack/spare = locate() in pack
+				if(!(locate(/obj/item/pen/fancy/quill) in pack) || !(locate(/obj/item/material/twohanded/ravenor/knife) in pack) || !(locate(/obj/item/device/flashlight/flare) in pack))
+					errors += "[role] missing standard pack contents"
+				if(count != 3 || !spare || !pistol.accepts_cell(spare) || pack.storage_space_used() > pack.max_storage_space)
+					errors += "[role] packed [count] missiles, spare [spare], space [pack.storage_space_used()]/[pack.max_storage_space]"
+		qdel(H)
+	var/obj/item/gun/launcher/rocket/krak/launcher = new(site)
+	var/mob/living/carbon/human/user = new(site, SPECIES_HUMAN)
+	var/obj/item/ammo_casing/rocket/wrong = new(site)
+	user.put_in_active_hand(wrong)
+	launcher.use_tool(wrong, user)
+	if(length(launcher.rockets) || wrong.loc != user)
+		errors += "Launcher accepted a standard rocket"
+	user.unEquip(wrong)
+	qdel(wrong)
+	var/obj/item/ammo_casing/rocket/krak/ammo = new(site)
+	user.put_in_active_hand(ammo)
+	launcher.use_tool(ammo, user)
+	if(ammo.loc != launcher || length(launcher.rockets) != 1)
+		errors += "Missile failed to load from [ammo.loc]"
+	var/obj/item/ammo_casing/rocket/krak/extra = new(site)
+	user.put_in_active_hand(extra)
+	launcher.use_tool(extra, user)
+	if(length(launcher.rockets) != 1 || extra.loc != user)
+		errors += "Loaded a second missile"
+	var/obj/item/projectile/krak/shot = launcher.consume_next_projectile()
+	if(!istype(shot) || shot.get_structure_damage() <= shot.damage || launcher.consume_next_projectile())
+		errors += "Invalid missile or second shot from one round"
+	qdel(shot)
+	qdel(launcher)
+	qdel(user)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Kits checked.")
 
 /datum/unit_test/field_sentry
 	name = "EQUIPMENT: Field sentry identification and feed"
@@ -3384,13 +3718,20 @@
 	S.install(las)
 	S.set_dir(NORTH)
 	var/mob/living/carbon/human/H = new(get_step(site, NORTH), SPECIES_HUMAN)
+	var/obj/machinery/field_turret/emplacement/reserve/mount = new(site)
+	if(mount.armed || !istype(mount.weapon, /obj/item/gun/energy/lasgun/kantrael) || !mount.arm())
+		errors += "Reserve mount started armed or failed to arm with [mount.weapon]"
+	if(!mount.eligible(H))
+		errors += "Armed mount ignored an unmarked target"
 	var/obj/item/storage/backpack/bag = new(H)
 	var/obj/item/modular_computer/pda/slate = new(bag)
 	if(!S.eligible(H) || S.in_arc(get_step(site, SOUTH)) || S.in_arc(get_step(site, WEST)))
 		errors += "civilian or arc"
 	slate.mark_imperial_issue()
-	if(S.eligible(H))
+	if(S.eligible(H) || mount.eligible(H))
 		errors += "Imperial slate in pack"
+	mount.disarm()
+	qdel(mount)
 	var/obj/item/clothing/under/color/grey/uniform = new(H)
 	var/obj/item/clothing/accessory/storage/webbing/webbing = new(uniform)
 	slate.forceMove(webbing.container)
@@ -3399,7 +3740,15 @@
 	slate.forceMove(site)
 	if(!S.eligible(H))
 		errors += "dropped slate"
-	S.setting = "All Movement"
+	var/mob/living/simple_animal/hostile/bear/intruder = new(get_step(site, NORTH))
+	if(intruder.ai_holder.can_pursue(S) || !S.arm() || !intruder.ai_holder.can_pursue(S))
+		errors += "Creature failed to distinguish safe and armed field sentries"
+	intruder.forceMove(get_step(site, SOUTH))
+	if(intruder.ai_holder.can_pursue(S))
+		errors += "Creature pursued a sentry outside its firing arc"
+	S.disarm()
+	qdel(intruder)
+	S.setting = "All Targets"
 	H.mind = new
 	H.mind.current = H
 	S.spare_cultists = TRUE
@@ -3483,7 +3832,7 @@
 	sniper.install(new /obj/item/gun/energy/longlas/krieg/suppressed(site))
 	sniper.set_dir(NORTH)
 	var/turf/outer = locate(site.x, site.y + 9, site.z)
-	if(sniper.pattern.burst_size != 1 || sniper.pattern.accuracy_bonus <= 0 || !sniper.in_arc(outer) || sniper.in_arc(get_step(outer, NORTH)) || S.in_arc(get_step(outer, SOUTH)))
+	if(sniper.icon_state != "precision" || sniper.pattern.burst_size != 1 || sniper.pattern.accuracy_bonus <= 0 || !sniper.in_arc(outer) || sniper.in_arc(get_step(outer, NORTH)) || S.in_arc(get_step(outer, SOUTH)))
 		errors += "Longlas profile or range"
 	other.forceMove(outer)
 	sniper.setting = "Pheromone Detection"
@@ -3888,7 +4237,7 @@
 	M.chaos_oath = null
 	H.set_species(SPECIES_OGRYN)
 	if(H.get_attribute(SKILL_STRENGTH) != 26)
-		errors += "Ogryn Bodyguard [H.get_attribute(SKILL_STRENGTH)]"
+		errors += "Ogryn Guard [H.get_attribute(SKILL_STRENGTH)]"
 	M.chaos_oath = O
 	O.apply_favour(H)
 	H.apply_chaos_boon(O)
@@ -4360,9 +4709,7 @@
 	var/list/errors = list()
 	var/datum/preferences/P = new
 	for(var/singleton/hierarchy/skill/S in GLOB.skills)
-		var/limit = S.type == SKILL_MECH ? SKILL_TRAINED : SKILL_MAX
-		if(S.type == SKILL_BUREAUCRACY)
-			limit = SKILL_MIN
+		var/limit = S.type == SKILL_BUREAUCRACY ? SKILL_MIN : SKILL_MAX
 		if(P.get_max_skill(null, S) != limit || S.point_price(29) <= 0 || S.point_price(30))
 			errors += "[S.type] cap or final point price"
 	var/datum/job/J = new
@@ -4432,6 +4779,90 @@
 		pass("Scores matched.")
 	return TRUE
 
+/datum/unit_test/away_legend
+	name = "Skills - away Legend"
+
+/datum/unit_test/away_legend/start_test()
+	var/list/errors = list()
+	var/mob/living/carbon/human/H = new(null, SPECIES_HUMAN)
+	for(var/path in list(/datum/job/submap/scavver_noble, /datum/job/submap/noble, /datum/job/submap/scavver_merc, /datum/job/submap/imperial/enginseer))
+		var/datum/job/submap/J = new path()
+		for(var/roll = 2 to 100)
+			if(J.roll_legend(H, roll))
+				errors += "[path] succeeded on [roll]"
+		if(!J.roll_legend(H, 1) || !H.HasTrait(/singleton/trait/general/legend) || J.roll_legend(H, 1))
+			errors += "[path] missed or repeated Legend"
+		H.RevokeTrait(/singleton/trait/general/legend, J.type)
+		qdel(J)
+	for(var/path in list(/datum/job/submap/adventurer_role/kasrkin, /datum/job/submap/bloodpactsoldier/commando, /datum/job/submap/imperial/governor, /datum/job/submap/tauscoutship_leader))
+		var/datum/job/submap/J = new path()
+		if(J.roll_legend(H, 1))
+			errors += "[path] received Legend"
+		qdel(J)
+	qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Rolls matched.")
+	return TRUE
+
+/datum/unit_test/title_training
+	name = "Skills - alternate titles and refunds"
+
+/datum/unit_test/title_training/start_test()
+	var/list/errors = list()
+	var/datum/preferences/P = new
+	P.player_setup = new(P)
+	P.player_alt_titles = list()
+	var/datum/category_item/player_setup_item/occupation/picker = new(P.player_setup.categories_by_name["Occupation"])
+	var/datum/job/guard = SSjobs.get_by_path(/datum/job/guardsman)
+	var/singleton/hierarchy/skill/guns = GET_SINGLETON(SKILL_GUNS)
+	var/singleton/hierarchy/skill/medical = GET_SINGLETON(SKILL_MEDICAL)
+	var/mob/living/carbon/human/H = new(null, SPECIES_HUMAN)
+	H.mind_initialize("TitleTraining")
+	for(var/datum/job/J in SSjobs.primary_job_datums)
+		for(var/variant in J.title_training)
+			if(!(variant in J.alt_titles))
+				errors += "[J.title] has no title [variant]"
+			if(J.species_titles)
+				for(var/species_name in J.species_titles)
+					if(J.species_titles[species_name] == variant)
+						P.species = species_name
+						break
+				P.sanitize_skills(P.skills_allocated)
+			else
+				picker.SetPlayerAltTitle(J, variant)
+			H.mind.role_alt_title = variant
+			H.skillset.obtain_from_job(J)
+			for(var/singleton/hierarchy/skill/S in GLOB.skills)
+				if(H.skillset.skill_list[S.type] != P.get_min_skill(J, S))
+					errors += "[variant] [S.name] spawn and setup differ"
+			var/list/pools = J.training_pools(variant)
+			for(var/pool in pools)
+				if(P.points_by_job[J][pool] != pools[pool])
+					errors += "[variant] [pool] budget"
+	picker.SetPlayerAltTitle(guard, "Maccabian Guardsman")
+	for(var/score = 15 to 18)
+		picker.update_skill_value(guard, guns, scaled_rank(score))
+	for(var/score = 7 to 14)
+		picker.update_skill_value(guard, medical, scaled_rank(score))
+	if(P.points_by_job[guard]["Combat"] != 4)
+		errors += "Maccabian shooting cost"
+	picker.SetPlayerAltTitle(guard, "Catachan Guardsman")
+	if(P.get_total_skill_value(guard, guns) != SKILL_MASTER || P.points_by_job[guard]["Combat"] != 2 || P.points_by_job[guard]["Skills"] != 4)
+		errors += "Catachan refund or medical spending"
+	picker.SetPlayerAltTitle(guard, guard.title)
+	if(P.get_min_skill(guard, guns) != SKILL_MASTER || P.points_by_job[guard]["Combat"] != 2 || P.get_total_skill_value(guard, medical) != SKILL_EXPERIENCED)
+		errors += "Cadian restore"
+	qdel(H)
+	qdel(picker)
+	qdel(P)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Title training matched.")
+	return TRUE
+
 /datum/unit_test/training_profiles
 	name = "Skills - starting training, job limits and saved points"
 
@@ -4454,6 +4885,57 @@
 		qdel(H)
 	var/list/specialists = list(/datum/job/medicae = SKILL_MEDICAL, /datum/job/tech_priest = SKILL_ENGINES, /datum/job/void_officer = SKILL_PILOT)
 	P.sanitize_skills(list())
+	var/datum/job/priest = SSjobs.get_by_path(/datum/job/tech_priest)
+	var/datum/job/submap/bloodpactsoldier/heretek/heretek = new
+	var/list/priests = list(priest, heretek,
+		SSjobs.get_by_path(/datum/job/magos_explorator), SSjobs.get_by_path(/datum/job/magos_biologis),
+		SSjobs.get_by_path(/datum/job/data_smith), SSjobs.get_by_path(/datum/job/submap/imperial/enginseer),
+		SSjobs.get_by_path(/datum/job/submap/scavver_priest))
+	for(var/datum/job/J in priests)
+		if(J.get_min_skill(GET_SINGLETON(SKILL_WILLPOWER)) != SKILL_EXPERIENCED || J.get_min_skill(GET_SINGLETON(SKILL_STRENGTH)) != SKILL_TRAINED)
+			errors += "[J.title] Willpower or Strength training"
+		if(J.get_min_skill(cooking) != SKILL_BASIC || P.get_min_skill(J, cooking) != SKILL_BASIC || P.get_level_cost(J, cooking, SKILL_TRAINED) != 4)
+			errors += "[J.title] Cooking floor or price"
+		if(P.get_max_skill(J, GET_SINGLETON(SKILL_GUNS)) != SKILL_MASTER)
+			errors += "[J.title] Gun Lore limit"
+	qdel(heretek)
+	var/datum/job/scavenger = SSjobs.get_by_path(/datum/job/submap/voxship_vox)
+	if(scavenger.training_budget() != 50)
+		errors += "Vox Scavenger budget [scavenger.training_budget()]"
+	var/datum/job/bondsman = SSjobs.get_by_path(/datum/job/bondsman)
+	var/singleton/hierarchy/skill/fabrication = GET_SINGLETON(SKILL_CONSTRUCTION)
+	if(P.get_max_skill(crew, fabrication) != SKILL_EXPERIENCED || P.get_max_skill(bondsman, fabrication) != SKILL_MASTER || P.get_max_affordable(priest, fabrication) < SKILL_LEGEND)
+		errors += "Fabrication ceilings [P.get_max_skill(crew, fabrication)]/[P.get_max_skill(bondsman, fabrication)]/[P.get_max_affordable(priest, fabrication)]"
+	var/datum/job/hunter = SSjobs.get_by_path(/datum/job/submap/scavver_noble)
+	P.points_by_job[hunter] = hunter.training_pools()
+	var/datum/job/guard = SSjobs.get_by_path(/datum/job/guardsman)
+	var/singleton/hierarchy/skill/guns = GET_SINGLETON(SKILL_GUNS)
+	if(RANK_SCORE(P.get_min_skill(hunter, guns)) != 14 || P.get_level_cost(hunter, guns, scaled_rank(20)) != hunter.combat_points || P.get_max_skill(hunter, guns) < scaled_rank(20) || RANK_SCORE(P.get_min_skill(guard, guns)) != 18 || RANK_SCORE(P.get_max_affordable(guard, guns)) != 20)
+		errors += "Bounty Hunter or Guard shooting investment"
+	var/singleton/hierarchy/skill/agility = GET_SINGLETON(SKILL_DEXTERITY)
+	var/singleton/hierarchy/skill/resolve = GET_SINGLETON(SKILL_WILLPOWER)
+	for(var/stat in list(SKILL_STRENGTH, SKILL_VIGOR, SKILL_DEXTERITY, SKILL_WILLPOWER))
+		var/singleton/hierarchy/skill/attribute = GET_SINGLETON(stat)
+		if(P.get_min_skill(crew, attribute) != SKILL_TRAINED)
+			errors += "Deck Scum [attribute.name] starting rank [P.get_min_skill(crew, attribute)]"
+	if(scavenger.get_min_skill(agility) != SKILL_EXPERIENCED || crew.get_min_skill(guns) != SKILL_MIN)
+		errors += "Vox Dexterity or Deck Scum shooting floor"
+	if(P.get_level_cost(hunter, agility, scaled_rank(20)) != hunter.attribute_points || RANK_SCORE(P.get_max_affordable(hunter, agility)) != 20)
+		errors += "Bounty Hunter Dexterity budget [hunter.attribute_points]"
+	var/singleton/hierarchy/skill/power = GET_SINGLETON(SKILL_STRENGTH)
+	var/singleton/hierarchy/skill/endurance = GET_SINGLETON(SKILL_VIGOR)
+	for(var/path in list(/datum/job/rogue_trader, /datum/job/seneschal, /datum/job/chamber_magister, /datum/job/sister_hospitaller, /datum/job/medicae, /datum/job/magos_explorator, /datum/job/submap/imperial/preacher, /datum/job/submap/scavver_bard))
+		var/datum/job/J = SSjobs.get_by_path(path)
+		if(J.get_min_skill(power) != SKILL_TRAINED || J.get_min_skill(endurance) != SKILL_TRAINED)
+			errors += "[J.title] physical starts [J.get_min_skill(power)]/[J.get_min_skill(endurance)]"
+	if(SSjobs.get_by_path(/datum/job/medicae).get_min_skill(resolve) != SKILL_EXPERIENCED || SSjobs.get_by_path(/datum/job/sister_hospitaller).get_min_skill(resolve) != SKILL_MASTER)
+		errors += "Medical Willpower training"
+	if(bondsman.get_min_skill(power) != SKILL_EXPERIENCED || bondsman.get_min_skill(endurance) != SKILL_EXPERIENCED || guard.get_min_skill(endurance) != SKILL_EXPERIENCED || guard.get_min_skill(agility) != SKILL_EXPERIENCED)
+		errors += "Bondsman or Guard physical training"
+	if(RANK_SCORE(P.get_max_affordable(crew, power)) != 18 || RANK_SCORE(P.get_max_affordable(crew, endurance)) != 18 || RANK_SCORE(P.get_max_affordable(crew, agility)) != 18)
+		errors += "Deck Scum attribute investment [crew.attribute_points]"
+	if(RANK_SCORE(P.get_max_affordable(priest, resolve)) != 22 || RANK_SCORE(P.get_max_affordable(crew, resolve)) != 19)
+		errors += "Willpower limits [RANK_SCORE(P.get_max_affordable(priest, resolve))]/[RANK_SCORE(P.get_max_affordable(crew, resolve))]"
 	for(var/path in specialists)
 		var/datum/job/J = SSjobs.get_by_path(path)
 		var/singleton/hierarchy/skill/S = GET_SINGLETON(specialists[path])
@@ -4463,17 +4945,30 @@
 		errors += "crew combat cap or keeper minimum"
 	for(var/score = 19 to 30)
 		picker.update_skill_value(keeper, cooking, scaled_rank(score))
-	if(P.get_total_skill_value(keeper, cooking) != SKILL_MAX || P.points_by_job[keeper] != 12)
-		errors += "keeper left [P.points_by_job[keeper]]"
+	if(P.get_total_skill_value(keeper, cooking) != SKILL_MAX || P.points_by_job[keeper]["Skills"] != 0)
+		errors += "keeper left [P.points_by_job[keeper]["Skills"]]"
 	picker.update_skill_value(crew, statecraft, SKILL_BASIC + 0.25)
-	if(P.get_spent_points(crew, statecraft) || findtext(picker.generate_skill_content(crew), "Statecraft"))
+	var/training_html = picker.generate_skill_content(crew)
+	var/section = findtext(training_html, "<h2>Skills</h2>")
+	if(!section || findtext(training_html, "<h2>", section + 1) || findtext(training_html, "Astro Engineering") >= findtext(training_html, "Botany") || findtext(training_html, "Chirurgery") >= findtext(training_html, "Fabrication"))
+		errors += "Skills section or alphabetical order"
+	if(P.get_spent_points(crew, statecraft) || findtext(training_html, "Statecraft"))
 		errors += "Statecraft in picker"
-	P.skills_saved = list("score_points" = TRUE, "[crew.type]" = list("[SKILL_COOKING]" = 6, "[SKILL_BUREAUCRACY]" = 3), "[keeper.type]" = list("[SKILL_COOKING]" = 1))
+	var/retired = "/singleton/hierarchy/skill/general/EVA/mech"
+	P.skills_saved = list("score_points" = TRUE, "[crew.type]" = list("[SKILL_EVA]" = 4, retired = 4))
+	picker.load_skills()
+	P.sanitize_skills(P.skills_allocated)
+	picker.save_skills()
+	if(P.points_by_job[crew]["Skills"] != crew.skill_points - 4 || P.skills_saved["[crew.type]"]?["[SKILL_EVA]"] != 4 || P.skills_saved["[crew.type]"]?[retired])
+		errors += "Retired exosuit training affected Void Maneuvering or the refund"
+	P.skills_saved = list("score_points" = TRUE, "[crew.type]" = list("[SKILL_COOKING]" = 6, "[SKILL_BUREAUCRACY]" = 3), "[keeper.type]" = list("[SKILL_COOKING]" = 1), "[priest.type]" = list("[SKILL_COOKING]" = 4))
 	for(var/i = 1 to 2)
 		picker.load_skills()
 		P.sanitize_skills(P.skills_allocated)
-		if(RANK_SCORE(P.get_total_skill_value(crew, cooking)) != 12 || P.points_by_job[crew] != crew.training_budget() - 4 || RANK_SCORE(P.get_total_skill_value(keeper, cooking)) != 19)
-			errors += "save pass [i] crew [P.points_by_job[crew]] keeper [P.points_by_job[keeper]]"
+		if(P.get_total_skill_value(priest, cooking) != SKILL_TRAINED || P.points_by_job[priest]["Skills"] != priest.skill_points - 4)
+			errors += "save pass [i] Enginseer Cooking [P.get_total_skill_value(priest, cooking)], left [P.points_by_job[priest]["Skills"]]"
+		if(RANK_SCORE(P.get_total_skill_value(crew, cooking)) != 12 || P.points_by_job[crew]["Skills"] != crew.skill_points - 4 || RANK_SCORE(P.get_total_skill_value(keeper, cooking)) != 19)
+			errors += "save pass [i] crew [P.points_by_job[crew]["Skills"]] keeper [P.points_by_job[keeper]["Skills"]]"
 		picker.save_skills()
 	qdel(picker)
 	QDEL_NULL(P.player_setup)
@@ -4539,13 +5034,12 @@
 	var/singleton/hierarchy/skill/strength = GET_SINGLETON(SKILL_STRENGTH)
 	var/singleton/hierarchy/skill/combat = GET_SINGLETON(SKILL_COMBAT)
 	var/list/eligible = list()
-	var/list/legacy_costs = list(0, 1, 2, 3, 4, 6, 12, 16)
 	for(var/job_path in SSjobs.types_to_datums)
 		var/datum/job/J = SSjobs.get_by_path(job_path)
 		if(!J.total_positions || J.drafted_only)
 			continue
 		var/minimum = P.get_min_skill(J, combat)
-		if(minimum >= P.get_max_skill(J, combat) || 2 * legacy_costs[minimum + 1] > J.skill_points)
+		if(minimum >= P.get_max_skill(J, combat) || P.get_level_cost(J, combat, minimum + 1) > J.combat_points)
 			continue
 		P.skills_saved["[J.type]"] = list("[SKILL_COMBAT]" = 1)
 		if(J in SSjobs.primary_job_datums)
@@ -4556,10 +5050,10 @@
 			errors += "[J.title] loaded saved away-site training"
 	P.sanitize_skills(P.skills_allocated)
 	for(var/datum/job/J in eligible)
-		var/old_cost = 2 * legacy_costs[P.get_min_skill(J, combat) + 1]
-		if(P.get_total_skill_value(J, combat) != P.get_min_skill(J, combat) + 1 || P.points_by_job[J] < J.training_budget() - old_cost * ATTRIBUTE_PER_RANK)
-			errors += "[J.title] lost training or overspent [P.points_by_job[J]]"
-		if(P.get_min_skill(J, strength) == P.get_min_skill(J, combat) && P.get_total_skill_value(J, strength) != min(P.get_max_skill(J, strength), P.get_total_skill_value(J, combat)))
+		var/expected_cost = P.get_level_cost(J, combat, P.get_min_skill(J, combat) + 1)
+		if(P.get_total_skill_value(J, combat) != P.get_min_skill(J, combat) + 1 || P.points_by_job[J]["Combat"] != J.combat_points - expected_cost)
+			errors += "[J.title] lost training or overspent [P.points_by_job[J]["Combat"]]"
+		if(P.get_level_cost(J, strength, P.get_min_skill(J, strength) + 1) <= J.attribute_points && P.get_min_skill(J, strength) == P.get_min_skill(J, combat) && P.get_total_skill_value(J, strength) != min(P.get_max_skill(J, strength), P.get_total_skill_value(J, combat)))
 			errors += "[J.title] missing Strength"
 		P.clear_skill(J, strength)
 	picker.save_skills()
@@ -4593,19 +5087,56 @@
 		errors += "accepted a rank jump"
 	for(var/i = 1 to 4)
 		picker.update_skill_value(guard, strength, start + i / ATTRIBUTE_PER_RANK)
-	if(P.points_by_job[guard] != 16 || P.get_total_skill_value(guard, strength) != SKILL_MASTER)
+	if(P.points_by_job[guard]["Attributes"] != guard.attribute_points - 12 || P.get_total_skill_value(guard, strength) != SKILL_MASTER)
 		errors += "Guard Master costs [P.get_spent_points(guard, strength)]"
 	picker.update_skill_value(guard, strength, SKILL_MASTER + 0.25)
-	if(P.points_by_job[guard] != 12)
+	if(P.points_by_job[guard]["Attributes"] != guard.attribute_points - 16)
 		errors += "Legend step cost"
 	picker.save_skills()
 	picker.load_skills()
 	P.sanitize_skills(P.skills_allocated)
-	if(P.get_total_skill_value(guard, strength) != SKILL_MASTER + 0.25 || P.points_by_job[guard] != 12)
+	if(P.get_total_skill_value(guard, strength) != SKILL_MASTER + 0.25 || P.points_by_job[guard]["Attributes"] != guard.attribute_points - 16)
 		errors += "lost individual purchase on reload"
 	picker.update_skill_value(guard, strength, SKILL_MASTER)
-	if(P.points_by_job[guard] != 16 || !findtext(picker.generate_skill_content(guard), "newvalue=19"))
+	if(P.points_by_job[guard]["Attributes"] != guard.attribute_points - 12 || !findtext(picker.generate_skill_content(guard), "newvalue=19"))
 		errors += "refund or numeric selection"
+	var/singleton/hierarchy/skill/machine = GET_SINGLETON(SKILL_COMPUTER)
+	var/singleton/hierarchy/skill/guns = GET_SINGLETON(SKILL_GUNS)
+	var/list/groups = sheet_groups()
+	if(combat.training_pool() != "Combat" || guns.training_pool() != "Combat" || length(groups["Attributes"]) != 4 || length(groups["Combat"]) != 2)
+		errors += "wrong training groups"
+	var/list/old_build = list()
+	old_build[guard] = list()
+	old_build[guard][strength] = 1
+	old_build[guard][machine] = 4
+	old_build[guard][combat] = 1
+	P.sanitize_skills(old_build)
+	if(P.get_spent_points(guard, strength) != 12 || P.points_by_job[guard]["Attributes"] != guard.attribute_points - 12 || P.points_by_job[guard]["Skills"] != 4 || P.points_by_job[guard]["Combat"] != 0 || P.get_spent_points(guard, combat) != 12)
+		errors += "Guard save refund [json_encode(P.points_by_job[guard])]"
+	var/list/crew_build = list()
+	var/datum/job/deck = SSjobs.get_by_path(/datum/job/deck_scum)
+	crew_build[deck] = list()
+	crew_build[deck][strength] = 4
+	crew_build[deck][machine] = 1
+	crew_build[deck][guns] = 3
+	P.sanitize_skills(crew_build)
+	if(P.get_spent_points(deck, machine) != 4 || P.points_by_job[deck]["Skills"] != 24 || P.points_by_job[deck]["Attributes"] != 0 || P.get_spent_points(deck, guns) != 20)
+		errors += "Deck Scum save refund [json_encode(P.points_by_job[deck])]"
+	picker.update_skill_value(deck, combat, SKILL_BASIC + 0.25)
+	if(P.get_spent_points(deck, combat) || P.points_by_job[deck]["Skills"] != 24)
+		errors += "Blade Lore used skill points"
+	picker.save_skills()
+	picker.load_skills()
+	P.sanitize_skills(P.skills_allocated)
+	P.clear_skill(deck, guns)
+	if(P.points_by_job[deck]["Combat"] != 20 || P.points_by_job[deck]["Skills"] != 24 || P.points_by_job[deck]["Attributes"] != 0)
+		errors += "weapon refund [json_encode(P.points_by_job[deck])]"
+	P.points_by_job[guard] = list("Attributes" = 1, "Combat" = 2, "Skills" = 0)
+	if(P.has_training_points(guard))
+		errors += "unaffordable Guard training offered"
+	P.points_by_job[guard]["Combat"]++
+	if(!P.has_training_points(guard) || !P.has_training_points(guard, "Combat") || P.has_training_points(guard, "Attributes"))
+		errors += "affordable Blade Lore hidden"
 	qdel(picker)
 	QDEL_NULL(P.player_setup)
 	qdel(P)
@@ -4629,62 +5160,63 @@
 	var/datum/nano_module/skill_ui/antag/A = new(H)
 	H.skillset.NM = A
 	var/list/budgets = list(
-		/datum/nano_module/skill_ui/antag/station = 4,
-		/datum/nano_module/skill_ui/antag/rene = 4,
-		/datum/nano_module/skill_ui/antag/station/offstation = 6
+		/datum/nano_module/skill_ui/antag/station = 1,
+		/datum/nano_module/skill_ui/antag/rene = 1,
+		/datum/nano_module/skill_ui/antag/station/offstation = 2
 	)
+	var/singleton/hierarchy/skill/guns = GET_SINGLETON(SKILL_GUNS)
+	var/singleton/hierarchy/skill/strength = GET_SINGLETON(SKILL_STRENGTH)
 	for(var/path in budgets)
 		var/datum/nano_module/skill_ui/antag/variant = new path(H)
 		H.skillset.NM = variant
-		var/steps = budgets[path] == 4 ? 4 : 5
-		for(var/i = 1 to steps)
-			variant.change_point(S, 1)
-		if(variant.purchases[S] != steps || variant.remaining_points() || variant.change_point(S, 1))
-			errors += "[path] spent [variant.budget] on [variant.purchases[S]] Machine Lore"
-		variant.purchases.Cut()
-		var/singleton/hierarchy/skill/guns = GET_SINGLETON(SKILL_GUNS)
-		H.skillset.skill_list[SKILL_GUNS] = variant.budget == 4 ? SKILL_MASTER : SKILL_PRIMARIS
-		var/list/row = H.skillset.get_nano_row(guns, variant, variant.remaining_points())
-		if(!row["can_add"] || row["cost"] != variant.budget || !variant.change_point(guns, 1))
-			errors += "[path] failed full-budget offer"
-		row = H.skillset.get_nano_row(guns, variant, variant.remaining_points())
-		if(row["spent"] != variant.budget || variant.remaining_points() || variant.change_point(S, 1) || variant.change_point(guns, 1))
-			errors += "[path] extra purchase after full-budget step"
-		if(!variant.change_point(guns, -1) || variant.remaining_points() != variant.budget || !variant.change_point(S, 1) || variant.change_point(guns, 1))
-			errors += "[path] refund or partial-budget offer"
-		variant.purchases[guns] = 1
-		variant.review = TRUE
-		if(variant.commit())
-			errors += "[path] accepted mixed discount"
-		variant.purchases.Cut()
-		variant.review = FALSE
+		var/allowance = budgets[path]
+		if(variant.combat_budget != allowance || variant.attribute_budget != allowance || variant.budget != 2)
+			errors += "[path] points [variant.attribute_budget]/[variant.combat_budget]/[variant.budget]"
 		H.skillset.skill_list[SKILL_GUNS] = SKILL_DEMIGOD
 		if(variant.change_point(guns, 1))
 			errors += "[path] exceeded training ceiling"
 		H.skillset.skill_list[SKILL_GUNS] = SKILL_PRIMARIS
-		variant.change_point(guns, 1)
+		H.skillset.skill_list[SKILL_STRENGTH] = SKILL_MASTER
+		var/list/row = H.skillset.get_nano_row(guns, variant, variant.remaining_points("Combat"))
+		if(!row["can_add"] || row["cost"] != allowance || !variant.change_point(guns, 1))
+			errors += "[path] failed full-budget offer"
+		if(variant.remaining_points("Combat") || variant.change_point(guns, 1) || variant.change_point(strength, 1))
+			errors += "[path] overspend or second discount"
+		variant.purchases[strength] = 1
 		variant.review = TRUE
-		if(!variant.commit() || H.get_attribute(SKILL_GUNS) != 27 || variant.commit())
-			errors += "[path] failed single-step commit"
+		if(variant.commit())
+			errors += "[path] confirmed two discounts"
+		variant.review = FALSE
+		variant.purchases -= strength
+		if(!variant.change_point(guns, -1) || variant.remaining_points("Combat") != allowance || !variant.change_point(strength, 1) || variant.change_point(guns, 1))
+			errors += "[path] discount after refund"
+		variant.purchases.Cut()
+		H.skillset.skill_list[SKILL_STRENGTH] = SKILL_BASIC
+		if(!variant.change_point(S, 1) || !variant.change_point(S, 1) || variant.change_point(S, 1) || !variant.change_point(guns, 1) || !variant.change_point(strength, 1))
+			errors += "[path] independent purchases"
+		variant.review = TRUE
+		if(!variant.commit() || H.get_attribute(SKILL_GUNS) != 27 || H.get_attribute(SKILL_STRENGTH) != 7 || H.get_attribute(S.type) != 8 || variant.commit())
+			errors += "[path] mixed confirmation"
 		for(var/datum/skill_buff/antag/purchase in H.skillset.skill_buffs)
 			purchase.remove()
 		qdel(variant)
 	H.skillset.NM = A
-	if(A.change_point(S, 4) || A.change_point(S, -1) || A.change_point(GET_SINGLETON(SKILL_MECH), 1))
-		errors += "jump, unearned refund or perk accepted"
+	if(A.change_point(S, 4) || A.change_point(S, -1) || A.change_point(GET_SINGLETON(SKILL_BUREAUCRACY), 1))
+		errors += "jump, unearned refund or fixed skill accepted"
+	H.skillset.skill_list[S.type] = scaled_rank(8)
 	H.set_attribute_modifier("drain", list(SKILL_COMPUTER = -4))
-	for(var/i = 1 to 5)
+	for(var/i = 1 to 2)
 		if(!A.change_point(S, 1))
 			errors += "purchase [i] failed"
 	if(A.remaining_points() != 0 || A.change_point(S, 1) || A.commit())
 		errors += "overspend or premature commit"
-	if(!A.change_point(S, -1) || A.remaining_points() != 2 || !A.change_point(S, 1))
+	if(!A.change_point(S, -1) || A.remaining_points() != 1 || !A.change_point(S, 1))
 		errors += "refund price"
 	A.review = TRUE
 	H.skillset.skill_list[S.type] = SKILL_TRAINED
 	if(A.commit())
 		errors += "stale price accepted"
-	H.skillset.skill_list[S.type] = SKILL_BASIC
+	H.skillset.skill_list[S.type] = scaled_rank(8)
 	H.remove_attribute_modifier("drain")
 	var/datum/preferences/P = new
 	P.player_setup = new(P)
@@ -4694,32 +5226,35 @@
 	picker.spawn_skills = H.skillset
 	H.skillset.spawn_picker = picker
 	var/datum/preferences/spawn_skills/draft = new
-	draft.points_by_job[J] = 8
+	draft.points_by_job[J] = J.training_pools()
 	picker.pref = draft
 	picker.refresh_training_costs(FALSE)
-	picker.update_skill_value(J, S, SKILL_BASIC + 0.25)
-	if(draft.points_by_job[J] != 7)
-		errors += "job draft price [draft.points_by_job[J]]"
-	if(!A.commit() || A.commit() || A.change_point(S, 1) || H.get_attribute(S.type) != 11 || !H.skill_check(S.type, SKILL_TRAINED))
+	picker.update_skill_value(J, S, scaled_rank(9))
+	if(draft.points_by_job[J]["Skills"] != J.skill_points - 1)
+		errors += "job draft price [draft.points_by_job[J]["Skills"]]"
+	if(!A.commit() || A.commit() || A.change_point(S, 1) || H.get_attribute(S.type) != 10 || !H.skill_check(S.type, SKILL_TRAINED))
 		errors += "confirmed training [H.get_attribute(S.type)] or repeated spending"
-	if(draft.points_by_job[J] != 8 || draft.get_min_skill(J, S) != SKILL_TRAINED + 0.25 || draft.get_level_cost(J, S, SKILL_TRAINED + 0.5) != 2)
+	if(draft.points_by_job[J]["Skills"] != J.skill_points || draft.get_min_skill(J, S) != SKILL_TRAINED || draft.get_level_cost(J, S, SKILL_TRAINED + 0.25) != 2)
 		errors += "both pickers bought the first step"
 	for(var/datum/skill_buff/antag/B in H.skillset.skill_buffs)
 		B.remove()
-	if(draft.get_min_skill(J, S) != SKILL_BASIC)
+	if(draft.get_min_skill(J, S) != scaled_rank(8))
 		errors += "reset left the wrong job floor"
 	qdel(picker)
 	QDEL_NULL(P.player_setup)
 	qdel(P)
-	if(H.get_attribute(S.type) != 6 || !A.can_choose())
+	if(H.get_attribute(S.type) != 8 || !A.can_choose())
 		errors += "reset lost original training"
 	H.skillset.skill_list[S.type] = SKILL_UNSKILLED
-	for(var/i = 1 to 6)
+	for(var/i = 1 to 2)
 		A.change_point(S, 1)
-	var/list/sheet = H.skillset.get_nano_data(FALSE, A, A.remaining_points())
-	if(!length(sheet["skills_by_cat"]) || !findtext(json_encode(sheet), "Machine Lore"))
+	var/list/offer = A.get_data()
+	var/list/sheet = H.skillset.get_nano_data(FALSE, A, offer["balances"])
+	if(!offer["pending"] || offer["balances"]["Skills"] || offer["balances"]["Attributes"] != 2 || offer["balances"]["Combat"] != 2)
+		errors += "antagonist sheet [json_encode(offer["balances"])]"
+	if(length(sheet["skills_by_cat"]) != 3 || sheet["skills_by_cat"][3]["name"] != "Skills" || !findtext(json_encode(sheet), "Machine Lore") || !findtext(json_encode(sheet), "Gun Lore"))
 		errors += "empty antagonist sheet"
-	if(A.remaining_points() || A.change_point(S, 1) || A.purchases[S] != 6)
+	if(A.remaining_points() || A.change_point(S, 1) || A.purchases[S] != 2)
 		errors += "unskilled prices"
 	M.current = null
 	if(A.change_point(S, -1))
@@ -4968,7 +5503,9 @@
 	H.security_recovery = 0
 	H.set_attribute_modifier("security_test", list(SKILL_VIGOR = 30))
 	var/obj/item/projectile/energy/electrode/E = new(site)
-	H.stun_effect_act(0, E.agony, BP_HEAD, E)
+	E.on_hit(H, 0, BP_HEAD)
+	if(H.eye_blurry || !H.shock_blur)
+		errors += "Electrode left [H.eye_blurry] eye blur and [H.shock_blur] shock blur"
 	if(H.poise >= 52 || H.weakened || H.stunned || H.security_recovery)
 		errors += "Resisted electrode left [H.poise] poise, [H.weakened] weakness and [H.stunned] stun"
 	var/obj/item/clothing/suit/armor/grim/catachan/vest = new(site)
@@ -4994,6 +5531,8 @@
 	B.use_before(H, H)
 	if(B.bcell.charge >= charge || H.poise >= before || H.getBruteLoss())
 		errors += "Prod left [B.bcell.charge]/[charge] charge, [H.poise]/[before] poise and [H.getBruteLoss()] brute"
+	if(H.eye_blurry || !H.shock_blur)
+		errors += "Baton left [H.eye_blurry] eye blur and [H.shock_blur] shock blur"
 	var/datum/reagent/capsaicin/condensed/spray = new(H.reagents)
 	var/obj/item/clothing/mask/gas/mask = new(site)
 	H.equip_to_slot_if_possible(mask, slot_wear_mask)
@@ -5034,6 +5573,52 @@
 		fail(english_list(errors))
 	else
 		pass("Security saves matched.")
+	return TRUE
+
+/datum/unit_test/shock_vision
+	name = "COMBAT - Shock vision"
+
+/datum/unit_test/shock_vision/start_test()
+	var/list/errors = list()
+	var/turf/site = get_safe_turf()
+	var/mob/living/carbon/human/H = new(site, SPECIES_HUMAN)
+	var/accuracy = H.ranged_accuracy_mods()
+	var/grapple = H.grapple_penalty()
+	H.stun_effect_act(2, 0, BP_CHEST)
+	if(H.eye_blurry || H.shock_blur != 2 || H.ranged_accuracy_mods() != accuracy - 1 || H.grapple_penalty() != grapple + 1)
+		errors += "Stun left [H.eye_blurry]/[H.shock_blur] blur, [H.ranged_accuracy_mods()]/[accuracy] accuracy and [H.grapple_penalty()]/[grapple] grapple penalty"
+	H.apply_effect(1, EFFECT_EYE_BLUR)
+	H.handle_impaired_vision()
+	if(H.eye_blurry || H.shock_blur != 1 || !H.has_blurred_vision())
+		errors += "Mixed blur recovered to [H.eye_blurry]/[H.shock_blur]"
+	H.handle_impaired_vision()
+	if(H.has_blurred_vision())
+		errors += "Blur persisted at [H.eye_blurry]/[H.shock_blur]"
+	for(var/path in list(/obj/item/projectile/energy/electrode/stunshot, /obj/item/projectile/beam/stun, /obj/item/projectile/beam/stun/lightning, /obj/item/projectile/beam/stun/shock))
+		var/obj/item/projectile/P = new path(site)
+		P.on_hit(H, 100, BP_CHEST)
+		if(H.has_blurred_vision())
+			errors += "Blocked [path] blurred vision"
+		P.on_hit(H, 0, BP_CHEST)
+		if(H.eye_blurry || !H.shock_blur)
+			errors += "[path] left [H.eye_blurry]/[H.shock_blur] blur"
+		H.recover_blur(INFINITY)
+		qdel(P)
+	H.apply_effect(2, EFFECT_EYE_BLUR)
+	H.electrocute_act(8, null, 1, BP_CHEST)
+	if(H.eye_blurry != 2 || !H.shock_blur)
+		errors += "Electrocution left [H.eye_blurry]/[H.shock_blur] blur"
+	H.recover_blur(INFINITY)
+	var/obj/item/projectile/bullet/shotgun/rubber/R = new(site)
+	R.on_hit(H, 0, BP_CHEST)
+	if(!H.eye_blurry || H.shock_blur)
+		errors += "Rubber slug left [H.eye_blurry]/[H.shock_blur] blur"
+	qdel(R)
+	qdel(H)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Vision matched.")
 	return TRUE
 
 /datum/unit_test/nurgle_powers
@@ -5967,6 +6552,67 @@
 		pass("Covered.")
 	return TRUE
 
+/datum/unit_test/creature_encounters
+	name = "Combat - Creature attacks and encounters"
+
+/datum/unit_test/creature_encounters/start_test()
+	var/turf/site = get_safe_turf()
+	var/list/errors = list()
+	var/mob/living/simple_animal/passive/mouse/rat/R = new(site)
+	var/mob/living/simple_animal/passive/mouse/brown/Tom/K = new(site)
+	if(R.ai_holder.hostile || !istype(R.ai_holder, /datum/ai_holder/simple_animal/passive/mouse))
+		errors += "rat AI [R.ai_holder.type]"
+	if(!K.ai_holder.hostile || K.ai_holder.can_breakthrough || K.ai_holder.violent_breakthrough || K.ai_holder.destructive)
+		errors += "Kitten AI [K.ai_holder.type]"
+	var/mob/living/simple_animal/hostile/human/heretic/berserker/B = new(site)
+	var/obj/item/W = B.get_natural_weapon()
+	var/force = W.melee_force() * B.melee_force_multiplier(W) * B.get_melee_size_damage_multiplier()
+	if(force < 40 || force > 45 || B.dodgey != 10 || B.blocky != 20)
+		errors += "Berserker force [force], dodge [B.dodgey], block [B.blocky]"
+	var/mob/living/simple_animal/hostile/hivebot/rapid/bot = new(site)
+	if(!bot.projectiletype)
+		errors += "rapid hivebot lacks projectile"
+	else
+		var/obj/item/projectile/P = new bot.projectiletype(site)
+		bot.configure_projectile(P)
+		if(P.hitchance_mod != initial(P.hitchance_mod) - 3 || P.dispersion != initial(P.dispersion) + 1)
+			errors += "rapid accuracy [P.hitchance_mod], dispersion [P.dispersion]"
+		qdel(P)
+	var/mob/living/carbon/human/H = new(get_step(site, EAST), SPECIES_HUMAN)
+	var/mob/living/simple_animal/hostile/mimic/sleeping/M = new(site)
+	M.creator = weakref(H)
+	if(M.awake || M.ai_holder.list_targets() || M.ai_holder.can_pursue(H))
+		errors += "sleeping mimic active"
+	M.trigger()
+	if(!M.awake || M.ai_holder.can_pursue(H))
+		errors += "awake mimic pursued creator"
+	M.creator = null
+	if(!M.ai_holder.can_pursue(H))
+		errors += "awake mimic ignored stranger"
+	var/mob/living/simple_animal/hostile/giant_spider/nurse/N = new(site)
+	N.poison_chance = 100
+	N.egg_inject_chance = 100
+	H.equip_to_slot_or_del(new /obj/item/clothing/head/helmet(H), slot_head)
+	H.head.item_flags |= ITEM_FLAG_THICKMATERIAL
+	var/obj/item/organ/external/arm = H.get_organ(BP_L_ARM)
+	var/obj/item/organ/external/skull = H.get_organ(BP_HEAD)
+	arm.status |= ORGAN_ROBOTIC
+	N.apply_melee_effects(H, BP_HEAD)
+	N.apply_melee_effects(H, BP_L_ARM)
+	if(H.reagents.has_reagent(N.poison_type) || length(arm.implants) || length(skull.implants))
+		errors += "protected bite injected venom or eggs"
+	arm.status &= ~ORGAN_ROBOTIC
+	N.apply_melee_effects(H, BP_L_ARM)
+	if(!H.reagents.has_reagent(N.poison_type) || !length(arm.implants))
+		errors += "exposed arm missed venom or eggs"
+	for(var/mob/living/subject in list(R, K, B, bot, M, N, H))
+		qdel(subject)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Covered.")
+	return TRUE
+
 /datum/unit_test/wild_daemon_ai
 	name = "Combat - Wild daemon pursuit and host selection"
 
@@ -6057,6 +6703,11 @@
 /datum/unit_test/hotkey_layout/start_test()
 	var/list/errors = list()
 	var/list/actions = hotkey_actions()
+	var/list/legacy = validated_hotkeys(list("drop" = "V", "equip" = "B"))
+	if(actions["timed_defence"][2] != "V" || legacy["drop"] != "V" || legacy["equip"] != "B" || !legacy["timed_defence"] || !length(validated_hotkeys(legacy)))
+		errors += "timed defence conflicts with saved keys"
+	if(length(validated_hotkeys(list("drop" = "V", "timed_defence" = "V"))))
+		errors += "accepted duplicate defence key"
 	var/list/custom = list("biomancy" = "CTRL+1", "help_alt" = "SHIFT+1")
 	var/datum/preferences/settings = new
 	settings.player_setup = new(settings)
@@ -6147,7 +6798,7 @@
 	var/obj/item/storage/backpack/bag = new(site)
 	bag.handle_item_insertion(I, TRUE)
 	I.forceMove(bag)
-	if(I.loc != H || !I.screen_loc)
+	if(I.loc != H || I.screen_loc != ui_mech_hand)
 		errors += "Storage transfer or missing hand display"
 	qdel(bag)
 	H.swap_hand()

@@ -192,10 +192,13 @@
 	if(volume)
 		remove_self(removed)
 
-// Pills and drinks draw from the same reserve, even across separate doses.
+// A remedy can treat several wounds or organs in the same pass.
 /mob/living/carbon
 	var/oral_healing_remaining = 1
-	var/last_oral_healing = 0
+	var/secondary_oral_healing_remaining = 0.5
+	var/last_oral_healing
+	var/primary_oral_remedy
+	var/secondary_oral_remedy
 
 /datum/reagent
 	var/bypass_oral_healing_cap = FALSE // Reserved for archeotech medicines.
@@ -209,11 +212,26 @@
 		return amount
 	if(amount <= 0 || damage <= 0)
 		return 0
-	var/available = min(1, M.oral_healing_remaining + (world.time - M.last_oral_healing) / (5 SECONDS))
-	var/healing = min(available, amount, damage)
-	M.oral_healing_remaining = available - healing
-	M.last_oral_healing = world.time
-	return healing
+	if(isnull(M.last_oral_healing) || M.last_oral_healing != world.time)
+		var/refill = (world.time - M.last_oral_healing) / (5 SECONDS)
+		M.oral_healing_remaining = min(1, M.oral_healing_remaining + refill)
+		M.secondary_oral_healing_remaining = min(0.5, M.secondary_oral_healing_remaining + refill * 0.5)
+		M.last_oral_healing = world.time
+		M.primary_oral_remedy = type
+		M.secondary_oral_remedy = null
+
+	if(type == M.primary_oral_remedy)
+		var/healing = min(M.oral_healing_remaining, amount, damage)
+		M.oral_healing_remaining -= healing
+		return healing
+
+	if(!M.secondary_oral_remedy)
+		M.secondary_oral_remedy = type
+	if(type != M.secondary_oral_remedy)
+		return 0
+	var/secondary_healing = min(M.secondary_oral_healing_remaining, amount * 0.5, damage)
+	M.secondary_oral_healing_remaining -= secondary_healing
+	return secondary_healing
 
 /datum/reagent/proc/heal_wounds(mob/living/carbon/M, brute, burn, affect_robo = FALSE)
 	if(limited_oral_healing())

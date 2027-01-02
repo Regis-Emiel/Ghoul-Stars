@@ -11,7 +11,7 @@
 	var/obj/aura/personal_shield/device/shield
 
 	VAR_PRIVATE/currently_stored_power = 0
-	VAR_PRIVATE/max_stored_power = 3000
+	VAR_PROTECTED/max_stored_power = 3000
 	VAR_PRIVATE/restored_power_per_tick = 5
 	VAR_PRIVATE/enable_when_powered = FALSE
 
@@ -109,11 +109,16 @@
 	update_icon()
 
 /obj/item/device/personal_shield/dropped(mob/user)
+	enable_when_powered = FALSE
 	turn_off()
 	. = ..()
 
+/obj/item/device/personal_shield/proc/valid_shield_slot(slot)
+	return slot == slot_belt || slot == slot_l_hand || slot == slot_r_hand
+
 /obj/item/device/personal_shield/equipped(mob/user, slot)
-	if(slot != slot_belt && slot != slot_l_hand && slot != slot_r_hand)
+	if(!valid_shield_slot(slot))
+		enable_when_powered = FALSE
 		turn_off()
 	. = ..()
 
@@ -127,9 +132,12 @@
 	..()
 
 
+/obj/item/device/personal_shield/proc/can_deploy(mob/user)
+	return TRUE
+
 /obj/item/device/personal_shield/proc/turn_on(mob/user)
 	enable_when_powered = FALSE
-	if(shield || open || !user)
+	if(shield || open || !user || !can_deploy(user))
 		return
 	if(!power_cell)
 		to_chat(user, SPAN_WARNING("\The [src] doesn't have a power supply."))
@@ -159,6 +167,12 @@
 		toggle(user)
 		return TRUE
 	return ..()
+
+/obj/item/device/personal_shield/proc/discharge_field(restart)
+	currently_stored_power = 0
+	enable_when_powered = restart
+	turn_off()
+	START_PROCESSING(SSobj, src)
 
 /obj/item/device/personal_shield/proc/take_charge()
 	if(!actual_take_charge())
@@ -195,6 +209,66 @@
 		SetName("activated [initial(name)]")
 	else
 		SetName(initial(name))
+
+/obj/item/device/personal_shield/mv4
+	name = "MV4 shield drone"
+	desc = "An unarmed Tau drone with a field generator slung beneath its armoured disc."
+	icon = 'icons/map_project/port/tau_trade.dmi'
+	icon_state = "mv4"
+	slot_flags = SLOT_BELT | SLOT_POCKET
+	max_stored_power = 750
+	shield_power_cost = 250
+	shield_type = /obj/aura/personal_shield/device/mv4
+
+/obj/item/device/personal_shield/mv4/examine(mob/user, distance)
+	. = ..()
+	to_chat(user, SPAN_NOTICE("Alt-click the controller in your pocket or on your belt to deploy or recall the drone."))
+
+/obj/item/device/personal_shield/mv4/emp_act(severity)
+	discharge_field(FALSE)
+	return ..()
+
+/obj/item/device/personal_shield/mv4/on_update_icon()
+	return
+
+/obj/item/device/personal_shield/mv4/valid_shield_slot(slot)
+	return slot == slot_l_store || slot == slot_r_store || ..()
+
+/obj/item/device/personal_shield/mv4/can_deploy(mob/living/carbon/human/user)
+	if(!istype(user) || loc != user || !valid_shield_slot(user.get_inventory_slot(src)))
+		return FALSE
+	if(user.species.name == SPECIES_TAU || user.skill_check(SKILL_DEVICES, SKILL_EXPERIENCED))
+		return TRUE
+	to_chat(user, SPAN_WARNING("You can't make sense of the drone controls."))
+	return FALSE
+
+/obj/aura/personal_shield/device/mv4
+	name = "MV4 shield drone"
+	icon = 'icons/map_project/port/tau_trade.dmi'
+	icon_state = "mv4"
+	layer = ABOVE_HUMAN_LAYER
+	mouse_opacity = 0
+	pixel_x = 17
+	pixel_y = 14
+
+/obj/aura/personal_shield/device/mv4/added_to(mob/living/L)
+	..()
+	transform = matrix().Scale(0.7)
+	vis_flags = VIS_INHERIT_DIR
+	L.vis_contents += src
+
+/obj/aura/personal_shield/device/mv4/removed()
+	user.vis_contents -= src
+	..()
+
+/obj/aura/personal_shield/device/mv4/aura_check_bullet(obj/item/projectile/proj, def_zone)
+	if(proj.firer == user)
+		return EMPTY_BITFIELD
+	if(proj.naval_shot || proj.shield_impact_damage(shield) >= 60)
+		user.visible_message(SPAN_WARNING("\The [user]'s drone flashes as its field collapses!"))
+		shield.discharge_field(TRUE)
+		return EMPTY_BITFIELD
+	return ..()
 
 /obj/item/rig_module/personal_shield
 	name = "hardsuit energy shield"

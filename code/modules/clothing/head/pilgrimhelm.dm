@@ -675,6 +675,7 @@
 	)
 
 /obj/item/clothing/head/helmet/pilgrimhelm/poweredhelm/militarum
+	min_pressure_protection = 0
 	name = "Militarum field power helm"
 	default_quality = QUALITY_MASTERWORK
 	desc = "An olive drab helm with amber lenses and a respirator set deep in the jaw."
@@ -707,6 +708,7 @@
 	)
 
 /obj/item/clothing/head/helmet/pilgrimhelm/poweredhelm/berserker
+	min_pressure_protection = 0
 	name = "xenos power helmet"
 	default_quality = QUALITY_MASTERWORK
 	icon = 'icons/obj/clothing/obj_head.dmi'
@@ -755,6 +757,7 @@
 	)
 
 /obj/item/clothing/head/helmet/pilgrimhelm/xenos/power
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "xenos power armour helmet"

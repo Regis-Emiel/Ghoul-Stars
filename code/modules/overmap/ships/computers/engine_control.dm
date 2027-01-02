@@ -5,7 +5,7 @@
 	icon_keyboard = "tech_key"
 	icon_screen = "engines"
 	machine_name = "engine control console"
-	machine_desc = "Allows remote control of a spacecraft's gas thrusters, and displays information about remaining fuel."
+	machine_desc = "Controls the ship's ion thrusters and displays their power and thrust status."
 	var/display_state = "status"
 
 /obj/machinery/computer/ship/engines/ui_interact(mob/user, ui_key = "main", datum/nanoui/ui = null, force_open = 1)

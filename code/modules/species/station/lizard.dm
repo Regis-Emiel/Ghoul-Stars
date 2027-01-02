@@ -23,6 +23,9 @@
 	slowdown = -0.35
 	projectile_evasion = 0.6
 	total_health = 220
+	trauma_survival = 100 SECONDS
+	arrest_survival = 65 SECONDS
+	exsanguination_survival = 35 SECONDS
 	brute_mod = 0.62
 	burn_mod = 0.75
 	stun_mod = 0.65

@@ -7,15 +7,20 @@ GLOBAL_LIST_EMPTY(banned_ruin_ids)
 		if(initial(banned_type.id))
 			banned_ids |= initial(banned_type.id)
 
-/datum/map_template/ruin/proc/can_place_at(turf/center, allowed_area)
+/datum/map_template/ruin/proc/can_place_at(turf/center, allowed_area, prefer_open = FALSE)
 	if(!center || (center.turf_flags & TURF_FLAG_NORUINS) || !istype(get_area(center), allowed_area))
 		return FALSE
+	if(istype(get_area(center), /area/exoplanet/mountain_pass))
+		return foothill_site_open(center)
+	var/obj/overmap/visitable/sector/exoplanet/P = planet_for_level(center.z)
+	if(ispath(P?.surface_layout_type, /datum/surface_layout/template) && (center.z in P.map_z))
+		return open_surface_site(center, allowed_area, prefer_open)
 	for(var/turf/check in get_affected_turfs(center, TRUE))
 		if((check.turf_flags & TURF_FLAG_NORUINS) || !istype(get_area(check), allowed_area))
 			return FALSE
 	return TRUE
 
-/proc/seedRuins(list/zlevels, budget, list/potentialRuins, allowed_area = /area/space, maxx = world.maxx, maxy = world.maxy, ensure_placement = FALSE)
+/proc/seedRuins(list/zlevels, budget, list/potentialRuins, allowed_area = /area/space, maxx = world.maxx, maxy = world.maxy, ensure_placement = FALSE, list/cave_entrances)
 	if (!length(zlevels))
 		UNLINT(WARNING("No Z levels provided - Not generating ruins"))
 		return
@@ -68,10 +73,21 @@ GLOBAL_LIST_EMPTY(banned_ruin_ids)
 			continue
 
 		var/turf/choice
-		for(var/attempts = 20, attempts > 0, --attempts)
+		var/cave_dungeon = cave_entrances && (ruin.handcrafted_dungeon || istype(ruin, /datum/map_template/ruin/exoplanet/monasterium))
+		if(cave_dungeon)
+			for(var/turf/center in shuffle(cave_entrances))
+				if(ruin.foothill_site_open(center, /area/exoplanet/mountain_caves))
+					choice = center
+					break
+			if(!choice)
+				available -= ruin
+				continue
+		for(var/attempts = 20, !choice && attempts > 0, --attempts)
 			var/z = pick(zlevels)
 			var/turf/spot = locate(rand(width, maxx - width), rand(height, maxy - height), z)
-			if(ruin.can_place_at(spot, allowed_area))
+			if(attempts > 10 && (ruin.handcrafted_dungeon || ruin.spawn_cost >= 3) && istype(get_area(spot), /area/exoplanet/mountain_pass))
+				spot = locate(round((spot.x + maxx / 2) / 2), round((spot.y + maxy / 2) / 2), z)
+			if(ruin.can_place_at(spot, allowed_area, attempts > 10))
 				choice = spot
 				break
 
@@ -94,6 +110,8 @@ GLOBAL_LIST_EMPTY(banned_ruin_ids)
 		if(!load_ruin(choice, ruin))
 			available -= ruin
 			continue
+		if(cave_dungeon)
+			ruin.clear_foothill_site(choice, /turf/simulated/floor/exoplanet/pass/cave)
 		selected += ruin
 		if (ruin.spawn_cost > 0)
 			ruin_budget -= ruin.spawn_cost
@@ -112,12 +130,19 @@ GLOBAL_LIST_EMPTY(banned_ruin_ids)
 /proc/load_ruin(turf/central_turf, datum/map_template/template)
 	if(!template)
 		return FALSE
+	var/foothills = istype(get_area(central_turf), /area/exoplanet/mountain_pass)
 	for(var/i in template.get_affected_turfs(central_turf, 1))
 		var/turf/T = i
 		for(var/mob/living/simple_animal/monster in T)
 			qdel(monster)
 	if(!template.load(central_turf, centered = TRUE))
 		return FALSE
+	if(foothills)
+		template.clear_foothill_site(central_turf)
+	else
+		var/obj/overmap/visitable/sector/exoplanet/P = planet_for_level(central_turf.z)
+		if(ispath(P?.surface_layout_type, /datum/surface_layout/template) && (central_turf.z in P.map_z))
+			template.clear_surface_perimeter(central_turf, P.planetary_area)
 	var/datum/map_template/ruin = template
 	if(istype(ruin))
 		new /obj/landmark/ruin(central_turf, ruin)

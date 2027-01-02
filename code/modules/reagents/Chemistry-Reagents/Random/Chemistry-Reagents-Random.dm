@@ -121,7 +121,7 @@ GLOBAL_LIST_INIT(random_chem_interaction_blacklist, list(
 		dat += "You analyze the strange liquid. Based on the readings, you are skeptical that this is safe to drink."
 	else
 		dat += "The readings suggest the chemical may be of alien origin."
-		var/sci_skill = user.get_skill_value(SKILL_SCIENCE)
+		var/sci_skill = user.get_skill_value(SKILL_DEVICES)
 		var/beneficial
 		var/harmful
 		var/list/effect_descs = list()

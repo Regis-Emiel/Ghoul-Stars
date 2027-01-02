@@ -4,6 +4,7 @@
 	prefix = "maps/random_ruins/exoplanet_ruins/"
 	var/list/ruin_tags
 
+#include "caves/caves.dm"
 #include "fieldworks/fieldworks.dm"
 #include "zygote/zygote.dm"
 

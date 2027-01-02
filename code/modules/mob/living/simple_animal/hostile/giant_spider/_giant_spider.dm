@@ -100,19 +100,13 @@ GLOBAL_VAR_INIT(SPIDER_COUNT, 0)
 	z_flags |= ZMM_MANGLE_PLANES
 
 
-/mob/living/simple_animal/hostile/giant_spider/apply_melee_effects(atom/A)
-	if(isliving(A))
-		var/mob/living/L = A
-		if(L.reagents)
-			var/target_zone = pick(BP_CHEST,BP_CHEST,BP_CHEST,BP_L_LEG,BP_R_LEG,BP_L_ARM,BP_R_ARM,BP_HEAD)
-			if(L.can_inject(src, null, target_zone))
-				inject_poison(L, target_zone)
+/mob/living/simple_animal/hostile/giant_spider/apply_melee_effects(atom/A, hit_zone)
+	var/mob/living/L = A
+	if(istype(L) && L.reagents && !L.isSynthetic() && L.can_inject(null, hit_zone) == CAN_INJECT)
+		inject_poison(L, hit_zone)
 
 // Does actual poison injection, after all checks passed.
 /mob/living/simple_animal/hostile/giant_spider/proc/inject_poison(mob/living/L, target_zone)
-	if (isSynthetic())
-		return
-
 	if(prob(poison_chance))
 		to_chat(L, SPAN_WARNING("You feel a tiny prick."))
 		L.reagents.add_reagent(poison_type, poison_per_bite)

@@ -59,6 +59,8 @@
 		if(QDELETED(A))
 			continue
 		var/soy = A.type == /datum/reagent/imperial_soylent
+		if(soy && !accepts_soylent)
+			continue
 		var/rate = 1
 		if(A.type == /datum/reagent/fuel)
 			rate = 3
@@ -77,7 +79,7 @@
 	return loaded
 
 /obj/machinery/chemical_dispenser/proc/print_starch()
-	if(!formulae || !anchored || !operable() || soylent < 18 || biofuel < 2)
+	if(!accepts_soylent || !formulae || !anchored || !operable() || soylent < 18 || biofuel < 2)
 		return FALSE
 	soylent -= 18
 	biofuel -= 2
@@ -121,6 +123,7 @@
 	obj_flags = OBJ_FLAG_ANCHORABLE | OBJ_FLAG_ROTATABLE | OBJ_FLAG_CAN_TABLE
 	var/biofuel = 0
 	var/soylent = 0
+	var/produces_soylent = TRUE
 	var/reserve_limit = 2000
 
 /obj/machinery/biomass_reclaimer/on_update_icon()
@@ -133,8 +136,12 @@
 
 /obj/machinery/biomass_reclaimer/examine(mob/user)
 	. = ..()
+	if(!produces_soylent)
+		to_chat(user, "The vat holds [biofuel] of [reserve_limit] units of biofuel. Use an open beaker to draw fuel. Feeding a corpse into the hopper destroys it permanently.")
+		return
 	to_chat(user, "The gauges read [biofuel] units of biofuel and [soylent] of Imperial Soylent. Each vat holds [reserve_limit].")
-	to_chat(user, "Feed it cuttings, produce, meat or organic organs. Drag a dead body onto the hopper to render it permanently. Only human corpses yield Imperial Soylent. Use an open beaker to draw from a vat.")
+	to_chat(user, "Feed it meat, detached organic organs, cuttings or harvested crops. Insert a botanical satchel to process its produce. Drag nearby guts onto the hopper for biofuel.")
+	to_chat(user, "Dragging a corpse onto the hopper and confirming will destroy it permanently. Only human corpses yield Imperial Soylent. Use an open beaker to draw from a vat.")
 
 /obj/machinery/biomass_reclaimer/proc/fuel_value(obj/item/I)
 	if(istype(I, /obj/item/reagent_containers/food/snacks/fish))
@@ -154,6 +161,7 @@
 		/obj/item/reagent_containers/food/snacks/shellfish,
 		/obj/item/reagent_containers/food/snacks/xenomeat,
 		/obj/item/reagent_containers/food/snacks/bearmeat,
+		/obj/item/reagent_containers/food/snacks/organ,
 		/obj/item/reagent_containers/food/snacks/spider
 	)
 	if(is_type_in_list(I, meats))
@@ -173,13 +181,37 @@
 	update_icon()
 	return units
 
+/obj/machinery/biomass_reclaimer/proc/reclaim(atom/movable/material, yield)
+	biofuel += yield
+	use_power_oneoff(100)
+	qdel(material)
+
+
 /obj/machinery/biomass_reclaimer/use_tool(obj/item/W, mob/living/user, list/click_params)
 	if(!anchored || !operable())
 		return ..()
 	if(istype(W, /obj/item/reagent_containers/glass))
-		var/choice = input(user, "Biofuel [biofuel], Imperial Soylent [soylent].", "Draw from vat") as null|anything in list("Biofuel", "Imperial Soylent")
+		var/choice = "Biofuel"
+		if(produces_soylent)
+			choice = input(user, "Biofuel [biofuel], Imperial Soylent [soylent].", "Draw from vat") as null|anything in list("Biofuel", "Imperial Soylent")
 		if(choice && !QDELETED(src) && user.use_sanity_check(src, W) && W.loc == user && !draw_product(W, choice == "Imperial Soylent"))
 			to_chat(user, SPAN_WARNING("Check the power, vat level and beaker."))
+		return TRUE
+	if(istype(W, /obj/item/storage/plants) && W.loc == user)
+		var/obj/item/storage/plants/bag = W
+		var/total = 0
+		for(var/obj/item/reagent_containers/food/snacks/grown/crop in bag.contents.Copy())
+			var/units = fuel_value(crop)
+			if(biofuel + units > reserve_limit)
+				to_chat(user, SPAN_WARNING("Drain some biofuel first."))
+				break
+			if(units && bag.remove_from_storage(crop, src, TRUE))
+				reclaim(crop, units)
+				total += units
+		if(total)
+			bag.finish_bulk_removal()
+			update_icon()
+			to_chat(user, SPAN_NOTICE("The reclaimer yields [total] units of biofuel."))
 		return TRUE
 	var/yield = fuel_value(W)
 	if(!yield)
@@ -188,9 +220,7 @@
 		to_chat(user, SPAN_WARNING("Drain some biofuel first."))
 		return TRUE
 	if(W.loc == user && user.unEquip(W, src))
-		biofuel += yield
-		use_power_oneoff(100)
-		qdel(W)
+		reclaim(W, yield)
 		update_icon()
 		to_chat(user, SPAN_NOTICE("The reclaimer yields [yield] units of biofuel."))
 	return TRUE
@@ -215,7 +245,7 @@
 	var/soy = 0
 	if(ishuman(body))
 		var/mob/living/carbon/human/remains = body
-		if(remains.species.name in HUMAN_SPECIES)
+		if(produces_soylent && (remains.species.name in HUMAN_SPECIES))
 			soy = 180
 	if(biofuel + yield > reserve_limit || soylent + soy > reserve_limit)
 		to_chat(user, SPAN_WARNING("Drain the vats first."))
@@ -234,8 +264,22 @@
 	update_icon()
 	return TRUE
 
-/obj/machinery/biomass_reclaimer/MouseDrop_T(mob/living/body, mob/living/user)
-	if(!istype(body) || !istype(user) || !CanMouseDrop(body, user) || !anchored || !operable() || !body_yield(body))
+/obj/machinery/biomass_reclaimer/MouseDrop_T(atom/movable/dropped, mob/living/user)
+	if(!istype(user) || QDELETED(dropped) || !CanMouseDrop(dropped, user) || !anchored || !operable())
+		return
+	if(istype(dropped, /obj/decal/cleanable/blood/gibs))
+		if(istype(dropped, /obj/decal/cleanable/blood/gibs/robot) || !isturf(dropped.loc) || !dropped.Adjacent(src))
+			return
+		var/units = 15
+		if(biofuel + units > reserve_limit)
+			to_chat(user, SPAN_WARNING("Drain some biofuel first."))
+			return
+		reclaim(dropped, units)
+		update_icon()
+		to_chat(user, SPAN_NOTICE("The reclaimer yields [units] units of biofuel."))
+		return TRUE
+	var/mob/living/body = dropped
+	if(!istype(body) || !body_yield(body))
 		return
 	if(!body.Adjacent(src))
 		to_chat(user, SPAN_WARNING("Move the body beside the hopper first."))

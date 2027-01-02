@@ -30,21 +30,11 @@
 /obj/structure/closet/secure_closet/decktech/WillContain()
 	return list(
 		/obj/item/device/radio/headset/headset_cargo,
-		/obj/item/device/radio/headset/headset_cargo/alt,
 		/obj/item/clothing/gloves/thick,
 		/obj/item/clothing/suit/armor/grim/storage/hazardvest,
-		/obj/item/clothing/accessory/storage/webbing_large,
-		/obj/item/storage/belt/utility/atmostech,
 		/obj/item/hand_labeler,
-		/obj/item/material/clipboard,
-		/obj/item/folder/yellow,
 		/obj/item/stack/package_wrap/cargo_wrap,
 		/obj/item/marshalling_wand,
-		/obj/item/marshalling_wand,
-		/obj/item/storage/belt/general,
-		/obj/item/stamp/cargo,
-		/obj/item/stamp/denied,
-		/obj/item/storage/backpack/dufflebag,
 		/obj/item/clothing/head/deckcrew
 	)
 
@@ -56,24 +46,12 @@
 /obj/structure/closet/secure_closet/deckofficer/WillContain()
 	return list(
 		/obj/item/device/radio/headset/headset_deckofficer,
-		/obj/item/device/radio/headset/headset_deckofficer/alt,
 		/obj/item/clothing/gloves/thick,
 		/obj/item/clothing/glasses/meson,
-		/obj/item/clothing/glasses/sunglasses,
 		/obj/item/clothing/suit/armor/grim/storage/hazardvest,
-		/obj/item/clothing/accessory/storage/brown_vest,
-		/obj/item/storage/belt/utility/full,
-		/obj/item/hand_labeler,
 		/obj/item/material/clipboard,
-		/obj/item/folder/yellow,
-		/obj/item/stack/package_wrap/cargo_wrap,
-		/obj/item/device/flash,
 		/obj/item/device/megaphone,
-		/obj/item/device/holowarrant,
-		/obj/item/clothing/suit/armor/grim/light/sol,
 		/obj/item/device/binoculars,
-		/obj/item/storage/belt/general,
-		/obj/item/storage/backpack/dufflebag,
 		/obj/item/clothing/head/deckcrew/blue
 	)
 
@@ -84,22 +62,14 @@
 
 /obj/structure/closet/secure_closet/prospector/WillContain()
 	return list(
-		/obj/item/clothing/accessory/storage/brown_vest,
 		/obj/item/clothing/mask/gas/half,
 		/obj/item/clothing/gloves/thick,
 		/obj/item/clothing/shoes/workboots,
 		/obj/item/device/radio/headset/headset_mining,
-		/obj/item/device/radio/headset/headset_mining/alt,
 		/obj/item/device/flashlight/lantern,
 		/obj/item/shovel,
 		/obj/item/pickaxe,
-		/obj/item/crowbar,
-		/obj/item/wrench,
 		/obj/item/storage/ore,
 		/obj/item/device/scanner/mining,
-		/obj/item/device/gps,
-		/obj/item/device/radio,
-		/obj/item/clothing/glasses/material,
-		/obj/item/clothing/glasses/meson,
-		/obj/item/storage/backpack/dufflebag/eng
+		/obj/item/clothing/glasses/meson
 	)

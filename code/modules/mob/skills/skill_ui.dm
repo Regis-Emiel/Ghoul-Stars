@@ -24,7 +24,7 @@
 	if(!skillset)
 		return
 	var/list/extra = get_data()
-	var/list/data = skillset.get_nano_data(hide_unskilled, extra["can_choose"] ? src : null, extra["remaining"], istype(src, /datum/nano_module/skill_ui/admin))
+	var/list/data = skillset.get_nano_data(hide_unskilled, extra["can_choose"] ? src : null, extra["balances"], istype(src, /datum/nano_module/skill_ui/admin))
 	data += extra
 
 	ui = SSnano.try_update_ui(user, src, ui_key, ui, data, force_open)
@@ -50,7 +50,7 @@
 /datum/nano_module/skill_ui/proc/get_data()
 	return list()
 
-/datum/skillset/proc/get_nano_data(hide_unskilled, datum/nano_module/skill_ui/antag/picker, remaining, admin = FALSE)
+/datum/skillset/proc/get_nano_data(hide_unskilled, datum/nano_module/skill_ui/antag/picker, list/balances, admin = FALSE)
 	. = list()
 	.["name"] = owner.real_name
 	.["job"] = owner.mind?.assigned_role || ""
@@ -67,25 +67,34 @@
 
 	var/list/skill_data = list()
 	if(!admin)
-		var/list/attributes = list()
-		for(var/path in sheet_attributes())
-			attributes += list(get_nano_row(GET_SINGLETON(path), picker, remaining))
-		skill_data += list(list("name" = "Attributes", "skills" = attributes))
+		var/list/groups = sheet_groups()
+		for(var/pool in groups)
+			var/list/rows = list()
+			var/left = balances?[pool]
+			for(var/path in groups[pool])
+				rows += list(get_nano_row(GET_SINGLETON(path), picker, left))
+			skill_data += list(list("name" = pool, "skills" = rows))
+	if(picker)
+		var/list/rows = list()
+		for(var/singleton/hierarchy/skill/S in alphabetical_training_skills())
+			if(!S.prerequisites)
+				rows += list(get_nano_row(S, picker, balances?["Skills"]))
+		skill_data += list(list("name" = "Skills", "skills" = rows))
+		.["skills_by_cat"] = skill_data
+		return .
 	var/singleton/hierarchy/skill/skill = GET_SINGLETON(/singleton/hierarchy/skill)
 	for(var/singleton/hierarchy/skill/V in skill.children)
 		var/list/skill_cat = list()
 		skill_cat["name"] = V.name
 		var/list/skills_in_cat = list()
 		for(var/singleton/hierarchy/skill/S in V.children)
-			if(picker && !S.trainable)
+			if(!admin && S.training_pool() != "Skills")
 				continue
-			if(!admin && (S.type in sheet_attributes()))
+			if(hide_unskilled && owner.get_attribute(S.type) <= RANK_SCORE(SKILL_MIN))
 				continue
-			if(!picker && hide_unskilled && owner.get_attribute(S.type) <= RANK_SCORE(SKILL_MIN))
-				continue
-			skills_in_cat += list(get_nano_row(S, picker, remaining, admin))
+			skills_in_cat += list(get_nano_row(S, admin = admin))
 			for(var/singleton/hierarchy/skill/perk in S.children)
-				if(!picker && (!hide_unskilled || get_value(perk.type) > SKILL_MIN))
+				if(!hide_unskilled || get_value(perk.type) > SKILL_MIN)
 					skills_in_cat += list(get_nano_row(perk, admin = admin))
 		if(length(skills_in_cat))
 			skill_cat["skills"] = skills_in_cat
@@ -118,6 +127,7 @@
 			skill_item["start"] = base
 			skill_item["added"] = added
 			skill_item["cost"] = price
+			skill_item["pool"] = S.training_pool()
 			skill_item["spent"] = picker.purchase_cost(S, base, added)
 			skill_item["can_add"] = price && price <= remaining
 		return skill_item
@@ -154,19 +164,24 @@ The generic antag version.
 */
 /datum/nano_module/skill_ui/antag
 	template = "skill_ui_antag.tmpl"
-	var/budget = 6
+	var/attribute_budget = 2
+	var/combat_budget = 2
+	var/budget = 2
 	var/list/purchases = list()
 	var/review = FALSE
 	var/revision = 1
 
 /datum/nano_module/skill_ui/antag/station
-	budget = 4
+	attribute_budget = 1
+	combat_budget = 1
 
 /datum/nano_module/skill_ui/antag/rene
-	budget = 4
+	attribute_budget = 1
+	combat_budget = 1
 
 /datum/nano_module/skill_ui/antag/station/offstation
-	budget = 6
+	attribute_budget = 2
+	combat_budget = 2
 
 /datum/skill_buff/antag
 	limit = 1
@@ -175,19 +190,35 @@ The generic antag version.
 	var/mob/M = skillset?.owner
 	return M && M.skillset == skillset && skillset.NM == src && skillset.skills_transferable && M.mind?.current == M && !M.too_many_buffs(/datum/skill_buff/antag)
 
-// An untouched allowance can always buy one legal step.
+/datum/nano_module/skill_ui/antag/proc/pool_budget(pool)
+	switch(pool)
+		if("Attributes")
+			return attribute_budget
+		if("Combat")
+			return combat_budget
+	return budget
+
+// Only one pool can discount a step that would otherwise exceed its entire allowance.
+/datum/nano_module/skill_ui/antag/proc/can_discount(singleton/hierarchy/skill/S)
+	for(var/singleton/hierarchy/skill/other in purchases)
+		if(other == S)
+			continue
+		if(other.training_pool() == S.training_pool() || other.point_price(skillset.base_score(other.type)) > pool_budget(other.training_pool()))
+			return FALSE
+	return TRUE
+
 /datum/nano_module/skill_ui/antag/proc/next_price(singleton/hierarchy/skill/S, score)
 	if(!S.trainable || score >= RANK_SCORE(S.training_cap))
 		return 0
 	var/price = S.point_price(score)
-	return length(purchases) ? price : min(price, budget)
+	return !purchases[S] && can_discount(S) ? min(price, pool_budget(S.training_pool())) : price
 
 /datum/nano_module/skill_ui/antag/proc/purchase_cost(singleton/hierarchy/skill/S, start, count)
 	var/cost = S.training_cost(start, start + count)
-	return count == 1 && length(purchases) == 1 ? min(cost, budget) : cost
+	return count == 1 && can_discount(S) ? min(cost, pool_budget(S.training_pool())) : cost
 
-/datum/nano_module/skill_ui/antag/proc/remaining_points()
-	. = budget
+/datum/nano_module/skill_ui/antag/proc/remaining_points(pool = "Skills")
+	. = pool_budget(pool)
 	for(var/entry in purchases)
 		var/singleton/hierarchy/skill/S = entry
 		var/count = purchases[entry]
@@ -196,7 +227,8 @@ The generic antag version.
 		var/start = skillset.base_score(S.type)
 		if(start + count > RANK_SCORE(S.training_cap))
 			return -1
-		. -= purchase_cost(S, start, count)
+		if(S.training_pool() == pool)
+			. -= purchase_cost(S, start, count)
 
 // Prices always follow permanent training. Equipment and drains cannot discount a purchase.
 /datum/nano_module/skill_ui/antag/proc/change_point(singleton/hierarchy/skill/S, delta)
@@ -206,7 +238,7 @@ The generic antag version.
 	var/score = skillset.base_score(S.type) + count
 	if(delta > 0)
 		var/price = next_price(S, score)
-		if(price <= 0 || price > remaining_points())
+		if(price <= 0 || price > remaining_points(S.training_pool()))
 			return FALSE
 	else if(!count)
 		return FALSE
@@ -216,8 +248,17 @@ The generic antag version.
 		purchases -= S
 	return TRUE
 
+/datum/nano_module/skill_ui/antag/proc/valid_purchase(list/balances)
+	if(!length(purchases))
+		return FALSE
+	for(var/pool in list("Attributes", "Combat", "Skills"))
+		var/left = balances ? balances[pool] : remaining_points(pool)
+		if(left < 0)
+			return FALSE
+	return TRUE
+
 /datum/nano_module/skill_ui/antag/proc/commit()
-	if(!review || !can_choose() || !length(purchases) || remaining_points() < 0)
+	if(!review || !can_choose() || !valid_purchase())
 		return FALSE
 	var/list/buff = list()
 	for(var/singleton/hierarchy/skill/S in purchases)
@@ -231,11 +272,14 @@ The generic antag version.
 /datum/nano_module/skill_ui/antag/get_data()
 	. = ..()
 	.["can_choose"] = can_choose()
+	var/list/balances = list("Attributes" = remaining_points("Attributes"), "Combat" = remaining_points("Combat"), "Skills" = remaining_points())
+	.["balances"] = balances
+	.["attribute_budget"] = attribute_budget
+	.["combat_budget"] = combat_budget
 	.["budget"] = budget
-	.["remaining"] = remaining_points()
 	.["review"] = review
 	.["revision"] = revision
-	.["pending"] = length(purchases)
+	.["pending"] = valid_purchase(balances)
 
 /datum/nano_module/skill_ui/antag/Topic(href, href_list)
 	if(..())
@@ -252,7 +296,7 @@ The generic antag version.
 		var/singleton/hierarchy/skill/S = locate(href_list["adjust"])
 		if(!istype(S) || !(href_list["delta"] in list("1", "-1")) || !change_point(S, text2num(href_list["delta"])))
 			return 1
-	else if(href_list["review"] && length(purchases) && remaining_points() >= 0)
+	else if(href_list["review"] && valid_purchase())
 		review = TRUE
 	else if(href_list["edit"])
 		review = FALSE

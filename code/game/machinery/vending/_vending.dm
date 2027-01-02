@@ -76,6 +76,7 @@
 	///Maximum number of randomly generated antag items. Default of 1 so it is usually only 0 or 1. This var is used as exceptions when large amounts of ammo needs to be randomly spawned.
 	var/antagrandom = 1
 
+	var/initial_stock_limit = 5
 	var/list/product_records = list()
 	var/product_slogans = "" //String of slogans spoken out loud, separated by semicolons
 	var/antag_slogans = ""
@@ -125,7 +126,7 @@
 			continue
 		var/key = "[product.category]"
 		if (isnull(remaining[key]))
-			remaining[key] = product.category == VENDOR_CATEGORY_NORMAL ? 5 : 1
+			remaining[key] = product.category == VENDOR_CATEGORY_NORMAL ? initial_stock_limit : 1
 		product.amount = remaining[key] > 0 ? 1 : 0
 		remaining[key] -= product.amount
 	update_icon()

@@ -173,7 +173,7 @@ GLOBAL_LIST_INIT(surgery_tool_exception_cache, new)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		penalty += round(H.shock_stage / 20)
-		if(H.eye_blurry)
+		if(H.has_blurred_vision())
 			penalty += 2
 		if(H.eye_blind)
 			penalty += 6

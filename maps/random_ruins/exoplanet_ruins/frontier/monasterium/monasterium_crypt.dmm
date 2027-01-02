@@ -5035,7 +5035,7 @@
 	},
 /area/monasterium_crypt)
 "lA" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/a,
 /turf/simulated/floor/monasterium{
 	dir = 1
 	},
@@ -5047,28 +5047,28 @@
 	},
 /area/monasterium_crypt)
 "lC" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/a,
 /obj/effect/floor_decal/newcorner/stone,
 /turf/simulated/floor/monasterium{
 	dir = 4
 	},
 /area/monasterium_crypt)
 "lD" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/a,
 /obj/effect/floor_decal/newcorner/stone{
 	dir = 9
 	},
 /turf/simulated/floor/monasterium,
 /area/monasterium_crypt)
 "lE" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/g,
 /obj/decal/cleanable/dirt,
 /turf/simulated/floor/monasterium{
 	dir = 10
 	},
 /area/monasterium_crypt)
 "lG" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/g,
 /obj/effect/floor_decal/newcorner/stone{
 	dir = 4
 	},
@@ -5077,7 +5077,7 @@
 	},
 /area/monasterium_crypt)
 "lH" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/f,
 /obj/effect/floor_decal/newcorner/nbar{
 	dir = 4
 	},
@@ -5086,25 +5086,25 @@
 	},
 /area/monasterium_crypt)
 "lJ" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/e,
 /turf/simulated/floor/warhammer/ceramic{
 	dirty = 0
 	},
 /area/monasterium_crypt)
 "lK" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/c,
 /turf/simulated/floor/warhammer/fancyfloor/oldcobble{
 	dirty = 0
 	},
 /area/monasterium_crypt)
 "lL" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/c,
 /turf/simulated/floor/cult{
 	dirty = 0
 	},
 /area/monasterium_crypt)
 "lM" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/b,
 /obj/effect/floor_decal/newcorner/stone/corner{
 	dir = 8
 	},
@@ -5113,7 +5113,7 @@
 	},
 /area/monasterium_crypt)
 "lN" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/b,
 /obj/effect/floor_decal/newcorner/stone{
 	dir = 1
 	},
@@ -5122,13 +5122,13 @@
 	},
 /area/monasterium_crypt)
 "lO" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/i,
 /turf/simulated/floor/monasterium{
 	dir = 1
 	},
 /area/monasterium_crypt)
 "lP" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/e,
 /obj/effect/floor_decal/newcorner/stone{
 	dir = 8
 	},
@@ -5137,7 +5137,7 @@
 	},
 /area/monasterium_crypt)
 "lQ" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/h,
 /obj/structure/torchwall{
 	dir = 8
 	},
@@ -5149,7 +5149,7 @@
 	},
 /area/monasterium_crypt)
 "lR" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/h,
 /obj/effect/floor_decal/newcorner/stone{
 	dir = 1
 	},
@@ -5168,13 +5168,13 @@
 	},
 /area/monasterium_crypt)
 "lT" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/f,
 /turf/simulated/floor/warhammer/stone/crypt{
 	dirty = 0
 	},
 /area/monasterium_crypt)
 "lU" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/d,
 /obj/effect/floor_decal/newcorner/stone{
 	dir = 8
 	},
@@ -5183,7 +5183,7 @@
 	},
 /area/monasterium_crypt)
 "lV" = (
-/obj/landmark/monasterium_hostile,
+/obj/landmark/monasterium_hostile/d,
 /turf/simulated/floor/monasterium,
 /area/monasterium_crypt)
 "lW" = (
@@ -5393,6 +5393,46 @@
 /area/monasterium_crypt)
 "ap" = (
 /obj/landmark/needlewort,
+/turf/simulated/floor/warhammer/ceramic{
+	dirty = 0
+	},
+/area/monasterium_crypt)
+"nA" = (
+/obj/landmark/monasterium_hostile/a,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"nB" = (
+/obj/landmark/monasterium_hostile,
+/turf/simulated/floor/monasterium,
+/area/monasterium_crypt)
+"nC" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 4
+	},
+/turf/simulated/floor/monasterium{
+	dir = 4
+	},
+/area/monasterium_crypt)
+"nD" = (
+/obj/landmark/monasterium_hostile,
+/obj/effect/floor_decal/newcorner/stone{
+	dir = 8
+	},
+/turf/simulated/floor/monasterium{
+	dir = 1
+	},
+/area/monasterium_crypt)
+"nE" = (
+/obj/landmark/monasterium_hostile/i,
+/turf/simulated/floor/monasterium{
+	dir = 6
+	},
+/area/monasterium_crypt)
+"nF" = (
+/obj/landmark/monasterium_hostile/c,
 /turf/simulated/floor/warhammer/ceramic{
 	dirty = 0
 	},
@@ -8199,7 +8239,7 @@ fX
 dy
 do
 fY
-lB
+nA
 fZ
 eN
 cK
@@ -9251,7 +9291,7 @@ dH
 mw
 gY
 dp
-lV
+nB
 do
 dg
 dy
@@ -9864,7 +9904,7 @@ am
 ad
 ad
 jA
-lG
+nC
 jB
 ad
 aa
@@ -9923,7 +9963,7 @@ jJ
 il
 ad
 fM
-lP
+nD
 hm
 fz
 ad
@@ -10243,7 +10283,7 @@ aa
 aa
 aa
 ad
-lB
+nE
 ad
 kz
 dH
@@ -10656,7 +10696,7 @@ lf
 am
 am
 am
-lJ
+nF
 am
 lg
 aj

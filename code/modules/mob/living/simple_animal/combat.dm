@@ -33,7 +33,7 @@
 		melee_pre_animation(A)
 		. = ATTACK_SUCCESSFUL //Shoving this in here as a 'best guess' since this proc is about to sleep and return and we won't be able to know the real value
 		handle_attack_delay(A, melee_attack_delay) // This will sleep this proc for a bit, which is why waitfor is false.
-		if(break_serial != poise_break_serial)
+		if(break_serial != poise_break_serial || (!client && ai_holder?.planet_wildlife && !ai_holder.wildlife_attack_ready(A)))
 			return FALSE
 
 	// Cooldown testing is done at click code (for players) and interface code (for AI).
@@ -85,10 +85,10 @@
 	. = ..(target, user, hit_zone, hit_result)
 	var/mob/living/simple_animal/attacker = user
 	if(. && istype(attacker) && hit_result["dealt"] && !QDELETED(target) && !QDELETED(attacker))
-		attacker.apply_melee_effects(target)
+		attacker.apply_melee_effects(target, hit_zone)
 
 // Override for special effects after a successful attack, like injecting poison or stunning the target.
-/mob/living/simple_animal/proc/apply_melee_effects(atom/A)
+/mob/living/simple_animal/proc/apply_melee_effects(atom/A, hit_zone)
 	return
 
 // Override to modify the amount of damage the mob does conditionally.
@@ -145,15 +145,17 @@
 	// Otherwise default to the mob's firing sound.
 	playsound(src, P.fire_sound ? P.fire_sound : projectilesound, 80, 1)
 
-	// For some reason there isn't an argument for accuracy, so access the projectile directly instead.
-	// Also, placing dispersion here instead of in forced_spread will randomize the chosen angle between dispersion and -dispersion in fire() instead of having to do that here.
-	// P.accuracy += calculate_accuracy()
-	P.dispersion += calculate_dispersion()
+	configure_projectile(P)
 
 	P.firer = src
 	P.launch(target = A)
 	if(needs_reload)
 		reload_count++
+
+/mob/living/simple_animal/proc/configure_projectile(obj/item/projectile/P)
+	var/obj/item/gun/base_gun = /obj/item/gun
+	P.hitchance_mod += calculate_accuracy() * initial(base_gun.accuracy_power)
+	P.dispersion += calculate_dispersion()
 
 /mob/living/simple_animal/proc/try_reload()
 	set waitfor = FALSE

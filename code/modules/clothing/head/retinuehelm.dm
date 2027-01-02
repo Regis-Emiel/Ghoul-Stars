@@ -120,6 +120,7 @@
 
 // Inquisition Stuff
 /obj/item/clothing/head/helmet/inquisition
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "carapace helm"
@@ -143,6 +144,7 @@
 		)
 
 /obj/item/clothing/head/helmet/inquisition/acolyte
+	min_pressure_protection = null
 	name = "carapace helm"
 	default_quality = QUALITY_GOOD
 	desc = "A plain carapace helmet issued to new hands in an Inquisitorial retinue."
@@ -184,6 +186,7 @@
 		)
 
 /obj/item/clothing/head/helmet/inquisition/stealth
+	min_pressure_protection = null
 	name = "shrouded stealth helm"
 	default_quality = QUALITY_GOOD
 	desc = "A close-fitting helm of the Vindicare Temple. The hood leaves only a narrow opening for the sight."
@@ -206,6 +209,7 @@
 		)
 
 /obj/item/clothing/head/helmet/inquisition/ordos
+	min_pressure_protection = null
 	name = "Inquisitorial armoured hat"
 	default_quality = QUALITY_GOOD
 	desc = "A broad-brimmed hat with a thin plate of armour sewn inside the crown."
@@ -236,6 +240,7 @@
 // SISTERS OF BATTLE
 
 /obj/item/clothing/head/helmet/sisterofbattle
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "Sacred Rose power helmet"
@@ -259,6 +264,7 @@
 	)
 
 /obj/item/clothing/head/helmet/sisterofbattle/repentia
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/flak_helmet
 	default_quality = QUALITY_AVERAGE
 	name = "Repentia flak hood"

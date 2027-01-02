@@ -29,7 +29,7 @@
 /area/space)
 "al" = (
 /obj/structure/mattress,
-/obj/landmark/corpse/engineer,
+/obj/landmark/corpse/slavers_base/slave,
 /obj/decal/cleanable/blood/gibs,
 /turf/simulated/floor/warhammer/nf2,
 /area/slavers_base/cells)
@@ -115,6 +115,10 @@
 /area/slavers_base/powatm)
 "aO" = (
 /obj/structure/mattress,
+/obj/item/reagent_containers/food/drinks/cans/waterbottle{
+	pixel_x = -8;
+	pixel_y = -5
+	},
 /turf/simulated/floor/warhammer/nf2,
 /area/slavers_base/cells)
 "aP" = (
@@ -168,8 +172,14 @@
 /area/slavers_base/cells)
 "be" = (
 /obj/structure/table/warhammer/polished_table,
-/obj/item/handcuffs,
-/obj/item/handcuffs,
+/obj/item/handcuffs{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/handcuffs{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/brick,
 /area/slavers_base/cells)
 "bf" = (
@@ -262,12 +272,21 @@
 /area/slavers_base/cells)
 "bq" = (
 /obj/structure/table/warhammer/pagan,
-/obj/item/material/knife/ritual,
-/obj/item/clothing/suit/armor/berserkerpowerarmor,
+/obj/item/material/knife/ritual{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/clothing/suit/armor/berserkerpowerarmor{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/slavers_base/cells)
 "bs" = (
-/obj/item/trash/warfare_can/rat,
+/obj/item/trash/warfare_can/rat{
+	pixel_x = 3;
+	pixel_y = -4
+	},
 /turf/simulated/floor/warhammer/brick,
 /area/slavers_base/cells)
 "bt" = (
@@ -276,6 +295,7 @@
 /area/slavers_base/maint)
 "bu" = (
 /mob/living/simple_animal/hostile/daemon/champion,
+/obj/landmark/away_patrol/altar,
 /turf/simulated/floor/warhammer/fancyfloor/oldcobble,
 /area/slavers_base/cells)
 "bx" = (
@@ -292,7 +312,10 @@
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/slavers_base/dorms)
 "bD" = (
-/obj/item/trash/liquidfood,
+/obj/item/trash/liquidfood{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/nf2,
 /area/slavers_base/cells)
 "bE" = (
@@ -448,11 +471,20 @@
 /turf/simulated/floor/warhammer,
 /area/slavers_base/cells)
 "cd" = (
-/obj/item/trash/plate,
+/obj/item/trash/plate{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/item/trash/warfare_can{
+	pixel_x = 6;
+	pixel_y = 4
+	},
 /turf/simulated/floor/warhammer/nf2,
 /area/slavers_base/cells)
 "ce" = (
 /obj/structure/closet/warhammer/metal,
+/obj/item/handcuffs,
+/obj/item/stack/medical/bruise_pack,
 /turf/simulated/floor/warhammer/brick,
 /area/slavers_base/cells)
 "cf" = (
@@ -462,7 +494,14 @@
 /area/slavers_base/maint)
 "cg" = (
 /obj/structure/table/rack/dark,
-/obj/item/trash/tray,
+/obj/item/trash/tray{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/obj/item/material/kitchen/utensil/spoon{
+	pixel_x = 8;
+	pixel_y = -2
+	},
 /turf/simulated/floor/warhammer/brick,
 /area/slavers_base/cells)
 "ch" = (
@@ -536,7 +575,10 @@
 /turf/simulated/floor/warhammer,
 /area/slavers_base/cells)
 "cq" = (
-/obj/item/trash/cigbutt/jerichos,
+/obj/item/trash/cigbutt/jerichos{
+	pixel_x = 6;
+	pixel_y = 5
+	},
 /turf/simulated/floor/warhammer/brick,
 /area/slavers_base/cells)
 "cs" = (
@@ -802,6 +844,7 @@
 /obj/structure/closet/warhammer/iron_c,
 /obj/item/clothing/suit/armor/grim/cult/bloodpact,
 /obj/item/clothing/head/helmet/flak/chaos/bloodpact,
+/obj/item/clothing/mask/gas/security/bloodpact,
 /turf/simulated/floor/warhammer/splate,
 /area/slavers_base/secwing)
 "dn" = (
@@ -952,6 +995,7 @@
 /area/slavers_base/med)
 "dD" = (
 /mob/living/simple_animal/hostile/daemon,
+/obj/landmark/away_patrol/altar,
 /turf/simulated/floor/warhammer/plating,
 /area/slavers_base/cells)
 "dE" = (
@@ -1180,13 +1224,7 @@
 /mob/living/simple_animal/hostile/daemon/zygote/worm,
 /turf/simulated/floor/warhammer/ceramic,
 /area/slavers_base/demo)
-"el" = (
-/obj/item/clothing/mask/gas/security/bloodpact,
-/turf/simulated/floor/warhammer/factory_floor,
-/area/slavers_base/secwing)
 "em" = (
-/obj/random/junk,
-/obj/random/loot/raregunslug,
 /obj/item/card/id/key/grand{
 	access = list("ACCESS_SLAVERCULT");
 	name = "Cursed Key"
@@ -1941,9 +1979,14 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/item/stock_parts/circuitboard/broken,
-/obj/item/contraband/poster,
-/obj/item/device/radio,
+/obj/item/stock_parts/circuitboard/broken{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/item/device/radio{
+	pixel_x = 7;
+	pixel_y = -4
+	},
 /obj/machinery/light/small{
 	dir = 4
 	},
@@ -1962,8 +2005,14 @@
 "gt" = (
 /obj/decal/cleanable/dirt,
 /obj/structure/table/warhammer/reinf_table,
-/obj/item/weldingtool,
-/obj/item/material/twohanded/ravenor/knife/bowie,
+/obj/item/weldingtool{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/material/twohanded/ravenor/knife/bowie{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/mudsteel,
 /area/slavers_base/med)
 "gu" = (
@@ -2170,10 +2219,14 @@
 	icon_state = "1-2"
 	},
 /obj/item/stack/material/phoron{
-	amount = 25
+	amount = 25;
+	pixel_x = -6;
+	pixel_y = 4
 	},
 /obj/item/stack/material/phoron{
-	amount = 25
+	amount = 25;
+	pixel_x = 6;
+	pixel_y = -4
 	},
 /turf/simulated/floor/ceiling,
 /area/slavers_base/powatm)
@@ -2272,7 +2325,10 @@
 /turf/unsimulated/mask,
 /area/slavers_base/dorms)
 "hl" = (
-/obj/item/trash/warfare_can/sardine,
+/obj/item/trash/warfare_can/sardine{
+	pixel_x = -7;
+	pixel_y = 4
+	},
 /turf/simulated/floor/warhammer/brick,
 /area/slavers_base/cells)
 "hm" = (
@@ -2300,12 +2356,6 @@
 	},
 /turf/simulated/floor/warhammer/splate,
 /area/slavers_base/dorms)
-"hs" = (
-/obj/structure/mattress,
-/obj/landmark/corpse/doctor,
-/obj/decal/cleanable/blood/gibs,
-/turf/simulated/floor/warhammer/nf2,
-/area/slavers_base/cells)
 "hu" = (
 /obj/structure/closet/warhammer/iron_c,
 /obj/random/loot/frontier_cache/survival,
@@ -2390,11 +2440,6 @@
 	},
 /turf/simulated/floor/warhammer,
 /area/slavers_base/hallway)
-"hK" = (
-/obj/paint/meatstation/lab,
-/mob/living/simple_animal/hostile/daemon/headcrab,
-/turf/simulated/wall,
-/area/slavers_base/secwing)
 "hM" = (
 /obj/machinery/door/unpowered/inn,
 /obj/structure/barricade/boards,
@@ -2723,11 +2768,6 @@
 /obj/decal/cleanable/dirt,
 /turf/simulated/floor/ship_floor/evil,
 /area/slavers_base/demo)
-"iJ" = (
-/obj/paint/meatstation/lab,
-/mob/living/simple_animal/hostile/daemon/headcrab,
-/turf/simulated/wall,
-/area/slavers_base/dorms)
 "iK" = (
 /obj/decal/cleanable/dirt,
 /turf/simulated/floor/warhammer/ceramic,
@@ -2787,6 +2827,14 @@
 	icon_state = "4-8"
 	},
 /obj/structure/table/warhammer/rich_table,
+/obj/item/reagent_containers/food/drinks/bottle/small/beer{
+	pixel_x = 5;
+	pixel_y = 3
+	},
+/obj/item/trash/snack_bowl{
+	pixel_x = -6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/slavers_base/dorms)
 "iR" = (
@@ -2797,7 +2845,6 @@
 	},
 /obj/structure/table/warhammer/polished_table,
 /obj/item/reagent_containers/food/drinks/bottle/absinthe,
-/obj/item/reagent_containers/food/drinks/bottle/small/beer,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/slavers_base/dorms)
 "iS" = (
@@ -2810,8 +2857,14 @@
 	dir = 1
 	},
 /obj/structure/table/warhammer/polished_table,
-/obj/item/reagent_containers/food/drinks/bottle/brandy,
-/obj/item/reagent_containers/food/drinks/bottle/small/beer,
+/obj/item/reagent_containers/food/drinks/bottle/brandy{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/obj/item/reagent_containers/food/drinks/bottle/small/beer{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/slavers_base/dorms)
 "iT" = (
@@ -3158,7 +3211,7 @@
 /area/slavers_base/maint)
 "jX" = (
 /obj/rune/chaos/armor{
-	name = "Sacrifical Rune";
+	name = "Sacrificial Rune";
 	color = 000000
 	},
 /obj/structure/sign/chaos{
@@ -3241,9 +3294,15 @@
 "ko" = (
 /obj/decal/cleanable/dirt,
 /obj/structure/table/warhammer/reinf_table,
-/obj/item/surgicaldrill,
+/obj/item/surgicaldrill{
+	pixel_x = -7;
+	pixel_y = 3
+	},
 /obj/decal/cleanable/blood,
-/obj/item/scalpel/basic,
+/obj/item/scalpel/basic{
+	pixel_x = 6;
+	pixel_y = -3
+	},
 /turf/simulated/floor/warhammer/mudsteel,
 /area/slavers_base/med)
 "kp" = (
@@ -3342,7 +3401,14 @@
 /area/slavers_base/maint)
 "kM" = (
 /obj/structure/table/steel,
-/obj/item/device/radio,
+/obj/item/device/radio{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = -4
+	},
 /turf/simulated/floor/ceiling,
 /area/slavers_base/maint)
 "kN" = (
@@ -3361,7 +3427,14 @@
 /area/slavers_base/maint)
 "kQ" = (
 /obj/structure/table/steel,
-/obj/random/junk,
+/obj/item/paper{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/drinks/glass2/shot{
+	pixel_x = 7;
+	pixel_y = -3
+	},
 /turf/simulated/floor/ceiling,
 /area/slavers_base/maint)
 "kR" = (
@@ -3404,6 +3477,29 @@
 /obj/item/reagent_containers/food/drinks/bottle/small/hellshenpa,
 /turf/simulated/floor/warhammer/splate,
 /area/slavers_base/dorms)
+"za" = (
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/mob/living/simple_animal/hostile/daemon/headcrab,
+/turf/simulated/floor/warhammer/ceramic,
+/area/slavers_base/secwing)
+"zb" = (
+/mob/living/simple_animal/hostile/daemon/headcrab,
+/turf/simulated/floor/warhammer/splate,
+/area/slavers_base/dorms)
+"zc" = (
+/obj/random/loot/raregunslug,
+/turf/simulated/floor/ceiling,
+/area/slavers_base/maint)
 
 (1,1,1) = {"
 aa
@@ -16241,8 +16337,8 @@ cS
 dg
 dd
 eh
-eM
-hK
+za
+cS
 fv
 eT
 gx
@@ -17856,7 +17952,7 @@ cG
 cS
 dl
 dO
-el
+en
 dl
 cS
 fv
@@ -18878,7 +18974,7 @@ jZ
 jZ
 gx
 gA
-hZ
+zb
 iF
 iV
 jl
@@ -19080,7 +19176,7 @@ gx
 gx
 gx
 gx
-iJ
+gx
 gx
 gx
 gx
@@ -21078,7 +21174,7 @@ cG
 cG
 aM
 bG
-hs
+al
 aP
 bO
 bO
@@ -22121,7 +22217,7 @@ jV
 bH
 hd
 ao
-gI
+zc
 fJ
 ad
 ad

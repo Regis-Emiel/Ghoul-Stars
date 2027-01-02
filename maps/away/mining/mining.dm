@@ -115,8 +115,13 @@
 	)
 	area_coherency_test_exempt_areas =  list(/area/mine/explored, /area/mine/unexplored)
 
+/datum/map_template/ruin/away_site/mining_signal/init_atoms(list/atoms)
+	..()
+	setup_patrols(atoms)
+
 /obj/shuttle_landmark/away
-	base_area = /area/mine/explored
+	// Each mining site has its own instance of /area/mine/explored.
+	flags = SLANDMARK_FLAG_AUTOSET
 
 /obj/shuttle_landmark/away/nav1
 	name = "Away Landing zone #1"

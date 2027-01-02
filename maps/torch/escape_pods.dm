@@ -30,7 +30,7 @@
 	next_departure = world.time + 2 SECONDS
 	var/obj/overmap/visitable/sector/exoplanet/planet = nearest_planet()
 	playsound(current_location, sound_takeoff, 100, TRUE)
-	if(!attempt_move(waypoint_offsite))
+	if(!departure_check() || !attempt_move(waypoint_offsite))
 		process_state = IDLE_STATE
 		in_use = null
 		return

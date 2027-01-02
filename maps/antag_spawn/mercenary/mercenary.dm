@@ -35,7 +35,6 @@
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling/merc
 	warmup_time = 5
 	range = 2
-	fuel_consumption = 0.5
 	skill_needed = SKILL_BASIC
 
 /turf/simulated/floor/shuttle_ceiling/merc

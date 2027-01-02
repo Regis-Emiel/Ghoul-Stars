@@ -1179,16 +1179,16 @@ window "rpane"
 		command = "link-discord"
 	elem "linkhandbook"
 		type = BUTTON
-		background-color = #601f20
-		text-color = #ffe3a4
+		background-color = #d8b25e
+		text-color = #281907
 		font-family = "Pterra,Segoe UI,sans-serif"
-		font-size = 8
+		font-size = 9
 		pos = 95,2
 		size = 85x22
 		anchor1 = none
 		anchor2 = none
 		saved-params = "is-checked"
-		text = "Handbook"
+		text = "Tutorial"
 		command = "link-handbook"
 	elem "textb"
 		type = BUTTON

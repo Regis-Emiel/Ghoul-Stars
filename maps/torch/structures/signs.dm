@@ -16,7 +16,7 @@
 	name = "\improper Imperial Seal"
 	desc = "A sign which signifies who this vessel belongs to."
 	icon = 'icons/obj/structures/decals.dmi'
-	icon_state = "imperial"
+	icon_state = "imperials"
 
 /obj/structure/sign/double/solgovflag
 	name = "\improper Imperial Flag"

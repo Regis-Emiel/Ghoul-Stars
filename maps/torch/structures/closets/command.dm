@@ -35,9 +35,9 @@
 /obj/structure/closet/secure_closet/CO/WillContain()
 	return list(
 		new /datum/atom_creator/permit_kit(/datum/job/rogue_trader),
-		/obj/item/clothing/under/wedding/bride_red,
-		/obj/item/clothing/under/wedding/bride_blue,
 		/obj/item/clothing/under/dress/dress_purple,
+		/obj/item/clothing/under/voidofficer,
+		/obj/item/clothing/suit/armor/grim/noble/tailcoat,
 		/obj/item/device/radio/headset/heads/bridge,
 		/obj/item/clothing/glasses/sunglasses,
 		/obj/item/device/radio/headset/heads/bridge/alt,
@@ -54,24 +54,13 @@
 /obj/structure/closet/secure_closet/XO/WillContain()
 	return list(
 		new /datum/atom_creator/permit_kit(/datum/job/seneschal),
-		/obj/item/clothing/under/dress/dress_fire,
 		/obj/item/clothing/under/dress/dress_green,
-		/obj/item/clothing/under/dress/dress_orange,
-		/obj/item/clothing/glasses/sunglasses,
+		/obj/item/clothing/under/voidofficer,
+		/obj/item/clothing/suit/armor/grim/noble/tailcoat/black,
 		/obj/item/device/radio/headset/heads/bridge,
-		/obj/item/storage/belt/general,
-		/obj/item/device/megaphone,
-		/obj/item/storage/box/headset,
-		/obj/item/device/radio/headset/heads/bridge/alt,
-		/obj/item/storage/box/radiokeys,
 		/obj/item/storage/box/large/ids,
-		/obj/item/storage/box/PDAs,
-		/obj/item/material/clipboard,
 		/obj/item/device/holowarrant,
-		/obj/item/folder/blue,
-		/obj/item/material/knife/folding/swiss/officer,
-		/obj/item/storage/backpack/satchel/com,
-		/obj/item/storage/box/imprinting,
+		/obj/item/storage/backpack/satchel/com
 	)
 
 /obj/structure/closet/secure_closet/sea
@@ -99,18 +88,80 @@
 
 /obj/structure/closet/secure_closet/bridgeofficer/WillContain()
 	return list(
-		/obj/item/device/radio,
 		/obj/item/pen,
-		/obj/item/device/tape/random,
-		/obj/item/device/taperecorder,
 		/obj/item/device/megaphone,
 		/obj/item/material/clipboard,
-		/obj/item/folder/blue,
 		/obj/item/modular_computer/tablet/lease/preset/command,
 		/obj/item/device/radio/headset/bridgeofficer,
-		/obj/item/device/radio/headset/bridgeofficer/alt,
 		/obj/item/storage/belt/general,
 		/obj/item/material/knife/folding/swiss/officer,
-		/obj/item/storage/backpack/dufflebag,
 		/obj/item/device/flashlight
+	)
+
+/obj/structure/closet/secure_closet/household
+	name = "household wardrobe"
+	closet_appearance = /singleton/closet_appearance/secure_closet/torch/command
+
+/obj/structure/closet/secure_closet/household/WillContain()
+	return list(
+		/obj/item/clothing/under/dress/dress_fire,
+		/obj/item/clothing/under/voidofficer,
+		/obj/item/clothing/suit/armor/grim/noble/tailcoat/black,
+		/obj/item/clothing/shoes/laceup
+	)
+
+/obj/random/loot/dynasty
+	name = "dynasty valuables"
+	icon_state = "randomsupply"
+
+/obj/random/loot/dynasty/spawn_choices()
+	return list(
+		/obj/item/stack/material/silver/ten = 3,
+		/obj/item/stack/material/gold/ten = 2,
+		/obj/item/exploration_loot/shiny_gem = 3,
+		/obj/item/exploration_loot/goldbar = 2,
+		/obj/item/stack/material/diamond/ten = 1
+	)
+
+/obj/random/loot/dynasty/heirloom
+	name = "dynasty heirloom"
+
+/obj/random/loot/dynasty/heirloom/spawn_choices()
+	return list(
+		/obj/item/clothing/ring/lord = 1,
+		/obj/item/clothing/ring/count = 1,
+		/obj/item/clothing/ring/serpent = 1,
+		/obj/item/exploration_loot/artiaxe = 1
+	)
+
+/obj/random/loot/dynasty/sidearm
+	name = "dynasty sidearm"
+
+/obj/random/loot/dynasty/sidearm/spawn_choices()
+	return list(
+		/obj/spawner/simple/boltpistol = 1,
+		/obj/spawner/simple/drusianboltpistol = 1,
+		/obj/spawner/simple/luciuslaspistol = 1,
+		/obj/spawner/simple/accatranlaspistol = 1
+	)
+
+/obj/random/loot/dynasty/longarm
+	name = "dynasty longarm"
+
+/obj/random/loot/dynasty/longarm/spawn_choices()
+	return list(
+		/obj/spawner/simple/lucius = 3,
+		/obj/spawner/simple/triplex = 2,
+		/obj/spawner/simple/masterwork = 1
+	)
+
+/obj/random/loot/dynasty/armour
+	name = "dynasty armour"
+	icon_state = "randomarmor"
+
+/obj/random/loot/dynasty/armour/spawn_choices()
+	return list(
+		/obj/spawner/simple/heavyflak = 1,
+		/obj/spawner/simple/cadianheavy = 1,
+		/obj/spawner/simple/maccabian = 1
 	)

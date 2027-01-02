@@ -17,16 +17,21 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 12
+	attribute_points = 20
+	combat_points = 8
+	skill_points = 28
+	training_specialties = list(SKILL_DEVICES)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_COOKING = SKILL_BASIC,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_MEDICAL = SKILL_MASTER,
 		SKILL_ANATOMY = SKILL_MASTER,
 		SKILL_CHEMISTRY = SKILL_MASTER,
-		SKILL_DEVICES = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_FORENSICS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_MASTER,
+		SKILL_DEVICES = SKILL_MASTER,
 		SKILL_COMPUTER = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED
@@ -34,7 +39,6 @@
 
 	max_skill = list(	SKILL_MEDICAL = SKILL_MAX,
 						SKILL_DEVICES = SKILL_MAX,
-						SKILL_SCIENCE = SKILL_MAX,
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_CONSTRUCTION = SKILL_MASTER,
@@ -89,11 +93,14 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 8
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
+	training_specialties = list(SKILL_ANATOMY, SKILL_CHEMISTRY)
 	min_skill = list(
-		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_WILLPOWER = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_STRENGTH = SKILL_TRAINED,
+		SKILL_WILLPOWER = SKILL_MASTER,
 		SKILL_MEDICAL = SKILL_MASTER,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED,
@@ -157,9 +164,17 @@
 	outfit_type = /singleton/hierarchy/outfit/job/torch/crew/medical/pharmacologis
 	allowed_branches = list(/datum/mil_branch/civilian)
 	allowed_ranks = list(/datum/mil_rank/civ/civ)
-	skill_points = 8
+	title_training = list(
+		"Chief Chirurgeon" = list("Attributes" = 14, SKILL_DEXTERITY = 16)
+	)
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 20
+	training_specialties = list(SKILL_ANATOMY)
 	min_skill = list(
-		SKILL_MEDICAL = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_MEDICAL = SKILL_MASTER,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_MASTER,
 		SKILL_FORENSICS = SKILL_EXPERIENCED,
@@ -208,8 +223,16 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 9
+	title_training = list(
+		"Chirurgeon" = list("Attributes" = 14, SKILL_DEXTERITY = 16)
+	)
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 24
+	training_specialties = list(SKILL_MEDICAL, SKILL_ANATOMY, SKILL_CHEMISTRY)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_TRAINED,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
@@ -266,7 +289,9 @@
 		/datum/mil_rank/civ/civ
 	)
 
-	skill_points = 9
+	attribute_points = 12
+	combat_points = 8
+	skill_points = 16
 	min_skill = list(
 		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
@@ -357,7 +382,9 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 9
+	attribute_points = 8
+	combat_points = 4
+	skill_points = 24
 	min_skill = list( // 41 points
 		SKILL_MEDICAL = SKILL_EXPERIENCED, // 16 points
 		SKILL_ANATOMY = SKILL_EXPERIENCED, // 16 points

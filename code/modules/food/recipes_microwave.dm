@@ -40,37 +40,72 @@
 	result_path = /obj/item/reagent_containers/food/snacks/dionaroast
 
 
-/datum/microwave_recipe/classichotdog
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/holder/corgi
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/classichotdog
-
-
-/datum/microwave_recipe/jellydonut
+/datum/microwave_recipe/honeycake
 	required_reagents = list(
-		/datum/reagent/drink/juice/berry = 5,
+		/datum/reagent/nutriment/batter/cakebatter = 60,
+		/datum/reagent/nutriment/honey = 5
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sliceable/honeycake
+
+
+/datum/microwave_recipe/honeybread
+	required_reagents = list(
+		/datum/reagent/nutriment/honey = 5
+	)
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/dough
+	)
+	required_produce = list(
+		"corn" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sliceable/honeybread
+
+
+/datum/microwave_recipe/pineapple_tart
+	required_reagents = list(
 		/datum/reagent/sugar = 5
+	)
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/sliceable/flatdough
+	)
+	required_produce = list(
+		"pineapple" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sliceable/pineapple_tart
+
+
+/datum/microwave_recipe/berry_pie
+	required_reagents = list(
+		/datum/reagent/sugar = 5
+	)
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/sliceable/flatdough
+	)
+	required_produce = list(
+		"berries" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sliceable/berry_pie
+
+
+/datum/microwave_recipe/raisinbread
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/dough,
+		/obj/item/reagent_containers/food/snacks/no_raisin
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sliceable/raisinbread
+
+
+/datum/microwave_recipe/scone
+	required_reagents = list(
+		/datum/reagent/drink/milk = 5
 	)
 	required_items = list(
 		/obj/item/reagent_containers/food/snacks/doughslice
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/donut/jelly
+	result_path = /obj/item/reagent_containers/food/snacks/scone
 
 
-/datum/microwave_recipe/jellydonut/cherry
-	required_reagents = list(
-		/datum/reagent/nutriment/cherryjelly = 5,
-		/datum/reagent/sugar = 5
-	)
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/doughslice
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/donut/cherryjelly
-
-
-/datum/microwave_recipe/donut
+/datum/microwave_recipe/sweet_biscuit
 	required_reagents = list(
 		/datum/reagent/sugar = 5
 	)
@@ -80,76 +115,168 @@
 	result_path = /obj/item/reagent_containers/food/snacks/donut/normal
 
 
-/datum/microwave_recipe/meatburger
+/datum/microwave_recipe/roast_meat
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/reagent_containers/food/snacks/cutlet
+		/obj/item/reagent_containers/food/snacks/meat,
+		/obj/item/reagent_containers/food/snacks/meat
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/meatburger
-
-
-/datum/microwave_recipe/brainburger
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/organ/internal/brain
+	required_produce = list(
+		"onion" = 1
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/brainburger
+	result_path = /obj/item/reagent_containers/food/snacks/roast_meat
 
 
-/datum/microwave_recipe/roburger
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/robot_parts/head
+/datum/microwave_recipe/roast_ribs
+	required_reagents = list(
+		/datum/reagent/sodiumchloride = 2
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/roburger
-
-
-/datum/microwave_recipe/xenoburger
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/reagent_containers/food/snacks/xenomeat
+		/obj/item/reagent_containers/food/snacks/meat,
+		/obj/item/reagent_containers/food/snacks/meat
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/xenoburger
+	result_path = /obj/item/reagent_containers/food/snacks/sliceable/roast_ribs
 
 
-/datum/microwave_recipe/fishburger
+/datum/microwave_recipe/fried_poultry
+	required_reagents = list(
+		/datum/reagent/nutriment/batter = 10
+	)
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
+		/obj/item/reagent_containers/food/snacks/meat/chicken
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/fried_poultry
+
+
+/datum/microwave_recipe/fishpie
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/sliceable/flatdough,
 		/obj/item/reagent_containers/food/snacks/fish
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/fishburger
+	result_path = /obj/item/reagent_containers/food/snacks/fishpie
 
 
-/datum/microwave_recipe/tofuburger
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/reagent_containers/food/snacks/tofu
+/datum/microwave_recipe/dried_meat
+	required_reagents = list(
+		/datum/reagent/sodiumchloride = 2
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/tofuburger
-
-
-/datum/microwave_recipe/ghostburger
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/ectoplasm
+		/obj/item/reagent_containers/food/snacks/rawcutlet
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/ghostburger
+	result_path = /obj/item/reagent_containers/food/snacks/dried_meat
 
 
-/datum/microwave_recipe/clownburger
+/datum/microwave_recipe/sausage_skewer
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/clothing/mask/gas/clown_hat
+		/obj/item/stack/material/rods,
+		/obj/item/reagent_containers/food/snacks/sausage
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/clownburger
+	result_path = /obj/item/reagent_containers/food/snacks/sausage_skewer
 
 
-/datum/microwave_recipe/mimeburger
+/datum/microwave_recipe/steak_potatoes
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/clothing/head/beret
+		/obj/item/reagent_containers/food/snacks/plainsteak
 	)
-	result_path = /obj/item/reagent_containers/food/snacks/mimeburger
+	required_produce = list(
+		"potato" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/steak_potatoes
+
+
+/datum/microwave_recipe/steak_onions
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/plainsteak
+	)
+	required_produce = list(
+		"onion" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/steak_onions
+
+
+/datum/microwave_recipe/chicken_potatoes
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/meat/chicken
+	)
+	required_produce = list(
+		"potato" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/chicken_potatoes
+
+
+/datum/microwave_recipe/sausage_potatoes
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/sausage
+	)
+	required_produce = list(
+		"potato" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sausage_potatoes
+
+
+/datum/microwave_recipe/sausage_onions
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/sausage
+	)
+	required_produce = list(
+		"onion" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sausage_onions
+
+
+/datum/microwave_recipe/sausage_cabbage
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/sausage
+	)
+	required_produce = list(
+		"cabbage" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/sausage_cabbage
+
+
+/datum/microwave_recipe/handpie
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/doughslice,
+		/obj/item/reagent_containers/food/snacks/rawmeatball
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/handpie
+
+
+/datum/microwave_recipe/handpie_apple
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/doughslice
+	)
+	required_produce = list(
+		"apple" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/handpie/apple
+
+
+/datum/microwave_recipe/handpie_berry
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/doughslice
+	)
+	required_produce = list(
+		"berries" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/handpie/berry
+
+
+/datum/microwave_recipe/handpie_mushroom
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/doughslice
+	)
+	required_produce = list(
+		"mushroom" = 1
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/handpie/mushroom
+
+
+/datum/microwave_recipe/cheesebun
+	required_items = list(
+		/obj/item/reagent_containers/food/snacks/doughslice,
+		/obj/item/reagent_containers/food/snacks/cheesewedge
+	)
+	result_path = /obj/item/reagent_containers/food/snacks/cheesebun
 
 
 /datum/microwave_recipe/bunbun
@@ -160,17 +287,12 @@
 	result_path = /obj/item/reagent_containers/food/snacks/bunbun
 
 
-/datum/microwave_recipe/hotdog
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun,
-		/obj/item/reagent_containers/food/snacks/sausage
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/hotdog
-
-
-/datum/microwave_recipe/waffles
+/datum/microwave_recipe/apple_griddlecakes
 	required_reagents = list(
 		/datum/reagent/nutriment/batter/cakebatter = 20
+	)
+	required_produce = list(
+		"apple" = 1
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/waffles
 
@@ -192,7 +314,9 @@
 	result_path = /obj/item/reagent_containers/food/snacks/pancakes
 
 
-/datum/microwave_recipe/hot_donkpocket
+/datum/microwave_recipe/heat_handpie
+	display_name = "Hot packaged hand pie"
+	mechanics_text = "Use a wrapped ration pie. A freshly baked hand pie cannot be reheated this way."
 	required_reagents = list()
 	required_items = list(
 		/obj/item/reagent_containers/food/snacks/donkpocket
@@ -200,7 +324,7 @@
 	result_path = /obj/item/reagent_containers/food/snacks/donkpocket
 
 
-/datum/microwave_recipe/hot_donkpocket/CreateResult(obj/machinery/microwave/microwave)
+/datum/microwave_recipe/heat_handpie/CreateResult(obj/machinery/microwave/microwave)
 	var/obj/item/reagent_containers/food/snacks/donkpocket/donk = locate() in microwave
 	donk?.SetHot()
 	return donk
@@ -353,18 +477,6 @@
 	result_path = /obj/item/reagent_containers/food/snacks/berryclafoutis
 
 
-/datum/microwave_recipe/chaosdonut
-	required_reagents = list(
-		/datum/reagent/frostoil = 5,
-		/datum/reagent/capsaicin = 5,
-		/datum/reagent/sugar = 5
-	)
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/doughslice
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/donut/chaos
-
-
 /datum/microwave_recipe/meatkabob
 	required_items = list(
 		/obj/item/stack/material/rods,
@@ -407,13 +519,6 @@
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/loadedbakedpotato
 
-
-/datum/microwave_recipe/cheesyfries
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/fries,
-		/obj/item/reagent_containers/food/snacks/cheesewedge
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/cheesyfries
 
 
 /datum/microwave_recipe/cubancarp
@@ -492,6 +597,12 @@
 		/obj/item/reagent_containers/food/snacks/meat
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/meatsteak
+
+
+/datum/microwave_recipe/meatsteak/CheckItems(obj/machinery/microwave/microwave)
+	if(locate(/obj/item/reagent_containers/food/snacks/meat/syntiflesh) in microwave.ingredients)
+		return FALSE
+	return ..()
 
 
 /datum/microwave_recipe/loadedsteak
@@ -710,24 +821,6 @@
 	result_path = /obj/item/reagent_containers/food/snacks/plump_pie
 
 
-/datum/microwave_recipe/spellburger
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/meatburger,
-		/obj/item/clothing/head/wizard
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/spellburger
-
-
-/datum/microwave_recipe/bigbiteburger
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/meatburger,
-		/obj/item/reagent_containers/food/snacks/meat,
-		/obj/item/reagent_containers/food/snacks/meat,
-		/obj/item/reagent_containers/food/snacks/egg
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/bigbiteburger
-
-
 /datum/microwave_recipe/enchiladas
 	required_items = list(
 		/obj/item/reagent_containers/food/snacks/cutlet
@@ -776,10 +869,10 @@
 	result_path = /obj/item/reagent_containers/food/snacks/baguette
 
 
-/datum/microwave_recipe/fishandchips
+/datum/microwave_recipe/fish_potatoes
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/fries,
-		/obj/item/reagent_containers/food/snacks/fish
+		/obj/item/reagent_containers/food/snacks/fish,
+		/obj/item/reagent_containers/food/snacks/rawsticks
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/fishandchips
 
@@ -829,7 +922,7 @@
 	result_path = /obj/item/reagent_containers/food/snacks/tomatosoup
 
 
-/datum/microwave_recipe/rofflewaffles
+/datum/microwave_recipe/psychedelic_griddlecakes
 	required_reagents = list(
 		/datum/reagent/drugs/psilocybin = 5,
 		/datum/reagent/nutriment/batter/cakebatter = 20
@@ -1020,24 +1113,6 @@
 	result_path = /obj/item/reagent_containers/food/snacks/nanopasta
 
 
-/datum/microwave_recipe/superbiteburger
-	required_reagents = list(
-		/datum/reagent/sodiumchloride = 5,
-		/datum/reagent/blackpepper = 5
-	)
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bigbiteburger,
-		/obj/item/reagent_containers/food/snacks/dough,
-		/obj/item/reagent_containers/food/snacks/meat,
-		/obj/item/reagent_containers/food/snacks/cheesewedge,
-		/obj/item/reagent_containers/food/snacks/boiledegg
-	)
-	required_produce = list(
-		"tomato" = 1
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/superbiteburger
-
-
 /datum/microwave_recipe/candiedapple
 	required_reagents = list(
 		/datum/reagent/water = 10,
@@ -1058,16 +1133,6 @@
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/applepie
 
-
-
-/datum/microwave_recipe/jellyburger
-	required_reagents = list(
-		/datum/reagent/nutriment/cherryjelly = 5
-	)
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/bun
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/jellyburger/cherry
 
 
 /datum/microwave_recipe/twobread
@@ -1100,17 +1165,6 @@
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/jellysandwich/cherry
 
-
-/datum/microwave_recipe/pbjsandwich_cherry
-	required_reagents = list(
-		/datum/reagent/nutriment/cherryjelly = 5,
-		/datum/reagent/nutriment/peanutbutter = 5
-	)
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/slice/bread,
-		/obj/item/reagent_containers/food/snacks/slice/bread
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/pbjsandwich/cherry
 
 
 /datum/microwave_recipe/bloodsoup
@@ -1286,7 +1340,7 @@
 	return salad
 
 
-/datum/microwave_recipe/cracker
+/datum/microwave_recipe/hardtack
 	required_reagents = list(
 		/datum/reagent/sodiumchloride = 1
 	)
@@ -1317,9 +1371,9 @@
 	result_path = /obj/item/reagent_containers/food/snacks/tofurkey
 
 
-/datum/microwave_recipe/taco
+/datum/microwave_recipe/meat_flatbread
 	required_items = list(
-		/obj/item/reagent_containers/food/snacks/doughslice,
+		/obj/item/reagent_containers/food/snacks/flatbread,
 		/obj/item/reagent_containers/food/snacks/cutlet,
 		/obj/item/reagent_containers/food/snacks/cheesewedge
 	)
@@ -1406,16 +1460,6 @@
 	result_path = /obj/item/reagent_containers/food/snacks/sliceable/cheesecake
 
 
-/datum/microwave_recipe/cake/ntella_cheesecake
-	required_reagents = list(/datum/reagent/drink/milk = 5, /datum/reagent/nutriment/choconutspread = 15, /datum/reagent/sugar = 10)
-	required_items = list(
-		/obj/item/reagent_containers/food/snacks/cheesewedge,
-		/obj/item/reagent_containers/food/snacks/cookie,
-		/obj/item/reagent_containers/food/snacks/cookie,
-		/obj/item/reagent_containers/food/snacks/cookie
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/sliceable/ntella_cheesecake
-
 
 /datum/microwave_recipe/cake/orange
 	required_produce = list(
@@ -1459,12 +1503,6 @@
 	)
 	result_path = /obj/item/reagent_containers/food/snacks/sliceable/applecake
 
-
-/datum/microwave_recipe/cake/brain
-	required_items = list(
-		/obj/item/organ/internal/brain
-	)
-	result_path = /obj/item/reagent_containers/food/snacks/sliceable/braincake
 
 
 /datum/microwave_recipe/cake/chocolatebar

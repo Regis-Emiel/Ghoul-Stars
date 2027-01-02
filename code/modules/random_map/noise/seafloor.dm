@@ -1,6 +1,5 @@
 /datum/random_map/noise/seafloor
 	descriptor = "seafloor (roundstart)"
-	smoothing_iterations = 3
 	target_turf_type = /turf/simulated/ocean
 
 /datum/random_map/noise/seafloor/get_appropriate_path(value)

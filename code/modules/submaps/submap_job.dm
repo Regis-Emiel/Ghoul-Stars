@@ -1,3 +1,17 @@
+/datum/job/submap/proc/legend_eligible()
+	var/static/list/jobs = list(
+		/datum/job/submap/scavver_noble, /datum/job/submap/noble, /datum/job/submap/scavver_merc,
+		/datum/job/submap/scavver_priest, /datum/job/submap/imperial/enginseer, /datum/job/submap/colony_artificer,
+		/datum/job/submap/pdf, /datum/job/submap/imperial/deserter, /datum/job/submap/imperial/militia,
+		/datum/job/submap/halifax/cadian
+	)
+	return !drafted_only && (type in jobs)
+
+/datum/job/submap/proc/roll_legend(mob/living/carbon/human/H, roll = rand(1, 100))
+	if(roll != 1 || !legend_eligible() || !istype(H) || H.HasTrait(/singleton/trait/general/legend))
+		return FALSE
+	return H.GrantTrait(/singleton/trait/general/legend, TRAIT_LEVEL_EXISTS, type)
+
 /datum/job/submap
 	title = "Survivor"
 	supervisors = "your conscience"
@@ -12,12 +26,10 @@
 	available_by_default = TRUE
 	allowed_ranks = null
 	allowed_branches = null
-	skill_points = 28
 	give_psionic_implant_on_join = FALSE
 	max_skill = list(   SKILL_BUREAUCRACY = SKILL_MAX,
 	                    SKILL_FINANCE = SKILL_MAX,
 	                    SKILL_EVA = SKILL_MAX,
-	                    SKILL_MECH = SKILL_MAX,
 	                    SKILL_PILOT = SKILL_MAX,
 	                    SKILL_VIGOR = SKILL_MAX,
 	                    SKILL_COMPUTER = SKILL_MAX,
@@ -28,10 +40,8 @@
 	                    SKILL_FORENSICS = SKILL_MAX,
 	                    SKILL_CONSTRUCTION = SKILL_MAX,
 	                    SKILL_ELECTRICAL = SKILL_MAX,
-	                    SKILL_ATMOS = SKILL_MAX,
 	                    SKILL_ENGINES = SKILL_MAX,
 	                    SKILL_DEVICES = SKILL_MAX,
-	                    SKILL_SCIENCE = SKILL_MAX,
 	                    SKILL_MEDICAL = SKILL_MAX,
 	                    SKILL_ANATOMY = SKILL_MAX,
 	                    SKILL_CHEMISTRY = SKILL_MAX)

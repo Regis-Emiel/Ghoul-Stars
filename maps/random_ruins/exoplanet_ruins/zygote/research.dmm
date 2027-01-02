@@ -107,6 +107,8 @@
 /area/map_template/zygote_lab)
 "aq" = (
 /obj/structure/sign/chemistry{
+	icon = 'icons/map_project/port/zygote.dmi';
+	icon_state = "hab_chemistry";
 	pixel_y = 32
 	},
 /obj/structure/hygiene/sink/kitchen,

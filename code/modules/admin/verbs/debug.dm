@@ -468,10 +468,12 @@
 	if (isnull(budget) || budget < 0)
 		budget = 5
 
-	var/theme = input("Choose a theme:", "Theme") as anything in typesof(/datum/exoplanet_theme) | null
-
-	if (!theme)
-		theme = /datum/exoplanet_theme
+	var/theme
+	if(!ispath(exoplanet_type, /obj/overmap/visitable/sector/exoplanet/ruined_city))
+		var/list/choices = typesof(/datum/exoplanet_theme) - /datum/exoplanet_theme/ruined_city
+		theme = input("Choose a theme:", "Theme") as anything in choices | null
+		if(!theme)
+			theme = /datum/exoplanet_theme
 
 	var/daycycle = alert("Should the planet have a day-night cycle?","Day Night Cycle", "Compliance", "No")
 
@@ -487,7 +489,8 @@
 
 	var/obj/overmap/visitable/sector/exoplanet/new_planet = new exoplanet_type(null, world.maxx, world.maxy)
 	new_planet.features_budget = budget
-	new_planet.themes = list(new theme)
+	if(theme)
+		new_planet.themes = list(new theme)
 	new_planet.sun_brightness_modifier = Frand(0.1, 0.6)
 
 	log_and_message_admins("is spawning [new_planet] at [new_planet.start_x],[new_planet.start_y], containing Z [english_list(new_planet.map_z)]")

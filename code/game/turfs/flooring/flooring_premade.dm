@@ -533,10 +533,19 @@
 
 /turf/simulated/floor/warhammer/necro1
 	name = "infestation"
-	icon = 'icons/turf/flooring/decals.dmi'
-	icon_state = "necro1"
+	icon = 'icons/map_project/eldritch/Flesh_Ground.dmi'
+	icon_state = "flesh_floor-1"
 	footstep_type = /singleton/footsteps/mud
 	dirty = 0
+
+// Keep the toothed states out of the mapper's brush.
+/proc/infestation_floor_state()
+	return pick(70; "flesh_floor-1", 15; "flesh_floor-2", 15; "flesh_floor-5")
+
+/turf/simulated/floor/warhammer/necro1/Initialize()
+	if(icon == initial(icon) && icon_state == initial(icon_state))
+		icon_state = infestation_floor_state()
+	return ..()
 
 /turf/simulated/floor/warhammer/necro2
 	name = "infestation"

@@ -224,13 +224,21 @@
 			to_chat(usr, "This can only be used on instances of type /mob")
 			return
 
-		var/delmob = 0
-		switch(alert("Delete old mob?","Message","Compliance","No","Cancel"))
-			if("Cancel")	return
-			if("Compliance")		delmob = 1
-
-		if(QDELETED(M) || M.admin_body_locked() || (href_list["species"] && href_list["species"] != SPECIES_KROOT))
+		if(istype(M, /mob/new_player) || M.admin_body_locked())
+			to_chat(usr, SPAN_WARNING("This player's body cannot be replaced."))
 			return
+		if(href_list["species"] && href_list["species"] != SPECIES_KROOT)
+			return
+
+		var/client/player = M.client
+		if(!player)
+			return
+		var/choice = alert(usr, "Delete [M]'s old body after replacement?", "Replace body", "Yes", "No", "Cancel")
+		if(choice != "Yes" && choice != "No")
+			return
+		if(QDELETED(M) || !player || M.client != player || M.admin_body_locked() || !check_rights(R_SPAWN))
+			return
+		var/delmob = choice == "Yes"
 		log_and_message_admins("has used rudimentary transformation on [key_name_admin(M)]. Transforming to [href_list["simplemake"]]; deletemob=[delmob]")
 
 		switch(href_list["simplemake"])
@@ -927,6 +935,11 @@
 		if(!isnum(mute_type))	return
 
 		cmd_admin_mute(M, mute_type)
+
+	else if(href_list["auto_delay"])
+		if(check_rights(R_SERVER))
+			set_next_delay(href_list["auto_delay"] == "on")
+			Game()
 
 	else if(href_list["set_round"])
 		if(check_rights(R_ADMIN))

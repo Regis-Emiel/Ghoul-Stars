@@ -424,7 +424,7 @@
 /turf/simulated/floor,
 /area/scavver/gantry/down1)
 "gZ" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/simulated/floor,

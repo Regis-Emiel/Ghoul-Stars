@@ -28,6 +28,6 @@
 		icon_state = "screwdriver_handle"
 		color = pick(valid_colours)
 		AddOverlays(overlay_image(icon, "screwdriver_hardware", flags=RESET_COLOR))
-	if (prob(75))
+	if (!pixel_y && prob(75))
 		src.pixel_y = rand(0, 16)
 	. = ..()

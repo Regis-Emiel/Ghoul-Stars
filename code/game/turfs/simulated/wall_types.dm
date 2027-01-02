@@ -15,6 +15,11 @@
 /turf/simulated/wall/r_wall/hull
 	name = "hull"
 	color = COLOR_DARK_BLUE_GRAY
+	var/bleach_in_space = TRUE
+
+/turf/simulated/wall/r_wall/hull/dauntless
+	color = COLOR_WALL_GUNMETAL
+	bleach_in_space = FALSE
 
 /turf/simulated/wall/r_wall/hull/vox
 	initial_gas = list("nitrogen" = 101.38)
@@ -29,7 +34,7 @@
 	. = ..()
 	paint_color = color
 	color = null //color is just for mapping
-	if(prob(40))
+	if(bleach_in_space && prob(40))
 		var/spacefacing = FALSE
 		for(var/direction in GLOB.cardinal)
 			var/turf/T = get_step(src, direction)
@@ -57,6 +62,9 @@
 /turf/simulated/wall/ocp_wall
 	icon_state = "generic"
 	paint_color = COLOR_GUNMETAL
+
+/turf/simulated/wall/ocp_wall/dauntless
+	paint_color = COLOR_WALL_GUNMETAL
 
 /turf/simulated/wall/ocp_wall/New(newloc)
 	..(newloc, MATERIAL_CERAMITE_PLASTEEL, MATERIAL_CERAMITE_PLASTEEL)

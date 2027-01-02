@@ -276,20 +276,25 @@
 	if(!given_client)
 		return
 
+	var/alt_title = job ? given_client.prefs.GetPlayerAltTitle(job) : null
+	// A forced assignment can differ from the saved title. Offer the assigned budget in full.
+	if(job?.title_training && owner.mind?.assigned_job == job && (owner.mind.role_alt_title || job.title) != alt_title)
+		obtain_from_job(job)
+		return job.training_pools(owner.mind.role_alt_title)
 	var/allocation = given_client.prefs.skills_allocated[job] || list()
 	admin_spawn = FALSE
 	skill_list = list()
-	var/remaining = job?.training_budget()
+	var/list/remaining = job?.training_pools(alt_title)
 
 	for(var/singleton/hierarchy/skill/S in GLOB.skills)
 		var/min = job ? given_client.prefs.get_min_skill(job, S) : S.free_rank
 		skill_list[S.type] = min + (allocation[S] || 0)
 		if(job && allocation[S])
-			remaining -= given_client.prefs.get_level_cost(job, S, skill_list[S.type])
+			remaining[S.training_pool()] -= given_client.prefs.get_level_cost(job, S, skill_list[S.type])
 	on_levels_change()
 	return remaining
 
-/datum/skillset/proc/obtain_from_job(datum/job/job)
+/datum/skillset/proc/obtain_from_job(datum/job/job, alt_title)
 	if(!job)
 		return
 
@@ -297,7 +302,7 @@
 	skill_list = list()
 
 	for(var/singleton/hierarchy/skill/S in GLOB.skills)
-		skill_list[S.type] = job.get_min_skill(S)
+		skill_list[S.type] = job.get_min_skill(S, null, alt_title || owner?.mind?.role_alt_title)
 	on_levels_change()
 
 //Skill-related mob helper procs
@@ -314,7 +319,7 @@
 		return TRUE
 	if(!mind || !skillset)
 		return FALSE
-	var/rank = get_scaled_training(SKILL_SCIENCE)
+	var/rank = get_scaled_training(SKILL_DEVICES)
 	if(rank < SKILL_EXPERIENCED)
 		return FALSE
 	return mind.seolite_roll <= 20 + 15 * (rank - SKILL_EXPERIENCED)
@@ -350,7 +355,7 @@
 
 /mob/proc/atmos_service_time()
 	var/static/list/times = list(5, 4, 4, 3, 3, 2, 2, 1)
-	return skill_curve(times, get_scaled_skill(SKILL_ATMOS)) SECONDS
+	return skill_curve(times, get_scaled_skill(SKILL_ENGINES)) SECONDS
 
 /mob/proc/skill_yield_mult(skill_path, full_yield_rank)
 	return CLAMP01(1 - 0.05 * max(0, full_yield_rank - get_scaled_skill(skill_path)))
@@ -424,24 +429,30 @@
 
 /mob/living/proc/spend_skill_points()
 	set category = "Character"
-	set name = "Spend Skill Points"
+	set name = "Spend Job Points"
 
 	skillset.spawn_picker?.reopen_skills(src)
 
 /datum/mind/var/offered_spawn_skills = FALSE
 
-/datum/skillset/proc/start_job_skill_selection(datum/job/job, remaining)
+/datum/skillset/proc/start_job_skill_selection(datum/job/job, list/remaining)
 	if(!job || !skills_transferable || !owner?.client || !owner.mind || owner.mind.assigned_job != job || owner.mind.offered_spawn_skills || spawn_picker)
 		return
 	owner.mind.offered_spawn_skills = TRUE
 	if(job.drafted_only)
 		obtain_from_job(job)
-		remaining = job.training_budget()
-	if(remaining <= 0 || remaining > job.training_budget())
+		remaining = job.training_pools(owner.mind.role_alt_title)
+	var/list/limits = job.training_pools(owner.mind.role_alt_title)
+	for(var/pool in limits)
+		if(!isnum(remaining?[pool]) || remaining[pool] < 0 || remaining[pool] > limits[pool])
+			return
+	if(!remaining["Attributes"] && !remaining["Combat"] && !remaining["Skills"])
 		return
 	// Spawn skills shouldn't overwrite character preferences.
+	var/datum/job/submap/away = job
+	var/legend = istype(away) && away.roll_legend(owner)
 	spawn_picker = new(owner.client.prefs.player_setup.categories_by_name["Occupation"])
-	spawn_picker.begin_spawn_skills(src, job, remaining)
+	spawn_picker.begin_spawn_skills(src, job, remaining, legend)
 
 /datum/skillset/proc/open_ui()
 	if(!owner)

@@ -1070,12 +1070,7 @@
 	},
 /area/template_noop)
 "bG" = (
-/obj/effect/map_effect/portal/cave_stairs{
-	name = "stairs up";
-	icon_state = "groomlake_up";
-	dir = 1;
-	pixel_y = -32
-	},
+/obj/effect/map_effect/portal/cave_stairs,
 /turf/simulated/floor/warhammer/delta{
 	icon = 'icons/turf/flooring/plating.dmi';
 	icon_state = "lev";
@@ -1524,13 +1519,6 @@
 /turf/simulated/floor/warhammer/delta{
 	icon = 'icons/turf/flooring/wood.dmi';
 	icon_state = "wood_broken1";
-	name = "broken floorboards"
-	},
-/area/template_noop)
-"cl" = (
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/wood.dmi';
-	icon_state = "wood_broken5";
 	name = "broken floorboards"
 	},
 /area/template_noop)
@@ -2497,81 +2485,6 @@
 	},
 /turf/simulated/wall/warhammer/delta,
 /area/template_noop)
-"zJ" = (
-/obj/effect/delta_detail/masonry{
-	dir = 1
-	},
-/turf/template_noop,
-/area/template_noop)
-"zK" = (
-/obj/effect/delta_detail/masonry{
-	dir = 4
-	},
-/turf/template_noop,
-/area/template_noop)
-"zL" = (
-/obj/effect/delta_detail/masonry{
-	dir = 8
-	},
-/turf/template_noop,
-/area/template_noop)
-"zM" = (
-/obj/effect/delta_detail/masonry,
-/turf/template_noop,
-/area/template_noop)
-"zN" = (
-/obj/structure/delta_ruin/lamp{
-	icon_state = "stolb-broken"
-	},
-/turf/template_noop,
-/area/template_noop)
-"zO" = (
-/obj/structure/delta_ruin/lamp{
-	icon_state = "stolb-empty"
-	},
-/obj/effect/delta_detail/masonry{
-	dir = 8
-	},
-/turf/template_noop,
-/area/template_noop)
-"zP" = (
-/obj/effect/delta_detail{
-	icon = 'icons/obj/structures/sewers.dmi';
-	icon_state = "pipe_fucked"
-	},
-/turf/template_noop,
-/area/template_noop)
-"zQ" = (
-/obj/effect/delta_detail{
-	icon = 'icons/obj/structures/sewers.dmi';
-	icon_state = "pipe_small";
-	pixel_y = 5
-	},
-/turf/template_noop,
-/area/template_noop)
-"zR" = (
-/obj/effect/delta_detail{
-	icon = 'icons/obj/structures/sewers.dmi';
-	icon_state = "pipe_small"
-	},
-/turf/template_noop,
-/area/template_noop)
-"zS" = (
-/obj/effect/delta_detail{
-	icon = 'icons/obj/structures/sewers.dmi';
-	icon_state = "pipe_small";
-	pixel_y = 6
-	},
-/turf/template_noop,
-/area/template_noop)
-"zT" = (
-/obj/effect/delta_detail{
-	icon = 'icons/obj/structures/sewers.dmi';
-	icon_state = "pipe_fucked";
-	pixel_y = 4
-	},
-/turf/template_noop,
-/area/template_noop)
 "bu" = (
 /obj/landmark/needlewort,
 /obj/floor_decal/delta{
@@ -2602,7 +2515,7 @@ aa
 aa
 aa
 aa
-zJ
+aa
 zc
 zd
 zd
@@ -2612,7 +2525,6 @@ zf
 zf
 zi
 "}
-
 (2,1,1) = {"
 aa
 aa
@@ -2624,12 +2536,12 @@ aa
 aa
 aa
 aa
-zM
 aa
 aa
 aa
 aa
-zR
+aa
+aa
 za
 ac
 ad
@@ -2639,7 +2551,6 @@ af
 ag
 zj
 "}
-
 (3,1,1) = {"
 aa
 aa
@@ -2647,15 +2558,15 @@ aa
 aa
 aa
 aa
-zK
 aa
 aa
-zN
 aa
 aa
-zO
 aa
-zM
+aa
+aa
+aa
+aa
 aa
 za
 ah
@@ -2666,7 +2577,6 @@ af
 ak
 zj
 "}
-
 (4,1,1) = {"
 aa
 aa
@@ -2675,9 +2585,9 @@ aa
 aa
 aa
 aa
-zL
 aa
-zK
+aa
+aa
 aa
 aa
 zm
@@ -2693,19 +2603,18 @@ an
 ao
 zj
 "}
-
 (5,1,1) = {"
 aa
 aa
 aa
 aa
-zM
+aa
 zc
 ze
 zf
 zf
 zd
-ak
+ap
 ap
 ab
 ab
@@ -2720,12 +2629,11 @@ an
 ao
 zn
 "}
-
 (6,1,1) = {"
 aa
 aa
 aa
-zL
+aa
 zp
 aq
 ar
@@ -2744,15 +2652,14 @@ aj
 aj
 ab
 ab
-ak
+ap
 zg
 "}
-
 (7,1,1) = {"
 aa
-zJ
 aa
-zP
+aa
+aa
 zk
 aq
 ay
@@ -2774,12 +2681,11 @@ ai
 au
 zn
 "}
-
 (8,1,1) = {"
 aa
 aa
-zK
-zQ
+aa
+aa
 zk
 ab
 aF
@@ -2801,7 +2707,6 @@ aL
 aj
 zn
 "}
-
 (9,1,1) = {"
 zp
 zf
@@ -2828,7 +2733,6 @@ aS
 ai
 zg
 "}
-
 (10,1,1) = {"
 zq
 aV
@@ -2855,7 +2759,6 @@ bg
 ai
 zj
 "}
-
 (11,1,1) = {"
 zq
 bh
@@ -2882,7 +2785,6 @@ bn
 bo
 zg
 "}
-
 (12,1,1) = {"
 zk
 ab
@@ -2909,7 +2811,6 @@ aj
 aj
 zj
 "}
-
 (13,1,1) = {"
 zr
 bv
@@ -2936,7 +2837,6 @@ ai
 aj
 zn
 "}
-
 (14,1,1) = {"
 aB
 bx
@@ -2963,9 +2863,8 @@ ab
 bI
 zg
 "}
-
 (15,1,1) = {"
-ak
+aB
 au
 bu
 bx
@@ -2990,7 +2889,6 @@ bP
 ai
 zj
 "}
-
 (16,1,1) = {"
 zr
 bQ
@@ -3017,7 +2915,6 @@ cc
 aj
 zj
 "}
-
 (17,1,1) = {"
 zq
 ag
@@ -3044,7 +2941,6 @@ ab
 aj
 zn
 "}
-
 (18,1,1) = {"
 za
 ch
@@ -3055,7 +2951,7 @@ aq
 cj
 bx
 ck
-cl
+aB
 br
 aH
 aB
@@ -3071,7 +2967,6 @@ ab
 ab
 zt
 "}
-
 (19,1,1) = {"
 zk
 cp
@@ -3098,7 +2993,6 @@ cz
 zg
 aa
 "}
-
 (20,1,1) = {"
 zk
 cA
@@ -3123,9 +3017,8 @@ ab
 aD
 cz
 zg
-zK
+aa
 "}
-
 (21,1,1) = {"
 zq
 ab
@@ -3152,7 +3045,6 @@ cJ
 zn
 aa
 "}
-
 (22,1,1) = {"
 zk
 cK
@@ -3174,12 +3066,11 @@ cP
 cQ
 cR
 zu
-bl
+aB
 zv
 zx
-zT
+aa
 "}
-
 (23,1,1) = {"
 zq
 cA
@@ -3200,13 +3091,12 @@ cW
 aO
 cX
 zj
-zK
 aa
-zN
-zJ
+aa
+aa
+aa
 aa
 "}
-
 (24,1,1) = {"
 zB
 zu
@@ -3215,10 +3105,10 @@ zu
 zu
 zD
 aa
-zL
-zS
+aa
+aa
 zF
-ag
+cY
 cY
 zu
 zv
@@ -3229,7 +3119,7 @@ zG
 zI
 aa
 aa
-zM
+aa
 aa
 aa
 "}

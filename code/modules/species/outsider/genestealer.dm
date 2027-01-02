@@ -22,6 +22,9 @@
 	mob_size = MOB_LARGE
 	strength = STR_HIGH
 	total_health = 220
+	trauma_survival = 105 SECONDS
+	arrest_survival = 65 SECONDS
+	exsanguination_survival = 35 SECONDS
 	las_brain_multiplier = 1.25
 	override_limb_types = list(BP_HEAD = /obj/item/organ/external/head/purestrain)
 	warning_low_pressure = 0
@@ -108,6 +111,9 @@
 	name_plural = "Genestealer Patriarchs"
 	description = "A Purestrain that has matured into the leader of its brood."
 	total_health = 270
+	trauma_survival = 120 SECONDS
+	arrest_survival = 75 SECONDS
+	exsanguination_survival = 40 SECONDS
 	override_limb_types = list(BP_HEAD = /obj/item/organ/external/head/purestrain/patriarch)
 	strength = STR_VHIGH
 	brute_mod = 0.65
@@ -187,7 +193,7 @@
 		return
 	next_genestealer_regen = world.time + 10 SECONDS
 	var/healing = is_patriarch() ? 3 : 2
-	if(getBruteLoss() || getFireLoss())
+	if(physical_trauma < TRAUMA_CRITICAL && (getBruteLoss() || getFireLoss()))
 		var/list/damaged = get_damaged_organs(TRUE, TRUE)
 		while(healing > 0 && length(damaged))
 			var/obj/item/organ/external/worst

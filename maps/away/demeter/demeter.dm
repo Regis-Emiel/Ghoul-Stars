@@ -3,6 +3,7 @@
 #include "demeter_access.dm"
 #include "demeter_radio.dm"
 #include "flight.dm"
+#include "lighter.dm"
 
 /datum/map_template/ruin/away_site/demeter_wreck
 	needs_two_deck_berths = TRUE
@@ -13,10 +14,11 @@
 	description = "A wrecked light freighter."
 	suffixes = list("demeter/demeter-1.dmm", "demeter/demeter-2.dmm")
 	spawn_cost = 2
-	shuttles_to_initialise = list(/datum/shuttle/autodock/ferry/lift, /datum/shuttle/autodock/overmap/demeter)
+	shuttles_to_initialise = list(/datum/shuttle/autodock/ferry/lift, /datum/shuttle/autodock/overmap/demeter, /datum/shuttle/autodock/overmap/demeter_lighter)
 	// ban_ruins = list(/datum/map_template/ruin/exoplanet/playablecolony, /datum/map_template/ruin/exoplanet/playablecolony2)
 	area_usage_test_exempted_root_areas = list(/area/ship)
 	apc_test_exempt_areas = list(
+		/area/ship/demeter_lighter = NO_SCRUBBER|NO_VENT,
 		/area/ship/scrap/maintenance/engine/port = NO_SCRUBBER|NO_VENT,
 		/area/ship/scrap/maintenance/engine/starboard = NO_SCRUBBER|NO_VENT,
 		/area/ship/scrap/crew/hallway/port= NO_SCRUBBER|NO_VENT,
@@ -38,6 +40,7 @@
 	fore_dir = NORTH
 	skill_needed = SKILL_TRAINED
 	vessel_size = SHIP_SIZE_LARGE
+	initial_restricted_waypoints = list("Demeter Lighter" = list("nav_demeter_lighter"))
 
 /obj/overmap/visitable/ship/demeter/New()
 	for(var/area/ship/scrap/A)
@@ -83,7 +86,6 @@
 	descriptor = "The Demeter"
 	map = "Bearcat Wreck"
 	crew_jobs = list(
-		/datum/job/submap/kasrkin,
 		/datum/job/submap/merchant,
 		/datum/job/submap/noble,
 		/datum/job/submap/pdf,

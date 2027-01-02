@@ -405,8 +405,12 @@
 		chem_effects[effect] += magnitude
 	else
 		chem_effects[effect] = magnitude
+	if(effect == CE_PAINKILLER)
+		chem_effects[effect] = min(MAX_ANALGESIA, chem_effects[effect])
 
 /mob/living/carbon/proc/add_up_to_chemical_effect(effect, magnitude = 1)
+	if(effect == CE_PAINKILLER)
+		magnitude = min(MAX_ANALGESIA, magnitude)
 	if(effect in chem_effects)
 		chem_effects[effect] = max(magnitude, chem_effects[effect])
 	else

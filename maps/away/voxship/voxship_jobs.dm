@@ -1,35 +1,22 @@
 /datum/job/submap/voxship_vox
-	title = "Shoal Scavenger"
+	attribute_floor = SKILL_TRAINED
+	title = "Vox Scavenger"
 	required_language = LANGUAGE_VOX
 	total_positions = 2
 	outfit_type = /singleton/hierarchy/outfit/job/voxship/crew
-	supervisors = "quill, apex and the arkship"
-	info = "Scrap is thin. Not much food is left, but thankfully the sector is quite rich, and it's time to get some more supplies. \
-	although staying on base is tempting. Plenty of nitrogen, and not much hazards to worry about."
+	supervisors = "your shoal"
+	info = "An accident tore the south end of your station apart. Flesh has grown over the decks beyond the welded airlocks. Get out aboard the Amun-Ra, docked to the north."
 	whitelisted_species = list(SPECIES_VOX)
-	blacklisted_species = null
-	max_skill = list(
-		SKILL_BUREAUCRACY = SKILL_MAX,
-		SKILL_FINANCE = SKILL_MAX,
-		SKILL_EVA = SKILL_MAX,
-		SKILL_MECH = SKILL_MAX,
-		SKILL_PILOT = SKILL_MAX,
-		SKILL_VIGOR = SKILL_MAX,
-		SKILL_COMPUTER = SKILL_MAX,
-		SKILL_BOTANY = SKILL_MAX,
-		SKILL_COOKING = SKILL_MAX,
-		SKILL_COMBAT = SKILL_MAX,
-		SKILL_GUNS = SKILL_MAX,
-		SKILL_FORENSICS = SKILL_MAX,
-		SKILL_CONSTRUCTION = SKILL_MAX,
-		SKILL_ELECTRICAL = SKILL_TRAINED,
-		SKILL_ATMOS = SKILL_TRAINED,
-		SKILL_ENGINES = SKILL_TRAINED,
-		SKILL_DEVICES = SKILL_MAX,
-		SKILL_SCIENCE = SKILL_MAX,
-		SKILL_MEDICAL = SKILL_TRAINED,
-		SKILL_ANATOMY = SKILL_TRAINED,
-		SKILL_CHEMISTRY = SKILL_TRAINED
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 18
+	min_skill = list(
+		SKILL_VIGOR = SKILL_TRAINED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_EVA = SKILL_EXPERIENCED,
+		SKILL_PILOT = SKILL_TRAINED,
+		SKILL_GUNS = SKILL_TRAINED,
+		SKILL_CONSTRUCTION = SKILL_TRAINED
 	)
 
 /datum/job/submap/voxship_vox/doc
@@ -51,7 +38,6 @@
 		SKILL_BUREAUCRACY = SKILL_MAX,
 		SKILL_FINANCE = SKILL_MAX,
 		SKILL_EVA = SKILL_MAX,
-		SKILL_MECH = SKILL_MAX,
 		SKILL_PILOT = SKILL_MAX,
 		SKILL_VIGOR = SKILL_MAX,
 		SKILL_COMPUTER = SKILL_MAX,
@@ -62,15 +48,15 @@
 		SKILL_FORENSICS = SKILL_MAX,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_ELECTRICAL = SKILL_TRAINED,
-		SKILL_ATMOS = SKILL_TRAINED,
 		SKILL_ENGINES = SKILL_TRAINED,
 		SKILL_DEVICES = SKILL_MAX,
-		SKILL_SCIENCE = SKILL_MAX,
 		SKILL_MEDICAL = SKILL_MAX,
 		SKILL_ANATOMY = SKILL_MAX,
 		SKILL_CHEMISTRY = SKILL_MAX
 	)
-	skill_points = 20
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 48
 
 /datum/job/submap/voxship_vox/engineer
 	title = "Shoal Technician"
@@ -83,7 +69,6 @@
 		SKILL_EVA = SKILL_EXPERIENCED, // 4 points
 		SKILL_CONSTRUCTION = SKILL_TRAINED, // 2 points
 		SKILL_ELECTRICAL = SKILL_BASIC, // 2 points
-		SKILL_ATMOS = SKILL_BASIC, // 2 points
 		SKILL_ENGINES = SKILL_BASIC // 4 points
 	)
 
@@ -91,7 +76,6 @@
 		SKILL_BUREAUCRACY = SKILL_MAX,
 		SKILL_FINANCE = SKILL_MAX,
 		SKILL_EVA = SKILL_MAX,
-		SKILL_MECH = SKILL_MAX,
 		SKILL_PILOT = SKILL_MAX,
 		SKILL_VIGOR = SKILL_MAX,
 		SKILL_COMPUTER = SKILL_MAX,
@@ -102,15 +86,15 @@
 		SKILL_FORENSICS = SKILL_MAX,
 		SKILL_CONSTRUCTION = SKILL_MAX,
 		SKILL_ELECTRICAL = SKILL_MAX,
-		SKILL_ATMOS = SKILL_MAX,
 		SKILL_ENGINES = SKILL_MAX,
 		SKILL_DEVICES = SKILL_MAX,
-		SKILL_SCIENCE = SKILL_MAX,
 		SKILL_MEDICAL = SKILL_TRAINED,
 		SKILL_ANATOMY = SKILL_TRAINED,
 		SKILL_CHEMISTRY = SKILL_TRAINED
 	)
-	skill_points = 20
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 48
 
 /datum/job/submap/voxship_vox/quill
 	title = "Quill"
@@ -121,7 +105,7 @@
 	min_skill = list( // 25 points
 		SKILL_VIGOR = SKILL_BASIC, // 1 point
 		SKILL_EVA = SKILL_EXPERIENCED, // 4 points
-		SKILL_SCIENCE = SKILL_TRAINED, // 4 points
+		SKILL_DEVICES = SKILL_TRAINED, // 4 points
 		SKILL_PILOT = SKILL_TRAINED, // 4 points
 		SKILL_COMBAT = SKILL_TRAINED, // 6 points
 		SKILL_GUNS = SKILL_TRAINED // 6 points
@@ -131,7 +115,6 @@
 		SKILL_BUREAUCRACY = SKILL_MAX,
 		SKILL_FINANCE = SKILL_MAX,
 		SKILL_EVA = SKILL_MAX,
-		SKILL_MECH = SKILL_MAX,
 		SKILL_PILOT = SKILL_MAX,
 		SKILL_VIGOR = SKILL_MAX,
 		SKILL_COMPUTER = SKILL_MAX,
@@ -142,15 +125,15 @@
 		SKILL_FORENSICS = SKILL_MAX,
 		SKILL_CONSTRUCTION = SKILL_MAX,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_ENGINES = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_MAX,
-		SKILL_SCIENCE = SKILL_MAX,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED
 	)
-	skill_points = 20
+	attribute_points = 32
+	combat_points = 16
+	skill_points = 32
 
 var/global/const/access_voxship = "ACCESS_VOXSHIP"
 /datum/access/vox
@@ -164,7 +147,6 @@ var/global/const/access_voxship = "ACCESS_VOXSHIP"
 
 /obj/machinery/door/airlock/hatch/voxship
 
-#define VOXSHIP_OUTFIT_JOB_NAME
 /singleton/hierarchy/outfit/job/voxship
 	hierarchy_type = /singleton/hierarchy/outfit/job/voxship
 	l_ear = null
@@ -172,17 +154,19 @@ var/global/const/access_voxship = "ACCESS_VOXSHIP"
 
 /singleton/hierarchy/outfit/job/voxship/crew
 	id_types = list(/obj/item/card/id/voxship)
-	name = ("Xenos - Job - Shoal Scavenger")
+	name = "Xenos - Job - Vox Scavenger"
+	flags = OUTFIT_HAS_BACKPACK
+	pda_type = null
 	uniform = /obj/item/clothing/under/vox/vox_robes
-	r_pocket = /obj/item/device/radio
+	gloves = /obj/item/clothing/gloves/vox
 	shoes = /obj/item/clothing/shoes/magboots/vox
 	belt = /obj/item/storage/belt/utility/full
-	r_pocket = /obj/item/device/radio
-	l_pocket = /obj/item/crowbar/prybar
+	r_pocket = /obj/item/tank/oxygen_emergency_extended
+	l_pocket = /obj/item/device/flashlight
 	l_ear = /obj/item/device/radio/headset/map_preset/voxship
 
 /obj/submap_landmark/spawnpoint/voxship_crew
-	name = "Shoal Scavenger"
+	name = "Vox Scavenger"
 	movable_flags = MOVABLE_FLAG_EFFECTMOVE
 
 /obj/submap_landmark/spawnpoint/voxship_crew/doc
@@ -193,5 +177,3 @@ var/global/const/access_voxship = "ACCESS_VOXSHIP"
 
 /obj/submap_landmark/spawnpoint/voxship_crew/quill
 	name = "Quill"
-
-#undef VOXSHIP_OUTFIT_JOB_NAME

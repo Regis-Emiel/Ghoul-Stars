@@ -1,0 +1,46 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/obj/decal/pit/fungi/shelf{pixel_x = 4; pixel_y = 4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"d" = (/obj/decal/pit/nest{pixel_x = 3; pixel_y = -4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "meatshroom1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/pit.dmi'; icon_state = "pit1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/obj/decal/cleanable/ash,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"h" = (/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/obj/decal/pit/fungi{pixel_x = 3; pixel_y = -4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"j" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "rock2"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"k" = (/obj/decal/pit/fungi,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"l" = (/obj/floor_decal/field/stone{icon = 'icons/obj/glowshrooms.dmi'; icon_state = "glowshroom1"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"m" = (/mob/living/simple_animal/hostile/scarybat,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/decal/pit/nest{pixel_x = -5; pixel_y = 1},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/obj/structure/flora/ausbushes/lrock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"q" = (/obj/decal/cleanable/remains{pixel_x = 3; pixel_y = 4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "rock3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/decal/pit/fungi/shelf{pixel_x = 5; pixel_y = 3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/decal/pit/nest,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"v" = (/obj/decal/cleanable/remains,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"w" = (/turf/simulated/mineral/random/high_chance/pass,/area/template_noop)
+"x" = (/obj/random/loot/pod_ore{pixel_x = 4; pixel_y = -3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"z" = (/obj/structure/closet/crate/warhammer/mining,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa
+aaaaaaabbbbaaaa
+aaaabbbcdebbaaa
+aaabbfghihjbaaa
+aabbklhhhghmbaa
+aabnhhophqhhbaa
+aabrhshbbhhtbaa
+aaabhhbbbjgbbaa
+aaabnhhuhhhbaaa
+aaaabbhvhpbbaaa
+aaaaabbhhhbwbaa
+aaaaaabbnhhxwaa
+aaaaaaabhyzbbaa
+aaaaaaaahraaaaa
+aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa
+"}

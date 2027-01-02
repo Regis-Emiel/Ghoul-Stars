@@ -147,9 +147,14 @@
 	var/list/errors = list()
 	if(!(SPECIES_ASTARTES in playable_species))
 		errors += "Astartes missing from character creation."
-	for(var/species_name in list(SPECIES_HUMAN, SPECIES_KROOT, SPECIES_OGRYN, SPECIES_TAU, SPECIES_SPACER))
+	for(var/species_name in list(SPECIES_HUMAN, SPECIES_KROOT, SPECIES_OGRYN, SPECIES_TAU, SPECIES_VOX, SPECIES_SPACER))
 		if(!(species_name in playable_species))
 			errors += "[species_name] missing from character creation."
+	if(GLOB.using_map.path == "torch")
+		for(var/species_name in playable_species)
+			var/list/branches = GLOB.mil_branches.spawn_branches(all_species[species_name])
+			if(("Alien" in branches) != (species_name == SPECIES_VOX) || ("Tau Empire" in branches) != (species_name == SPECIES_TAU))
+				errors += "Unexpected away branches for [species_name] [jointext(branches, ", ")]."
 	for(var/species_name in list(SPECIES_IPC, SPECIES_DIONA))
 		var/datum/species/S = all_species[species_name]
 		if((species_name in playable_species) || !(S.spawn_flags & SPECIES_IS_RESTRICTED))
@@ -169,6 +174,10 @@
 	var/list/archetypes = GET_SINGLETON_SUBTYPE_LIST(/singleton/submap_archetype)
 	for(var/singleton/submap_archetype/arch in archetypes)
 		site.archetype = arch
+		if(istype(arch, /singleton/submap_archetype/derelict/voxship))
+			var/datum/job/submap/scavenger = SSjobs.get_by_path(/datum/job/submap/voxship_vox)
+			if(length(arch.crew_jobs) != 1 || !(/datum/job/submap/voxship_vox in arch.crew_jobs) || scavenger?.total_positions != 2)
+				errors += "Expected two Vox Scavengers, got [scavenger?.total_positions] slots across [length(arch.crew_jobs)] jobs."
 		for(var/path in arch.crew_jobs)
 			var/datum/job/submap/J = new path(site)
 			if(!J.whitelisted_species)
@@ -179,6 +188,8 @@
 				var/expected = species_name == SPECIES_HUMAN
 				if(istype(arch, /singleton/submap_archetype/tauscoutship))
 					expected = species_name == SPECIES_TAU
+				else if(istype(arch, /singleton/submap_archetype/derelict/voxship))
+					expected = species_name == SPECIES_VOX
 				else if(istype(arch, /singleton/submap_archetype/chaoscolony) || istype(arch, /singleton/submap_archetype/tzeentch))
 					expected = species_name == SPECIES_HUMAN || species_name == SPECIES_SPACER
 				if(!!J.is_species_allowed(all_species[species_name]) != expected)
@@ -196,18 +207,32 @@
 
 /datum/unit_test/away_job_setup/start_test()
 	var/list/errors = list()
-	var/singleton/submap_archetype/colony = GET_SINGLETON(/singleton/submap_archetype/playablecolony)
+	var/list/archetypes = GET_SINGLETON_SUBTYPE_LIST(/singleton/submap_archetype)
+	for(var/singleton/submap_archetype/site in archetypes)
+		if(!length(site.crew_jobs))
+			continue
+		if(site.roles_open(25 SECONDS - 1))
+			errors += "[site.type] opened before 25 seconds"
+		if(!site.roles_open(25 SECONDS))
+			errors += "[site.type] still closed at 25 seconds"
+
+	var/singleton/submap_archetype/demeter = GET_SINGLETON(/singleton/submap_archetype/derelict/demeter)
+	var/list/crew = list("Merchant", "Witch Hunter", "Demeter Deserter", "Crewman")
+	if(demeter.roster_cost() != length(crew))
+		errors += "Demeter has [demeter.roster_cost()] crew slots"
+	for(var/path in demeter.crew_jobs)
+		var/datum/job/submap/J = SSjobs.get_by_path(path)
+		if(J?.title in crew)
+			if(J.total_positions != 1 || J.drafted_only || J.spawn_chance != 100)
+				errors += "Demeter [J.title] has [J.total_positions] slots at [J.spawn_chance]%"
+			crew -= J.title
+	if(length(crew))
+		errors += "Missing Demeter jobs [english_list(crew)]"
+	var/list/party = adventurer_choices()
+	if(party["Kasrkin"] != /datum/job/submap/adventurer_role/kasrkin)
+		errors += "Missing party Kasrkin"
+
 	var/singleton/submap_archetype/tau = GET_SINGLETON(/singleton/submap_archetype/tauscoutship)
-	var/singleton/submap_archetype/ordinary = GET_SINGLETON(/singleton/submap_archetype/derelict)
-	var/datum/game_mode/extended/exploration = new
-	if(colony.roles_open(null, 30 SECONDS - 1) || !colony.roles_open(null, 30 SECONDS))
-		errors += "colony opening time"
-	if(ordinary.roles_open(exploration, 30 SECONDS - 1) || !ordinary.roles_open(exploration, 30 SECONDS))
-		errors += "Exploration opening time"
-	if(ordinary.roles_open(null, 5 MINUTES - 1) || !ordinary.roles_open(null, 5 MINUTES))
-		errors += "optional site opening time"
-	if(tau.roles_open(exploration, 5 MINUTES - 1) || !tau.roles_open(exploration, 5 MINUTES))
-		errors += "Tau Scout opening time"
 	var/datum/job/submap/tauscoutship_leader/base_leader = SSjobs.get_by_path(/datum/job/submap/tauscoutship_leader)
 	if(!base_leader || base_leader.min_skill[SKILL_PILOT] != SKILL_MASTER)
 		errors += "Shas'ui registration"
@@ -218,13 +243,12 @@
 	if(length(leader.alt_titles) != 1 || !istype(leader.get_outfit(null, "Water Caste Merchant"), /singleton/hierarchy/outfit/job/watercaste))
 		errors += "Water Caste outfit"
 	leader.handle_variant_join(null, "Water Caste Merchant")
-	if(leader.training_budget() != 32 || leader.min_skill[SKILL_FINANCE] != SKILL_MASTER || leader.max_skill[SKILL_GUNS] != SKILL_EXPERIENCED)
+	if(leader.attribute_points != 20 || leader.min_skill[SKILL_VIGOR] != SKILL_TRAINED || leader.combat_points != 8 || leader.skill_points != 20 || leader.min_skill[SKILL_FINANCE] != SKILL_MASTER || leader.max_skill[SKILL_GUNS] != SKILL_EXPERIENCED)
 		errors += "Water Caste training"
 	leader.handle_variant_join(null, leader.title)
-	if(leader.training_budget() != 16 || leader.min_skill[SKILL_GUNS] != SKILL_MASTER || leader.min_skill[SKILL_FINANCE] || !istype(leader.get_outfit(null, leader.title), /singleton/hierarchy/outfit/job/firewarriorleader))
+	if(leader.attribute_points != 20 || leader.min_skill[SKILL_VIGOR] != SKILL_EXPERIENCED || leader.combat_points != 20 || leader.max_skill[SKILL_GUNS] != SKILL_LEGEND || leader.skill_points != 16 || leader.min_skill[SKILL_GUNS] != SKILL_MASTER || leader.min_skill[SKILL_FINANCE] || !istype(leader.get_outfit(null, leader.title), /singleton/hierarchy/outfit/job/firewarriorleader))
 		errors += "Shas'ui defaults after merchant"
 	qdel(leader)
-	qdel(exploration)
 
 	var/datum/preferences/P = new
 	P.player_setup = new(P)
@@ -264,18 +288,16 @@
 		var/singleton/hierarchy/skill/S = GET_SINGLETON(path)
 		if(H.get_skill_value(path) <= crew.get_min_skill(S))
 			errors += "[S.name] [H.get_attribute(path)] did not exceed Deck Scum"
-	var/singleton/hierarchy/skill/medical = GET_SINGLETON(SKILL_MEDICAL)
-	var/singleton/hierarchy/skill/electrical = GET_SINGLETON(SKILL_ELECTRICAL)
-	var/cost = medical.training_cost(H.get_attribute(SKILL_MEDICAL), RANK_SCORE(SKILL_TRAINED)) + electrical.training_cost(H.get_attribute(SKILL_ELECTRICAL), RANK_SCORE(SKILL_TRAINED))
-	if(soldier.training_budget() != cost || commando.training_budget() != cost)
-		errors += "Pact budgets [soldier.training_budget()]/[commando.training_budget()] vs [cost] for two secondary skills"
+	for(var/datum/job/J in list(soldier, commando))
+		if(J.attribute_points != 24 || J.combat_points != 12 || J.skill_points != 16)
+			errors += "[J.title] points [J.attribute_points]/[J.combat_points]/[J.skill_points]"
 	if(commando.min_skill[SKILL_COMBAT] <= soldier.min_skill[SKILL_COMBAT] || magir.min_skill[SKILL_PILOT] <= soldier.min_skill[SKILL_PILOT])
 		errors += "Death Brigade melee or Magir piloting"
 	var/list/attributes = list(SKILL_STRENGTH, SKILL_VIGOR, SKILL_GUNS, SKILL_COMBAT, SKILL_DEXTERITY, SKILL_WILLPOWER)
 	var/list/profiles = list()
-	profiles[soldier] = list(14, 18, 18, 14, 10, 10)
-	profiles[commando] = list(18, 22, 22, 18, 14, 14)
-	profiles[magir] = list(14, 18, 14, 18, 10, 18)
+	profiles[soldier] = list(14, 14, 18, 14, 14, 10)
+	profiles[commando] = list(18, 18, 22, 18, 14, 14)
+	profiles[magir] = list(14, 14, 14, 18, 14, 18)
 	for(var/datum/job/J in profiles)
 		H.skillset.obtain_from_job(J)
 		var/list/expected = profiles[J]
@@ -283,11 +305,11 @@
 			var/score = H.get_attribute(attributes[i])
 			if(score != expected[i])
 				errors += "[J.title] [attributes[i]] started at [score], expected [expected[i]]"
-	if(magir.training_budget() != 12)
-		errors += "Magir budget [magir.training_budget()], expected 12"
+	if(magir.training_budget() != 52)
+		errors += "Magir budget [magir.training_budget()], expected 52"
 	if(settler.training_budget() != crew.training_budget() || settler.min_skill[SKILL_ELECTRICAL] != SKILL_TRAINED || settler.training_budget() <= soldier.training_budget())
 		errors += "Colonist budget [settler.training_budget()], electrical [settler.min_skill[SKILL_ELECTRICAL]]"
-	for(var/path in list(SKILL_DEVICES, SKILL_ENGINES, SKILL_ATMOS, SKILL_COMPUTER, SKILL_ELECTRICAL, SKILL_CONSTRUCTION))
+	for(var/path in list(SKILL_DEVICES, SKILL_ENGINES, SKILL_COMPUTER, SKILL_ELECTRICAL, SKILL_CONSTRUCTION))
 		if(engineer.min_skill[path] < priest.min_skill[path])
 			errors += "Enginseer [path] [engineer.min_skill[path]] below [priest.min_skill[path]]"
 	if(engineer.training_budget() != priest.training_budget())
@@ -305,18 +327,24 @@
 
 /datum/unit_test/mercenary_titles/start_test()
 	var/datum/job/job = SSjobs.get_crew_job("Kroot Tracker")
-	if(!job || SSjobs.get_crew_job("Ogryn Bodyguard") != job || job.total_positions != 1 || job.spawn_positions != 1)
+	if(!job || SSjobs.get_crew_job("Ogryn Guard") != job || job.total_positions != 1 || job.spawn_positions != 1)
 		fail("Kroot and Ogryn must share one slot.")
 		return TRUE
 	var/datum/preferences/prefs = new
 	prefs.species = SPECIES_OGRYN
 	var/ogryn = prefs.GetPlayerAltTitle(job)
+	var/singleton/hierarchy/skill/power = GET_SINGLETON(SKILL_STRENGTH)
+	var/singleton/hierarchy/skill/agility = GET_SINGLETON(SKILL_DEXTERITY)
+	var/ogryn_training = prefs.get_min_skill(job, power) == SKILL_LEGEND && RANK_SCORE(prefs.get_min_skill(job, agility)) == 12
 	prefs.species = SPECIES_KROOT
 	var/kroot = prefs.GetPlayerAltTitle(job)
+	var/kroot_training = RANK_SCORE(prefs.get_min_skill(job, power)) == 16 && prefs.get_min_skill(job, agility) == SKILL_MASTER
 	qdel(prefs)
 	if(!job.is_species_allowed(all_species[SPECIES_OGRYN]) || !job.is_species_allowed(all_species[SPECIES_KROOT]) || job.is_species_allowed(all_species[SPECIES_HUMAN]))
 		fail("Unexpected species eligibility for [job.title].")
-	else if(ogryn != "Ogryn Bodyguard" || kroot != "Kroot Tracker" || !istype(job.get_outfit(null, ogryn), /singleton/hierarchy/outfit/job/torch/crew/ogryn) || !istype(job.get_outfit(null, kroot), /singleton/hierarchy/outfit/job/torch/crew/krootmerc))
+	else if(!ogryn_training || !kroot_training || !(SPECIES_OGRYN in playable_species))
+		fail("Ogryn training [ogryn_training], Kroot training [kroot_training], playable Ogryn [SPECIES_OGRYN in playable_species].")
+	else if(ogryn != "Ogryn Guard" || kroot != "Kroot Tracker" || !istype(job.get_outfit(null, ogryn), /singleton/hierarchy/outfit/job/torch/crew/ogryn) || !istype(job.get_outfit(null, kroot), /singleton/hierarchy/outfit/job/torch/crew/krootmerc))
 		fail("Unexpected titles or outfits for [ogryn] and [kroot].")
 	else
 		pass("Both titles resolved.")
@@ -336,7 +364,10 @@
 			errors += "[regiment] title mismatch"
 	if(guard.get_spawn_origin("Catachan Sergeant") != "Cadia" || SSjobs.get_by_path(/datum/job/administratum_ordinate).get_spawn_origin("Catachan Guardsman"))
 		errors += "accepted another job's title"
-	if(SSjobs.get_by_path(/datum/job/submap/kasrkin)?.spawn_origin != "Cadia" || SSjobs.get_by_path(/datum/job/submap/captivecatachan)?.spawn_origin != "Catachan")
+	var/list/loadouts = GLOB.using_map.event_loadouts()
+	var/datum/event_loadout/devil = loadouts["Catachan Devil"]
+	var/datum/event_loadout/kasrkin = loadouts["Kasrkin"]
+	if(kasrkin?.job?.spawn_origin != "Cadia" || devil?.job?.spawn_origin != "Catachan")
 		errors += "away regiment mismatch"
 
 	var/datum/preferences/prefs = new

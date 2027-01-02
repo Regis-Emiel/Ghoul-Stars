@@ -476,6 +476,7 @@
 	blinded = 0
 	eye_blind = 0
 	eye_blurry = 0
+	shock_blur = 0
 	ear_deaf = 0
 	ear_damage = 0
 	drowsyness = 0
@@ -872,7 +873,7 @@
 		. += 10
 	if(weakened)
 		. += 15
-	if(eye_blurry)
+	if(has_blurred_vision())
 		. += 5
 	if(eye_blind)
 		. += 60
@@ -894,7 +895,7 @@
 		. -= 2
 	if(eye_blind)
 		. -= 5
-	if(eye_blurry)
+	if(has_blurred_vision())
 		. -= 1
 	if(MUTATION_CLUMSY in mutations)
 		. -= 3

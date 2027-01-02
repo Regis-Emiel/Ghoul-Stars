@@ -35,15 +35,16 @@
 <td style="vertical-align:top;padding-left:8px">
 <div class="band">IDENTIFICATION</div>
 <div style="margin-bottom:4px">{{:helper.link('Imperial',null,{'mode':'Imperial'},data.armed ? 'disabled' : (data.mode == 'Imperial' ? 'selected' : null))}}</div>
-<div style="margin-bottom:4px">{{:helper.link('All Movement',null,{'mode':'All Movement'},data.armed ? 'disabled' : (data.mode == 'All Movement' ? 'selected' : null))}}</div>
+<div style="margin-bottom:4px">{{:helper.link('All Targets',null,{'mode':'All Targets'},data.armed ? 'disabled' : (data.mode == 'All Targets' ? 'selected' : null))}}</div>
 <div style="margin-bottom:4px">{{:helper.link('Pheromone Detection',null,{'mode':'Pheromone Detection'},data.armed ? 'disabled' : (data.mode == 'Pheromone Detection' ? 'selected' : null))}}</div>
 <b class="datum">{{:data.mode}}</b><br>
 {{if data.mode == 'Imperial'}}Spares carriers of Imperial data-slates.
-{{else data.mode == 'All Movement'}}Fires on everyone in the arc, including the operator.
+{{else data.mode == 'All Targets'}}Fires on anyone in the arc, including the operator.
 {{else}}Spares recorded scents only.<br>
 {{:helper.link('Imprint',null,{'sample':1},data.armed ? 'disabled' : null)}} {{:data.friends}} on file<br>
 Adds everyone within seven tiles, even behind walls.
 {{/if}}
+<br>Unconscious targets have lower priority.
 </td></tr></table>
 </div>
 <div class="box">

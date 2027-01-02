@@ -4,9 +4,6 @@
 /obj/submap_landmark/spawnpoint/crewman
 	name = "Crewman"
 
-/obj/submap_landmark/spawnpoint/kasrkin
-	name = "Kasrkin"
-
 /obj/submap_landmark/spawnpoint/merchant
 	name = "Merchant"
 
@@ -42,50 +39,6 @@ else if(current_title == "Bounty Hunter")
 				H.equip_to_slot_or_store_or_drop(new /obj/item/ammo_magazine/speedloader/revolver/ms, slot_in_backpack)
 			*/
 
-/datum/job/submap/kasrkin
-	spawn_origin = "Cadia"
-	spawn_chance = 50
-	imperial_issue = TRUE
-	field_id_type = /obj/item/card/id/demeter
-	title = "Kasrkin"
-	info = "The Demeter is adrift in the Ghoul Stars. The captain is missing and too few hands remain to stand a full watch."
-	outfit_type = /singleton/hierarchy/outfit/job/survivor/kasrkin/demeter
-	total_positions = 1
-	skill_points = 2
-	min_skill = list(
-		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_EVA = SKILL_TRAINED,
-		SKILL_WILLPOWER = SKILL_EXPERIENCED,
-		SKILL_COMBAT = SKILL_MASTER,
-		SKILL_GUNS = SKILL_MASTER,
-		SKILL_VIGOR = SKILL_MASTER,
-	)
-
-	max_skill = list(	SKILL_PILOT = SKILL_MASTER,
-						SKILL_COMBAT = SKILL_PRIMARIS,
-						SKILL_GUNS = SKILL_PRIMARIS,
-						SKILL_VIGOR = SKILL_DEMIGOD)
-
-/datum/job/submap/kasrkin/equip(mob/living/carbon/human/H)
-	..()
-	H.GrantTrait(/singleton/trait/general/steady, TRAIT_LEVEL_MAJOR, type)
-	H.GrantTrait(/singleton/trait/general/pain_tolerance, TRAIT_LEVEL_MODERATE, type)
-	H.GrantTrait(/singleton/trait/general/fieldcraft, TRAIT_LEVEL_EXISTS, type)
-	H.GrantTrait(/singleton/trait/general/shock_trooper, TRAIT_LEVEL_EXISTS, type)
-	var/current_name = H.real_name
-	var/current_title = trimtext(H.mind.role_alt_title)
-	H.voice_in_head(pick(GLOB.lone_thoughts))
-	if(current_title && (H.mind.role_alt_title in alt_titles))
-		current_title = trimtext(H.mind.role_alt_title) // Use alt_title if selected
-	else
-		current_title = title // use default title
-	to_chat(H,"<span class='danger'><b><font size=4>THE KASRKIN</font></b></span>")
-	to_chat(H, "<span class='notice'><b><font size=2>You served in the Kasrkin, Cadia's elite storm troops. The Demeter is adrift and her captain is missing.</font></b></span>")
-	H.fully_replace_character_name("Lieutenant [current_name]")
-	H.GrantTrait(/singleton/trait/general/toughness, TRAIT_LEVEL_MINOR, type)
-	H.GrantTrait(/singleton/trait/general/fast, TRAIT_LEVEL_MAJOR, type)
-	return
-
 /datum/job/submap/pdf
 	field_id_type = /obj/item/card/id/demeter
 	title = "Demeter Deserter"
@@ -93,10 +46,13 @@ else if(current_title == "Bounty Hunter")
 	info = "The Demeter is adrift in the Ghoul Stars. The captain is missing and too few hands remain to stand a full watch."
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/demeter_deserter
-	skill_points = 4
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 20
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_VIGOR = SKILL_TRAINED + 0.5,
 		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_TRAINED
@@ -170,7 +126,9 @@ else if(current_title == "Bounty Hunter")
 	outfit_type = /singleton/hierarchy/outfit/job/demeter/crew
 	supervisors = "yourself"
 	info = "The Demeter is adrift in the Ghoul Stars. The captain is missing and too few hands remain to stand a full watch."
-	skill_points = 7
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_FINANCE = SKILL_MASTER,
 		SKILL_BUREAUCRACY = SKILL_EXPERIENCED,
@@ -183,7 +141,6 @@ else if(current_title == "Bounty Hunter")
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -218,7 +175,6 @@ else if(current_title == "Bounty Hunter")
 	return
 
 /datum/job/submap/noble
-	spawn_chance = 60
 	imperial_issue = TRUE
 	field_id_type = /obj/item/card/id/demeter
 	title = "Witch Hunter" // The only semi-free roles left to assign to Demeter is Witch Hunter and Deserter. Also something else somewhere maybe?
@@ -226,13 +182,16 @@ else if(current_title == "Bounty Hunter")
 	outfit_type = /singleton/hierarchy/outfit/job/demeter/crew/witch_hunter
 	supervisors = "yourself"
 	info = "The Demeter is adrift in the Ghoul Stars. The captain is missing and too few hands remain to stand a full watch."
-	skill_points = 3
+	attribute_points = 20
+	combat_points = 16
+	skill_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_MASTER,
 		SKILL_FORENSICS = SKILL_MASTER,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_VIGOR = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_MASTER,
 	)
 
@@ -338,14 +297,17 @@ else if(current_title == "Bounty Hunter")
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/demeter/bondsman
 	info = "The Demeter is adrift in the Ghoul Stars. The captain is missing and too few hands remain to stand a full watch."
-	skill_points = 9
+	attribute_points = 20
+	combat_points = 20
+	skill_points = 22
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_EXPERIENCED,
 		SKILL_PILOT = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_ELECTRICAL = SKILL_TRAINED,
-		SKILL_ATMOS = SKILL_TRAINED
+		SKILL_ENGINES = SKILL_TRAINED
 	)
 
 	max_skill = list(	SKILL_CONSTRUCTION = SKILL_MASTER,
@@ -353,7 +315,6 @@ else if(current_title == "Bounty Hunter")
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -408,7 +369,9 @@ else if(current_title == "Bounty Hunter")
 	total_positions = 0
 	outfit_type = /singleton/hierarchy/outfit/job/demeter/crew
 	info = "The Demeter is adrift in the Ghoul Stars. The captain is missing and too few hands remain to stand a full watch."
-	skill_points = 7
+	attribute_points = 12
+	combat_points = 8
+	skill_points = 16
 	min_skill = list(
 		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
@@ -420,7 +383,6 @@ else if(current_title == "Bounty Hunter")
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -510,10 +472,6 @@ else if(current_title == "Bounty Hunter")
 */
 
 #define DEMETER_OUTFIT_JOB_NAME(job_name) ("The Demeter" + job_name)
-
-/singleton/hierarchy/outfit/job/survivor/kasrkin/demeter
-	l_ear = /obj/item/device/radio/headset/map_preset/demeter/militarum
-	r_pocket = /obj/item/device/radio/map_preset/demeter
 
 /singleton/hierarchy/outfit/job/demeter_deserter
 	name = OUTFIT_JOB_NAME("PDF Deserter")

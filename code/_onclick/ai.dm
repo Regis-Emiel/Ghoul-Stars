@@ -169,20 +169,8 @@
 	Topic(src, list("breaker"="1"))
 	return TRUE
 
-/obj/machinery/turretid/AICtrlClick() //turns off/on Turrets
-	if(usr.incapacitated())
-		return FALSE
-	Topic(src, list("command"="enable", "value"="[!enabled]"))
-	return TRUE
-
 /atom/proc/AIAltClick(atom/A)
 	return FALSE
-
-/obj/machinery/turretid/AIAltClick() //toggles lethal on turrets
-	if(usr.incapacitated())
-		return FALSE
-	Topic(src, list("command"="lethal", "value"="[!lethal]"))
-	return TRUE
 
 /atom/proc/AIMiddleClick(mob/living/silicon/user)
 	return FALSE

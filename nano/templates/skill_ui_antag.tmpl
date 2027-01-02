@@ -4,13 +4,13 @@
 		{{if data.job}}<span>{{:data.job}}</span>{{/if}}
 		{{if data.can_spend}}{{:helper.link('Spend job points', null, {'spend_skill_points':1})}}{{/if}}
 		{{if data.can_choose}}
-			<div><strong>{{:data.remaining}} / {{:data.budget}} pts</strong></div>
+			<div><strong>Attributes {{:data.balances.Attributes}} / {{:data.attribute_budget}} &nbsp; Combat {{:data.balances.Combat}} / {{:data.combat_budget}} &nbsp; Skills {{:data.balances.Skills}} / {{:data.budget}}</strong></div>
 			{{if data.review}}
-				Unspent points will be lost.
+				{{if data.balances.Attributes || data.balances.Combat || data.balances.Skills}}Unspent points will be lost.{{/if}}
 				{{:helper.link('Back', null, {'edit':1,'revision':data.revision})}}
 				{{:helper.link('Confirm training', null, {'submit':1,'revision':data.revision})}}
 			{{else}}
-				{{:helper.link('Review', null, {'review':1,'revision':data.revision}, data.pending && data.remaining >= 0 ? null : 'disabled')}}
+				{{:helper.link('Review', null, {'review':1,'revision':data.revision}, data.pending ? null : 'disabled')}}
 			{{/if}}
 		{{else}}
 		{{:helper.link(data.hide_unskilled ? 'Show all' : 'Hide basic skills', null, {'toggle_hide_unskilled':1})}}
@@ -19,12 +19,15 @@
 		{{if data.meal_until}}<div>Meal &nbsp; +1 Vigor until {{:data.meal_until}}</div>{{/if}}
 		{{if data.drink_until}}<div>Drink &nbsp; +1 Willpower until {{:data.drink_until}}</div>{{/if}}
 	</div>
+	{{if data.can_choose && !data.review}}
+		<div>Once per draft, you can spend a full pool on a single point that costs more than its allowance.</div>
+	{{/if}}
 	{{if data.review}}
 		<h3>Review purchases</h3>
 		{{for data.skills_by_cat}}
 			{{for value.skills :s:k}}
 				{{if s.added}}
-					<div class="stat-review"><strong>{{:s.name}}</strong> {{:s.start}} &rarr; {{:s.number}} ({{:s.rank}}) &nbsp;|&nbsp; {{:s.spent}} points</div>
+					<div class="stat-review"><strong>{{:s.name}}</strong> {{:s.start}} &rarr; {{:s.number}} ({{:s.rank}}) &nbsp;|&nbsp; {{:s.pool}} &minus;{{:s.spent}}</div>
 				{{/if}}
 			{{/for}}
 		{{/for}}

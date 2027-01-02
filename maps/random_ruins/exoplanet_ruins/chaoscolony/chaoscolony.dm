@@ -13,7 +13,6 @@
 	spawn_weight = 2
 
 /singleton/submap_archetype/chaoscolony
-	latejoin_delay = 0
 	descriptor = "chaos colony"
 	whitelisted_species = list(SPECIES_HUMAN, SPECIES_SPACER)
 	blacklisted_species = list()
@@ -108,15 +107,17 @@
 	outfit_type = /singleton/hierarchy/outfit/job/ccolony/bloodpact/magir
 	whitelisted_species = null
 	blacklisted_species = null
-	skill_points = 3
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_WILLPOWER = SKILL_MASTER,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_MASTER,
+		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_PILOT = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_MASTER,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_DEXTERITY = SKILL_TRAINED
+		SKILL_DEXTERITY = SKILL_EXPERIENCED
 	)
 
 	max_skill = list(	SKILL_CONSTRUCTION = SKILL_MASTER,
@@ -147,12 +148,14 @@
 	outfit_type = /singleton/hierarchy/outfit/job/ccolony/bloodpact
 	whitelisted_species = null
 	blacklisted_species = null
-	skill_points = 2
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_WILLPOWER = SKILL_TRAINED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_MASTER,
-		SKILL_DEXTERITY = SKILL_TRAINED,
+		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_PILOT = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
@@ -188,7 +191,10 @@
 	var/datum/job/magos_explorator/profile = SSjobs.get_by_path(/datum/job/magos_explorator)
 	if(!profile)
 		profile = new
+	attribute_points = profile.attribute_points
+	combat_points = profile.combat_points
 	skill_points = profile.skill_points
+	training_specialties = profile.training_specialties?.Copy()
 	var/list/minimums = profile.min_skill
 	min_skill = minimums.Copy()
 	var/list/maximums = profile.max_skill
@@ -218,7 +224,7 @@
 	min_skill = list(
 		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_MASTER,
-		SKILL_VIGOR = SKILL_LEGEND,
+		SKILL_VIGOR = SKILL_MASTER,
 		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_PILOT = SKILL_TRAINED,

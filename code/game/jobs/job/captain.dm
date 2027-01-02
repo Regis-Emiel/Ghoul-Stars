@@ -24,7 +24,7 @@ var/global/datum/announcement/minor/captain_announcement = new(do_newscast = 1)
 		H.implant_loyalty(src)
 
 /datum/job/rogue_trader/get_access()
-	return get_all_station_access()
+	return get_all_station_access() - list(access_guppy, access_guppy_helm)
 
 /datum/job/seneschal
 	title = "Head of Personnel"

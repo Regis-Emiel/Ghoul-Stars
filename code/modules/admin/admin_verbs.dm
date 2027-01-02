@@ -68,6 +68,7 @@ var/global/list/admin_verbs_admin = list(
 	/client/proc/cmd_mod_say,
 	/datum/admins/proc/show_player_info,
 	/client/proc/manage_job_slots,
+	/client/proc/set_adventuring_party,
 	/client/proc/cmd_admin_change_custom_event,
 	/client/proc/cmd_admin_rejuvenate,
 	/client/proc/toggleghostwriters,
@@ -130,6 +131,7 @@ var/global/list/admin_verbs_fun = list(
 	)
 
 var/global/list/admin_verbs_spawn = list(
+	/client/proc/cmd_admin_humanize,
 	/datum/admins/proc/spawn_fruit,
 	/datum/admins/proc/spawn_fluid_verb,
 	/datum/admins/proc/spawn_custom_item,
@@ -144,6 +146,7 @@ var/global/list/admin_verbs_server = list(
 	/datum/admins/proc/capture_map_part,
 	/datum/admins/proc/startnow,
 	/datum/admins/proc/set_next_round,
+	/datum/admins/proc/auto_delay,
 	/datum/admins/proc/restart,
 	/datum/admins/proc/endnow,
 	/datum/admins/proc/delay,
@@ -224,6 +227,7 @@ var/global/list/admin_verbs_rejuv = list(
 
 //verbs which can be hidden - needs work
 var/global/list/admin_verbs_hideable = list(
+	/datum/admins/proc/auto_delay,
 	/client/proc/deadmin_self,
 //	/client/proc/deadchat,
 	/datum/admins/proc/show_traitor_panel,
@@ -644,6 +648,15 @@ var/global/list/admin_verbs_mod = list(
 	var/datum/nano_module/law_manager/L = new(S)
 	L.ui_interact(usr, state = GLOB.admin_state)
 	log_and_message_admins("has opened [S]'s law manager.")
+
+/client/proc/cmd_admin_humanize(mob/M in GLOB.player_list)
+	set name = "Humanize"
+	set category = "Admin"
+	set desc = "Move a player into a new Human body."
+
+	if(!check_rights(R_SPAWN) || !M?.client)
+		return
+	holder.Topic(null, list("simplemake" = "human", "mob" = "\ref[M]"))
 
 /client/proc/change_human_appearance_admin()
 	set name = "Change Mob Appearance - Admin"

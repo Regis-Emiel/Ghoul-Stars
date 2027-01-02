@@ -18,7 +18,7 @@
 
 
 /singleton/hierarchy/supply_pack/galley/donkpocket
-	name = "General - Donk-Pocket Turnovers"
+	name = "General - Hand Pies"
 	contains = list(
 		/obj/item/storage/box/donkpocket_protein = 2,
 		/obj/item/storage/box/donkpocket_vegetable = 2,
@@ -27,18 +27,18 @@
 	)
 	cost = 10
 	containertype = /obj/item/storage/backpack/dufflebag
-	containername = "donk-pocket dufflebag"
+	containername = "hand pie dufflebag"
 
 
 /singleton/hierarchy/supply_pack/galley/donkpocket_premium
-	name = "General - Premium Donk-Pocket Turnovers"
+	name = "General - Premium Hand Pies"
 	contains = list(
 		/obj/item/storage/box/donkpocket_premium = 3
 	)
 	cost = 20
 	hidden = TRUE
 	containertype = /obj/item/storage/backpack/dufflebag
-	containername = "donk-pocket dufflebag"
+	containername = "hand pie dufflebag"
 
 
 /singleton/hierarchy/supply_pack/galley/grox

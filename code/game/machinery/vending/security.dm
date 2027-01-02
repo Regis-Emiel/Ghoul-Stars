@@ -15,7 +15,7 @@
 		Freeze, scumbag!;\
 		Don't tase me bro!;\
 		Tase them, bro.;\
-		Why not have a donut?\
+		Biscuits available.\
 	"}
 	antag_slogans = {"\
 		If I had arms you'd be dead by now, capitalist pig.;\

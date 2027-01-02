@@ -1,11 +1,101 @@
 #define SENTRY_IMPERIAL "Imperial"
-#define SENTRY_MOTION "All Movement"
+#define SENTRY_ALL "All Targets"
 #define SENTRY_SCENT "Pheromone Detection"
 #define SENTRY_RANGE 7
 
-/obj/machinery/porta_turret_construct/var/obj/item/gun/field_weapon
+/obj/machinery/sentry_frame
+	name = "sentry frame"
+	icon = 'icons/obj/machines/frames.dmi'
+	icon_state = "box_0"
+	density = TRUE
+	anchored = FALSE
+	use_power = POWER_USE_OFF
+	init_flags = 0
+	var/build_step = 0
+	var/finish_name
+	var/obj/item/gun/field_weapon
+	var/obj/item/device/assembly/prox_sensor/sensor
 
-/obj/machinery/porta_turret_construct/examine(mob/user)
+/obj/machinery/sentry_frame/proc/set_stage(stage)
+	build_step = stage
+	anchored = !!stage
+	icon_state = stage >= 4 ? "box_2" : stage >= 2 ? "box_1" : "box_0"
+
+/obj/machinery/sentry_frame/use_tool(obj/item/tool, mob/living/user, list/click_params)
+	if(istype(tool, /obj/item/pen))
+		var/label = sanitizeSafe(input(user, "Sentry name", name, finish_name) as text|null, MAX_NAME_LEN)
+		if(label && user.Adjacent(src))
+			finish_name = label
+		return TRUE
+	if(isWrench(tool) && build_step <= 3)
+		if(build_step < 2)
+			set_stage(anchored ? 0 : 1)
+		else
+			set_stage(build_step == 2 ? 3 : 2)
+		return TRUE
+	if(isScrewdriver(tool) && (build_step == 5 || build_step == 6))
+		set_stage(build_step == 5 ? 6 : 5)
+		return TRUE
+	if(isCrowbar(tool) && (build_step == 0 || build_step == 7))
+		new /obj/item/stack/material/steel(loc, build_step ? 2 : 5)
+		if(build_step)
+			set_stage(6)
+		else
+			qdel(src)
+		return TRUE
+	if((build_step == 1 || build_step == 6) && istype(tool, /obj/item/stack/material/steel))
+		var/obj/item/stack/material/steel/plates = tool
+		if(plates.use(2))
+			set_stage(build_step + 1)
+		return TRUE
+	if(build_step == 3 && istype(tool, /obj/item/gun))
+		var/obj/item/gun/G = tool
+		if(!G.sentry_pattern())
+			to_chat(user, SPAN_WARNING("\The [G] won't fit the mount."))
+		else if(!isrobot(user) && user.unEquip(G, src))
+			field_weapon = G
+			set_stage(4)
+		return TRUE
+	if(build_step == 4 && istype(tool, /obj/item/device/assembly/prox_sensor))
+		if(user.unEquip(tool, src))
+			sensor = tool
+			set_stage(5)
+		return TRUE
+	if(isWelder(tool) && (build_step == 2 || build_step == 7))
+		var/obj/item/weldingtool/torch = tool
+		var/stage = build_step
+		if(!torch.can_use(5, user) || !do_after(user, 3 SECONDS, src, DO_REPAIR_CONSTRUCT))
+			return TRUE
+		if(QDELETED(src) || stage != build_step || !anchored)
+			return TRUE
+		if(stage == 7 && (field_weapon?.loc != src || sensor?.loc != src))
+			return TRUE
+		if(torch.remove_fuel(5, user))
+			if(stage == 2)
+				new /obj/item/stack/material/steel(loc, 2)
+				set_stage(1)
+			else
+				finish_field_turret()
+		return TRUE
+	return ..()
+
+/obj/machinery/sentry_frame/attack_hand(mob/user)
+	if(!CanPhysicallyInteract(user) || !user.Adjacent(src))
+		return TRUE
+	switch(build_step)
+		if(4)
+			field_weapon?.forceMove(get_turf(src))
+			field_weapon = null
+			set_stage(3)
+		if(5)
+			sensor?.forceMove(get_turf(src))
+			sensor = null
+			set_stage(4)
+		else
+			return ..()
+	return TRUE
+
+/obj/machinery/sentry_frame/examine(mob/user)
 	. = ..()
 	switch(build_step)
 		if(0)
@@ -101,20 +191,21 @@
 	sentry.install(weapon)
 	return sentry
 
-/obj/machinery/porta_turret_construct/proc/finish_field_turret()
+/obj/machinery/sentry_frame/proc/finish_field_turret()
 	var/obj/machinery/field_turret/sentry = mount_field_gun(get_turf(src), field_weapon, dir)
 	transfer_fingerprints_to(sentry)
-	if(finish_name != initial(finish_name))
+	if(finish_name)
 		sentry.SetName(finish_name)
 	field_weapon = null
+	QDEL_NULL(sensor)
 	qdel(src)
 	return sentry
 
 /obj/machinery/field_turret
 	name = "las sentry"
-	desc = "A las weapon in a red armoured cradle. A brass dial on the casing marks the limits of its traverse."
-	icon = 'icons/map_project/port/ship_turrets.dmi'
-	icon_state = "longlas"
+	desc = "A las weapon in a steel cradle. A brass dial on the casing marks the limits of its traverse."
+	icon = 'icons/map_project/port/field_mounts.dmi'
+	icon_state = "las"
 	anchored = TRUE
 	density = TRUE
 	obj_flags = OBJ_FLAG_ANCHORABLE
@@ -151,13 +242,27 @@
 /obj/machinery/field_turret/ballistic
 	name = "heavy bolter sentry"
 	desc = "A gun in an armoured cradle. A small laspack drives the traverse motor."
-	icon_state = "boltgun"
+	icon_state = "heavy_bolter"
 	ballistic = TRUE
 	charge_cost = 2
 
 /obj/machinery/field_turret/proc/install(obj/item/gun/G)
 	weapon = G
 	pattern = G.sentry_pattern()
+	if(istype(G, /obj/item/gun/energy/longlas))
+		icon_state = "precision"
+	else if(istype(G, /obj/item/gun/energy/lasgun/hotshot))
+		icon_state = "hellgun"
+	else if(istype(G, /obj/item/gun/energy/lasgun/kantrael/bloodpact))
+		icon_state = "pact"
+	else if(istype(G, /obj/item/gun/projectile/automatic/autogun/stubber))
+		icon_state = "stubber"
+	else if(istype(G, /obj/item/gun/projectile/automatic/boltrifle/belt))
+		icon_state = "heavy_bolter"
+	else if(istype(G, /obj/item/gun/projectile/automatic/boltrifle))
+		icon_state = "bolter"
+	else
+		icon_state = ballistic ? "automatic" : "las"
 	SetName("[lowertext(pattern.label)] sentry")
 	G.forceMove(src)
 	if(ballistic)
@@ -376,7 +481,7 @@
 			return !friendly_slate(M)
 		if(SENTRY_SCENT)
 			return !M.weakref || !(M.weakref in friendly)
-		if(SENTRY_MOTION)
+		if(SENTRY_ALL)
 			return TRUE
 	return FALSE
 
@@ -432,7 +537,7 @@
 		set_dir(turn(dir, clockwise <= 180 ? -45 : 45))
 		if(world.time >= next_motor_sound)
 			next_motor_sound = world.time + 1 SECOND
-			playsound(src, 'sound/effects/turret/move1.wav', 15, FALSE, -3)
+			playsound(src, 'sound/warhammer/pa/servo.ogg', 15, FALSE, -3)
 
 /obj/machinery/field_turret/proc/set_bearing(heading)
 	set waitfor = FALSE
@@ -455,7 +560,7 @@
 		if(QDELETED(src) || !armed || revision != config_revision || !ready() || !eligible(mark) || !clear_lane(mark))
 			return FALSE
 		if(first_shot && world.time >= next_alert)
-			playsound(src, 'sound/machines/twobeep.ogg', 25, FALSE, -1)
+			playsound(src, 'sound/warhammer/machinery/servoskull_whir.ogg', 25, FALSE, -1)
 		if(dir == angle2dir(Get_Angle(src, mark)) && !first_shot)
 			return TRUE
 		sleep(pattern.turn_delay)
@@ -482,7 +587,7 @@
 		next_burst = world.time + pattern.recovery
 		if(!remaining())
 			if(ballistic)
-				playsound(src, 'sound/weapons/smg_empty_alarm.ogg', 13, FALSE, -2)
+				playsound(src, 'sound/weapons/empty.ogg', 22, FALSE, -2)
 				disarm()
 			else
 				recharging = TRUE
@@ -579,7 +684,7 @@
 			playsound(src, 'sound/warhammer/machinery/sentry_start.ogg', 24, FALSE, -5)
 	else if(href_list["mode"])
 		var/mode = href_list["mode"]
-		if(!(mode in list(SENTRY_MOTION, SENTRY_SCENT, SENTRY_IMPERIAL)))
+		if(!(mode in list(SENTRY_ALL, SENTRY_SCENT, SENTRY_IMPERIAL)))
 			return TOPIC_HANDLED
 		setting = mode
 		if(setting != SENTRY_IMPERIAL)
@@ -602,10 +707,87 @@
 		pack = null
 	return TOPIC_REFRESH
 
+/obj/machinery/field_turret/emplacement
+	name = "Kantrael sentry"
+	health_max = 800
+	free_aim = TRUE
+	req_access = list(access_mechanicus_command)
+	var/start_armed = TRUE
+
+/obj/machinery/field_turret/emplacement/reserve
+	req_access = list(access_cent_specops)
+	start_armed = FALSE
+
+/obj/machinery/field_turret/emplacement/Initialize()
+	. = ..()
+	if(istype(loc, /turf/simulated/wall))
+		layer = ABOVE_WINDOW_LAYER
+		atom_flags |= ATOM_FLAG_ADJACENT_EXCEPTION
+	var/label = name
+	install(new /obj/item/gun/energy/lasgun/kantrael(src))
+	SetName(label)
+	if(start_armed)
+		arm()
+
+/obj/machinery/field_turret/emplacement/friendly_slate(atom/container)
+	if(access_syndicate in req_access)
+		return FALSE
+	return ..()
+
+/obj/machinery/field_turret/emplacement/eligible(mob/living/M)
+	if(!..())
+		return FALSE
+	return !issilicon(M) && !allowed(M)
+
+/obj/machinery/field_turret/emplacement/CanUseTopic(mob/user)
+	if(!allowed(user))
+		return STATUS_CLOSE
+	return ..()
+
+/obj/machinery/field_turret/emplacement/OnTopic(mob/user, list/href_list, datum/topic_state/state)
+	if(!allowed(user))
+		return TOPIC_NOACTION
+	return ..()
+
+/obj/machinery/field_turret/emplacement/use_tool(obj/item/I, mob/living/user, list/click_params)
+	if(!MACHINE_IS_BROKEN(src) && (isCrowbar(I) || isWrench(I)) && !allowed(user))
+		return TRUE
+	return ..()
+
+/obj/machinery/button/sentry
+	name = "sentry switch"
+	desc = "A guarded switch for the local sentries."
+	req_access = list(access_mechanicus_command)
+	var/linked_area
+
+/obj/machinery/button/sentry/activate(mob/living/user)
+	if(!user || !allowed(user) || operating)
+		return
+	var/area/zone = linked_area ? locate(linked_area) : get_area(src)
+	if(!zone)
+		return
+	var/list/mounts = list()
+	var/safe = FALSE
+	for(var/obj/machinery/field_turret/emplacement/S in zone)
+		mounts += S
+		if(S.armed)
+			safe = TRUE
+	if(!length(mounts))
+		to_chat(user, SPAN_WARNING("No sentries are connected."))
+		return
+	var/count = 0
+	for(var/obj/machinery/field_turret/emplacement/S in mounts)
+		if(safe)
+			S.disarm()
+		else if(S.arm())
+			count++
+	to_chat(user, SPAN_NOTICE("[count] of [length(mounts)] sentries armed."))
+	..()
+
 /obj/landmark/chaos_bridge_sentry
 	name = "Blood Pact sentry pod"
-	icon = 'icons/map_project/port/turret_pods.dmi'
-	icon_state = "longlas"
+	icon = 'icons/map_project/port/field_pods.dmi'
+	icon_state = "pact"
 
 /obj/landmark/chaos_bridge_sentry/Initialize()
 	. = ..()
@@ -616,12 +798,12 @@
 	S.pixel_x = pixel_x
 	S.pixel_y = pixel_y
 	S.atom_flags |= ATOM_FLAG_ADJACENT_EXCEPTION
-	S.setting = SENTRY_MOTION
+	S.setting = SENTRY_ALL
 	S.spare_cultists = TRUE
 	S.arm()
 	return INITIALIZE_HINT_QDEL
 
 #undef SENTRY_RANGE
 #undef SENTRY_SCENT
-#undef SENTRY_MOTION
+#undef SENTRY_ALL
 #undef SENTRY_IMPERIAL

@@ -8,6 +8,7 @@
 
 /obj/item/gun/launcher/alien/Initialize()
 	. = ..()
+	set_extension(src, /datum/extension/voxform)
 	START_PROCESSING(SSobj, src)
 	last_regen = world.time
 
@@ -32,16 +33,12 @@
 	ammo--
 	return new ammo_type
 
-/obj/item/gun/launcher/alien/Initialize()
-	. = ..()
-	set_extension(src, /datum/extension/voxform)
-
 //Xenos pinning weapon.
 /obj/item/gun/launcher/alien/spikethrower
 
-	name = "spike thrower"
+	name = "Vox quill thrower"
 	default_quality = QUALITY_AVERAGE
-	desc = "A vicious alien projectile weapon. Parts of it quiver gelatinously, as though the thing is insectile and alive."
+	desc = "Three barbed quills grow in channels along the barrel."
 	w_class = ITEM_SIZE_LARGE
 	ammo_name = "spike"
 	ammo_type = /obj/item/spike

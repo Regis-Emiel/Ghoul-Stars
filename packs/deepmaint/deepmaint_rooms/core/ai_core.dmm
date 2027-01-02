@@ -87,7 +87,9 @@
 /turf/simulated/floor/bluegrid,
 /area/map_template/deepmaint)
 "as" = (
-/obj/machinery/porta_turret,
+/obj/machinery/field_turret/emplacement{
+	start_armed = 0
+	},
 /turf/simulated/floor/plating,
 /area/map_template/deepmaint)
 "at" = (

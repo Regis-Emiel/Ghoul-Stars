@@ -1,7 +1,8 @@
 /obj/screen/poise
 	name = "Poise"
 	screen_loc = "EAST,NORTH-14"
-	icon = null
+	icon = 'icons/map_project/port/poise.dmi'
+	icon_state = "poise0"
 	mouse_opacity = 0
 	var/last_value = -1
 	var/last_stage = 0
@@ -12,10 +13,8 @@
 		return
 	var/stage = value > 75 ? 1 : (value > 50 ? 2 : (value > 25 ? 3 : (value ? 4 : 5)))
 	var/static/list/colours = list("#eee9da", "#ffeb94", "#ffbd42", "#ff823d", "#ff4141")
-	var/filled = ceil(value / 10)
-	var/bar = copytext("||||||||||", 1, filled + 1)
-	var/empty = copytext("||||||||||", filled + 1)
-	maptext = "<center><span style='font-size:8px;color:[colours[stage]];text-shadow:1px 1px #000'>Poise<br>[bar]<span style='color:#544f48'>[empty]</span></span></center>"
+	icon_state = "poise[10 - ceil(value / 10)]"
+	color = colours[stage]
 	if(last_stage && stage > last_stage)
 		animate(src, alpha = 100, time = 1)
 		animate(alpha = 255, time = 2)
@@ -37,6 +36,67 @@
 
 /mob/living/carbon/human/hud_type = /datum/hud/human
 
+/datum/hud/proc/add_hud_background(ui_style)
+	var/static/list/bars = list(
+		"EAST+1,SOUTH to EAST+1,NORTH" = SOUTH,
+		"WEST,SOUTH-1 to EAST,SOUTH-1" = WEST,
+		"WEST,SOUTH-2 to EAST,SOUTH-2" = WEST,
+		"EAST+1,NORTH-16" = SOUTH,
+		"EAST+1,NORTH-15" = SOUTH
+	)
+	for(var/position in bars)
+		var/obj/screen/bar = new
+		bar.dir = bars[position]
+		bar.icon = ui_style
+		bar.icon_state = "bg"
+		bar.screen_loc = position
+		bar.layer = UNDER_HUD_LAYER
+		adding += bar
+
+/datum/hud/human
+	var/list/xenos_vision
+
+/datum/hud/human/proc/refresh_xenos_hud(brood)
+	var/mob/living/carbon/human/H = mymob
+	if(!H?.client || istype(H.species.hud, /datum/hud_data/chimera))
+		return
+	var/tint
+	if(H.is_purestrain())
+		tint = "#8536cb"
+	else if(istype(H.species, /datum/species/ork))
+		tint = "#69942b"
+	else if(brood && !istype(H.species, /datum/species/kroot))
+		tint = "#a65789"
+	if(!tint && !xenos_vision)
+		return
+
+	var/style = tint ? 'icons/map_project/port/xenos_hud.dmi' : 'icons/mob/screen/screen_neo.dmi'
+	// Include hidden gear and aiming controls even when they aren't on screen.
+	var/list/controls = adding + other + hotkeybuttons + list(
+		H.healths, H.oxygen, H.toxin, H.fire, H.pressure, H.bodytemp, H.internals,
+		H.nutrition_icon, H.hydration_icon, H.rest, H.gun_setting_icon,
+		H.item_use_icon, H.gun_move_icon, H.radio_use_icon
+	)
+	for(var/obj/screen/control in controls)
+		if(control.icon == 'icons/mob/screen/screen_neo.dmi' || control.icon == 'icons/map_project/port/xenos_hud.dmi')
+			control.icon = style
+	poise_bar.icon = tint ? 'icons/map_project/port/xenos_poise.dmi' : 'icons/map_project/port/poise.dmi'
+	H.zone_sel.icon = tint ? 'icons/map_project/port/xenos_target.dmi' : 'icons/mob/puppet_new.dmi'
+	add_inventory_overlay()
+
+	if(xenos_vision)
+		H.client.screen -= xenos_vision
+		xenos_vision = null
+	else
+		H.client.screen -= H.noise2
+	if(tint)
+		xenos_vision = monster_vision(tint)
+		H.client.screen |= xenos_vision
+	else
+		H.noise2 = new /obj/screen/fullscreen/noise2()
+		H.noise2.icon_state = "[rand(1,9)]j"
+		H.client.screen |= H.noise2
+
 /datum/hud/human/FinalizeInstantiation(ui_style='icons/mob/screen1_White.dmi', ui_color = "#ffffff", ui_alpha = 255)
 	var/mob/living/carbon/human/target = mymob
 	var/datum/hud_data/hud_data
@@ -45,10 +105,8 @@
 	else
 		hud_data = target.species.hud
 
-	if(hud_data.icon)
-		ui_style = hud_data.icon
-
-	ui_style = 'icons/mob/screen/screen_neo.dmi'//Set this to whatever you want. screen_neo looks best.
+	var/monster = istype(hud_data, /datum/hud_data/chimera)
+	ui_style = monster ? 'icons/map_project/port/monster_hud.dmi' : 'icons/mob/screen/screen_neo.dmi'
 
 	adding = list()
 	other = list()
@@ -75,45 +133,8 @@
 	power_bar.refresh(target)
 	adding += power_bar
 
-	using = new /obj/screen() //Right hud bar
-	using.dir = SOUTH
-	using.icon = ui_style
-	using.icon_state = "bg"
-	using.screen_loc = "EAST+1,SOUTH to EAST+1,NORTH"
-	using.layer = UNDER_HUD_LAYER
-	adding += using
-
-	using = new /obj/screen() //Lower hud bar 1
-	using.dir = WEST
-	using.icon = ui_style
-	using.icon_state = "bg"
-	using.screen_loc = "WEST,SOUTH-1 to EAST,SOUTH-1"
-	using.layer = UNDER_HUD_LAYER
-	adding += using
-
-	using = new /obj/screen() //Lower hud bar 2
-	using.dir = WEST
-	using.icon = ui_style
-	using.icon_state = "bg"
-	using.screen_loc = "WEST,SOUTH-2 to EAST,SOUTH-2"
-	using.layer = UNDER_HUD_LAYER
-	adding += using
-
-	using = new /obj/screen() //really spefici lower right square space 1
-	using.dir = SOUTH
-	using.icon = ui_style
-	using.icon_state = "bg"
-	using.screen_loc = "EAST+1,NORTH-16"
-	using.layer = UNDER_HUD_LAYER
-	adding += using
-
-	using = new /obj/screen() //really spefici lower right square space 2
-	using.dir = SOUTH
-	using.icon = ui_style
-	using.icon_state = "bg"
-	using.screen_loc = "EAST+1,NORTH-15"
-	using.layer = UNDER_HUD_LAYER
-	adding += using
+	if(!monster)
+		add_hud_background(ui_style)
 
 	// Draw the various inventory equipment slots.
 	var/has_hidden_gear
@@ -140,6 +161,8 @@
 			src.adding += inv_box
 		src.all_inv += inv_box
 
+	add_inventory_overlay()
+
 	if(has_hidden_gear)
 		using = new /obj/screen()
 		using.SetName("toggle")
@@ -157,6 +180,7 @@
 		using.icon = ui_style
 		src.adding += using
 		action_intent = using
+		fixed_intent_loc = using.screen_loc
 
 		hud_elements |= using
 
@@ -176,7 +200,7 @@
 		using.SetName("drop")
 		using.icon = ui_style
 		using.icon_state = "act_drop"
-		using.screen_loc = ui_dropbutton
+		using.screen_loc = monster ? "WEST+3,SOUTH" : ui_dropbutton
 		using.color = ui_color
 		using.alpha = ui_alpha
 		src.hotkeybuttons += using
@@ -187,7 +211,7 @@
 		using.SetName("equip")
 		using.icon = ui_style
 		using.icon_state = "act_equip"
-		using.screen_loc = ui_equip
+		using.screen_loc = monster ? null : ui_equip
 		using.color = ui_color
 		using.alpha = ui_alpha
 		src.adding += using
@@ -198,7 +222,7 @@
 		inv_box.icon_state = "r_hand_inactive"
 		if(mymob && !mymob.hand && !target.mech_selected)
 			inv_box.icon_state = "r_hand_active"
-		inv_box.screen_loc = ui_rhand
+		inv_box.screen_loc = hud_data.right_hand_loc
 		inv_box.slot_id = slot_r_hand
 		inv_box.color = ui_color
 		inv_box.alpha = ui_alpha
@@ -212,7 +236,7 @@
 		inv_box.icon_state = "l_hand_inactive"
 		if(mymob && mymob.hand && !target.mech_selected)
 			inv_box.icon_state = "l_hand_active"
-		inv_box.screen_loc = ui_lhand
+		inv_box.screen_loc = hud_data.left_hand_loc
 		inv_box.slot_id = slot_l_hand
 		inv_box.color = ui_color
 		inv_box.alpha = ui_alpha
@@ -229,7 +253,7 @@
 		using.dir = NORTH
 		using.icon = ui_style
 		using.icon_state = "hand"
-		using.screen_loc = ui_swaphand1
+		using.screen_loc = monster ? "WEST+1,SOUTH" : ui_swaphand1
 		using.color = ui_color
 		using.alpha = ui_alpha
 		src.swaphands_hud_object = using
@@ -240,7 +264,7 @@
 		using.SetName("resist")
 		using.icon = ui_style
 		using.icon_state = "act_resist"
-		using.screen_loc = ui_resist
+		using.screen_loc = monster ? "EAST-3,SOUTH" : ui_resist
 		using.color = ui_color
 		using.alpha = ui_alpha
 		src.hotkeybuttons += using
@@ -250,7 +274,7 @@
 		mymob.throw_icon.icon = ui_style
 		mymob.throw_icon.icon_state = "act_throw_off"
 		mymob.throw_icon.SetName("throw")
-		mymob.throw_icon.screen_loc = ui_dropbutton
+		mymob.throw_icon.screen_loc = monster ? "WEST+3,SOUTH" : ui_dropbutton
 		mymob.throw_icon.color = ui_color
 		mymob.throw_icon.alpha = ui_alpha
 		src.hotkeybuttons += mymob.throw_icon
@@ -356,12 +380,15 @@
 	mymob.pain.icon = ui_style
 	hud_elements |= mymob.pain
 
-	mymob.noise2 = new /obj/screen/fullscreen/noise2( null )
-	mymob.noise2.icon_state = "[rand(1,9)]j"
-	hud_elements |= mymob.noise2
+	if(monster)
+		hud_elements |= monster_hud("#a25d25")
+	else
+		mymob.noise2 = new /obj/screen/fullscreen/noise2( null )
+		mymob.noise2.icon_state = "[rand(1,9)]j"
+		hud_elements |= mymob.noise2
 
 	mymob.zone_sel = new /obj/screen/zone_sel( null )
-	mymob.zone_sel.icon = 'icons/mob/puppet_new.dmi'
+	mymob.zone_sel.icon = monster ? 'icons/map_project/port/monster_target.dmi' : 'icons/mob/puppet_new.dmi'
 	mymob.zone_sel.color = ui_color
 	mymob.zone_sel.alpha = ui_alpha
 	mymob.zone_sel.ClearOverlays()
@@ -373,7 +400,23 @@
 	mymob.gun_setting_icon.icon = ui_style
 	mymob.gun_setting_icon.color = ui_color
 	mymob.gun_setting_icon.alpha = ui_alpha
-	hud_elements |= mymob.gun_setting_icon
+	if(monster)
+		mymob.gun_setting_icon.screen_loc = null
+		mymob.zone_sel.screen_loc = "EAST,NORTH-2"
+		mymob.pullin.screen_loc = "WEST+4,SOUTH"
+		mymob.rest.screen_loc = "EAST-4,SOUTH"
+		mymob.oxygen.screen_loc = "EAST,NORTH-3"
+		mymob.toxin.screen_loc = "EAST,NORTH-4"
+		mymob.fire.screen_loc = "EAST,NORTH-5"
+		mymob.pressure.screen_loc = "EAST,NORTH-6"
+		mymob.bodytemp.screen_loc = "EAST,NORTH-7"
+		mymob.nutrition_icon.screen_loc = "EAST,SOUTH+2"
+		mymob.hydration_icon.screen_loc = "EAST,SOUTH+2"
+		stamina_bar.screen_loc = "EAST,SOUTH+1"
+		poise_bar.screen_loc = "EAST-1,SOUTH+1"
+	else
+		mymob.gun_setting_icon.screen_loc = "12,SOUTH-2"
+		hud_elements |= mymob.gun_setting_icon
 
 	mymob.item_use_icon = new /obj/screen/gun/item(null)
 	mymob.item_use_icon.icon = ui_style
@@ -387,6 +430,8 @@
 
 	mymob.radio_use_icon = new /obj/screen/gun/radio(null)
 	mymob.radio_use_icon.icon = ui_style
+	if(!monster)
+		mymob.radio_use_icon.screen_loc = ui_gun3
 	mymob.radio_use_icon.color = ui_color
 	mymob.radio_use_icon.alpha = ui_alpha
 
@@ -394,9 +439,58 @@
 
 	mymob.client.screen += hud_elements
 	mymob.client.screen += src.adding + src.hotkeybuttons + src.other
+	if(!monster && target.aiming?.active)
+		mymob.gun_setting_icon.icon_state = "gun1"
+		target.client.add_gun_icons()
+	if(target.mech_array())
+		show_mech_hand(target.mech_selected)
 	if(target.mech_hand)
 		mymob.client.screen |= target.mech_hand
 	inventory_shown = 1
+	refresh_xenos_hud(target.has_genestealer_powers())
+
+/datum/hud/proc/show_mech_hand(selected)
+	if(!r_hand_hud_object || !mymob.client)
+		return
+	if(!mech_hand_hud_object)
+		mech_hand_hud_object = new
+		mech_hand_hud_object.SetName("Mechadendrite")
+		mech_hand_hud_object.icon = 'icons/obj/action_buttons/actions.dmi'
+		mech_hand_hud_object.icon_state = "bg_default"
+		mech_hand_hud_object.AddOverlays(image('icons/map_project/port/mechadendrites.dmi', icon_state = "array"))
+		mech_hand_hud_object.alpha = r_hand_hud_object.alpha
+		mech_hand_hud_object.screen_loc = ui_mech_hand
+		mech_hand_hud_object.slot_id = slot_mech_hand
+		adding += mech_hand_hud_object
+		move_mech_gear(ui_mech_hand, ui_mech_gear)
+		if(r_hand_hud_object in mymob.client.screen)
+			mymob.client.screen |= mech_hand_hud_object
+	var/highlight = filter(type = "outline", size = 1, color = "#ffcf62")
+	mech_hand_hud_object.filters = selected ? highlight : null
+	r_hand_hud_object.filters = !selected && !mymob.hand ? highlight : null
+	l_hand_hud_object.filters = !selected && mymob.hand ? highlight : null
+
+// Only move the gear between the hands on this character's HUD.
+/datum/hud/proc/move_mech_gear(from_loc, to_loc)
+	for(var/obj/screen/inventory/box in all_inv)
+		if(box.screen_loc != from_loc)
+			continue
+		box.screen_loc = to_loc
+		var/obj/item/I = mymob.get_equipped_item(box.slot_id)
+		if(I?.screen_loc)
+			I.screen_loc = to_loc
+		break
+
+/datum/hud/proc/hide_mech_hand()
+	if(!mech_hand_hud_object)
+		return
+	if(mymob.client)
+		mymob.client.screen -= mech_hand_hud_object
+	adding -= mech_hand_hud_object
+	QDEL_NULL(mech_hand_hud_object)
+	r_hand_hud_object.filters = null
+	l_hand_hud_object.filters = null
+	move_mech_gear(ui_mech_gear, ui_mech_hand)
 
 /mob/living/carbon/human/verb/toggle_hotkey_verbs()
 	set category = null

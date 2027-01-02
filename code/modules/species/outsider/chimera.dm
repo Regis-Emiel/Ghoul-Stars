@@ -18,6 +18,9 @@
 	grapple_rank = 4
 	grapple_modifiers = list("strength" = 1.5, "resistance" = 1.4)
 	total_health = 340
+	trauma_survival = 120 SECONDS
+	arrest_survival = 75 SECONDS
+	exsanguination_survival = 45 SECONDS
 	hunger_factor = DEFAULT_HUNGER_FACTOR * 4
 	blood_volume = 1250
 	blood_color = "#622733"
@@ -234,6 +237,8 @@
 		return
 	next_regen = world.time + 5 SECONDS
 	var/rate = clamp(body.nutrition / 300, 0, 1)
+	if(body.physical_trauma >= TRAUMA_CRITICAL)
+		rate *= 0.25
 	var/budget = 8 * rate
 	var/recovered = min(budget, emergence_damage)
 	emergence_damage -= recovered
@@ -256,6 +261,7 @@
 
 /datum/action/chimera
 	action_type = AB_INNATE
+	button_icon = 'icons/map_project/port/monster_hud.dmi'
 	button_overlay_icon = 'icons/map_project/port/chimera_actions.dmi'
 
 /datum/action/chimera/slash
@@ -388,9 +394,14 @@
 
 /datum/hud_data/chimera
 	has_internals = FALSE
+	left_hand_loc = "WEST+2,SOUTH"
+	right_hand_loc = "WEST,SOUTH"
 
 /datum/hud_data/chimera/New()
 	gear = list("l_ear" = gear["l_ear"], "r_ear" = gear["r_ear"], "id" = gear["id"])
+	gear["id"]["loc"] = "WEST,SOUTH+1"
+	gear["r_ear"]["loc"] = "WEST+1,SOUTH+1"
+	gear["l_ear"]["loc"] = "WEST+2,SOUTH+1"
 	..()
 
 /datum/chimera/proc/can_equip(obj/item/I, slot)
@@ -416,7 +427,7 @@
 	var/static/list/controls = list(
 		/obj/machinery/computer, /obj/machinery/door, /obj/machinery/button, /obj/machinery/access_button,
 		/obj/machinery/embedded_controller, /obj/machinery/light_switch, /obj/machinery/alarm, /obj/machinery/firealarm,
-		/obj/machinery/turretid, /obj/machinery/porta_turret, /obj/machinery/servo_turret,
+		/obj/machinery/field_turret/emplacement, /obj/machinery/servo_turret,
 		/obj/machinery/hologram/holopad, /obj/machinery/requests_console, /obj/structure/ladder
 	)
 	if(body.a_intent == I_HURT && (istype(A, /obj/structure/window) || istype(A, /obj/structure/grille)))

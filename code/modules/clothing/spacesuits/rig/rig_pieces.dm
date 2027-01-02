@@ -3,6 +3,7 @@
  */
 
 /obj/item/clothing/head/helmet/space/rig
+	min_pressure_protection = null
 	name = "helmet"
 	default_quality = QUALITY_AVERAGE
 	item_flags = ITEM_FLAG_THICKMATERIAL | ITEM_FLAG_INVALID_FOR_CHAMELEON
@@ -23,6 +24,7 @@
 	gender = PLURAL
 
 /obj/item/clothing/shoes/magboots/rig
+	min_pressure_protection = null
 	name = "boots"
 	item_flags = ITEM_FLAG_THICKMATERIAL | ITEM_FLAG_AIRTIGHT | ITEM_FLAG_INVALID_FOR_CHAMELEON
 	body_parts_covered = FEET
@@ -33,6 +35,7 @@
 	icon_base = null
 
 /obj/item/clothing/suit/space/rig
+	min_pressure_protection = null
 	name = "chestpiece"
 	allowed = list(/obj/item/device/flashlight,/obj/item/tank,/obj/item/device/suit_cooling_unit)
 	body_parts_covered = UPPER_TORSO|LOWER_TORSO|LEGS|ARMS

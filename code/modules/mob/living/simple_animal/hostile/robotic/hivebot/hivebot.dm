@@ -38,8 +38,7 @@
 	ai_holder = /datum/ai_holder/simple_animal/hivebot/ranged
 
 /mob/living/simple_animal/hostile/hivebot/rapid
-	ranged = 1
-	rapid = 1
+	parent_type = /mob/living/simple_animal/hostile/hivebot/ranged_damage/rapid
 
 /mob/living/simple_animal/hostile/hivebot/strong
 	desc = "A junky looking robot with four spiky legs - this one has thick armour plating."
@@ -117,7 +116,7 @@ Teleporter beacon, and its subtypes
 	bot_type = /mob/living/simple_animal/hostile/hivebot/range
 
 /mob/living/simple_animal/hostile/hivebot/tele/rapid
-	bot_type = /mob/living/simple_animal/hostile/hivebot/rapid
+	bot_type = /mob/living/simple_animal/hostile/hivebot/ranged_damage/rapid
 
 /*
 Special projectiles
@@ -286,7 +285,7 @@ The megabot
 	. = ..()
 
 	var/mob/living/simple_animal/hostile/hivebot/tele/T = holder
-	if(..() && !T.spawn_time)
+	if(. && !T.spawn_time)
 		T.spawn_time = world.time + T.spawn_delay
 		T.visible_message(SPAN_DANGER("\The [src] turns on!"))
 		T.icon_state = "def_radar"

@@ -5,16 +5,16 @@
 /mob/living/exosuit/premade/powerloader/Initialize()
 	if(!arms)
 		arms = new /obj/item/mech_component/manipulators/powerloader(src)
-		arms.color = "#ffbc37"
+		arms.color = "#c7863c"
 	if(!legs)
 		legs = new /obj/item/mech_component/propulsion/powerloader(src)
-		legs.color = "#ffbc37"
+		legs.color = "#c7863c"
 	if(!head)
 		head = new /obj/item/mech_component/sensors/powerloader(src)
-		head.color = "#ffbc37"
+		head.color = "#c7863c"
 	if(!body)
 		body = new /obj/item/mech_component/chassis/powerloader(src)
-		body.color = "#ffbc37"
+		body.color = "#c7863c"
 
 	. = ..()
 
@@ -90,7 +90,7 @@
 	var/list/parts = list(arms,legs,head,body)
 	for(var/obj/item/mech_component/MC in parts)
 		if(prob(35))
-			MC.color = rgb(255,rand(188, 225),rand(55, 136))
+			MC.color = rgb(177, rand(125, 151), rand(75, 100))
 	//Damage it
 	var/obj/item/mech_component/damaged = pick(parts)
 	damaged.take_brute_damage((damaged.max_damage / 4 ) * MECH_COMPONENT_DAMAGE_DAMAGED)

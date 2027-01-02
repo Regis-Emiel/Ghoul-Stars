@@ -1,4 +1,5 @@
 /obj/item/clothing/head/overseerhood
+	min_cold_protection_temperature = SPACE_HELMET_MIN_COLD_PROTECTION_TEMPERATURE
 	name = "grim hood"
 	desc = "Darker than dark. What... what is this <i>made</i> of?"
 	armor = list(
@@ -15,6 +16,8 @@
 	flags_inv = HIDEEARS | BLOCKHAIR
 
 /obj/item/clothing/suit/straight_jacket/overseercloak
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
+	min_cold_protection_temperature = SPACE_SUIT_MIN_COLD_PROTECTION_TEMPERATURE
 	name = "grim cloak"
 	desc = "The void of space woven into fabric. It's hard to tell where its edges are."
 	icon_state = "overseercloak"

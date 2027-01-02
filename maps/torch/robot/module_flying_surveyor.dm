@@ -17,11 +17,10 @@
 	)
 	skills = list(
 		SKILL_ELECTRICAL          = SKILL_MASTER,
-		SKILL_ATMOS               = SKILL_MASTER,
+		SKILL_ENGINES               = SKILL_MASTER,
 		SKILL_PILOT               = SKILL_EXPERIENCED,
 		SKILL_BOTANY              = SKILL_MASTER,
 		SKILL_EVA                 = SKILL_MASTER,
-		SKILL_MECH                = HAS_PERK,
 	)
 
 	equipment = list(

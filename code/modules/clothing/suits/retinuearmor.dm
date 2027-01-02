@@ -100,6 +100,8 @@
 	)
 
 /obj/item/clothing/suit/armor/grim/storage/hooded/inqparmor
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	knowledge_favour = 20
 	armor_repair_type = /singleton/armor_repair/power
 	quality_profile = QUALITY_ARMOUR
@@ -164,6 +166,8 @@
 	)
 
 /obj/item/clothing/head/inqhood/ordo
+	min_pressure_protection = 0
+	min_cold_protection_temperature = SPACE_HELMET_MIN_COLD_PROTECTION_TEMPERATURE
 	desc = "A crimson hood drawn over a steel faceplate. Two red lenses peer out beneath the hem."
 	icon = 'icons/map_project/port/human_power_armour.dmi'
 	icon_override = 'icons/map_project/port/human_power_armour.dmi'
@@ -177,6 +181,8 @@
 	item_state = "vigil_helm"
 
 /obj/item/clothing/suit/armor/greypa
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "Mechanicus power armour"
@@ -597,6 +603,8 @@
 	)
 
 /obj/item/clothing/suit/armor/berserkerpowerarmor
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "xenos power armour"
@@ -619,6 +627,8 @@
 	)
 
 /obj/item/clothing/suit/armor/renegadepowerarmour
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/power
 	default_quality = QUALITY_MASTERWORK
 	name = "renegade power armour"
@@ -722,6 +732,7 @@
 	)
 
 /obj/item/clothing/suit/armor/seolsuit
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/voidsuit
 	default_quality = QUALITY_AVERAGE
 	name = "xenos anomaly suit"

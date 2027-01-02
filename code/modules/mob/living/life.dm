@@ -137,14 +137,21 @@
 	confused = max(confused - 1, 0)
 	return confused
 
+/mob/living/proc/has_blurred_vision()
+	return eye_blurry || shock_blur
+
+/mob/living/proc/recover_blur(amount)
+	eye_blurry = max(eye_blurry - amount, 0)
+	shock_blur = max(shock_blur - amount, 0)
+
 /mob/living/proc/handle_impaired_vision()
 	//Eyes
 	if(sdisabilities & BLINDED || stat)	//blindness from disability or unconsciousness doesn't get better on its own
 		eye_blind = max(eye_blind, 1)
 	else if(eye_blind)			//blindness, heals slowly over time
 		eye_blind = max(eye_blind-1,0)
-	else if(eye_blurry)			//blurry eyes heal slowly
-		eye_blurry = max(eye_blurry-1, 0)
+	else if(has_blurred_vision())
+		recover_blur(1)
 
 /mob/living/proc/handle_impaired_hearing()
 	//Ears

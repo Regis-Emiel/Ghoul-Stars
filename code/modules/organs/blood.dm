@@ -336,8 +336,11 @@
 
 	return min(blood_volume * heart.circulation_factor(), 100)
 
+/obj/item/organ/internal/heart/proc/recent_compressions()
+	return length(external_pump) && external_pump[1] > world.time - (8 SECONDS)
+
 /obj/item/organ/internal/heart/proc/circulation_factor()
-	var/recent_pump = length(external_pump) && external_pump[1] > world.time - (20 SECONDS)
+	var/recent_pump = recent_compressions()
 	var/pulse_mod = 1
 	if((owner.status_flags & FAKEDEATH) || BP_IS_ROBOTIC(src))
 		pulse_mod = 1
@@ -372,11 +375,12 @@
 	else
 		blood_volume = 100
 
-	var/blood_volume_mod = max(0, 1 - getOxyLoss()/(species.total_health/2))
-	var/oxygenated_mult = 0
-	if(chem_effects[CE_OXYGENATED] == 1) // Dexalin.
+	// The lungs already express deprivation as a percentage of capacity.
+	var/blood_volume_mod = max(0, 1 - getOxyLoss() / 100)
+	var/oxygenated_mult = chem_effects[CE_DEXALIN] || 0
+	if(chem_effects[CE_OXYGENATED] == 1)
 		oxygenated_mult = 0.5
-	else if(chem_effects[CE_OXYGENATED] >= 2) // Dexplus.
+	else if(chem_effects[CE_OXYGENATED] >= 2)
 		oxygenated_mult = 0.8
 	blood_volume_mod = blood_volume_mod + oxygenated_mult - (blood_volume_mod * oxygenated_mult)
 	blood_volume = blood_volume * blood_volume_mod

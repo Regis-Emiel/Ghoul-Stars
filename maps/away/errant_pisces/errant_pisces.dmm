@@ -9,11 +9,11 @@
 /turf/simulated/wall/r_wall,
 /area/errant_pisces/bow_port)
 "ad" = (
-/obj/machinery/atmospherics/unary/engine,
+/obj/machinery/ion_engine/hull,
 /turf/simulated/wall/r_wall,
 /area/errant_pisces/bow_starboard)
 "ae" = (
-/obj/machinery/atmospherics/unary/engine,
+/obj/machinery/ion_engine/hull,
 /turf/simulated/wall/r_wall,
 /area/errant_pisces/bow_port)
 "af" = (

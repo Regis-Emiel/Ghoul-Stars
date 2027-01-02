@@ -515,10 +515,10 @@
 	sort_string = "JEAAD"
 
 /datum/design/circuit/thruster
-	name = "gas thruster"
+	name = "hull ion thruster"
 	id = "thruster"
 	req_tech = list(TECH_POWER = 1, TECH_ENGINEERING = 2)
-	build_path = /obj/item/stock_parts/circuitboard/unary_atmos/engine
+	build_path = /obj/item/stock_parts/circuitboard/engine/ion/hull
 	sort_string = "JFAAA"
 
 /datum/design/circuit/helms

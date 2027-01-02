@@ -4,14 +4,14 @@
 	shuttle_tag = "Tau Scout"
 
 /obj/machinery/computer/shuttle_control/explore/tauscoutshuttle
-	name = "Tau Shuttle control console"
+	name = "Dawnray control console"
 	req_access = list(access_tauscoutship)
-	shuttle_tag = "Tau Shuttle"
+	shuttle_tag = "Dawnray"
 
 /obj/machinery/computer/shuttle_control/explore/tauscoutshuttle2
-	name = "Tau Shuttle control console"
+	name = "Tidefall control console"
 	req_access = list(access_tauscoutship)
-	shuttle_tag = "Tau ShuttleX"
+	shuttle_tag = "Tidefall"
 
 /obj/overmap/visitable/ship/landable/tauscoutship
 	name = "light Tau vessel"
@@ -24,8 +24,8 @@
 	vessel_mass = 1500
 	vessel_size = SHIP_SIZE_SMALL
 	initial_restricted_waypoints = list(
-		"Tau Shuttle" = list("nav_tauscoutsh_dock"),
-		"Tau ShuttleX" = list("nav_tauscoutsh_dockX")
+		"Dawnray" = list("nav_tauscoutsh_dock"),
+		"Tidefall" = list("nav_tauscoutsh_dockX")
 	)
 
 
@@ -34,16 +34,16 @@
 	..()
 
 /obj/overmap/visitable/ship/landable/tauscoutshuttle
-	name = "Tau Shuttle"
-	shuttle = "Tau Shuttle"
+	name = "Dawnray"
+	shuttle = "Dawnray"
 	fore_dir = WEST
 	color = "#880088"
 	vessel_mass = 450
 	vessel_size = SHIP_SIZE_TINY
 
 /obj/overmap/visitable/ship/landable/tauscoutshuttle2
-	name = "Tau ShuttleX"
-	shuttle = "Tau ShuttleX"
+	name = "Tidefall"
+	shuttle = "Tidefall"
 	fore_dir = WEST
 	color = "#880088"
 	vessel_mass = 450
@@ -74,7 +74,7 @@
 	landmark_tag = "nav_tauscout_start"
 
 /datum/shuttle/autodock/overmap/tauscoutshuttle
-	name = "Tau Shuttle"
+	name = "Dawnray"
 	warmup_time = 5
 	current_location = "nav_tauscoutsh_dock"
 	range = 1
@@ -93,17 +93,25 @@
 	movable_flags = MOVABLE_FLAG_EFFECTMOVE
 
 /obj/shuttle_landmark/tauscout/dock
+	parent_type = /obj/shuttle_landmark/dauntless_exterior
 	name = "Tau Scout Docking Port"
 	landmark_tag = "nav_tauscout_dock"
 
+/obj/shuttle_landmark/tauscout/dock/clear_tile(turf/T)
+	// The macrocannon deck forms part of the roof over the port airlock.
+	if(T && T.z == z + 1 && istype(T.loc, /area/command/disperser))
+		return (istype(T, /turf/simulated/wall) || istype(T, /turf/simulated/floor)) && !istype(T, get_base_turf_by_area(T)) && !istype(T, /turf/simulated/floor/shuttle_ceiling)
+	return ..()
+
 /obj/shuttle_landmark/tauscoutshuttle/altdock
+	parent_type = /obj/shuttle_landmark/dauntless_exterior
 	name = "Docking Port"
 	landmark_tag = "nav_tauscoutsh_altdock"
 
 
 
 /datum/shuttle/autodock/overmap/tauscoutshuttle2
-	name = "Tau ShuttleX"
+	name = "Tidefall"
 	warmup_time = 5
 	current_location = "nav_tauscoutsh_dockX"
 	range = 1

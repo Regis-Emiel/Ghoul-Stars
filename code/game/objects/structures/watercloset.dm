@@ -440,7 +440,7 @@
 
 /obj/item/bikehorn/rubberducky
 	name = "rubber ducky"
-	desc = "Rubber ducky you're so fine, you make bathtime lots of fuuun. Rubber ducky I'm awfully fooooond of yooooouuuu~"	//thanks doohl
+	desc = "A small rubber bath toy."
 	icon = 'icons/obj/toy.dmi'
 	icon_state = "rubberducky"
 	item_state = "rubberducky"

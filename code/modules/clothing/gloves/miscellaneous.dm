@@ -1,4 +1,5 @@
 /obj/item/clothing/gloves/captain
+	min_pressure_protection = 0
 	desc = "Regal blue gloves, with a nice gold trim. Swanky."
 	name = "captain's gloves"
 	icon_state = "captain"
@@ -62,6 +63,7 @@
 	item_flags = ITEM_FLAG_PREMODIFIED | ITEM_FLAG_WASHER_ALLOWED
 
 /obj/item/clothing/gloves/thick/swat
+	min_pressure_protection = 0
 	desc = "These tactical gloves are somewhat fire and impact-resistant."
 	name = "\improper SWAT Gloves"
 	item_state = "swat_gl"
@@ -78,6 +80,7 @@
 	)
 
 /obj/item/clothing/gloves/thick/combat //Combined effect of SWAT gloves and insulated gloves
+	min_pressure_protection = 0
 	desc = "These tactical gloves are somewhat fire and impact resistant."
 	name = "combat gloves"
 	icon_state = "work"
@@ -215,6 +218,9 @@
 		bomb = ARMOR_BOMB_TEN+5
 	)
 
+/obj/item/clothing/gloves/thick/swat/combat
+	min_pressure_protection = null
+
 /obj/item/clothing/gloves/thick/swat/combat/warfare
 	icon_state = "warfare_gloves"
 	item_state = "warfare_gloves"
@@ -228,6 +234,7 @@
 	item_state = "rtg"
 
 /obj/item/clothing/gloves/thick/swat/krieg
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/flak
 	icon_state = "krieggloves"
 	item_state = "krieggloves"
@@ -243,6 +250,7 @@
 	)
 
 /obj/item/clothing/gloves/thick/swat/maccabian
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/carapace
 	icon_state = "M_Gloves-Icon"
 	item_state = "M_Gloves-Icon"
@@ -258,6 +266,7 @@
 	)
 
 /obj/item/clothing/gloves/thick/swat/Smaccabian
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/carapace
 	icon_state = "M_SGauntlets-Icon"
 	item_state = "M_SGauntlets-Icon"
@@ -273,6 +282,7 @@
 	)
 
 /obj/item/clothing/gloves/thick/swat/grenadier
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/carapace
 	name = "grenadier gloves"
 	desc = "Heavy Krieg Grenadier's gloves with a chemical-resistant finish."
@@ -290,6 +300,7 @@
 	)
 
 /obj/item/clothing/gloves/thick/swat/cadian
+	min_pressure_protection = null
 	armor_repair_type = /singleton/armor_repair/flak
 	name = "Cadian flak gloves"
 	desc = "Munitorum issue gloves with flak sewn across the backs of the hands."
@@ -338,6 +349,7 @@
 	item_state = "brsister"
 
 /obj/item/clothing/gloves/thick/swat/cadian/scion
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/carapace
 	desc = "Armoured gauntlets issued to Tempestus Scions."
 	name = "Tempestus gauntlets"
@@ -354,6 +366,7 @@
 	)
 
 /obj/item/clothing/gloves/thick/swat/cadian/astartes
+	min_pressure_protection = 0
 	armor_repair_type = /singleton/armor_repair/astartes
 	desc = "Heavy powered gauntlets with joints large enough to take an Astartes hand."
 	name = "Astartes Gauntlets"

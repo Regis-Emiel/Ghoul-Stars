@@ -12,7 +12,6 @@
 #define ATTRIBUTE_MAX 40
 #define ATTRIBUTE_PER_RANK 4
 #define RANK_SCORE(RANK) (2 + ((RANK) - SKILL_UNSKILLED) * ATTRIBUTE_PER_RANK)
-#define HAS_PERK          SKILL_TRAINED
 
 /// Min skill value selectable
 #define SKILL_MIN      SKILL_BASIC
@@ -33,7 +32,6 @@
 #define SKILL_BUREAUCRACY   /singleton/hierarchy/skill/organizational/bureaucracy
 #define SKILL_FINANCE       /singleton/hierarchy/skill/organizational/finance
 #define SKILL_EVA           /singleton/hierarchy/skill/general/EVA
-#define SKILL_MECH          /singleton/hierarchy/skill/general/EVA/mech
 #define SKILL_PILOT         /singleton/hierarchy/skill/general/pilot
 #define SKILL_WILLPOWER     /singleton/hierarchy/skill/general/willpower
 #define SKILL_STRENGTH      /singleton/hierarchy/skill/general/strength
@@ -47,10 +45,8 @@
 #define SKILL_FORENSICS     /singleton/hierarchy/skill/security/forensics
 #define SKILL_CONSTRUCTION  /singleton/hierarchy/skill/engineering/construction
 #define SKILL_ELECTRICAL    /singleton/hierarchy/skill/engineering/electrical
-#define SKILL_ATMOS         /singleton/hierarchy/skill/engineering/atmos
 #define SKILL_ENGINES       /singleton/hierarchy/skill/engineering/engines
 #define SKILL_DEVICES       /singleton/hierarchy/skill/research/devices
-#define SKILL_SCIENCE       /singleton/hierarchy/skill/research/science
 #define SKILL_MEDICAL       /singleton/hierarchy/skill/medical/medical
 #define SKILL_ANATOMY       /singleton/hierarchy/skill/medical/anatomy
 #define SKILL_CHEMISTRY     /singleton/hierarchy/skill/medical/chemistry

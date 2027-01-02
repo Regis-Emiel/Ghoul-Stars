@@ -60,7 +60,6 @@
 	G.icon = skins[key]
 
 /singleton/submap_archetype/playablecolony
-	latejoin_delay = 0
 	colony_population_bonus = TRUE
 	descriptor = "Colony Tribal"
 	slot_budget = 4
@@ -118,13 +117,15 @@
 	supervisors = "the colony"
 	info = "You lead a small gang in the settlement. Two of your people are here with you."
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/gang_boss
-	skill_points = 4
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_MASTER,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_VIGOR = SKILL_TRAINED,
 	)
 
 	max_skill = list(	SKILL_DEVICES = SKILL_MASTER,
@@ -132,7 +133,6 @@
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_CONSTRUCTION = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_VIGOR = SKILL_DEMIGOD,
 						SKILL_GUNS = SKILL_LEGEND,
 						SKILL_COMBAT = SKILL_LEGEND,
@@ -152,9 +152,13 @@
 	supervisors = "the Gang Boss"
 	info = "You belong to a small gang in the settlement."
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/ganger
-	skill_points = 5
+	attribute_points = 20
+	combat_points = 16
+	skill_points = 16
 	min_skill = list(
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_STRENGTH = SKILL_EXPERIENCED,
+		SKILL_VIGOR = SKILL_TRAINED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_EXPERIENCED
@@ -174,11 +178,14 @@
 	info = "The first settlers came to the fringe of the Ghoul Stars generations ago. Few here can still read the books they left behind. Passing ships sometimes stop to trade."
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/colonist
-	skill_points = 3
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_MASTER,
+		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_MASTER,
 	)
 
@@ -242,7 +249,9 @@
 	info = "The first settlers came to the fringe of the Ghoul Stars generations ago. Few here can still read the books they left behind. Passing ships sometimes stop to trade."
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/colonist
-	skill_points = 5
+	attribute_points = 20
+	combat_points = 16
+	skill_points = 16
 	min_skill = list(
 		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_DEXTERITY = SKILL_EXPERIENCED,
@@ -256,7 +265,6 @@
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -301,8 +309,13 @@
 	total_positions = 1
 	spawn_chance = 40
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/chirurgeon
-	skill_points = 7
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
+	training_specialties = list(SKILL_ANATOMY)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_MASTER,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_TRAINED,
@@ -322,11 +335,15 @@
 	total_positions = 1
 	spawn_chance = 40
 	outfit_type = /singleton/hierarchy/outfit/job/colonist/artificer
-	skill_points = 7
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
+	training_specialties = list(SKILL_ELECTRICAL, SKILL_CONSTRUCTION, SKILL_DEVICES)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_MASTER,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_TRAINED,
 		SKILL_ENGINES = SKILL_TRAINED,
 		SKILL_DEVICES = SKILL_TRAINED
 	)
@@ -338,7 +355,9 @@
 	info = "The first settlers came to the fringe of the Ghoul Stars generations ago. Few here can still read the books they left behind. Passing ships sometimes stop to trade."
 	total_positions = 2
 	outfit_type = /singleton/hierarchy/outfit/job/colonist
-	skill_points = 10
+	attribute_points = 20
+	combat_points = 20
+	skill_points = 28
 	min_skill = list(
 		SKILL_MEDICAL = SKILL_TRAINED,
 		SKILL_COOKING = SKILL_TRAINED,
@@ -353,7 +372,6 @@
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,

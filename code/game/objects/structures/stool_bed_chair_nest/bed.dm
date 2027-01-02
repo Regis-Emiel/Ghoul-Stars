@@ -197,6 +197,10 @@
 /obj/structure/bed/padded/New(newloc)
 	..(newloc,MATERIAL_ALUMINIUM,MATERIAL_CLOTH)
 
+/obj/structure/bed/padded/charon/New(newloc)
+	..()
+	color = "#c2b08f"
+
 
 /obj/structure/mattress
 	name = "mattress"

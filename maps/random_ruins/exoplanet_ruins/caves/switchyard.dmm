@@ -1,0 +1,42 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/mineral/random/high_chance/pass,/area/template_noop)
+"d" = (/obj/structure/ore_box,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/obj/random/loot/pod_ore{pixel_x = 4; pixel_y = 5},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/obj/structure/sign/double/pit,/turf/simulated/mineral/pass,/area/template_noop)
+"h" = (/obj/structure/hivedecor/floodlight{light_range = 4; light_power = 0.8; light_color = "#ffdb94"; desc = "A broad lamp behind a steel guard."},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/obj/floor_decal/industrial/warning,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"j" = (/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"k" = (/obj/item/pickaxe{pixel_x = 4; pixel_y = -3},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"l" = (/obj/floor_decal/industrial/loading,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"m" = (/obj/decal/pit/southeast,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/decal/pit,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/structure/closet/crate/warhammer/mining,/obj/decal/pit,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/obj/decal/pit/stop,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"q" = (/obj/decal/pit/vertical,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/decal/pit/spalls,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/obj/decal/pit/ore,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "iron3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/decal/pit/turnout,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"v" = (/obj/structure/barricade/barrels/three,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"w" = (/obj/structure/closet/crate/warhammer/mining,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"x" = (/obj/decal/pit/tailings,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/decal/pit/wreck{pixel_x = -2; pixel_y = 4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"z" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaabccbbbbbaaaaaa
+aaaaabbdefdgbhbbaaaa
+aaaabbijjjjjjjbbaaaa
+aaabbjkljmnonopbaaaa
+aabbbeebeqerstbbbaaa
+aaeeeeeeeqeeeeeeeeaa
+aannnnnnnunnnnnnnnaa
+aabbbveebbbewxyzbbaa
+aaaaabbbbaabbbbaaaaa
+aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa
+"}

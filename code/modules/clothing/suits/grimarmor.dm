@@ -14,7 +14,6 @@
 	body_parts_covered = FULL_TORSO
 	cold_protection = UPPER_TORSO|LOWER_TORSO
 	heat_protection = UPPER_TORSO|LOWER_TORSO
-	min_pressure_protection = 0
 	min_cold_protection_temperature = ARMOR_MIN_COLD_PROTECTION_TEMPERATURE
 	max_heat_protection_temperature = ARMOR_MAX_HEAT_PROTECTION_TEMPERATURE-200
 	slowdown_general = 0.04
@@ -544,6 +543,8 @@
 	item_state = "MordianCsergeant"
 
 /obj/item/clothing/suit/armor/stormtrooper
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "stormtrooper's carapace armour"
@@ -602,6 +603,8 @@
 	slowdown_general = 0.045
 
 /obj/item/clothing/suit/armor/kasrkin
+	min_pressure_protection = 0
+	cold_protection = FULL_TORSO | FULL_ARMS | FULL_LEGS
 	armor_repair_type = /singleton/armor_repair/carapace
 	default_quality = QUALITY_GOOD
 	name = "Kasrkin carapace"

@@ -5,20 +5,31 @@
 	planetary_area = /area/exoplanet/grass
 	rock_colors = list(COLOR_ASTEROID_ROCK, COLOR_GRAY80, COLOR_BROWN)
 	plant_colors = list("#0e1e14","#1a3e38","#5a7467","#9eab88","#6e7248", "RANDOM")
+	surface_layouts = list(
+		/datum/surface_layout/template/lush/headwaters,
+		/datum/surface_layout/template/lush/river_gorge,
+		/datum/surface_layout/template/lush/oxbows,
+		/datum/surface_layout/template/lush/rainforest,
+		/datum/surface_layout/template/lush/high_coves,
+		/datum/surface_layout/template/lush/broadwater,
+		/datum/surface_layout/template/lush/folded_ridges,
+		/datum/surface_layout/template/lush/floodplain
+	)
 	map_generators = list(/datum/random_map/noise/exoplanet/grass)
 	flora_diversity = 7
 	fauna_types = list(
-		/mob/living/simple_animal/yithian,
+		/mob/living/simple_animal/planetary/canopy,
+		/mob/living/simple_animal/planetary/plumebeak,
+		/mob/living/simple_animal/planetary/moss,
+		/mob/living/simple_animal/planetary/thorn,
+		/mob/living/simple_animal/planetary/hookfoot,
 		/mob/living/simple_animal/tindalos,
 		/mob/living/simple_animal/hostile/retaliate/beast/diyaab,
-		/mob/living/simple_animal/hostile/retaliate/beast/shantak,
-		/mob/living/simple_animal/hostile/human/heretic,
-		/mob/living/simple_animal/hostile/human/heretic/trooper,
-		/mob/living/simple_animal/hostile/retaliate/jelly
+		/mob/living/simple_animal/hostile/retaliate/beast/shantak
 	)
 	megafauna_types = list(
-		/mob/living/simple_animal/hostile/retaliate/parrot/space/megafauna,
-		/mob/living/simple_animal/hostile/human/heretic/trooper
+		/mob/living/simple_animal/planetary/behemoth,
+		/mob/living/simple_animal/hostile/retaliate/parrot/space/megafauna
 	)
 
 /obj/overmap/visitable/sector/exoplanet/grass/generate_atmosphere()
@@ -61,9 +72,56 @@
 	)
 
 
+/obj/overmap/visitable/sector/exoplanet/grass/plant_catalogue()
+	return list(
+		wild_plant("cassava", "carrot2", "carrot2", "#ca9a66", list(/datum/reagent/nutriment = list(5), /datum/reagent/toxin = list(1)), growth = "root"),
+		wild_plant("capsicum", "bush3", "chili", "#d43526", list(/datum/reagent/capsaicin = list(3), /datum/reagent/nutriment = list(1)), kitchen_tag = "chili"),
+		wild_plant("cardamom", "stalk2", "nuts", "#aab966", list(/datum/reagent/cinnamon = list(1))),
+		wild_plant("cubeb", "vine2", "berry", "#7e5036", list(/datum/reagent/blackpepper = list(3))),
+		wild_plant("calumba", "carrot", "carrot", "#e1c44c", list(/datum/reagent/dylovene = list(1)), growth = "root"),
+		wild_plant("sarsaparilla", "vine", "vine", "#a06656", list(/datum/reagent/bicaridine = list(1))),
+		wild_plant("manaca", "flower4", "flower4", "#b196da", list(/datum/reagent/tramadol = list(1))),
+		wild_plant("betel", "vine2", "ambrosia", "#659650", list(/datum/reagent/nutriment = list(1)), 1),
+		wild_plant("sabadilla", "flower2", "flower2", "#e1cd79", list(/datum/reagent/toxin = list(6))),
+		wild_plant("calabar bean", "vine", "bean", "#724237", list(/datum/reagent/toxin = list(8)), 1, growth = "shrub"),
+		wild_plant("croton", "bush5", "ambrosia", "#c77146", list(/datum/reagent/toxin/irritanttoxin = list(3), /datum/reagent/toxin = list(3))),
+		wild_plant("storax", "bush7", "resin", "#c19252", list(/datum/reagent/resinpulp = list(3)), growth = "shrub"),
+		wild_plant("cedron", "bush2", "nuts", "#c88c48", list(/datum/reagent/nutriment = list(2))),
+		wild_plant("simaruba", "bush4", "stalk", "#a9ae80", list(/datum/reagent/resinpulp = list(2)))
+	)
+
+/obj/overmap/visitable/sector/exoplanet/grass/tree_catalogue()
+	return list(
+		wild_tree("bael", "treefruit", "#d4b05a", list(/datum/reagent/nutriment = list(3), /datum/reagent/sugar = list(2))),
+		wild_tree("cashew", "nuts", "#dbb579", list(/datum/reagent/nutriment = list(4))),
+		wild_tree("cacao", "treefruit", "#9d5837", list(/datum/reagent/nutriment/coco = list(3), /datum/reagent/nutriment = list(1))),
+		wild_tree("camphor", "resin", "#f3e4cd", list(/datum/reagent/resinpulp = list(2), /datum/reagent/toxin = list(1))),
+		wild_tree("manzanillo", "apple", "#abbe4d", list(/datum/reagent/toxin = list(7))),
+		wild_tree("benzoin", "resin", "#b67844", list(/datum/reagent/resinpulp = list(4))),
+		wild_tree("copaiba", "resin", "#e6a44c", list(/datum/reagent/resinpulp = list(3))),
+		wild_tree("sandalwood", "stalk", "#b27151", list(/datum/reagent/woodpulp = list(3)))
+	)
+
+/obj/overmap/visitable/sector/exoplanet/grass/select_predators()
+	add_predators(/mob/living/simple_animal/xenoflora, 41, rand(2, 3), list(
+		/mob/living/simple_animal/xenoflora/lance_reed = list("calamus", 20),
+		/mob/living/simple_animal/xenoflora/heel = list("mimosa", 8),
+		/mob/living/simple_animal/xenoflora/blood = list("canella", 8),
+		/mob/living/simple_animal/xenoflora/still = list("rhatany", 5)
+	))
+	add_predators(/mob/living/simple_animal/xenoflora/vine, 37, 2, list(
+		/mob/living/simple_animal/xenoflora/vine/blood = list("strophanthus", 15),
+		/mob/living/simple_animal/xenoflora/vine/pressure = list("clematis", 12),
+		/mob/living/simple_animal/xenoflora/vine/tired = list("scammony", 10)
+	))
+	add_predators(/mob/living/simple_animal/xenoflora/spore, 22, rand(1, 2), list(
+		/mob/living/simple_animal/xenoflora/spore/sulphur = list("bloodroot", 15),
+		/mob/living/simple_animal/xenoflora/spore/rush = list("centaury", 4),
+		/mob/living/simple_animal/xenoflora/spore/contact = list("balmony", 3)
+	))
+
 /datum/random_map/noise/exoplanet/grass
 	descriptor = "grass exoplanet"
-	smoothing_iterations = 2
 	land_type = /turf/simulated/floor/exoplanet/grass
 	water_type = /turf/simulated/floor/exoplanet/water/shallow
 
@@ -71,42 +129,26 @@
 	grass_prob = 50
 	large_flora_prob = 30
 
-/obj/overmap/visitable/sector/exoplanet/grass/terraformed
-	name = "life seeded exoplanet"
-	desc = "Planet with abundant flora and fauna. Shows signs of human terraformation."
-	color = "#58aa8b"
-	planetary_area = /area/exoplanet/grass
-	rock_colors = list(COLOR_ASTEROID_ROCK, COLOR_GRAY80, COLOR_BROWN)
-	plant_colors = list("#2f573e","#24574e","#6e9280","#9eab88","#868b58", "#84be7c", "RANDOM")
-	map_generators = list(/datum/random_map/noise/exoplanet/grass/terraformed)
-	sun_brightness_modifier = 0.8 //Fairly bright
-	has_trees = TRUE
-	flora_diversity = 8
-	fauna_types = list(
-		/mob/living/simple_animal/passive/cat,
-		/mob/living/simple_animal/passive/chicken,
-		/mob/living/simple_animal/passive/mouse,
-		/mob/living/simple_animal/passive/opossum,
-		/mob/living/simple_animal/hostile/retaliate/goat,
-		/mob/living/simple_animal/hostile/retaliate/goose,
-		/mob/living/simple_animal/hostile/retaliate/grox
-	)
-	megafauna_types = list(
-		/mob/living/simple_animal/hostile/retaliate/parrot/space/megafauna,
-		/mob/living/simple_animal/hostile/retaliate/goose/dire
-	)
-	habitability_weight = HABITABILITY_LOCKED
+/datum/surface_layout/template/lush/headwaters
+	terrain_file = 'maps/planets/lush/headwaters.txt'
 
-	//Animals being named alien creature is a bit odd as these would just be earth transplants
-	species = list( /mob/living/simple_animal/passive/cat 					  = "wild cat",
-					/mob/living/simple_animal/passive/chicken 				  = "wild chicken",
-					/mob/living/simple_animal/passive/mouse 				  = "mouse",
-					/mob/living/simple_animal/passive/opossum 				  =	"opossum",
-					/mob/living/simple_animal/hostile/retaliate/goat  = "wild goat",
-					/mob/living/simple_animal/hostile/retaliate/goose = "goose",
-					/mob/living/simple_animal/hostile/retaliate/grox 					  = "wild grox")
+/datum/surface_layout/template/lush/river_gorge
+	terrain_file = 'maps/planets/lush/river_gorge.txt'
 
-/datum/random_map/noise/exoplanet/grass/terraformed
-	descriptor = "terraformed grass exoplanet"
-	flora_prob = 15
-	large_flora_prob = 30
+/datum/surface_layout/template/lush/oxbows
+	terrain_file = 'maps/planets/lush/oxbows.txt'
+
+/datum/surface_layout/template/lush/rainforest
+	terrain_file = 'maps/planets/lush/rainforest.txt'
+
+/datum/surface_layout/template/lush/high_coves
+	terrain_file = 'maps/planets/lush/high_coves.txt'
+
+/datum/surface_layout/template/lush/broadwater
+	terrain_file = 'maps/planets/lush/broadwater.txt'
+
+/datum/surface_layout/template/lush/folded_ridges
+	terrain_file = 'maps/planets/lush/folded_ridges.txt'
+
+/datum/surface_layout/template/lush/floodplain
+	terrain_file = 'maps/planets/lush/floodplain.txt'

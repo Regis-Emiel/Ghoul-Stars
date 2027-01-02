@@ -1,0 +1,38 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"d" = (/obj/structure/closet/warhammer/darkwood,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"e" = (/obj/structure/hivedecor/bookcase,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"f" = (/obj/structure/filingcabinet,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"g" = (/turf/simulated/floor/wood/walnut,/area/template_noop)
+"h" = (/obj/structure/closet/crate/warhammer/safe,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"i" = (/obj/floor_decal/field/timber,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"j" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"k" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"l" = (/obj/structure/bed/chair/warhammer/stoolw,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"m" = (/obj/structure/grille/warhammer,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"n" = (/obj/decal/cleanable/dirt,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/structure/table/warhammer/old_table,/obj/item/paper{name = "wage deductions"; info = "Lamp glass, six. Replacement filter, nine. Balance carried over."; pixel_x = -6; pixel_y = 4},/obj/item/pen{pixel_x = 6; pixel_y = 4},/turf/simulated/floor/wood/walnut,/area/template_noop)
+"p" = (/obj/structure/table/warhammer/old_table,/obj/item/material/coin/copper{pixel_x = 6; pixel_y = 4},/turf/simulated/floor/wood/walnut,/area/template_noop)
+"q" = (/obj/structure/grille/warhammer,/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"r" = (/obj/structure/table/warhammer/old_table,/obj/item/exploration_loot/sealed_enve{name = "sealed pay docket"; desc = "The seal bears the stamp of the assay office."; pixel_x = 4; pixel_y = 3},/turf/simulated/floor/wood/walnut,/area/template_noop)
+"s" = (/obj/structure/hivedecor/oldclock,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"t" = (/obj/structure/closet/crate/warhammer/is12,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/structure/bed/chair/warhammer/pew,/turf/simulated/floor/wood/walnut,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaabccccccbbbaaa
+aaabcdefghgijkaaa
+aaabcggggggcbkaaa
+aaabcglggggmbnaaa
+aaabmopqrqqbbjaaa
+aaabgggggggsbiaaa
+aaabgqqqqqggkjaaa
+aaabgggggggtbaaaa
+aaabbuuggubbaaaaa
+aaaaabbjnaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+"}

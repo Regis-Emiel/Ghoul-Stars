@@ -15,21 +15,23 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 11
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
-		SKILL_STRENGTH = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_TRAINED,
 		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_BUREAUCRACY = SKILL_EXPERIENCED,
 		SKILL_FINANCE = SKILL_EXPERIENCED,
 		SKILL_PILOT = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_MASTER,
 		SKILL_GUNS = SKILL_MASTER,
 	)
 	access = list(
-		access_dauntless, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
+		access_dauntless, access_aquila_helm, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
 		access_medical_command, access_bridge, access_roguetrader, access_change_ids)
 
 	max_skill = list(	SKILL_BUREAUCRACY = SKILL_MASTER,
@@ -97,14 +99,17 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 10
+	attribute_points = 16
+	combat_points = 12
+	skill_points = 18
 	min_skill = list(
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_TRAINED,
+		SKILL_DEXTERITY = SKILL_TRAINED + 0.5,
 		SKILL_COMPUTER = SKILL_EXPERIENCED,
 		SKILL_BUREAUCRACY = SKILL_MASTER,
 		SKILL_FINANCE = SKILL_MASTER,
 		SKILL_PILOT = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
@@ -119,7 +124,7 @@
 						SKILL_PILOT = SKILL_MASTER)
 
 	access = list(
-		access_dauntless, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
+		access_dauntless, access_aquila_helm, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
 		access_medical_command, access_bridge, access_roguetrader, access_change_ids)
 
 	software_on_spawn = list(/datum/computer_file/program/comm,
@@ -172,8 +177,16 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 10
+	title_training = list(
+		"Helmsman" = list("Attributes" = 14, SKILL_DEXTERITY = 16),
+		"Tacticae" = list("Attributes" = 16, SKILL_WILLPOWER = 16)
+	)
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 20
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_EXPERIENCED,
 		SKILL_COMPUTER = SKILL_EXPERIENCED,
@@ -193,7 +206,7 @@
 
 
 	access = list(
-		access_dauntless, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
+		access_dauntless, access_aquila_helm, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
 		access_medical_command, access_bridge)
 
 	software_on_spawn = list(/datum/computer_file/program/comm,
@@ -225,10 +238,11 @@
 	return
 
 /datum/job/mercenary
+	attribute_floor = SKILL_MIN
 	title = "Kroot Tracker"
 	required_trader_title = "Rogue Trader"
-	alt_titles = list("Ogryn Bodyguard" = /singleton/hierarchy/outfit/job/torch/crew/ogryn)
-	species_titles = list(SPECIES_OGRYN = "Ogryn Bodyguard")
+	alt_titles = list("Ogryn Guard" = /singleton/hierarchy/outfit/job/torch/crew/ogryn)
+	species_titles = list(SPECIES_OGRYN = "Ogryn Guard")
 	department = "Command"
 	department_flag = COM
 	total_positions = 1
@@ -240,11 +254,18 @@
 	outfit_type = /singleton/hierarchy/outfit/job/torch/crew/krootmerc
 	allowed_branches = list(/datum/mil_branch/civilian)
 	allowed_ranks = list(/datum/mil_rank/civ/civ)
-	skill_points = 9
-	min_skill = list(SKILL_STRENGTH = SKILL_LEGEND,
-					SKILL_VIGOR = SKILL_LEGEND,
-					SKILL_COMBAT = SKILL_LEGEND, // Worse skills then imperials. Since they are more primitive bioforms.
-					SKILL_GUNS = SKILL_EXPERIENCED,
+	title_training = list(
+		"Ogryn Guard" = list(SKILL_STRENGTH = 22, SKILL_VIGOR = 18, SKILL_DEXTERITY = 12, SKILL_WILLPOWER = 10, SKILL_COMBAT = 22, SKILL_GUNS = 10)
+	)
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 14
+	min_skill = list(SKILL_STRENGTH = SKILL_EXPERIENCED + 0.5,
+					SKILL_DEXTERITY = SKILL_MASTER,
+					SKILL_VIGOR = SKILL_EXPERIENCED,
+					SKILL_WILLPOWER = SKILL_TRAINED + 0.5,
+					SKILL_COMBAT = SKILL_MASTER,
+					SKILL_GUNS = SKILL_EXPERIENCED + 0.5,
 				)
 	max_skill = list(	SKILL_VIGOR = SKILL_DEMIGOD,
 						SKILL_STRENGTH = SKILL_PRIMARIS,
@@ -258,7 +279,7 @@
 	software_on_spawn = list(/datum/computer_file/program/camera_monitor)
 
 /datum/job/mercenary/get_description_blurb(alt_title)
-	if(alt_title == "Ogryn Bodyguard")
+	if(alt_title == "Ogryn Guard")
 		return "You're an Ogryn serving as the Rogue Trader's personal bodyguard."
 	return "You are a Kroot mercenary employed by the Rogue Trader as a tracker and personal bodyguard."
 
@@ -290,7 +311,9 @@
 	allowed_branches = list(/datum/mil_branch/civilian)
 	allowed_ranks = list(/datum/mil_rank/civ/civ)
 	access = list(access_dauntless, access_restricted, access_restricted_command, access_bridge)
-	skill_points = 9
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 16
 	max_skill = list(SKILL_STRENGTH = SKILL_LEGEND, SKILL_VIGOR = SKILL_LEGEND,
 		SKILL_COMBAT = SKILL_PRIMARIS, SKILL_DEXTERITY = SKILL_LEGEND)
 
@@ -303,7 +326,7 @@
 	supervisors = "the Grand Suzerain"
 	starting_money = 3500
 	outfit_type = /singleton/hierarchy/outfit/job/torch/crew/command/knight
-	min_skill = list(SKILL_STRENGTH = SKILL_LEGEND, SKILL_VIGOR = SKILL_LEGEND,
+	min_skill = list(SKILL_STRENGTH = SKILL_LEGEND, SKILL_VIGOR = SKILL_MASTER,
 		SKILL_DEXTERITY = SKILL_MASTER, SKILL_COMBAT = SKILL_LEGEND,
 		SKILL_GUNS = SKILL_EXPERIENCED, SKILL_WILLPOWER = SKILL_MASTER)
 
@@ -341,20 +364,20 @@
 		/datum/mil_rank/civ/civ
 	)
 
-	skill_points = 36
+	attribute_points = 48
+	combat_points = 16
+	skill_points = 80
 	min_skill = list( // 16 points
 		SKILL_BUREAUCRACY = SKILL_TRAINED, // 2 points
 		SKILL_COMPUTER = SKILL_BASIC, // 1 point
 		SKILL_FINANCE = SKILL_TRAINED, // 2 points
 		SKILL_BOTANY = SKILL_BASIC, // 1 point
 		SKILL_ANATOMY = SKILL_BASIC, // 4 points
-		SKILL_DEVICES = SKILL_BASIC, // 2 points
-		SKILL_SCIENCE = SKILL_TRAINED // 4 points
+		SKILL_DEVICES = SKILL_TRAINED // 4 points
 	)
 
 	max_skill = list(   SKILL_ANATOMY     = SKILL_MAX,
-	                    SKILL_DEVICES     = SKILL_MAX,
-	                    SKILL_SCIENCE     = SKILL_MAX)
+	                    SKILL_DEVICES     = SKILL_MAX)
 
 	access = list(
 		access_tox, access_tox_storage, access_magos, access_teleporter, access_bridge, access_rd,
@@ -395,7 +418,9 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 34
+	attribute_points = 60
+	combat_points = 16
+	skill_points = 60
 	min_skill = list( // 5 points
 		SKILL_EVA = SKILL_BASIC, // 1 point
 		SKILL_COMBAT = SKILL_BASIC, // 2 points
@@ -407,8 +432,7 @@
 	                    SKILL_GUNS      = SKILL_EXPERIENCED,
 	                    SKILL_CONSTRUCTION = SKILL_MAX,
 	                    SKILL_ELECTRICAL   = SKILL_MAX,
-	                    SKILL_ENGINES      = SKILL_MAX,
-	                    SKILL_ATMOS        = SKILL_MAX)
+	                    SKILL_ENGINES      = SKILL_MAX)
 
 
 	access = list(

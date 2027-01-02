@@ -42,7 +42,9 @@
 	field_id_type = /obj/item/card/id/visitor
 	imperial_issue = TRUE
 	spawn_chance = 50
-	skill_points = 6
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 
 /datum/job/submap/halifax/cadian
 	title = "Cadian Survivor"
@@ -50,10 +52,13 @@
 	info = "You were guarding the colonists aboard the Halifax Proffer when she came down. The stern tore away on impact."
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/halifax/cadian
-	skill_points = 3
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 20
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_MASTER,
+		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_MASTER,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_TRAINED
@@ -70,6 +75,7 @@
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/halifax/pilot
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_PILOT = SKILL_MASTER,
 		SKILL_EVA = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_TRAINED,
@@ -82,13 +88,14 @@
 	info = "You worked on the outer hull of the Halifax Proffer. The forward compartments still hold air, though the whole stern is gone."
 	total_positions = 1
 	outfit_type = /singleton/hierarchy/outfit/job/halifax/rigger
-	skill_points = 7
+	combat_points = 12
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_MASTER,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_EXPERIENCED
+		SKILL_ENGINES = SKILL_EXPERIENCED
 	)
 
 /datum/job/submap/halifax/rigger/equip(mob/living/carbon/human/H)

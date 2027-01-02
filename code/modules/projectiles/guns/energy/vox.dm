@@ -20,9 +20,9 @@
  * Xenos Darkmatter Cannon
  */
 /obj/item/gun/energy/darkmatter
-	name = "flux cannon"
+	name = "Vox flux cannon"
 	default_quality = QUALITY_AVERAGE
-	desc = "A vicious beam weapon that crushes targets with dark-matter gravity pulses. Parts of it twitch and writhe, as if alive."
+	desc = "A band of violet tissue contracts around the gravity chamber."
 	icon = 'icons/obj/guns/darkcannon.dmi'
 	icon_state = "darkcannon"
 	item_state = "darkcannon"
@@ -30,6 +30,7 @@
 	projectile_type = /obj/item/projectile/beam/stun/darkmatter
 	one_hand_penalty = 2 //a little bulky
 	self_recharge = 1
+	recharge_amount = 50
 	firemodes = list(
 		list(mode_name="stunning", burst=1, fire_delay=null, move_delay=null, burst_accuracy=list(30), dispersion=null, projectile_type=/obj/item/projectile/beam/stun/darkmatter, charge_cost = 50),
 		list(mode_name="focused", burst=1, fire_delay=null, move_delay=null, burst_accuracy=list(30), dispersion=null, projectile_type=/obj/item/projectile/beam/darkmatter, charge_cost = 75),
@@ -44,15 +45,16 @@
  * Xenos Sonic Cannon
  */
 /obj/item/gun/energy/sonic
-	name = "soundcannon"
+	name = "Vox resonance lance"
 	default_quality = QUALITY_AVERAGE
-	desc = "A vicious sonic weapon of alien manufacture. Parts of it quiver gelatinously, as though the insectile-looking thing is alive."
+	desc = "Two long prongs extend from a hollow shell. A thin membrane vibrates between them."
 	icon = 'icons/obj/guns/noise.dmi'
 	icon_state = "noise"
 	item_state = "noise"
 	w_class = ITEM_SIZE_LARGE
 	one_hand_penalty = 1
 	self_recharge = 1
+	recharge_amount = 50
 	recharge_time = 10
 	fire_delay = 8
 	projectile_type=/obj/item/projectile/energy/plasmastun/sonic/weak

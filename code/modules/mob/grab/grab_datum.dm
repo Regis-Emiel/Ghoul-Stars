@@ -314,7 +314,7 @@
 
 /mob/living/carbon/human/proc/grapple_penalty()
 	var/shock = get_shock()
-	return !!is_confused() + !!eye_blind + !!eye_blurry + (shock >= 10) + (shock >= 30) + (shock >= 50)
+	return !!is_confused() + !!eye_blind + !!has_blurred_vision() + (shock >= 10) + (shock >= 30) + (shock >= 50)
 
 /datum/grab/proc/get_break_chance(mob/living/carbon/human/affecting, mob/living/carbon/human/assailant, obj/item/grab/grip)
 	if(affecting.incapacitated(INCAPACITATION_UNRESISTING))

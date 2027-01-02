@@ -273,6 +273,8 @@
 			if(resists_organ_cascade())
 				break
 		if(heal)
+			if(I == brain)
+				break
 			if(I.damage < amount)
 				amount -= I.damage
 				I.damage = 0
@@ -291,7 +293,7 @@
 		chimera_coma.damage += toxin_dose - amount
 
 /mob/living/carbon/human/proc/can_autoheal(dam_type)
-	if(!species || !dam_type) return FALSE
+	if(!species || !dam_type || physical_trauma >= TRAUMA_CRITICAL) return FALSE
 
 	if (dam_type == DAMAGE_BRUTE)
 		return(getBruteLoss() < species.total_health / 2)

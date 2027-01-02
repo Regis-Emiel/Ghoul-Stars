@@ -102,6 +102,8 @@
 
 // We're not entirely sure how holder will do melee attacks since any /mob/living could be holder, but we don't have to care because Interfaces.
 /datum/ai_holder/proc/melee_attack(atom/A)
+	if(planet_wildlife && !wildlife_attack_ready(A))
+		return ATTACK_FAILED
 	pre_melee_attack(A)
 	. = holder.IAttack(A)
 	if (. == ATTACK_SUCCESSFUL)
@@ -109,6 +111,8 @@
 
 // Ditto.
 /datum/ai_holder/proc/ranged_attack(atom/A)
+	if(planet_wildlife && !wildlife_attack_ready(A))
+		return ATTACK_FAILED
 	pre_ranged_attack(A)
 	. = holder.IRangedAttack(A)
 	if (. == ATTACK_SUCCESSFUL)
@@ -123,6 +127,8 @@
 
 // Most mobs probably won't have this defined but we don't care.
 /datum/ai_holder/proc/special_attack(atom/movable/AM)
+	if(planet_wildlife && !wildlife_attack_ready(AM))
+		return ATTACK_FAILED
 	pre_special_attack(AM)
 	. = holder.ISpecialAttack(AM)
 	if (. == ATTACK_SUCCESSFUL)

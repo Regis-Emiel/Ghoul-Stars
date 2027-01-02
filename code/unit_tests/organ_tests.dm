@@ -982,6 +982,64 @@
 		pass("Only concentrated las hits qualified.")
 	return TRUE
 
+/datum/unit_test/two_shot_survival
+	name = "ORGAN: Two-shot survival by species"
+
+/datum/unit_test/two_shot_survival/start_test()
+	var/list/errors = list()
+	var/obj/item/projectile/beam/lasgun/las = new(null)
+	var/obj/item/projectile/bullet/bolt/bolt = new(null)
+	var/list/races = list(
+		SPECIES_HUMAN, SPECIES_TAU, SPECIES_SPACER, SPECIES_PSYKER, SPECIES_VOX, SPECIES_KROOT,
+		SPECIES_ORK, SPECIES_OGRYN, SPECIES_ASTARTES, SPECIES_PURESTRAIN, SPECIES_CHIMERA,
+		SPECIES_TECHPRIEST, SPECIES_DATASMITH, SPECIES_MAGOS_EXPLORATOR, SPECIES_MAGOS_BIOLOGIS
+	)
+	for(var/race in races)
+		var/vulnerable = race == SPECIES_TAU || race == SPECIES_SPACER
+		check_pair(errors, race, bolt, BP_CHEST, 1.3, FALSE)
+		check_pair(errors, race, las, BP_HEAD, 1.3, vulnerable)
+		if(vulnerable)
+			check_pair(errors, race, las, BP_HEAD, 1, FALSE)
+	check_pair(errors, SPECIES_TAU, bolt, BP_HEAD, 1, TRUE)
+	qdel(las)
+	qdel(bolt)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Survival thresholds verified.")
+	return TRUE
+
+/datum/unit_test/two_shot_survival/proc/check_pair(list/errors, race, obj/item/projectile/P, zone, scale, terminal)
+	var/mob/living/carbon/human/H = new(null, race)
+	var/obj/item/organ/external/E = H.get_organ(zone)
+	var/obj/item/organ/internal/brain/B = H.internal_organs_by_name[BP_BRAIN]
+	if(H.species.name != race || !E || !B)
+		errors += "[race] spawned as [H.species.name] with [E] and [B]"
+		qdel(H)
+		return
+
+	// Keep the full wound on the chest or force both head hits into the brain.
+	var/list/organs = E.internal_organs
+	if(zone == BP_HEAD)
+		E.internal_organs = list(B)
+		B.relative_size = 200
+	else
+		E.internal_organs = list()
+	for(var/shot = 1 to 2)
+		H.apply_damage(P.get_damage_against(H), P.damage_type, zone, P.damage_flags(), P, P.get_armor_penetration_against(H), damage_scale = scale)
+		H.physical_trauma = H.assess_trauma()
+		H.process_critical_injury()
+		var/expect_terminal = terminal && shot == 2
+		var/lethal = H.stat == DEAD || H.handle_death_check() || B.damage >= B.max_damage
+		if(lethal || !H.physical_trauma || B.irreversible_injury() != expect_terminal || (expect_terminal && !H.critical_injury))
+			errors += "[race] [P.type] x[scale] to [zone] on hit [shot], trauma [H.physical_trauma], brain [B.damage]/[B.min_broken_damage], progress [H.critical_progress]"
+			break
+	E.internal_organs = organs
+	if(zone == BP_CHEST && (race == SPECIES_HUMAN || race == SPECIES_KROOT))
+		if(H.critical_injury != (race == SPECIES_HUMAN))
+			errors += "[race] chest trauma [H.physical_trauma], critical [H.critical_injury]"
+	qdel(H)
+
 /datum/unit_test/astartes_organs
 	name = "ORGAN: Astartes circulation, clotting and suspended animation"
 
@@ -1094,6 +1152,50 @@
 		pass("Interrupted graft recoverable.")
 	else
 		fail("Anatomy [anatomy], pulse [pulse], competing graft [race], implants [compatible], limbs [limbs].")
+	return TRUE
+
+/datum/unit_test/astartes_handoff
+	name = "ORGAN: Astartes handoff and body replacement"
+
+/datum/unit_test/astartes_handoff/start_test()
+	var/list/errors = list()
+	var/mob/living/carbon/human/A = admin_spawn_atom(/mob/living/carbon/human/astartes, null)
+	var/mob/living/carbon/human/C = new(null, SPECIES_HUMAN)
+	var/datum/mind/player = new
+	C.mind = player
+	player.current = C
+	C.skillset.skill_list[SKILL_PILOT] = SKILL_MASTER
+	player.transfer_to(A)
+	var/list/abilities = list(/mob/living/carbon/human/proc/omophagea, /mob/living/carbon/human/proc/sus_an_trance)
+	if(A.species.name != SPECIES_ASTARTES || !(A.status_flags & NO_ANTAG) || length(abilities - A.verbs))
+		errors += "Spawned [A.species.name] missing protection or abilities"
+	A.verbs -= abilities
+	A.species.handle_login_special(A)
+	A.species.handle_login_special(A)
+	if(length(abilities - A.verbs) || player.current != A || A.get_skill_value(SKILL_PILOT) != SKILL_BASIC)
+		errors += "Astartes handoff lost abilities or fixed training"
+
+	var/mob/living/carbon/human/H = A.change_mob_type(/mob/living/carbon/human)
+	var/obj/item/organ/internal/brain/B = H.internal_organs_by_name[BP_BRAIN]
+	if(H.species.name != SPECIES_HUMAN || H.dna.species != SPECIES_HUMAN || B.dna.species != SPECIES_HUMAN || A.dna.species != SPECIES_ASTARTES)
+		errors += "Human replacement DNA [H.dna.species], brain [B.dna.species], original [A.dna.species]"
+	if(player.current != H || H.mind != player || H.get_skill_value(SKILL_PILOT) != SKILL_MASTER || length(abilities & H.verbs) || !(/mob/living/carbon/human/proc/tie_hair in H.verbs))
+		errors += "Human replacement lost personal training or inherited the wrong abilities"
+	for(var/datum/reagent/blood/blood in H.vessel.reagent_list)
+		if(blood.data["blood_DNA"] != A.dna.unique_enzymes || blood.data["species"] != SPECIES_HUMAN)
+			errors += "Human replacement blood mismatch"
+	var/mob/living/carbon/human/K = H.change_mob_type(/mob/living/carbon/human, subspecies = SPECIES_KROOT)
+	if(K.species.name != SPECIES_KROOT || K.dna.species != SPECIES_KROOT || player.current != K || !(/mob/living/carbon/human/proc/kroot_eat in K.verbs))
+		errors += "Kroot replacement [K.species.name], DNA [K.dna.species]"
+	qdel(K)
+	qdel(H)
+	qdel(A)
+	qdel(C)
+	qdel(player)
+	if(length(errors))
+		fail(english_list(errors))
+	else
+		pass("Body handoff verified.")
 	return TRUE
 
 /datum/unit_test/astartes_recovery
@@ -1524,6 +1626,286 @@
 
 	return 1
 
+/datum/unit_test/species_survival
+	name = "ORGAN: Species survival and passive healing"
+
+/datum/unit_test/species_survival/start_test()
+	var/list/errors = list()
+	for(var/race in all_species)
+		var/datum/species/S = all_species[race]
+		if(S.trauma_survival <= 0 || S.arrest_survival <= 0 || S.exsanguination_survival <= 0)
+			errors += "[race] invalid survival window"
+
+	var/list/windows = list(
+		SPECIES_HUMAN = list(90, 60, 30),
+		SPECIES_TAU = list(90, 60, 30),
+		SPECIES_VOX = list(90, 60, 30),
+		SPECIES_KROOT = list(100, 65, 35),
+		SPECIES_OGRYN = list(105, 65, 35),
+		SPECIES_ORK = list(120, 75, 45),
+		SPECIES_ASTARTES = list(120, 75, 45),
+		SPECIES_PURESTRAIN = list(105, 65, 35),
+		SPECIES_PATRIARCH = list(120, 75, 40),
+		SPECIES_CHIMERA = list(120, 75, 45)
+	)
+	for(var/race in windows)
+		var/datum/species/S = all_species[race]
+		var/list/expected = windows[race]
+		if(S.trauma_survival != expected[1] SECONDS || S.arrest_survival != expected[2] SECONDS || S.exsanguination_survival != expected[3] SECONDS)
+			errors += "[race] windows [S.trauma_survival]/[S.arrest_survival]/[S.exsanguination_survival]"
+		if(race == SPECIES_PATRIARCH)
+			continue // A new body must first mature from a Purestrain.
+		var/mob/living/carbon/human/H = new(null, race)
+		var/obj/item/organ/internal/lungs/L = H.internal_organs_by_name[H.species.breathing_organ]
+		if(H.need_breathe())
+			L.add_oxygen_deprivation(H.species.total_health)
+			var/oxygen = H.get_blood_oxygenation()
+			H.add_chemical_effect(CE_DEXALIN, 0.25)
+			H.process_critical_injury()
+			if(oxygen || abs(H.get_blood_oxygenation() - 25) > 0.001 || !H.critical_injury)
+				errors += "[race] respiratory failure [oxygen], Dexalin Plus [H.get_blood_oxygenation()]"
+			L.remove_oxygen_deprivation(H.species.total_health)
+			H.chem_effects.Cut()
+		else if(H.get_blood_oxygenation() != H.get_blood_circulation())
+			errors += "[race] oxygen without lungs [H.get_blood_oxygenation()]"
+
+		H.critical_progress = 0
+		H.physical_trauma = TRAUMA_CRITICAL
+		H.process_critical_injury()
+		if(abs(H.critical_progress * S.trauma_survival - SSmobs.wait) > 0.001)
+			errors += "[race] trauma [H.critical_progress]"
+		H.physical_trauma = 0
+		H.critical_progress = 0
+		var/obj/item/organ/internal/heart/P = H.internal_organs_by_name[BP_HEART]
+		var/obj/item/organ/internal/heart/second = H.internal_organs_by_name[BP_SECONDARY_HEART]
+		P.pulse = PULSE_NONE
+		if(second)
+			H.process_critical_injury()
+			if(H.critical_injury)
+				errors += "[race] working second heart"
+			second.pulse = PULSE_NONE
+		H.process_critical_injury()
+		if(abs(H.critical_progress * S.arrest_survival - SSmobs.wait) > 0.001)
+			errors += "[race] arrest [H.critical_progress]"
+		H.critical_progress = 0
+		H.vessel.remove_reagent(/datum/reagent/blood, S.blood_volume * 0.9)
+		H.process_critical_injury()
+		if(abs(H.critical_progress * S.exsanguination_survival - SSmobs.wait) > 0.001)
+			errors += "[race] blood loss [H.critical_progress]"
+		qdel(H)
+
+	for(var/race in list(SPECIES_ORK, SPECIES_PURESTRAIN, SPECIES_CHIMERA))
+		var/mob/living/carbon/human/H = new(null, race)
+		H.nutrition = 300
+		var/obj/item/organ/external/E = H.get_organ(BP_L_ARM)
+		var/datum/wound/W = E.createwound(INJURY_TYPE_BRUISE, 12)
+		W.created -= 6 SECONDS
+		E.update_damages()
+		for(var/critical in list(TRUE, FALSE))
+			H.physical_trauma = critical ? TRAUMA_CRITICAL : 0
+			var/before = E.brute_dam
+			if(H.chimera)
+				H.chimera.next_regen = 0
+				H.chimera.regenerate()
+			else if(H.is_purestrain())
+				H.next_genestealer_regen = 0
+				H.handle_purestrain_regeneration()
+			else
+				var/obj/item/organ/internal/heart/ork/digestive/D = H.internal_organs_by_name[BP_SECONDARY_HEART]
+				D.repair_wound()
+			var/expected = H.chimera ? (critical ? 2 : 8) : (critical ? 0 : 2)
+			if(before - E.brute_dam != expected)
+				errors += "[race] critical [critical] healed [before - E.brute_dam], expected [expected]"
+		qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Survival verified.")
+	return TRUE
+
+/datum/unit_test/critical_injury
+	name = "ORGAN: Fatal trauma and resuscitation"
+
+/datum/unit_test/critical_injury/start_test()
+	var/list/errors = list()
+	var/mob/living/carbon/human/H = new(null, SPECIES_HUMAN)
+	var/obj/item/organ/external/chest = H.get_organ(BP_CHEST)
+	var/obj/item/organ/external/arm = H.get_organ(BP_L_ARM)
+	chest.brute_dam = 100
+	arm.burn_dam = 50
+	H.add_chemical_effect(CE_PAINKILLER, 110)
+	H.add_chemical_effect(CE_PAINKILLER, 65)
+	H.physical_trauma = H.assess_trauma()
+	if(H.chem_effects[CE_PAINKILLER] != MAX_ANALGESIA || H.physical_trauma != TRAUMA_CRITICAL || H.can_autoheal(DAMAGE_BURN))
+		errors += "analgesia [H.chem_effects[CE_PAINKILLER]], trauma [H.physical_trauma]"
+	var/obj/item/organ/internal/heart/P = H.get_circulating_heart()
+	P.pulse = PULSE_NONE
+	if(H.resuscitate())
+		errors += "restart during severe trauma"
+	P.pulse = PULSE_NORM
+	for(var/i = 1 to 44)
+		H.process_critical_injury()
+	if(H.handle_death_check() || !H.paralysis)
+		errors += "trauma after 88s [H.critical_progress]"
+	H.process_critical_injury()
+	if(!H.handle_death_check())
+		errors += "survived 90s [H.critical_progress]"
+	chest.brute_dam = 200
+	if(H.assess_trauma() < TRAUMA_FATAL)
+		errors += "chest [H.assess_trauma()]"
+	qdel(H)
+
+	H = new(null, SPECIES_HUMAN)
+	P = H.get_circulating_heart()
+	P.pulse = PULSE_NONE
+	H.add_chemical_effect(CE_STABLE)
+	for(var/i = 1 to 15)
+		H.process_critical_injury()
+	P.external_pump = list(world.time, 0.6)
+	H.process_critical_injury()
+	if(abs(H.critical_progress - 31/60) > 0.001 || !H.resuscitate())
+		errors += "CPR [H.critical_progress], pulse [P.pulse]"
+	H.process_critical_injury()
+	if(H.critical_injury || !H.critical_progress)
+		errors += "post-restart [H.critical_progress]"
+	H.remove_blood(H.species.blood_volume * 0.8)
+	P.pulse = PULSE_NONE
+	if(H.resuscitate())
+		errors += "restart at [H.get_blood_volume()]% blood"
+	H.restore_blood()
+	P.damage = P.max_damage
+	if(H.resuscitate())
+		errors += "restart with destroyed heart"
+	qdel(H)
+
+	H = new(null, SPECIES_HUMAN)
+	var/obj/item/organ/internal/brain/B = H.internal_organs_by_name[BP_BRAIN]
+	B.damage = B.damage_threshold_value
+	H.add_chemical_effect(CE_BRAIN_REGEN)
+	B.Process()
+	if(B.damage >= B.damage_threshold_value)
+		errors += "minor brain damage [B.damage]"
+	B.damage = B.min_broken_damage
+	B.Process()
+	B.heal_damage(10)
+	B.surgical_fix()
+	H.adjustBrainLoss(-10)
+	H.adjustToxLoss(-10)
+	if(B.damage != B.min_broken_damage)
+		errors += "irreversible injury healed to [B.damage]"
+	for(var/i = 1 to 10)
+		H.process_critical_injury()
+	if(!H.handle_death_check())
+		errors += "brain injury after 20s [H.critical_progress]"
+	qdel(H)
+
+	H = new(null, SPECIES_HUMAN)
+	var/obj/item/organ/internal/lungs/L = H.internal_organs_by_name[BP_LUNGS]
+	L.add_oxygen_deprivation(H.species.total_health)
+	H.bloodstr.add_reagent(/datum/reagent/dexalinp, 2)
+	H.handle_chemicals_in_body()
+	H.process_critical_injury()
+	if(!H.critical_injury || abs(H.get_blood_oxygenation() - 25) > 0.01)
+		errors += "Dexalin Plus [H.get_blood_oxygenation()]%"
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Trauma and arrest verified.")
+	return TRUE
+
+/datum/unit_test/defibrillation
+	name = "ORGAN: Assisted heart restart"
+
+/datum/unit_test/defibrillation/start_test()
+	var/list/errors = list()
+	var/mob/living/carbon/human/H = new(null, SPECIES_HUMAN)
+	var/obj/item/shockpaddles/D = new(null)
+	var/obj/item/organ/internal/heart/P = H.get_circulating_heart()
+	var/obj/item/organ/external/chest = H.get_organ(BP_CHEST)
+	if(!D.can_revive(H))
+		errors += "beating heart"
+	P.pulse = PULSE_NONE
+	chest.brute_dam = 140
+	H.critical_progress = 0.5
+	if(H.resuscitate() || D.can_revive(H) || !H.resuscitate(defibrillating = TRUE) || !P.pulse || H.critical_progress != 0.5)
+		errors += "trauma [H.assess_trauma()], pulse [P.pulse], deterioration [H.critical_progress]"
+	P.pulse = PULSE_NONE
+	chest.brute_dam = 200
+	if(!D.can_revive(H) || H.resuscitate(defibrillating = TRUE))
+		errors += "fatal trauma"
+	chest.brute_dam = 0
+	H.remove_blood(H.species.blood_volume * 0.7)
+	if(H.resuscitate() || D.can_revive(H) || !H.resuscitate(defibrillating = TRUE))
+		errors += "restart at [H.get_blood_volume()]% blood"
+	P.pulse = PULSE_NONE
+	H.remove_blood(H.species.blood_volume * 0.01)
+	if(!D.can_revive(H) || H.resuscitate(defibrillating = TRUE))
+		errors += "accepted [H.get_blood_volume()]% blood"
+	H.restore_blood()
+	P.damage = P.max_damage
+	if(!D.can_revive(H) || H.resuscitate(defibrillating = TRUE))
+		errors += "destroyed heart"
+	P.damage = 0
+	var/obj/item/organ/internal/brain/B = H.internal_organs_by_name[BP_BRAIN]
+	B.damage = B.min_broken_damage
+	if(!D.can_revive(H) || H.resuscitate(defibrillating = TRUE))
+		errors += "irreversible brain damage"
+	qdel(H)
+	qdel(D)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Heart restart verified.")
+	return TRUE
+
+/datum/unit_test/oral_medicine
+	name = "Medicine mixtures and oral healing"
+
+/datum/unit_test/oral_medicine/start_test()
+	var/list/errors = list()
+	var/mob/living/carbon/human/H = new(null, SPECIES_HUMAN)
+	var/datum/reagents/oral = H.get_ingested_reagents()
+	var/datum/reagent/bicaridine/A = new(oral)
+	var/datum/reagent/kelotane/B = new(oral)
+	var/datum/reagent/dermaline/C = new(oral)
+	var/datum/reagent/martyrs_grace/X = new(oral)
+	var/datum/reagent/bicaridine/injected = new(H.bloodstr)
+	C.medicine_healing(H, 1, 0)
+	var/first = A.medicine_healing(H, 2, 5)
+	var/repeat_heal = A.medicine_healing(H, 2, 5)
+	var/second = B.medicine_healing(H, 0.5, 5)
+	var/rest = B.medicine_healing(H, 2, 5)
+	var/third = C.medicine_healing(H, 2, 5)
+	if(first != 1 || repeat_heal || second != 0.25 || rest != 0.25 || third)
+		errors += "first [first]+[repeat_heal], second [second]+[rest], third [third]"
+	if(X.medicine_healing(H, 2, 5) != 2 || injected.medicine_healing(H, 2, 5) != 2)
+		errors += "archeotech or injection limited"
+
+	H.last_oral_healing -= 2 SECONDS
+	first = B.medicine_healing(H, 1, 5)
+	second = C.medicine_healing(H, 1, 5)
+	if(abs(first - 0.4) > 0.001 || abs(second - 0.2) > 0.001)
+		errors += "refill [first], [second]"
+
+	H.last_oral_healing -= 10 SECONDS
+	first = A.medicine_healing(H, 0.1, 5)
+	second = B.medicine_healing(H, 1, 5)
+	third = C.medicine_healing(H, 1, 5)
+	if(first != 0.1 || second != 0.5 || third)
+		errors += "partial dose [first], [second], [third]"
+	qdel(A)
+	qdel(B)
+	qdel(C)
+	qdel(X)
+	qdel(injected)
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Mixtures verified.")
+	return TRUE
+
 /datum/unit_test/medicine_overdose
 	name = "Medicine overdose and antitoxin"
 
@@ -1918,6 +2300,42 @@
 		fail(jointext(errors, ", "))
 	else
 		pass("Treatment passed.")
+
+/datum/unit_test/xenopathology
+	name = "Xenopathology serum"
+
+/datum/unit_test/xenopathology/start_test()
+	var/list/errors = list()
+	var/turf/T = get_safe_turf()
+	var/mob/living/carbon/human/H = new(T, SPECIES_HUMAN)
+	var/obj/item/device/scanner/health/S = new(T)
+	var/obj/item/pathology_injector/P = new(T)
+	for(var/kind in list(/datum/plague/lab/ague, /datum/plague/lab/laugh))
+		H.contract_plague(kind)
+		S.scan(H, H)
+		if(S.lab_strain != kind)
+			errors += "scan for [kind] returned [S.lab_strain]"
+		P.set_charge(kind, TRUE)
+		if(P.administer(H) || H.plague?.type != kind)
+			errors += "unfinished serum treated [kind]"
+		P.set_charge(kind == /datum/plague/lab/ague ? /datum/plague/lab/laugh : /datum/plague/lab/ague, TRUE, TRUE)
+		if(P.administer(H) || !P.ready || H.plague?.type != kind)
+			errors += "mismatched serum accepted for [kind]"
+		P.set_charge(kind, TRUE, TRUE)
+		if(!P.administer(H) || P.ready || P.strain || H.plague)
+			errors += "failed treatment or injector reset for [kind]"
+	H.contract_plague(/datum/plague/rot)
+	S.scan(H, H)
+	P.set_charge(/datum/plague/lab/ague, TRUE, TRUE)
+	if(S.lab_strain || P.administer(H) || !istype(H.plague, /datum/plague/rot))
+		errors += "serum or scan matched Nurgle's Rot"
+	qdel(P)
+	qdel(S)
+	qdel(H)
+	if(length(errors))
+		fail(jointext(errors, ", "))
+	else
+		pass("Serum matched.")
 
 /datum/unit_test/chemical_defence
 	name = "COMBAT - Chemical projectiles and overdose tolerance"

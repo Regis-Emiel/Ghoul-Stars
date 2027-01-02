@@ -374,6 +374,10 @@
 		return 1
 	if(usr.incapacitated())
 		return 1
+	if(slot_id == slot_mech_hand && ishuman(usr))
+		var/mob/living/carbon/human/H = usr
+		H.toggle_mech_hand()
+		return 1
 	switch(name)
 		if("r_hand")
 			if(iscarbon(usr))

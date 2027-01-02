@@ -69,6 +69,20 @@
 		/obj/item/storage/backpack/dufflebag
 	)
 
+/obj/structure/closet/secure_closet/secure_closet/xenoarchaeologist_torch/expedition/WillContain()
+	return list(
+		/obj/item/device/radio/headset/science,
+		/obj/item/clothing/mask/gas,
+		/obj/item/device/taperecorder,
+		/obj/item/device/tape/random,
+		/obj/item/device/camera,
+		/obj/item/device/scanner/gas,
+		/obj/item/clothing/gloves/latex,
+		/obj/item/clothing/glasses/science,
+		/obj/item/device/flashlight/lantern,
+		/obj/item/storage/backpack/dufflebag
+	)
+
 /obj/structure/closet/secure_closet/scientist_torch
 	name = "researcher's locker"
 	req_access = list(access_research_storage)

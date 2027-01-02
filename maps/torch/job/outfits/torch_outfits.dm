@@ -33,10 +33,15 @@
 	var/singleton/hierarchy/outfit/event/marine = GET_SINGLETON(/singleton/hierarchy/outfit/event/ultramarine)
 	options[marine.name] = new /datum/event_loadout/astartes(marine)
 
-	for(var/path in list(/datum/job/submap/kasrkin, /datum/job/submap/captivecatachan, /datum/job/submap/noble,
+	var/datum/job/submap/adventurer_role/kasrkin/kasrkin = new(abstract_job = TRUE)
+	options[kasrkin.title] = new /datum/event_loadout(kasrkin.get_outfit(), kasrkin)
+
+	for(var/path in list(/datum/job/submap/captivecatachan, /datum/job/submap/noble,
 		/datum/job/sister_hospitaller, /datum/job/chaplain_militant, /datum/job/tech_priest, /datum/job/medicae,
 		/datum/job/enforcer_sergeant, /datum/job/enforcer, /datum/job/guard_captain, /datum/job/guardsman))
 		var/datum/job/J = SSjobs.get_by_path(path)
+		if(!J && path == /datum/job/submap/captivecatachan)
+			J = new /datum/job/submap/captivecatachan(abstract_job = TRUE)
 		if(!J || !initial(J.total_positions) || (!(path in allowed_jobs) && !istype(J, /datum/job/submap)))
 			continue
 		var/list/titles = list(J.title)

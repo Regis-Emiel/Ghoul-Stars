@@ -502,7 +502,7 @@
 	name = "lift (third deck)"
 	lift_floor_label = "Deck 3"
 	lift_floor_name = "Habitation Deck"
-	lift_announce_str = "Arriving at Habitation Deck: Mess Hall. Officer's Mess. Lounge. Observation. Hydroponics. Cryogenic Storage. Holodeck. Gym."
+	lift_announce_str = "Arriving at Habitation Deck: Mess Hall. Officer's Mess. Lounge. Observation. Hydroponics. Cryogenic Storage. Gym."
 
 /area/turbolift/torch_first
 	name = "lift (fourth deck)"
@@ -852,7 +852,7 @@
 	icon_state = "locker"
 
 /area/rnd/xenobiology/entry
-	name = "\improper Xenobiology Access"
+	name = "\improper Xenopathology Access"
 	icon_state = "xeno_lab"
 	req_access = list() // This is a separate vestibule thing, needs low access.
 
@@ -1077,7 +1077,7 @@
 	req_access = list()
 
 /area/medical/counselor
-	name = "\improper Counselor's Office"
+	name = "\improper Medicae Washroom"
 	icon_state = "medbay3"
 	ambience = list('sound/ambience/signal.ogg')
 	sound_env = SMALL_SOFTFLOOR
@@ -1171,6 +1171,16 @@
 	icon_state = "thruster"
 	req_access = list(access_mechanicus)
 	holomap_color = HOLOMAP_AREACOLOR_ENGINEERING
+
+/area/thruster/atmos_icons(obj/machinery/atmospherics/device)
+	var/static/datum/pipe_icon_manager/nacelle
+	if(!nacelle)
+		nacelle = new(list(
+			"blue" = "#657DA8",
+			"cyan" = "#5AB8B0",
+			"orange" = "#A07042"
+		))
+	return nacelle
 
 /area/thruster/d1port
 	name = "\improper First Deck Port Nacelle"
@@ -1472,6 +1482,31 @@
 	name = "\improper Teleporter Access"
 	icon_state = "engineering_storage"
 	req_access = list()
+
+/area/engineering/atmos/atmos_icons(obj/machinery/atmospherics/device)
+	var/static/datum/pipe_icon_manager/workshop
+	if(!workshop)
+		workshop = new(list(
+			"green" = "#91AD69",
+			"cyan" = "#5AB8B0",
+			"red" = "#C44855",
+			"yellow" = "#D4A64C"
+		))
+
+	// Shade the housing only. Keep the original lights and panel states.
+	var/static/list/housings = list()
+	if(device.icon == 'icons/atmos/omni_devices.dmi' || device.icon == 'icons/obj/atmospherics/temperature_machines.dmi')
+		var/key = "[device.icon]"
+		if(!housings[key])
+			var/icon/sheet = icon(device.icon)
+			var/list/states = device.icon == 'icons/atmos/omni_devices.dmi' ? list("base") : list("freezer", "heater")
+			for(var/state in states)
+				var/icon/body = icon(device.icon, state)
+				body.Blend("#88959F", ICON_MULTIPLY)
+				sheet.Insert(body, state)
+			housings[key] = sheet
+		device.icon = housings[key]
+	return workshop
 
 /area/engineering/atmos
 	ambience = list('sound/ambience/ambiatm1.ogg')

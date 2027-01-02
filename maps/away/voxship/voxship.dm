@@ -7,100 +7,40 @@
 #include "voxship_antagonism.dm"
 
 /datum/map_template/ruin/away_site/scavship
-	name = "Xenos Scavenger Ship"
+	name = "Wrecked Xenos Station"
 	id = "awaysite_voxship2"
 	playable_archetype = /singleton/submap_archetype/derelict/voxship
-	description = "Xenos Scavenger Ship."
+	description = "A wrecked Vox salvage station."
 	suffixes = list("voxship/voxship-2.dmm")
 	spawn_cost = 2.5
-	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/vox_ship, /datum/shuttle/autodock/overmap/vox_lander)
+	shuttles_to_initialise = list(/datum/shuttle/autodock/overmap/vox_lander)
 	area_usage_test_exempted_root_areas = list(/area/voxship)
 	spawn_weight = 2.5
 
 /obj/overmap/visitable/sector/vox_scav_ship
 	name = "small asteroid cluster"
-	desc = "Sensor array detects a small asteroid cluster."
+	desc = "A broken station lies among the asteroids. Wreckage trails off to the south."
 	icon_state = "meteor4"
 	hide_from_reports = TRUE
 	sensor_visibility = 10
-	initial_generic_waypoints = list(
-		"nav_voxbase_1"
-	)
+	initial_restricted_waypoints = list("Amun-Ra" = list("nav_hangar_scavshuttle"))
 
-	initial_restricted_waypoints = list(
-		"Xenos Scavenger Ship" = list("nav_hangar_voxship")
-	)
-
-/datum/shuttle/autodock/overmap/vox_ship
-	name = "Xenos Scavenger Ship"
-	move_time = 10
-	shuttle_area = list(
-		/area/voxship/engineering,
-		/area/voxship/thrusters,
-		/area/voxship/fore,
-		/area/voxship/scavship
-	)
-	dock_target = "vox_ship"
-	current_location = "nav_hangar_voxship"
-	landmark_transition = "nav_transit_voxship"
-	range = 1
-	fuel_consumption = 0.5
-	ceiling_type = /turf/simulated/floor/shuttle_ceiling
-	defer_initialisation = TRUE
-
-/obj/shuttle_landmark/vox_base/hangar/vox_ship
-	name = "Xenos Ship Docked"
-	landmark_tag = "nav_hangar_voxship"
-
-/obj/machinery/computer/shuttle_control/explore/vox_ship
-	name = "landing control console"
-	shuttle_tag = "Xenos Scavenger Ship"
-
-/obj/overmap/visitable/ship/landable/vox_ship
-	name = "Alien Vessel"
-	shuttle = "Xenos Scavenger Ship"
-	desc = "Sensor array detects a medium-sized vessel of irregular shape. Unknown origin."
-	color = "#233012"
-	icon_state = "ship"
-	moving_state = "ship_moving"
-	fore_dir = WEST
-	vessel_size = SHIP_SIZE_SMALL
-
-/obj/item/paper/abductor/note_1
-	name = "paper note"
-	info = {"<center><b><span style='color: green'>WARNING</span></b></center>
-			<center><span style='color: red'><small>CONFIDENTIAL USE ONLY</small></span></center>
-			This is Captain Dalin of the 182nd Dragoon Rifle Company... I'm bleeding out, not much longer now. I leave now a warning to you, the others... you will soon awaken from your pods. I've discovered this station it's not pilotable, make no attempt to do so. Instead I recommend the light-shuttle to far north of the station, though I've no strength left to make it myself...
-			"}
-
-//Ship's little lander defined here
 /datum/shuttle/autodock/overmap/vox_lander
 	name = "Amun-Ra"
 	move_time = 10
 	shuttle_area = list(/area/voxship/shuttle)
 	dock_target = "vox_scavshuttle"
 	current_location = "nav_hangar_scavshuttle"
-	landmark_transition = "nav_transit_scavshuttle"
 	range = 1
-	fuel_consumption = 0.5
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling
 	defer_initialisation = TRUE
 	flags = SHUTTLE_FLAGS_PROCESS
-	mothershuttle = "Xenos Scavenger Ship"
 
 /obj/shuttle_landmark/vox_base/hangar/vox_scavshuttle
-	name = "Dock"
+	name = "Station berth"
 	landmark_tag = "nav_hangar_scavshuttle"
 	base_turf = /turf/space
-	base_area = /area/voxship/scavship
-	movable_flags = MOVABLE_FLAG_EFFECTMOVE
-
-/obj/shuttle_landmark/vox_base/hangar/vox_scavshuttle/start
-	name = "Dock"
-	landmark_tag = "nav_hangar_scavshuttle_start"
-	base_area = /area/voxship/scavship
-	base_turf = /turf/space
-	movable_flags = MOVABLE_FLAG_EFFECTMOVE
+	base_area = /area/space
 
 /obj/machinery/computer/shuttle_control/explore/vox_lander
 	name = "landing control console"
@@ -133,12 +73,10 @@
 	id = WEBHOOK_SUBMAP_LOADED_VOX
 
 /singleton/submap_archetype/derelict/voxship
-	descriptor = "Xenos Scavenger Vessel"
-	map = "Xenos Scavenger Ship"
-	crew_jobs = list(
-		/datum/job/submap/captivecatachan,
-		/datum/job/submap/captiveheretek
-	)
+	descriptor = "Wrecked Xenos Station"
+	map = "Wrecked Xenos Station"
+	whitelisted_species = list(SPECIES_VOX)
+	crew_jobs = list(/datum/job/submap/voxship_vox)
 	call_webhook = WEBHOOK_SUBMAP_LOADED_VOX
 
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~site 2 code end~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -204,7 +142,9 @@
 	info = "You were taken from a ship in transit. You have come to on a xenos station, and there is no sign of what killed your captors."
 	outfit_type = /singleton/hierarchy/outfit/job/survivor/kasrkin
 	total_positions = 0
-	skill_points = 9
+	attribute_points = 12
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_COMBAT = SKILL_MASTER,
 		SKILL_GUNS = SKILL_MASTER,
@@ -246,13 +186,16 @@
 	info = "You were taken from a ship in transit. You wake aboard a xenos vessel, listening to the hiss of your pod opening. Whatever killed your captors has left you alive."
 	outfit_type = /singleton/hierarchy/outfit/job/survivor/devil/voxship
 	total_positions = 1
-	skill_points = 2
+	attribute_points = 24
+	combat_points = 8
+	skill_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_MASTER,
 		SKILL_WILLPOWER = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_MASTER,
-		SKILL_VIGOR = SKILL_MASTER
+		SKILL_VIGOR = SKILL_EXPERIENCED
 	)
 
 	max_skill = list(	SKILL_COMBAT = SKILL_LEGEND,
@@ -280,7 +223,9 @@
 	info = "You were taken from a ship in transit. You have come to on a xenos station, and there is no sign of what killed your captors."
 	outfit_type = /singleton/hierarchy/outfit/job/survivor
 	total_positions = 0
-	skill_points = 9
+	attribute_points = 12
+	combat_points = 4
+	skill_points = 20
 	min_skill = list(
 		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
@@ -345,16 +290,16 @@
 	info = "You were taken from a ship in transit. The machinery keeping you alive aboard the xenos vessel has just released you. Your captors are dead, the cause unknown."
 	outfit_type = /singleton/hierarchy/outfit/job/survivor/voxship
 	total_positions = 1
-	skill_points = 10
+	attribute_points = 12
+	combat_points = 8
+	skill_points = 20
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_MASTER,
 		SKILL_COMPUTER = SKILL_MASTER,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
@@ -368,7 +313,6 @@
 						SKILL_GUNS = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER)
 
 /datum/job/submap/captiveheretek/equip(mob/living/carbon/human/H)
@@ -585,7 +529,6 @@
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,

@@ -1,4 +1,13 @@
+/mob/living/simple_animal
+	var/spawn_in_pairs = FALSE
+
+/mob/living/simple_animal/hostile/retaliate/beast/diyaab
+	spawn_in_pairs = TRUE
+
 /obj/overmap/visitable/sector/exoplanet/proc/adapt_animal(mob/living/simple_animal/A, setname = TRUE)
+	if(istype(A.ai_holder))
+		A.ai_holder.planet_wildlife = TRUE
+		A.ai_holder.threaten_delay = max(A.ai_holder.threaten_delay, (A.type in megafauna_types) ? 3 SECONDS : 1.5 SECONDS)
 	if (setname)
 		if (species[A.type])
 			A.SetName(species[A.type])
@@ -19,25 +28,95 @@
 		A.max_gas = null
 
 /obj/overmap/visitable/sector/exoplanet/proc/remove_animal(mob/M)
+	if (!(M in animals))
+		return
 	animals -= M
 	GLOB.death_event.unregister(M, src)
 	GLOB.destroyed_event.unregister(M, src)
 	repopulate_types |= M.type
+	var/species = M.type
+	if (istype(M, /mob/living/simple_animal/hostile/retaliate/jelly/mega))
+		var/mob/living/simple_animal/hostile/retaliate/jelly/mega/J = M
+		var/datum/zeq_brood/brood = J.brood
+		J.brood = null
+		brood.living--
+		if (brood.living)
+			return
+		species = brood.founder_type
+	missing_animals[species]++
 
 /obj/overmap/visitable/sector/exoplanet/proc/handle_repopulation()
-	for (var/i = 1 to round(max_animal_count - length(animals)))
-		if (prob(10))
-			var/turf/simulated/T = pick_area_turf(planetary_area, list(
-				GLOBAL_PROC_REF(not_turf_contains_dense_objects)
-			))
-			var/mob_type = pick(repopulate_types)
-			var/mob/S = new mob_type(T)
-			track_animal(S)
-			adapt_animal(S)
-	if (length(animals) >= max_animal_count)
-		repopulating = 0
+	if (GLOB.planet_repopulation_disabled || !length(missing_animals))
+		return
+	// A split queen still occupies just one population slot.
+	var/vacancies = 0
+	for (var/kind in missing_animals)
+		vacancies += missing_animals[kind]
+	if (!repopulating && vacancies * 2 <= max_animal_count)
+		return
+	repopulating = TRUE
+
+	// Sample the surface instead of filtering every turf for each replacement.
+	for (var/i = 1 to vacancies)
+		if (!prob(10))
+			continue
+		var/turf/T = replacement_turf()
+		if(!T)
+			continue
+		var/mob/living/simple_animal/species = pick(missing_animals)
+		var/paired = initial(species.spawn_in_pairs) && missing_animals[species] >= 2
+		var/spawned = spawn_animals(species, T, paired, TRUE)
+		if (!spawned)
+			continue
+		missing_animals[species] -= spawned
+		if (!missing_animals[species])
+			missing_animals -= species
+		if (!length(missing_animals))
+			repopulating = FALSE
+			break
+
+/obj/overmap/visitable/sector/exoplanet/proc/replacement_turf()
+	if(length(planetary_area?.contents))
+		return pick(planetary_area.contents)
+
+/obj/overmap/visitable/sector/exoplanet/proc/valid_animal_turf(turf/T)
+	if (!istype(T, /turf/simulated/floor) || istype(T, /turf/simulated/floor/exoplanet/lava) || istype(T, /turf/simulated/floor/exoplanet/water))
+		return FALSE
+	if(istype(T, /turf/simulated/floor/exoplanet))
+		var/turf/simulated/floor/exoplanet/ground = T
+		if(ground.habitat?.keep_clear)
+			return FALSE
+	return get_area(T) == planetary_area && !(T.turf_flags & TURF_FLAG_NORUINS) && !T.contains_dense_objects() && !(locate(/obj/quicksand) in T)
+
+/obj/overmap/visitable/sector/exoplanet/proc/spawn_animals(species, turf/site, paired, replacing = FALSE)
+	if (!valid_animal_turf(site))
+		return 0
+	var/list/sites = list(site)
+	if (paired)
+		for (var/turf/T in orange(1, site))
+			if (valid_animal_turf(T) && T.Adjacent(site))
+				sites += T
+				break
+		if (replacing && length(sites) < 2)
+			return 0
+	for (var/turf/T in sites)
+		var/mob/living/simple_animal/M = new species(T)
+		adapt_animal(M)
+		track_animal(M)
+	if (!replacing)
+		max_animal_count += length(sites)
+	return length(sites)
 
 /obj/overmap/visitable/sector/exoplanet/proc/track_animal(mob/A)
+	if (istype(A, /mob/living/simple_animal/hostile/retaliate/jelly/mega))
+		if (A in animals)
+			return
+		var/mob/living/simple_animal/hostile/retaliate/jelly/mega/J = A
+		if (!J.brood)
+			J.brood = new
+			J.brood.planet = weakref(src)
+			J.brood.founder_type = J.type
+		J.brood.living++
 	animals += A
 	GLOB.death_event.register(A, src, TYPE_PROC_REF(/obj/overmap/visitable/sector/exoplanet, remove_animal))
 	GLOB.destroyed_event.register(A, src, TYPE_PROC_REF(/obj/overmap/visitable/sector/exoplanet, remove_animal))
@@ -63,25 +142,16 @@
 
 /obj/landmark/exoplanet_spawn/proc/do_spawn(obj/overmap/visitable/sector/exoplanet/planet)
 	if (LAZYLEN(planet.fauna_types))
-		var/beastie = pick(planet.fauna_types)
-		var/mob/M = new beastie(get_turf(src))
-		planet.adapt_animal(M)
-		planet.track_animal(M)
-		if(istype(M, /mob/living/simple_animal/hostile/retaliate/beast/diyaab))
-			for(var/turf/T in orange(1, src))
-				if(get_area(T) != planet.planetary_area || (T.turf_flags & TURF_FLAG_NORUINS) || T.contains_dense_objects() || !T.Adjacent(M))
-					continue
-				var/mob/living/simple_animal/mate = new beastie(T)
-				planet.adapt_animal(mate)
-				planet.track_animal(mate)
-				break
+		var/turf/simulated/floor/exoplanet/site = get_turf(src)
+		var/list/local_species
+		if(istype(site) && site.habitat?.preferred_animals)
+			local_species = planet.fauna_types & site.habitat.preferred_animals
+		var/mob/living/simple_animal/species = pick(length(local_species) ? local_species : planet.fauna_types)
+		planet.spawn_animals(species, site, initial(species.spawn_in_pairs))
 
 /obj/landmark/exoplanet_spawn/megafauna
 	name = "spawn exoplanet megafauna"
 
 /obj/landmark/exoplanet_spawn/megafauna/do_spawn(obj/overmap/visitable/sector/exoplanet/planet)
 	if (LAZYLEN(planet.megafauna_types))
-		var/beastie = pick(planet.megafauna_types)
-		var/mob/M = new beastie(get_turf(src))
-		planet.adapt_animal(M)
-		planet.track_animal(M)
+		planet.spawn_animals(pick(planet.megafauna_types), get_turf(src), FALSE)

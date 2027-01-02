@@ -2282,7 +2282,7 @@
 	},
 /area/prison/solitary)
 "atB" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 8;
 	icon_state = "propulsion_l"
 	},
@@ -2397,7 +2397,7 @@
 	},
 /area/centcom/suppy)
 "atU" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 8;
 	icon_state = "propulsion_r"
 	},
@@ -3346,9 +3346,8 @@
 	},
 /area/centcom/creed)
 "awP" = (
-/obj/machinery/porta_turret/crescent{
-	check_synth = 1;
-	enabled = 1
+/obj/machinery/field_turret/emplacement/reserve{
+	start_armed = 1
 	},
 /obj/floor_decal/industrial/hatch/yellow,
 /turf/unsimulated/floor{
@@ -3685,7 +3684,7 @@
 /turf/unsimulated/wall,
 /area/centcom/control)
 "axK" = (
-/obj/machinery/porta_turret/crescent,
+/obj/machinery/field_turret/emplacement/reserve,
 /obj/floor_decal/industrial/hatch/yellow,
 /turf/unsimulated/floor{
 	icon_state = "steel"
@@ -3828,7 +3827,7 @@
 	},
 /area/centcom/specops)
 "ayb" = (
-/obj/machinery/porta_turret/crescent,
+/obj/machinery/field_turret/emplacement/reserve,
 /turf/unsimulated/floor{
 	icon_state = "dark"
 	},
@@ -5024,7 +5023,7 @@
 	},
 /area/centcom/holding)
 "aDy" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 1;
 	icon_state = "propulsion_r"
 	},
@@ -5032,14 +5031,14 @@
 /turf/simulated/wall/r_titanium,
 /area/shuttle/specops/centcom)
 "aDz" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 1
 	},
 /obj/paint/black,
 /turf/simulated/wall/r_titanium,
 /area/shuttle/specops/centcom)
 "aDA" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 1;
 	icon_state = "propulsion_l"
 	},
@@ -8894,7 +8893,7 @@
 /turf/simulated/floor/holofloor/wood,
 /area/holodeck/source_cafe)
 "rxE" = (
-/obj/structure/shuttle/engine/propulsion{
+/obj/machinery/ion_engine/pod{
 	dir = 1
 	},
 /turf/simulated/floor/plating,
@@ -9106,7 +9105,7 @@
 /turf/simulated/floor/plating,
 /area/shuttle/administration/centcom)
 "wyK" = (
-/obj/structure/shuttle/engine/propulsion,
+/obj/machinery/ion_engine/pod,
 /turf/space,
 /area/shuttle/transport1/centcom)
 "wCv" = (

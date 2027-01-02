@@ -292,11 +292,6 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/scavver/yachtup)
-"cC" = (
-/obj/structure/fuel_port,
-/obj/paint/red,
-/turf/simulated/wall/r_wall,
-/area/scavver/lifepod)
 "cQ" = (
 /obj/machinery/atmospherics/pipe/cap/visible{
 	dir = 4
@@ -1797,7 +1792,7 @@
 /turf/simulated/floor/tiled/monotile,
 /area/scavver/hab)
 "pd" = (
-/obj/machinery/atmospherics/unary/engine,
+/obj/machinery/ion_engine/hull,
 /turf/simulated/floor/reinforced{
 	map_airless = 1
 	},
@@ -2674,11 +2669,6 @@
 /obj/item/gun/launcher/crossbow/rapidcrossbowdevice,
 /turf/simulated/floor/tiled/dark/monotile,
 /area/scavver/hab)
-"vi" = (
-/obj/paint/silver,
-/obj/structure/fuel_port,
-/turf/simulated/wall/r_wall,
-/area/scavver/harvestpod)
 "vo" = (
 /obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
 	dir = 4
@@ -3115,7 +3105,7 @@
 /turf/simulated/floor,
 /area/scavver/yachtup)
 "yT" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/simulated/floor,
@@ -4179,11 +4169,6 @@
 	},
 /turf/space,
 /area/space)
-"JD" = (
-/obj/structure/fuel_port,
-/obj/paint/red,
-/turf/simulated/wall/titanium,
-/area/scavver/escapepod)
 "JH" = (
 /obj/floor_decal/techfloor{
 	dir = 8
@@ -5738,6 +5723,15 @@
 	},
 /turf/simulated/floor/tiled/techfloor,
 /area/scavver/lifepod)
+"ad" = (
+/obj/machinery/ion_engine/hull{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating{
+	map_airless = 1
+	},
+/area/scavver/harvestpod)
+
 (1,1,1) = {"
 eN
 eN
@@ -16312,7 +16306,7 @@ Vv
 Qc
 XX
 vY
-JD
+wh
 eN
 eN
 zU
@@ -18569,7 +18563,7 @@ eN
 Xd
 Xd
 cf
-cf
+ad
 eN
 eN
 vE
@@ -18718,7 +18712,7 @@ jJ
 Xd
 Xd
 Xd
-vi
+Xd
 SS
 GL
 VQ
@@ -19333,7 +19327,7 @@ dA
 eN
 eN
 sp
-cC
+kb
 Qh
 tl
 Ks
@@ -19481,11 +19475,11 @@ eN
 Xd
 Xd
 cf
-cf
+ad
 eN
 eN
 Eg
-cC
+kb
 IF
 rh
 Sx

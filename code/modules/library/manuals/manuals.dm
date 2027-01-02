@@ -304,82 +304,71 @@
 	icon_state = "tzeentch"
 	author = "Anonymous"
 	dat = {"<html><head><style>
-		body {margin: 1.5em 7%; line-height: 1.35}
-		h1, h2, h3, .figure {text-align: center}
-		h2 {margin: 1.6em 0 0.25em}
-		h3 {margin: 0 0 1em; font-weight: normal; font-style: italic}
-		blockquote {margin: 1em 9%; font-style: italic}
-		blockquote b {font-size: 135%; font-style: normal}
-		table {border-collapse: collapse; margin: auto}
-		td {width: 2.4em; height: 2.4em; border: 1px solid; text-align: center}
-		</style></head><body>
-		<h1>The Nine Petitions</h1>
-		<p class="figure"><i>Concerning the Mysteries of the Empyrean, the Offices of its Princes<br>and the Attainment of Divine Knowledge</i></p>
-		<p class="figure">Set down for the instruction of my son in the Art</p>
-		<hr>
-
-		<h2>I</h2>
-		<h3>Of the admission of the Scholar, and what is meant by his Name</h3>
-		<p>Thou hast asked me, my son, by what name thou shouldst address the Great Architect, seeing that in the books which came into thy possession at the taking of the Convent there are upwards of four hundred names attributed to Him, and these in the High Gothic alone.</p>
-		<p>I shall deal with these severally in the greater work. In the present matter the difficulty lies chiefly in discovering by what name He shall address thee.</p>
-		<p>Write therefore upon the first leaf the thing which above all others thou desirest of Him. Be particular in this, as to the person, the place, and the time. Having done so, put thy seal to it and suffer no amendment to be made whilst the work is in hand.</p>
-		<blockquote><b>O</b> Thou who didst know me when as yet I had conceived no desire, vouchsafe to call me by the name here written.</blockquote>
-
-		<h2>II</h2>
-		<h3>Concerning those things which are pleasing unto the Architect of Fate, and the manner in which they are to be offered</h3>
-		<p>Know then, O disciple, that of all the treasures which are to be found amongst the innumerable worlds of Man, there are few which are held in such esteem by the Great Conspirator as those things wherein are contained the secrets of Creation.</p>
-		<p>Of these I have had good success with the little tablets of memory taken from the heads of the priesthood of Mars, though the writing upon them was in great part corrupted. Of the instruments recovered from the sepulchres of the living metal I have treated elsewhere.</p>
-		<p>Having obtained such an article, thou shalt place it alone within the circumference of the Circle. And having in thy hand a vessel containing the blood of Man, pronounce the following invocation with a clear and uninterrupted voice.</p>
-		<blockquote><b>P</b>rince of the Ninefold Path, O TZEENTCH, whose dwelling is amongst the innumerable passages of the Crystal Labyrinth, I beseech Thee by Thy several Names to receive this offering, that I might be afforded some small understanding of those things which are hidden from the eyes of the profane.</blockquote>
-		<p>The appearance of a flame of an exceedingly brilliant azure colour, by which the article shall be consumed in its entirety, is sufficient evidence of His favour.</p>
-
-		<h2>III</h2>
-		<h3>Of the Nature and Disposition of those Spirits which attend upon the Lord of Change</h3>
-		<p>There exists amongst the lesser inhabitants of the Empyrean a considerable diversity of opinion concerning the proper station of each amongst its fellows. Indeed, I have known two spirits, summoned upon separate occasions and questioned concerning the same matter, to furnish entirely contradictory accounts of their respective dignities, each claiming the other to be a servant of its household.</p>
-		<p>The seal exhibited by the first was also exhibited by the second, save that the impression was reversed. I have caused both to be engraved here for thy consideration.</p>
-		<table><tr><td>VIII</td><td>I</td><td>VI</td></tr><tr><td>III</td><td>V</td><td>VII</td></tr><tr><td>IV</td><td>IX</td><td>II</td></tr></table>
-		<p class="figure"><i>Fig. I. The Seal of the Master of the Household.</i></p>
-		<blockquote><b>E</b>nlighten mine understanding, O Thou of the Many Eyes, that I may know in whose presence I stand.</blockquote>
-		<p><small><i>In the margin, in a second hand.</i> The other impression is to be found under the eighth petition. In my father's copy the two were upon opposite sides of the same leaf.</small></p>
-
-		<h2>IV</h2>
-		<h3>Of the instruction of the Scholar in divers Arts</h3>
-		<p>It was the custom of my own master to keep a little book wherein he entered the first occasion upon which he had successfully wrought each several wonder. In this manner he came to perceive how greatly the Lord of Change favoureth the first exercise of an art, even in one who hath afterwards attained to very great proficiency therein.</p>
-		<blockquote><b>N</b>ine are the gates of Thy house, O Lord. I have grown old at the threshold of one. Suffer me to enter by another.</blockquote>
-
-		<h2>V</h2>
-		<h3>Of the Middle Place</h3>
-		<p>Examine now the first Figure. Add together the dignities of any two princes whose seats are opposite, passing in a straight line through the middle place. Thou shalt have ten. And the dignity of him that sitteth alone in the midst, being twice reckoned, shall likewise give thee ten.</p>
-		<p>Concerning this latter computation there was a great schism amongst the brethren of the Convent, some holding that he who occupied the middle place was entitled to give two voices in council. In the matter of our admission to their library the question was decided in our favour by a single voice.</p>
-		<blockquote><b>M</b>ake room for me in Thy council, O Great Conspirator, though it be only to stand behind the chair of another.</blockquote>
-
-		<h2>VI</h2>
-		<h3>A Petition for one whose Design hath miscarried</h3>
-		<p>This prayer was sent to me from the place of execution by a very dear friend. He desired particularly that I should preserve the names of those who had informed against him. These I have omitted from the present copy, several of the persons concerned being yet in a position to do thee considerable service.</p>
-		<blockquote><b>Y</b>et a little time, O Lord of the Hours. Grant me the interval between the reading of the sentence and the discharge of the pieces. Let the officer have cause to turn his head. Let there be some small difficulty with the seal.</blockquote>
-
-		<h2>VII</h2>
-		<h3>Of the armed Ministers, and in what manner they may be known</h3>
-		<p>Amongst those who attend upon the breaking of the diamonds thou shalt observe a certain order of spirits having the heads of birds, bearing each a crooked sword and a small shield of brass. These have an excellent understanding of the gestures of their master.</p>
-		<p>Where many persons are assembled together, signify with the finger the particular man against whom thou wouldst employ the sword, saying immediately thereafter, <i>Slay.</i> It is a dangerous thing in such company to leave the choice of the person to a spirit.</p>
-		<blockquote><b>E</b>xtend Thine arm over me, O Changer of the Ways. Appoint unto me a keeper whilst I am occupied in Thy service.</blockquote>
-
-		<h2>VIII</h2>
-		<h3>Of the Second Impression</h3>
-		<table><tr><td>VI</td><td>I</td><td>VIII</td></tr><tr><td>VII</td><td>V</td><td>III</td></tr><tr><td>II</td><td>IX</td><td>IV</td></tr></table>
-		<p class="figure"><i>Fig. II. The Seal of the Master of the Household.</i></p>
-		<p>Of the answers which I received upon the examination of the second spirit there is one which hath given me much occasion for thought. Being asked how long he had been in possession of the seal, he answered that he expected to receive it shortly, upon the death of his father.</p>
-		<blockquote><b>Y</b>ield up to me, O Keeper of Secrets, some knowledge of mine heir, that I may provide for him according to his deserts.</blockquote>
-
-		<h2>IX</h2>
-		<h3>For the obtaining of that which was desired in the beginning</h3>
-		<p>Break now the seal upon the first leaf and read aloud in full the petition which thou didst write there at thy admission. Shouldst thou, by reason of the knowledge since acquired, be exceedingly desirous that the thing therein specified should never come to pass, thou mayest with a good conscience employ the shorter form given below.</p>
-		<blockquote><b>E</b>ven as I have asked of Thee, O Tzeentch, so grant unto me. In the matter of the time I beg leave to amend my petition.</blockquote>
-		<hr>
-		<p><i>In the hand which made the correction to the third chapter.</i></p>
-		<p>Upon the first leaf of my father's book, beneath the arms of our house, I found these words in his own writing.</p>
-		<p class="figure"><i>That I may live to see my son succeed me.</i></p>
-		</body></html>"}
+body {background:#d6c3a6 url("parchment.png") repeat; color:#291d14; font:17px/1.29 Georgia,serif; margin:0}
+.office {margin:18px auto; padding:0 5%; max-width:760px}
+h1,h2 {font-family:"Blackmoor LET",Georgia,serif; font-weight:normal; line-height:1.1}
+h1 {font-size:33px; margin:0 0 3px}
+h2 {font-size:25px; margin:16px 0 5px; color:#652419}
+p {margin:0 0 9px}
+i,.rubric {font-style:italic; color:#562519}
+.office input {position:absolute; left:-2000px}
+.leaf {display:none}
+#first:checked ~ .one, #second:checked ~ .two, #third:checked ~ .three {display:block}
+.turn {float:right; margin-top:6px}
+.turn label {cursor:pointer; padding:4px 9px}
+.turn label:hover, #first:checked ~ .turn .p1, #second:checked ~ .turn .p2, #third:checked ~ .turn .p3 {color:#762516; text-decoration:underline; font-weight:bold}
+.office input:focus ~ .turn {outline:1px dotted #562519}
+@media(max-width:540px) { .turn {float:none; margin:0 0 12px} }
+caption {font:italic 15px Georgia,serif; padding:0 0 3px} .seals {float:right; margin:0 0 5px 12px} table {display:inline-table; vertical-align:top; margin-left:9px; border-collapse:collapse; font-size:14px; text-align:center}
+td {width:28px; height:22px; border:1px solid #654932}
+h2 {clear:both} .note {font:italic 15px/1.3 Georgia,serif; margin-left:5%; color:#423329}
+</style></head><body>
+<div class="office">
+<input type="radio" name="leaf" id="first" checked aria-label="First page">
+<input type="radio" name="leaf" id="second" aria-label="Second page">
+<input type="radio" name="leaf" id="third" aria-label="Third page">
+<div class="turn">Page <label class="p1" for="first">I</label><label class="p2" for="second">II</label><label class="p3" for="third">III</label></div>
+<h1>The Nine Petitions</h1>
+<i>From a father&rsquo;s letters to his son</i>
+<div class="leaf one">
+<h2>I. Admission</h2>
+<p>I doubt I shall be back aboard before you sail. Any sworn member of the cabal can hear your <b>Oath of Blood</b>.</p>
+<p>Stand beside him as he draws the circle in human blood. When he asks if you will join us, you must answer for yourself. I have told him to give you time.</p>
+<p class="rubric"><b>O</b> Tzeentch, hear what I have promised.</p>
+<h2>II. An offering of knowledge</h2>
+<p>Once you have taken the oath you may draw a circle of your own. Keep the vessel of blood in one hand. Lay a single relic in the circle and offer up what is known of it.</p>
+<p>You can also earn favour this way with <b>archeotech</b> and certain xenos artefacts. If there are inscriptions, send me a copy first. The blue fire takes the whole piece.</p>
+<p class="rubric"><b>P</b>ermit me to keep a little of what I give.</p>
+<h2>III. Before study</h2>
+<p class="rubric"><b>E</b>ase the pain behind my eyes. I have another page to read.</p>
+</div>
+<div class="leaf two">
+<h2>IV. The seal on my letters</h2>
+<p>I see why you thought there were two seals. You copied yours from the wax on my letter. The figure in the book is taken from the face of the ring.</p>
+<div class="seals"><table aria-label="First seal"><caption>Ring</caption><tr><td>VIII</td><td>I</td><td>VI</td></tr><tr><td>III</td><td>V</td><td>VII</td></tr><tr><td>IV</td><td>IX</td><td>II</td></tr></table><table aria-label="Second seal"><caption>Wax</caption><tr><td>VI</td><td>I</td><td>VIII</td></tr><tr><td>VII</td><td>V</td><td>III</td></tr><tr><td>II</td><td>IX</td><td>IV</td></tr></table></div>
+<p>To check your copy, add any two numbers opposite each other across the centre. You should get ten.</p>
+<p class="rubric"><b>N</b>othing is hidden from you. Show me where I went wrong.</p>
+<h2>V. The first casting</h2>
+<p>Those dates in the margin are mine. I put one beside each spell the first time I managed to cast it. That first success earns favour. Learning a new <b>discipline</b> earns more.</p>
+<p class="rubric"><b>M</b>ay I remember how I did it.</p>
+<h2>VI. In company</h2>
+<p>A difficult rite goes better with another of the cabal close by in the room.</p>
+<p class="rubric"><b>Y</b>ou know what he risks by standing here with me. Spare him if I fail.</p>
+</div>
+<div class="leaf three">
+<h2>VII. The Far Step</h2>
+<p>When you have learnt the <b>Far Step</b>, send me the name of a rune near your quarters. Mark the floor with silver, gold or blood. Choose a name you are willing to share with the whole cabal. Any of us who knows the art can come to you that way.</p>
+<p>I have never tried marking armour. I should think the wearer would have to know the art as well.</p>
+<p class="note"><i>In the son&rsquo;s hand.</i> The wearer need know nothing. The rune goes with the plate.</p>
+<p class="rubric"><b>E</b>ven at this distance, let me hear him call.</p>
+<h2>VIII. The armed servants</h2>
+<p>Gather the diamonds in one heap in the circle. Leave the floor around it clear. The seventh summons brings one warrior. The ninth brings three. A failed summons costs you the stones.</p>
+<p>Point to the man you want attacked and say <i>Slay</i>. To call them back, say <i>Follow me</i>.</p>
+<p class="rubric"><b>Y</b>ield them to my command.</p>
+<h2>IX. For the journey</h2>
+<p class="rubric"><b>E</b>ase my mind about the boy. Let a letter come through.</p>
+</div>
+</div></body></html>"}
 
 /obj/item/book/manual/khorne
 	name = "The Eight Oaths of Blood"
@@ -387,6 +376,71 @@
 	desc = "A dark red book with a horned rune cut into the cover."
 	icon = 'icons/map_project/port/chaos_tomes.dmi'
 	icon_state = "khorne"
+	author = "Anonymous"
+	dat = {"<html><head><style>
+body {background:#d6c3a6 url("parchment.png") repeat; color:#291d14; font:17px/1.27 Georgia,serif; margin:0}
+.office {margin:18px auto; padding:0 5%; max-width:760px}
+h1,h2 {font-family:"Blackmoor LET",Georgia,serif; font-weight:normal; line-height:1.1}
+h1 {font-size:33px; margin:0 0 3px}
+h2 {font-size:25px; margin:16px 0 5px; color:#652419}
+p {margin:0 0 9px}
+i,.rubric {font-style:italic; color:#562519}
+.office input {position:absolute; left:-2000px}
+.leaf {display:none}
+#first:checked ~ .one, #second:checked ~ .two, #third:checked ~ .three {display:block}
+.turn {float:right; margin-top:6px}
+.turn label {cursor:pointer; padding:4px 9px}
+.turn label:hover, #first:checked ~ .turn .p1, #second:checked ~ .turn .p2, #third:checked ~ .turn .p3 {color:#762516; text-decoration:underline; font-weight:bold}
+.office input:focus ~ .turn {outline:1px dotted #562519}
+@media(max-width:540px) { .turn {float:none; margin:0 0 12px} }
+.note {font:italic 16px/1.25 Georgia,serif; margin-left:4%}
+</style></head><body>
+<div class="office">
+<input type="radio" name="leaf" id="first" checked aria-label="First page">
+<input type="radio" name="leaf" id="second" aria-label="Second page">
+<input type="radio" name="leaf" id="third" aria-label="Third page">
+<div class="turn">Page <label class="p1" for="first">I</label><label class="p2" for="second">II</label><label class="p3" for="third">III</label></div>
+<h1>The Eight Oaths of Blood</h1>
+<i>To be read aloud at the taking of the Pact</i>
+<div class="leaf one">
+<h2>I. My own blood</h2>
+<p class="rubric">Who answers for this man?</p>
+<p>I answer for myself.</p>
+<p class="rubric">And if the man who brought you here should break his oath?</p>
+<p>Mine holds.</p>
+<p>By the blood in my veins I swear myself to Khorne. I give him my years of service and at the end of them my skull.</p>
+<p class="note">Let the recruit stand beside the circle and give his answer where all can hear it. Any man of the Pact may administer the oath.</p>
+<h2>II. The men beside me</h2>
+<p>I will make room in the line for the man who has sworn beside me. He may take shelter behind my shield. If he falls against me I will bear his weight.</p>
+<p>Draw the <b>circle</b> in human blood. Keep the vessel in hand. Let those who wish to join gather close before the litany begins. The leader supplies the blood for all of them.</p>
+<p>There is favour in saying it with a brother for the first time.</p>
+</div>
+<div class="leaf two">
+<h2>III. Before the assault</h2>
+<p>My hands shake when the ramp comes down. I swear I will go down it with the rest.</p>
+<p class="note">The <b>Rite of Strength</b> may be said in the ranks. A man needs blood for it. He need not go back to the circle.</p>
+<h2>IV. The taking of an aspect</h2>
+<p>I will hold the place given me until I am relieved.</p>
+<p>For a long watch under fire I take <b>Wrath</b>. A wound hurts less and I can stay on my feet. For the rush across open ground I take <b>Berserk</b>. It lends speed to the legs and weight to a blow.</p>
+<p>The marksmen favour <b>Overlord</b>. It steadies the aim and helps a man slip a stroke in close quarters. Taking a second aspect puts an end to the first.</p>
+<h2>V. The tally</h2>
+<p>I will give a true account of the men I have slain. Where another struck the killing blow I will give his name.</p>
+<p class="rubric">Khorne gives greater favour for a hard fight. A man who comes out of it without a scratch receives the lesser share.</p>
+</div>
+<div class="leaf three">
+<h2>VI. The skull</h2>
+<p>I lay down my claim to this head. The skull belongs to Khorne.</p>
+<p>Lay the severed head at your feet and take a sharp knife in hand. When the skull is prepared, carry it to the circle. Hold it in your fighting hand and the blood in the other.</p>
+<h2>VII. The shrine</h2>
+<p>I will keep the dead of the Pact from the offering knife.</p>
+<p class="note">Choose a fallen enemy for the shrine. Stand beside the body with the blood and speak the dedication. If the head is still on the shoulders, the skull goes with the rest. It cannot be offered twice.</p>
+<h2>VIII. The captive</h2>
+<p class="rubric">Who has charge of the prisoner?</p>
+<p>I have. I will stay to see it done.</p>
+<p>Bring a living prisoner who has sworn no oath to Chaos to the circle. If he dies beyond its edge, or the man who began the rite has left his post, Khorne will refuse the sacrifice.</p>
+<p class="rubric">Blood for the Blood God. Skulls for the Skull Throne.</p>
+</div>
+</div></body></html>"}
 
 /obj/item/book/manual/malus_codicium
 	name = "Malus Codicium"
@@ -403,120 +457,60 @@
 	icon = 'icons/map_project/port/chaos_tomes.dmi'
 	icon_state = "nurgle"
 	dat = {"<html><head><style>
-body { margin:0; color:#301b10; background:#381e13 url("parchment.png"); font:16px/1.2 Georgia,serif }
-.office { min-height:100vh; box-sizing:border-box; padding:12px;
- background:radial-gradient(ellipse at 12% 86%,#63200f42,transparent 25%),radial-gradient(ellipse at 76% 4%,#f8ddab50,transparent 55%),linear-gradient(90deg,#381508a8,#89502333 6%,#6e371124 30%,#4a230d88 33%,#fae0b731 35%,#703d151c 91%,#401c1080);
- box-shadow:inset 0 0 34px #321606 }
-.office input { position:absolute; left:-2000px }
-.leaf { display:none; height:calc(100vh - 24px); border:3px double #643816; box-sizing:border-box }
-#first:checked ~ .one,#second:checked ~ .two,#third:checked ~ .three {display:table; width:100%}
-.plate,.prayers {display:table-cell; vertical-align:middle}
-.plate { width:31%; text-align:center; padding:16px 5px; color:#451c0d }
-.prayers { padding:12px 4% 10px 6% }
-h1,h2 {font:normal 29px/1.08 "Blackmoor LET",Georgia,serif; text-align:center; color:#661e11; margin:0 0 7px}
-h1 {font-size:36px; letter-spacing:.3px}
-h2 span { font:small-caps 19px Georgia,serif; vertical-align:middle; padding-right:7px }
-p {margin:0 0 8px}
-.rubric, .plate p {font:italic 15.5px/1.18 Georgia,serif; color:#602316}
-.plate p {margin:6px 7%}
-.plate svg {width:88%; max-width:215px; display:block; margin:8px auto; fill:none; stroke:#3a1c0f; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.6}
-.opening:first-letter {float:left; font:46px/.94 "Blackmoor LET",Georgia,serif; padding-right:4px; color:#721f12}
-.turn {border-top:1px solid #815432; text-align:center; margin-top:13px; padding-top:6px; font:small-caps 16px Georgia,serif; letter-spacing:2px}
-.turn label {cursor:pointer; color:#612616; padding:3px 11px}
-.turn label:hover,.turn .here {background:#652518; color:#efd5a3}
-#first:focus ~ .one .here,#second:focus ~ .two .here,#third:focus ~ .three .here {outline:1px dotted #381e13}
-@media(max-width:720px) {
-.office {background:linear-gradient(90deg,#57270f70,transparent 15%,transparent 85%,#57270f70)}
-.plate,.prayers {display:block; width:auto; padding:12px 6%}
-.plate svg {max-width:134px}
-}
+body {background:#d6c3a6 url("parchment.png") repeat; color:#291d14; font:17px/1.36 Georgia,serif; margin:0}
+.office {margin:18px auto; padding:0 5%; max-width:760px}
+h1,h2 {font-family:"Blackmoor LET",Georgia,serif; font-weight:normal; line-height:1.1}
+h1 {font-size:33px; margin:0 0 3px}
+h2 {font-size:25px; margin:16px 0 5px; color:#652419}
+p {margin:0 0 9px}
+i,.rubric {font-style:italic; color:#562519}
+.office input {position:absolute; left:-2000px}
+.leaf {display:none}
+#first:checked ~ .one, #second:checked ~ .two, #third:checked ~ .three {display:block}
+.turn {float:right; margin-top:6px}
+.turn label {cursor:pointer; padding:4px 9px}
+.turn label:hover, #first:checked ~ .turn .p1, #second:checked ~ .turn .p2, #third:checked ~ .turn .p3 {color:#762516; text-decoration:underline; font-weight:bold}
+.office input:focus ~ .turn {outline:1px dotted #562519}
+@media(max-width:540px) { .turn {float:none; margin:0 0 12px} }
 </style></head><body>
 <div class="office">
-<input type="radio" name="leaf" id="first" checked aria-label="First leaf">
-<input type="radio" name="leaf" id="second" aria-label="Second leaf">
-<input type="radio" name="leaf" id="third" aria-label="Third leaf">
+<input type="radio" name="leaf" id="first" checked aria-label="First page">
+<input type="radio" name="leaf" id="second" aria-label="Second page">
+<input type="radio" name="leaf" id="third" aria-label="Third page">
+<div class="turn">Page <label class="p1" for="first">I</label><label class="p2" for="second">II</label><label class="p3" for="third">III</label></div>
+<h1>The Office of the Sick</h1>
+<i>From the letters of the Brethren of the Open Door</i>
 <div class="leaf one">
-<div class="plate">
-<h1>The Office<br>of the Sick</h1>
-<p>According to the use of the Brethren of the Open Door</p>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 202 256" role="img" aria-label="Hand bearing the three circles"><defs><pattern id="etch0" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V5" stroke="#40200f" stroke-width="1.6"/></pattern></defs>
-<path fill="url(#etch0)" d="M87 235Q92 210 79 193L48 155Q43 143 23 123Q18 116 29 114Q44 112 57 132L66 135L59 94L44 48Q43 36 54 39Q64 41 82 94L85 108L82 61L81 22Q85 9 94 16Q99 20 101 62L106 95L111 96L117 33Q121 19 130 26Q137 31 129 75L127 104L132 108L155 61Q163 51 170 60Q173 65 157 96L148 128Q152 155 138 185Q130 203 141 235Q113 248 87 235Z"/>
-<path d="M64 134Q96 139 93 184M67 137Q78 151 77 160M87 190Q98 199 132 190M92 201L121 198M96 205L101 230M130 198L129 233M89 235L134 234M83 94L74 98M71 102L80 100M55 68L61 64M87 65L97 63M86 60L97 58M89 93L102 92M116 65L128 67M116 69L124 71M115 94L124 95M146 88L155 93M140 109L147 112M34 124L42 119M48 139L56 133M80 116L98 105L113 109M111 180Q131 173 142 147M92 187L118 182"/>
-<g stroke="#7d2111" stroke-width="4"><circle cx="109" cy="128" r="12"/><circle cx="95" cy="153" r="12"/><circle cx="123" cy="153" r="12"/></g>
-<path stroke-width=".9" d="M6 101L49 100L75 115M131 129L179 115H197M135 177L172 184H190M11 179H40L62 165M10 104h19M159 124l23-5M19 183h16M176 188h11M86 26l8-2M121 35l7 2M52 48l5-2M157 67l7 2"/>
-<g fill="#532113"><circle cx="70" cy="89" r="3"/><circle cx="65" cy="83" r="1"/><circle cx="138" cy="118" r="3"/><circle cx="133" cy="113" r="1"/><circle cx="86" cy="172" r="2"/><circle cx="101" cy="214" r="4"/><circle cx="106" cy="209" r="1.5"/></g>
-</svg>
-<p>For the comfort of those given over by the Medicae</p>
+<h2>I. The First Offering</h2>
+<p>Brother, you ask who is to hear you make the offering, there being no other of our order aboard your ship. You may say the office alone.</p>
+<p>Trace the <b>three circles</b> in human blood upon the floor. Keep the vessel in your hand while you speak. Whatever else you have brought to offer, lay within the mark.</p>
+<p class="rubric">Receive me, Father, such as I am. I am sore afraid of what is to come and have no one here to whom I may speak of it.</p>
+<p>Blood alone will suffice until you are counted among the <b>Blooded</b>. By then you ought to have found a place for an altar.</p>
+<h2>II. Of Receiving a Brother</h2>
+<p>You have as much right to administer the <b>Oath of Blood</b> as I have. Bring the petitioner to the edge of the circle. Let him answer for himself, and remain there with him until the last words have been said.</p>
+<p>When a grievous sickness takes hold of one outside our order, all who have sworn by that hour share in the favour earned. A sickness of our own making is reckoned twice over.</p>
 </div>
-<div class="prayers">
-<h2><span>I.</span> Of the First Mercy</h2>
-<p class="opening">When they came to take my leg I begged the surgeon to leave me the knee, for I had seen men go very well upon a wooden leg who had so much of their own left to them.</p>
-<p>He turned down the sheet and shewed me where the blackness had come up in the night.</p>
-<p>It was then that I called upon Nurgle. I knew no prayer to Him and said His name over and over into the pillow, for fear the man in the next bed should hear me.</p>
-<p>After a little while I heard him saying it with me.</p>
-<h2><span>II.</span> The Admission of a Brother</h2>
-<p class="rubric">Let the novice stand within the circle and make an offering of human blood from the vessel in his hand.</p>
-<p>Father, I have come late to Thy service. My youth I spent in the Emperor&rsquo;s mills and the best of my strength I gave to His wars. Of the two good hands my mother bore me I have brought Thee one. Wilt Thou receive me?</p>
-<p><i>The brethren.</i> He knew thee in the womb. He has waited a long while for thee.</p>
-<div class="turn">Leaf &nbsp;<label for="first" class="here">I</label><label for="second">II</label><label for="third">III</label></div>
-</div></div>
 <div class="leaf two">
-<div class="plate">
-<h1>The Lesser<br>Vessel</h1>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 202 256" role="img" aria-label="Iron cauldron"><defs><pattern id="etch1" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V5" stroke="#40200f" stroke-width="1.6"/></pattern></defs>
-<defs><g id="fly"><path d="M0 0Q-16 -16 -12 -3L0 2Q16 0 10 -7L0 0M-6 7L0 1L6 7M-5 -7L0 0L5 -8"/><ellipse rx="3" ry="6" fill="#321b0e"/></g></defs>
-<use xlink:href="#fly" transform="translate(43 64) rotate(-36)"/><use xlink:href="#fly" transform="translate(114 25) rotate(42) scale(.8)"/><use xlink:href="#fly" transform="translate(87 84) rotate(-15) scale(.6)"/>
-<path d="M70 97C110 62 47 47 90 14M66 88C85 64 47 59 74 29M101 97C82 76 146 64 107 42M106 93Q130 71 128 58M58 105Q56 88 40 92M97 101Q104 92 108 102"/>
-<path fill="url(#etch1)" stroke-width="3" d="M119 108L165 29Q180 15 177 34L132 110ZM45 119C-8 193 62 218 106 216C175 211 194 175 156 118ZM49 202L35 233L48 231L66 209M137 211L154 233L166 232L151 202M91 216L95 242L106 242L110 216"/>
-<ellipse cx="100" cy="110" rx="74" ry="15" stroke-width="4"/><path d="M31 114Q94 94 168 114M35 121Q102 147 166 119M29 157Q99 186 171 157M29 162Q99 192 171 162M43 133Q8 119 8 149T26 171M158 134Q190 120 191 151T174 171M35 178Q106 212 165 178M78 204Q111 214 137 200" stroke-width="2"/>
-<g stroke-width="3"><circle cx="100" cy="145" r="6"/><circle cx="92" cy="158" r="6"/><circle cx="108" cy="158" r="6"/></g>
-<path d="M14 234Q35 218 43 240L67 236L73 230L87 236M116 238L131 228L155 240L191 234M57 217Q15 205 13 217Q19 229 29 219M142 217Q180 201 194 216M146 221Q170 210 189 220M106 111Q79 118 56 111M66 107Q99 102 111 107"/>
-</svg>
-<p>Of the iron vessel kept by the brethren in common.</p>
+<h2>III. The Altar and the Pools</h2>
+<p>Raise the <b>altar of power</b> where there is room to dig about it. The flesh depends upon the altar for its nourishment. Brethren on the deck below will need an altar of their own.</p>
+<p>Leave a dry approach to the <b>maggot pools</b> for those too weak to stand. A man quite spent from the rites may recover his strength by eating of them.</p>
+<h2>IV. The Common Vessel</h2>
+<p>One <b>iron cauldron</b> will serve the whole congregation. Feed it with blood or with flesh, whichever you can better spare. From it we draw the three substances used in the preparation of the pestilences.</p>
+<p class="rubric">Grave wax for the Rot. Knotted marrow for Death Blight. Fly amber for the Tears.</p>
+<h2>V. Of the Greater Pestilences</h2>
+<p>Begin with the Rot. Set the wax in an open vessel upon the circle beside the offering of meat.</p>
+<p>For the greater works we reckon together the altars of power and the mature pools of every house of our order. Give the young pools time to mature. Those spent in the last observance must lie fallow awhile.</p>
 </div>
-<div class="prayers">
-<h2><span>III.</span> Concerning the Great Vessel</h2>
-<p class="opening">In the midst of His Garden our Father keeps a great cauldron. There are days when He bends so low over it that the ends of His beard dip into the broth, and His little ones climb down by the hairs to taste of it.</p>
-<p>Of this vessel we are permitted to make a likeness in iron.</p>
-<p class="rubric">From the lesser cauldron draw grave wax, knotted marrow or fly amber, each according to the plague thou art bidden to prepare.</p>
-<h2><span>IV.</span> The Feeding of the Infirm</h2>
-<p class="rubric">Within the keeping of the altar of power dig the maggot pools. Leave room about the lip of each for the infirm to kneel.</p>
-<p>When I had spent myself utterly in Thy service my brothers carried me to the pool. I ate of the white multitude that stirred there and my strength was restored to me.</p>
-<p>Blessed be the little mouths that shall in their turn be fed of me.</p>
-<h2><span>V.</span> A Petition Against the Fever</h2>
-<p>Grandfather, there are hours in the night when I would give up all Thy gifts for a little sleep. In the morning I am ashamed of the things I have called Thee. Forgive me what I say tonight.</p>
-<div class="turn">Leaf &nbsp;<label for="first">I</label><label for="second" class="here">II</label><label for="third">III</label></div>
-</div></div>
 <div class="leaf three">
-<div class="plate">
-<h1>At the Gate<br>of the Garden</h1>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 202 256" role="img" aria-label="A skeleton beneath the fruit tree"><defs><pattern id="etch2" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V5" stroke="#40200f" stroke-width="1.6"/></pattern></defs>
-<g opacity=".48" stroke-width=".9"><path fill="url(#etch2)" d="M4 200Q14 164 11 157T26 143Q33 133 28 116L40 126Q60 92 61 73Q75 88 73 117Q88 115 95 139Q117 145 128 187L113 184L89 200L37 194Z"/><path d="M31 135Q46 114 65 121M47 128L53 132L59 130M75 127L81 128M54 143L64 147L76 143M15 166Q40 144 55 155M87 149L116 174M48 118L64 98M56 116L68 96M60 80L64 88"/></g>
-<path fill="url(#etch2)" stroke-width="2.3" d="M77 225Q169 217 126 112L81 69L30 77L11 66L36 70L69 58L42 48L25 20L48 42L92 54L79 21L97 39L113 77L135 88L129 38L113 13L138 31L155 13L142 43L146 68L175 44L187 21L185 53L153 90Q142 120 168 108L196 83L182 111L152 135Q148 210 189 224L163 219L175 235L140 217L104 238L118 219Z"/>
-<path d="M143 214Q135 173 139 134T98 71M150 210Q142 176 144 138M125 212Q149 191 112 102M134 84L121 41M160 79L177 55M79 62L38 71M27 76V94M73 67L67 87M111 82V101M174 66L171 88M162 116L167 138"/>
-<g fill="url(#etch2)" stroke-width="2"><ellipse cx="27" cy="99" rx="6" ry="9"/><ellipse cx="67" cy="93" rx="8" ry="10"/><circle cx="111" cy="108" r="7"/><ellipse cx="171" cy="95" rx="6" ry="9"/><circle cx="167" cy="144" r="7"/></g>
-<path d="M57 186Q44 179 49 165Q56 152 71 160Q81 166 78 178L72 181L71 190L60 190Z" fill="#cfaf7e"/>
-<path stroke-width="4" d="M57 174L60 173M72 173L70 173M65 193L62 220M55 220L35 204L29 235M73 218L97 229L113 240"/>
-<path d="M66 178L64 181H67M60 185H71M61 190L55 203M47 196L62 193L82 196L95 213L113 192M46 197L38 210L55 223M50 202Q65 193 76 202M51 207Q64 198 75 207M52 212Q61 203 73 212M50 215L73 216L64 228ZM28 235L19 238L30 239M114 240L119 234M112 192l7-3m-6 4l8-2m-7 4l8-2M98 232L97 227M52 226L34 208L31 234M74 215L98 226L113 237M87 202L95 210M52 196L53 211M58 197L59 211M70 196L69 211M63 183L64 189M68 185L68 189M51 165L59 161M28 245L80 244M97 247L150 243M7 227L40 231M165 207L193 201"/>
-</svg>
-<p>Where the sick man has lost the use of his tongue, let one who knew him well answer in his stead.</p>
+<h2>VI. Of the Care of the Flesh</h2>
+<p>Before you undertake to alter a man, ask what work he earns his bread by. You may give him a stronger grip and leave him too slow to keep his place on a loading gang. A runner may ask for lighter limbs. Warn him that he will bruise more easily.</p>
+<p>Have him stand within the circle. If another brother has worked upon him before, send for his notes.</p>
+<p class="rubric">Keep a faithful account of each time his will has failed him.</p>
+<p>At the first failure he may lose the use of a language. At the second he forgets the use of guns and machinery. At the third he becomes a thrall to the one who last laid hands upon him.</p>
+<h2>VII. The Cradle</h2>
+<p>Each altar of power will sustain a single <b>daemon cradle</b>. The organs laid in it must be natural and taken from a living man. Decide at the first offering whether you mean to raise a Plaguebearer or one of the great hulks.</p>
+<p>Keep within sight when giving orders. Point to the ground where you would have it stand guard, or to the enemy you wish it to pursue. To call it after you, touch a finger to your own breast.</p>
 </div>
-<div class="prayers">
-<h2><span>VI.</span> Of the Distribution of His Gifts</h2>
-<p class="rubric">From an epistle to the brethren labouring in the lower holds.</p>
-<p class="opening">You ask me whose name ought to be entered in the book beside that of a man newly taken sick, for three of you have attended him and each claims the honour.</p>
-<p>Our Grandfather has already bestowed His favour upon the whole congregation, down to the last brother admitted before the man fell ill.</p>
-<p>Enter the sick man&rsquo;s name and beneath it the names of any of his household who are left without means of support. Send me that leaf by the first lighter that comes up from the holds.</p>
-<h2><span>VII.</span> The Last Office</h2>
-<p><i>The celebrant.</i> Art thou afraid?<br>
-<i>The sick man.</i> A little, Father.<br>
-<i>The celebrant.</i> What dost thou fear?<br>
-<i>The sick man.</i> That I shall wake alone.</p>
-<p class="rubric">Here let each of the brethren lay a hand upon him.</p>
-<p>Dear Grandfather, he was very fond of company. If it please Thee, give him a place in Thy Garden near the gate, where he may see us coming a long way off.</p>
-<p class="rubric" style="text-align:center">Here ends the Office.</p>
-<div class="turn">Leaf &nbsp;<label for="first">I</label><label for="second">II</label><label for="third" class="here">III</label></div>
-</div></div>
 </div></body></html>"}
 
 /obj/item/book/manual/ministorum/prayers

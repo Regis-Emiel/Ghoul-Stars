@@ -1,3 +1,6 @@
+#include "surface_layout.dm"
+#include "surface_templates.dm"
+
 /proc/planet_terrain_set(turf_type)
 	switch(turf_type)
 		if(/turf/simulated/floor/exoplanet/desert)
@@ -18,7 +21,6 @@
 #define  COAST_VALUE  cell_range + 1
 /datum/random_map/noise/exoplanet
 	descriptor = "exoplanet"
-	smoothing_iterations = 1
 	smooth_single_tiles = 1
 
 	var/water_level
@@ -34,9 +36,11 @@
 	var/large_flora_prob = 30
 	var/flora_prob = 10
 	var/fauna_prob = 1
+	var/list/fauna_sites = list()
 	var/grass_prob
 	var/ground_detail_prob = 17
 	var/terrain_set
+	var/datum/surface_layout/layout
 	var/megafauna_spawn_prob = 0.35 //chance that a given fauna mob will instead be a megafauna
 
 	var/list/plantcolors = list("RANDOM")
@@ -59,12 +63,61 @@
 
 	GLOB.using_map.base_turf_by_z[num2text(tz)] = land_type
 
+// Fixed surfaces provide every cell, including the ground beneath future sites.
+/datum/random_map/noise/exoplanet/generate()
+	var/obj/overmap/visitable/sector/exoplanet/P = planet_for_level(origin_z)
+	if(!P || !ispath(P.surface_layout_type, /datum/surface_layout/template) || !(origin_z in P.map_z) || use_area != P.planetary_area)
+		return ..()
+	layout = new P.surface_layout_type()
+	layout.build(src, P.maxx, P.maxy)
+	if(auto_apply)
+		apply_to_map()
+	return TRUE
+
+/datum/random_map/noise/exoplanet/apply_to_map()
+	var/obj/overmap/visitable/sector/exoplanet/planet = planet_for_level(origin_z)
+	var/main_surface = planet && (origin_z in planet.map_z) && use_area == planet.planetary_area
+	if(main_surface && planet.surface_layout_type && !layout)
+		layout = new planet.surface_layout_type()
+		layout.build(src, planet.maxx, planet.maxy)
+	if(!main_surface || target_turf_type != /turf/space)
+		. = ..()
+		place_fauna(planet)
+		return
+
+	var/list/batch = list()
+	var/list/neighbors = list()
+	for(var/x = 1 to limit_x)
+		for(var/y = 1 to limit_y)
+			if(length(batch) >= 48 || (!priority_process && TICK_CHECK))
+				planet.finish_landing_batch(batch)
+			if(!priority_process)
+				CHECK_TICK
+			apply_to_turf(x, y, batch, neighbors)
+	planet.finish_landing_batch(batch)
+	place_fauna(planet)
+
+	// Wait for the coastline to settle before drawing its edges.
+	for(var/turf/T in neighbors)
+		if(!priority_process)
+			CHECK_TICK
+		if(config.starlight && isspaceturf(T))
+			var/turf/space/S = T
+			S.update_starlight()
+		T.update_icon()
+
 /datum/random_map/noise/exoplanet/get_map_char(value)
 	if (water_type && noise2value(value) < water_level)
 		return "~"
 	return "[noise2value(value)]"
 
-/datum/random_map/noise/exoplanet/get_appropriate_path(value)
+/datum/random_map/noise/exoplanet/get_appropriate_path(value, cell)
+	if(layout && cell)
+		var/datum/surface_brush/B = layout.patches[cell]
+		if(B)
+			if(B.ore_chance && prob(B.ore_chance))
+				return /turf/simulated/mineral/random
+			return B.ground ? B.ground : land_type
 	if (water_type && noise2value(value) < water_level)
 		return water_type
 	else
@@ -73,6 +126,13 @@
 		return land_type
 
 /datum/random_map/noise/exoplanet/get_additional_spawns(value, turf/T)
+	var/datum/surface_brush/B
+	if(layout)
+		B = layout.patches[get_map_cell(T.x - origin_x + 1, T.y - origin_y + 1)]
+		if(B && istype(T, /turf/simulated/mineral))
+			var/turf/simulated/mineral/rock = T
+			rock.mined_turf = land_type
+			return TRUE
 	if (T.is_wall())
 		return
 	var/parsed_value = noise2value(value)
@@ -83,10 +143,14 @@
 			T.color = null
 		else if(T.type == water_type)
 			T.icon = 'icons/map_project/port/planet_ground.dmi'
+	if(B)
+		if(istype(T, /turf/simulated/floor/exoplanet))
+			populate_patch(T, B)
+		return TRUE
 	switch(parsed_value)
 		if (2 to 3)
 			if (prob(fauna_prob))
-				spawn_fauna(T)
+				fauna_sites += T
 		if (5 to 6)
 			if (grass_prob > 10 && prob(grass_prob))
 				spawn_grass(T)
@@ -137,6 +201,21 @@
 			return image_repository.overlay_image('icons/map_project/port/planet_decor.dmi', "snag[rand(1,4)]")
 	return image_repository.overlay_image('icons/map_project/port/planet_decor.dmi', "scree[rand(1,12)]")
 
+/datum/random_map/noise/exoplanet/proc/place_fauna(obj/overmap/visitable/sector/exoplanet/planet)
+	// Area assignment follows get_additional_spawns(). Keep the original rolls, even on flooded maps.
+	for (var/turf/site in fauna_sites)
+		var/turf/T = site
+		if (planet && !planet.valid_animal_turf(T))
+			T = null
+			for (var/attempt = 1 to 40)
+				var/turf/candidate = locate(origin_x + rand(0, limit_x - 1), origin_y + rand(0, limit_y - 1), origin_z)
+				if (candidate?.type == land_type && planet.valid_animal_turf(candidate))
+					T = candidate
+					break
+		if (T)
+			spawn_fauna(T)
+	fauna_sites.Cut()
+
 /datum/random_map/noise/exoplanet/proc/spawn_fauna(turf/T)
 	if (prob(megafauna_spawn_prob))
 		new /obj/landmark/exoplanet_spawn/megafauna(T)
@@ -168,6 +247,10 @@
 /datum/random_map/noise/exoplanet/proc/spawn_grass(turf/T)
 	if (T.type != land_type || LAZYLEN(T.decals))
 		return
+	if(layout && T.z == origin_z && T.x >= origin_x && T.y >= origin_y && T.x < origin_x + limit_x && T.y < origin_y + limit_y)
+		var/datum/surface_brush/B = layout.patches[get_map_cell(T.x - origin_x + 1, T.y - origin_y + 1)]
+		if(B && !B.grass_chance)
+			return
 	if (locate(/obj/floor_decal) in T)
 		return
 	new /obj/floor_decal(T, null, null, get_grass_overlay())

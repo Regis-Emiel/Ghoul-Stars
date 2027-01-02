@@ -317,6 +317,7 @@
 /obj/item/organ/internal/augment/mechadendrites/onInstall()
 	..()
 	update_assistance()
+	owner.hud_used?.show_mech_hand(FALSE)
 	owner.update_inv_wear_suit()
 
 /obj/item/organ/internal/augment/mechadendrites/Process()
@@ -343,6 +344,7 @@
 	var/mob/living/carbon/human/previous = owner
 	if(!QDELETED(previous))
 		previous.release_mech_hand()
+		previous.hud_used?.hide_mech_hand()
 	. = ..()
 	if(!QDELETED(previous))
 		previous.set_physiology_modifiers(organ_tag, null)
@@ -352,6 +354,7 @@
 	var/mob/living/carbon/human/previous = owner
 	if(!QDELETED(previous))
 		previous.release_mech_hand()
+		previous.hud_used?.hide_mech_hand()
 	. = ..()
 	if(!QDELETED(previous))
 		previous.set_physiology_modifiers(organ_tag, null)

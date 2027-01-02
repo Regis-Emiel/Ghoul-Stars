@@ -13,12 +13,13 @@
 	outfit_type = /singleton/hierarchy/outfit/job/silicon/ai
 	loadout_allowed = FALSE
 	hud_icon = "hudblank"
+	attribute_points = 0
+	combat_points = 0
 	skill_points = 0
 	min_skill = list(
 		SKILL_BUREAUCRACY   = SKILL_EXPERIENCED,
 		SKILL_FINANCE       = SKILL_EXPERIENCED,
 		SKILL_EVA           = SKILL_EXPERIENCED,
-		SKILL_MECH          = SKILL_EXPERIENCED,
 		SKILL_PILOT         = SKILL_EXPERIENCED,
 		SKILL_VIGOR       = SKILL_UNSKILLED,
 		SKILL_COMPUTER      = SKILL_MASTER,
@@ -29,10 +30,8 @@
 		SKILL_FORENSICS     = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION  = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL    = SKILL_EXPERIENCED,
-		SKILL_ATMOS         = SKILL_EXPERIENCED,
 		SKILL_ENGINES       = SKILL_EXPERIENCED,
 		SKILL_DEVICES       = SKILL_EXPERIENCED,
-		SKILL_SCIENCE       = SKILL_EXPERIENCED,
 		SKILL_MEDICAL       = SKILL_EXPERIENCED,
 		SKILL_ANATOMY       = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY     = SKILL_EXPERIENCED
@@ -61,6 +60,8 @@
 	loadout_allowed = FALSE
 	outfit_type = /singleton/hierarchy/outfit/job/silicon/cyborg
 	hud_icon = "hudblank"
+	attribute_points = 0
+	combat_points = 0
 	skill_points = 0
 
 /datum/job/cyborg/handle_variant_join(mob/living/carbon/human/H, alt_title)

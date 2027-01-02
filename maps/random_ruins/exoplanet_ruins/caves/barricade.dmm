@@ -1,0 +1,41 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/wall/warhammer,/area/template_noop)
+"d" = (/obj/structure/closet/crate/warhammer/is12,/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "clipboard"; pixel_x = 3; pixel_y = 2; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"e" = (/obj/structure/table/steel,/obj/item/trash/warfare_can{pixel_x = -6; pixel_y = 4},/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "paper_words"; color = "#9d8e77"; pixel_x = 6; pixel_y = 2; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"f" = (/obj/floor_decal/field/radio,/obj/structure/zygote_fixture/lamp{pixel_y = 32},/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"g" = (/obj/structure/hivedecor/floodlight{light_range = 4; light_power = 0.8; light_color = "#ffdb94"; desc = "A broad lamp behind a steel guard."},/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"h" = (/obj/structure/barricade/sandbag/earth,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"j" = (/obj/structure/bed/chair/warhammer/stoolw{pixel_x = 3; pixel_y = -2},/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"k" = (/obj/floor_decal/industrial/warning,/turf/simulated/floor/warhammer/splate,/area/template_noop)
+"l" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"m" = (/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"n" = (/obj/structure/closet/crate/warhammer/mining,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/decal{icon = 'icons/obj/weapons/ammo.dmi'; icon_state = "pistolcasing-spent"; pixel_x = 3; pixel_y = -2; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/obj/decal{icon = 'icons/obj/weapons/ammo.dmi'; icon_state = "pistolcasing-spent"; pixel_x = -4; pixel_y = 6; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"q" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"r" = (/obj/floor_decal/field/ruts{dir = 4},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/obj/structure/barricade/barrels/three,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/structure/table/rack,/obj/decal{icon = 'icons/obj/clothing/hats.dmi'; icon_state = "hardhat"; color = "#a89980"; pixel_x = -6; pixel_y = 2; layer = 3.01; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/obj/clothing/obj_feet.dmi'; icon_state = "workboots"; color = "#91877a"; pixel_x = 6; pixel_y = 3; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"u" = (/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"v" = (/obj/random/loot/frontier_cache/survival,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"w" = (/obj/structure/closet/crate/warhammer/is12,/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "permit_sealed"; pixel_x = 4; pixel_y = 2; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"x" = (/obj/floor_decal/field/timber,/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+"y" = (/obj/decal{icon = 'icons/obj/weapons/ammo.dmi'; icon_state = "pistolcasing-spent"; pixel_x = 7; pixel_y = 2; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/warhammer/mudsteel,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+aaaaabbcccbbaaaaa
+aaaabbdefgbbbaaaa
+aaabbhijihbbbbaaa
+aabbhhiikhhhbbbaa
+aalmmmnmmmopmmqaa
+aarrrrrrrrrrrrraa
+aaabbhhhhmmmhbbaa
+aaaabbbstuvwbbaaa
+aaaaaabbxyhbbaaaa
+aaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaa
+"}

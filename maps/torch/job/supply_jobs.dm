@@ -21,11 +21,10 @@
 		/datum/mil_rank/fleet/e4,
 		/datum/mil_rank/civ/contractor
 	)
-	min_skill = list( // 5 points
+	min_skill = list( // 3 points
 		SKILL_BUREAUCRACY = SKILL_BASIC, // 1 point
 		SKILL_FINANCE = SKILL_BASIC, // 1 point
 		SKILL_VIGOR = SKILL_BASIC, // 1 point
-		SKILL_MECH =	SKILL_BASIC // 2 points
 	)
 
 	max_skill = list(   SKILL_PILOT       = SKILL_MAX)

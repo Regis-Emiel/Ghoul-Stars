@@ -241,21 +241,21 @@
 	return margin
 
 /mob/living/proc/stun_effect_act(stun_amount, agony_amount, def_zone, used_weapon=null)
-	if(istype(used_weapon, /obj/item/melee/baton/shockmaul) || istype(used_weapon, /obj/item/material/twohanded/ravenor/powermaul))
-		flash_pain(100)
-	else
-		flash_pain()
+	// Non-electrical rounds also use this proc for impact pain.
+	var/obj/item/projectile/P = used_weapon
+	var/blur_effect = istype(P) ? P.blur_effect : EFFECT_SHOCK_BLUR
+	flash_pain(blur_effect == EFFECT_SHOCK_BLUR ? 1 : INFINITY)
 
 	if (stun_amount)
 		Stun(stun_amount)
 		Weaken(stun_amount)
 		apply_effect(stun_amount, EFFECT_STUTTER)
-		apply_effect(stun_amount, EFFECT_EYE_BLUR)
+		apply_effect(stun_amount, blur_effect)
 
 	if (agony_amount)
 		apply_damage(agony_amount, DAMAGE_PAIN, def_zone, used_weapon = used_weapon)
 		apply_effect(agony_amount/10, EFFECT_STUTTER)
-		apply_effect(agony_amount/10, EFFECT_EYE_BLUR)
+		apply_effect(agony_amount/10, blur_effect)
 
 /mob/living/proc/electrocute_act(shock_damage, obj/source, siemens_coeff = 1.0, def_zone = null)
 	  return FALSE //only carbon liveforms have this proc

@@ -1889,7 +1889,7 @@
 /turf/simulated/floor,
 /area/constructionsite/hallway/fore)
 "gp" = (
-/obj/machinery/porta_turret_construct,
+/obj/machinery/sentry_frame,
 /turf/simulated/floor/warhammer/plating,
 /area/constructionsite/ai)
 "gq" = (
@@ -2012,7 +2012,7 @@
 /turf/space,
 /area/constructionsite/hallway/fore)
 "gM" = (
-/obj/machinery/porta_turret/stationary,
+/obj/machinery/field_turret/emplacement,
 /turf/simulated/floor/warhammer/plating,
 /area/constructionsite/ai)
 "gN" = (
@@ -3529,7 +3529,7 @@
 /area/constructionsite/hallway/fore)
 "RZ" = (
 /obj/random/loot/archeotech/specialist/archive,
-/obj/machinery/porta_turret_construct,
+/obj/machinery/sentry_frame,
 /obj/random/loot/randomsupply/tech,
 /turf/simulated/floor/warhammer/plating,
 /area/constructionsite/ai)

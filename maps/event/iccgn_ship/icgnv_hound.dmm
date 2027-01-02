@@ -120,12 +120,7 @@
 /obj/floor_decal/techfloor{
 	dir = 8
 	},
-/obj/machinery/turretid/lethal{
-	ailock = 1;
-	check_arrest = 0;
-	check_records = 0;
-	enabled = 0;
-	},
+/obj/machinery/button/sentry,
 /turf/simulated/floor/tiled/techfloor,
 /area/map_template/icgnv_hound)
 "kg" = (
@@ -157,7 +152,8 @@
 /turf/simulated/floor/tiled/techfloor,
 /area/map_template/icgnv_hound)
 "lj" = (
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
+	start_armed = 0
 	},
 /turf/simulated/floor/plating{
 	map_airless = 1

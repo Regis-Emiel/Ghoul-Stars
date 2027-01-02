@@ -1,0 +1,42 @@
+"a" = (/turf/template_noop,/area/template_noop)
+"b" = (/turf/simulated/mineral/pass,/area/template_noop)
+"c" = (/turf/simulated/mineral/random/high_chance/pass,/area/template_noop)
+"d" = (/obj/decal{icon = 'icons/obj/structures/mining.dmi'; icon_state = "Iron ore"; pixel_x = 4; pixel_y = 3; layer = 2.05; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/map_project/port/props/mining.dmi'; icon_state = "redflag"; pixel_x = -6; pixel_y = 1; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"e" = (/obj/item/pickaxe{pixel_x = -4; pixel_y = 2},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"f" = (/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"g" = (/obj/structure/flora/ausbushes/lrock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"h" = (/obj/decal/pit/spalls,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"i" = (/obj/floor_decal/field/stone{icon = 'icons/obj/structures/mining.dmi'; icon_state = "iron3"},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"j" = (/obj/structure/hivedecor/floodlight{light_range = 4; light_power = 0.8; light_color = "#ffdb94"; desc = "A broad lamp behind a steel guard."},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"k" = (/obj/structure/table/steel,/obj/item/exploration_loot/map{name = "mine survey"; desc = "Pencil lines trace the incline and two trial headings."; pixel_x = -5; pixel_y = 4},/obj/item/pen{pixel_x = 8; pixel_y = 3},/turf/simulated/floor/wood/walnut,/area/template_noop)
+"l" = (/obj/structure/table/steel,/obj/item/paper{name = "sample register"; info = "Upper level. Dark flakes in the first cut. The next two samples are mostly slate."; pixel_x = 4; pixel_y = 4},/turf/simulated/floor/wood/walnut,/area/template_noop)
+"m" = (/obj/floor_decal/field/radio,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"n" = (/obj/decal{icon = 'icons/map_project/port/props/mining.dmi'; icon_state = "yellowflag"; layer = 2.05; anchored = 1; mouse_opacity = 0},/obj/decal{icon = 'icons/obj/structures/mining.dmi'; icon_state = "iron2"; pixel_x = -6; pixel_y = -2; layer = 2.05; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"o" = (/obj/structure/flora/ausbushes/rock,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"p" = (/turf/simulated/floor/wood/walnut,/area/template_noop)
+"q" = (/obj/structure/bed/chair/warhammer/stoolw,/turf/simulated/floor/wood/walnut,/area/template_noop)
+"r" = (/obj/decal/cleanable/dirt,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"s" = (/obj/floor_decal/field/stone,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"t" = (/obj/structure/bed/warhammer/barrack,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"u" = (/obj/item/exploration_loot/cloth_roll{pixel_x = 4; pixel_y = 1},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"v" = (/obj/decal/pit/fungi{pixel_x = 3; pixel_y = -1},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"w" = (/obj/floor_decal/field/scree,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"x" = (/obj/item/campfire,/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+"y" = (/obj/structure/closet/crate/warhammer/is12,/obj/decal{icon = 'icons/map_project/port/is12_stationery.dmi'; icon_state = "paper_words"; color = "#9d8e77"; pixel_x = 3; pixel_y = 1; layer = 3.01; anchored = 1; mouse_opacity = 0},/turf/simulated/floor/exoplanet/pass/cave,/area/template_noop)
+
+(1,1,1) = {"
+aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa
+aaaaaaabbcbbbaa
+aaaaaabbbdefbaa
+aaaabbbgfhijbaa
+aaabbklmnfbbaaa
+aabbopqprfsaaaa
+aabtfuffbbaaaaa
+aabfffovwaaaaaa
+aabfxffyfaaaaaa
+aaabsfrffaaaaaa
+aaaaabwfaaaaaaa
+aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa
+"}

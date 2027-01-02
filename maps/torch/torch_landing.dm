@@ -1,6 +1,5 @@
 #define DAUNTLESS_BURNS 30
 #define DAUNTLESS_BURN_LOAD 3
-#define DAUNTLESS_NOZZLE_THRUST 0.2
 #define DAUNTLESS_BRAKING_THRUST 18
 #define DAUNTLESS_PLASMA_LIMIT 96
 
@@ -55,26 +54,22 @@
 	if(planet?.can_land_dauntless(src))
 		return planet
 
-// A heavily pressurised nozzle cannot substitute for the whole bank. Eighteen of the 24 at full output suffice.
+// Eighteen full drives suffice. A single drive can only contribute one share.
 /obj/overmap/visitable/ship/torch/proc/landing_thrust(fire = FALSE)
 	. = 0
 	var/sounded = FALSE
-	for(var/datum/ship_engine/gas_thruster/E in engines)
-		var/obj/machinery/atmospherics/unary/engine/N = E.nozzle
-		if(!N || N.thrust_limit <= 0 || !N.is_on())
+	for(var/datum/ship_engine/ion/E in engines)
+		var/obj/machinery/ion_engine/N = E.thruster
+		if(QDELETED(N) || !check_ownership(N) || N.get_thrust() <= 0)
 			continue
-		var/thrust
+		var/load = DAUNTLESS_BURN_LOAD
+		while(load > 1 && N.can_use_power_oneoff(N.burn_cost * load) > 0)
+			load--
 		if(fire)
-			var/load = DAUNTLESS_BURN_LOAD
-			while(load > 1 && (!N.check_fuel(load) || N.can_use_power_oneoff(N.charge_per_burn * load) > 0))
-				load--
-			thrust = N.burn(sounded, load)
-			if(thrust > 0)
-				sounded = TRUE
-			thrust = min(thrust, DAUNTLESS_NOZZLE_THRUST * load / DAUNTLESS_BURN_LOAD)
-		else
-			thrust = N.preview_burn(DAUNTLESS_BURN_LOAD)
-		. += min(thrust / DAUNTLESS_NOZZLE_THRUST, N.thrust_limit)
+			if(!N.burn(load, sounded))
+				continue
+			sounded = TRUE
+		. += min(N.thrust_limit, 1) * load / DAUNTLESS_BURN_LOAD
 
 /datum/dauntless_landing/proc/authorized(obj/overmap/visitable/ship/torch/ship)
 	if(QDELETED(helm) || QDELETED(pilot) || QDELETED(badge) || QDELETED(planet) || QDELETED(ship))
@@ -103,13 +98,13 @@
 		return
 
 	var/mode = crash ? "Crash landing" : "Controlled landing"
-	var/cost = crash ? "The engines will burn what they can. Expect internal explosions. The less thrust we have, the worse the impact." : "Each of the [DAUNTLESS_BURNS] braking burns will draw [DAUNTLESS_BURN_LOAD] times the usual fuel and power. Maintain the equivalent of [DAUNTLESS_BRAKING_THRUST] full nozzles. Insufficient thrust will cause a crash and internal explosions."
+	var/cost = crash ? "The engines will burn what they can. Expect internal explosions. The less thrust we have, the worse the impact." : "Each of the [DAUNTLESS_BURNS] braking burns will draw [DAUNTLESS_BURN_LOAD] times the usual power. Maintain the equivalent of [DAUNTLESS_BRAKING_THRUST] full nozzles. Insufficient thrust will cause a crash and internal explosions."
 	if(world.time >= ship.next_landing_alarm)
 		ship.next_landing_alarm = world.time + 5 SECONDS
 		visible_message(SPAN_DANGER("\The [src] sounds an alarm. [mode] selected on [planet]. [cost] The Dauntless will be grounded permanently. Anyone outside will be incinerated. Plasma will flood breached compartments."))
 		playsound(src, crash ? 'sound/machines/warning-buzzer.ogg' : 'sound/machines/twobeep.ogg', 75, FALSE)
 	if(!crash && ship.landing_thrust() < DAUNTLESS_BRAKING_THRUST)
-		to_chat(user, SPAN_WARNING("Insufficient braking thrust. Maintain the equivalent of [DAUNTLESS_BRAKING_THRUST] full nozzles. Check power, propellant and throttle."))
+		to_chat(user, SPAN_WARNING("Insufficient braking thrust. Maintain the equivalent of [DAUNTLESS_BRAKING_THRUST] full nozzles. Check power and throttle."))
 		return
 
 	var/datum/dauntless_landing/order = new
@@ -384,6 +379,5 @@
 
 #undef DAUNTLESS_PLASMA_LIMIT
 #undef DAUNTLESS_BRAKING_THRUST
-#undef DAUNTLESS_NOZZLE_THRUST
 #undef DAUNTLESS_BURN_LOAD
 #undef DAUNTLESS_BURNS

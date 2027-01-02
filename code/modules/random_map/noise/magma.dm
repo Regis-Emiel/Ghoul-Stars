@@ -2,7 +2,6 @@
 // hazards will be included when it is done.
 /datum/random_map/noise/volcanism
 	descriptor = "volcanism"
-	smoothing_iterations = 6
 	target_turf_type = /turf/simulated
 
 // Get rid of those dumb little single-tile volcanic areas.

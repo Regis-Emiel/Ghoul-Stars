@@ -45,7 +45,6 @@
 
 /singleton/submap_archetype/tauscoutship
 	whitelisted_species = list(SPECIES_TAU)
-	latejoin_delay = 5 MINUTES
 	descriptor = "Tau Scout Ship"
 	map = "Tau Space"
 	crew_jobs = list(
@@ -71,6 +70,7 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	access = list(access_tauscoutship)
 
 /datum/job/submap/tauscoutship_leader
+	attribute_floor = SKILL_TRAINED
 	required_language = LANGUAGE_TAU
 	title = "Shas'ui"
 	alt_titles = list("Water Caste Merchant" = /singleton/hierarchy/outfit/job/watercaste)
@@ -80,7 +80,9 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	whitelisted_species = list(SPECIES_TAU)
 	outfit_type = /singleton/hierarchy/outfit/job/firewarriorleader
 	info = "The ship is on a survey of the Ghoul Stars. The Kor'vattra requires a chart of the local shipping lanes and a record of vessels encountered."
-	skill_points = 4
+	attribute_points = 20
+	combat_points = 20
+	skill_points = 16
 
 /datum/job/submap/tauscoutship_leader/New(datum/submap/_owner, abstract_job = FALSE)
 	..()
@@ -100,12 +102,15 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 
 /datum/job/submap/tauscoutship_leader/proc/set_caste_skills(alt_title)
 	if(alt_title == "Water Caste Merchant")
-		skill_points = 8
+		attribute_points = 20
+		combat_points = 8
+		skill_points = 20
 		min_skill = list(
 			SKILL_BUREAUCRACY = SKILL_EXPERIENCED,
 			SKILL_FINANCE = SKILL_MASTER,
 			SKILL_PILOT = SKILL_EXPERIENCED,
-			SKILL_VIGOR = SKILL_EXPERIENCED,
+			SKILL_DEXTERITY = SKILL_TRAINED,
+			SKILL_VIGOR = SKILL_TRAINED,
 			SKILL_DEVICES = SKILL_EXPERIENCED,
 			SKILL_GUNS = SKILL_EXPERIENCED,
 		)
@@ -116,19 +121,21 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 			SKILL_COMPUTER = SKILL_MASTER,
 			SKILL_ELECTRICAL = SKILL_MASTER,
 			SKILL_ENGINES = SKILL_MASTER,
-			SKILL_ATMOS = SKILL_MASTER,
 			SKILL_PILOT = SKILL_MASTER,
 			SKILL_COMBAT = SKILL_EXPERIENCED,
 			SKILL_GUNS = SKILL_EXPERIENCED,
 			SKILL_VIGOR = SKILL_EXPERIENCED
 		)
 		return
+	attribute_points = initial(attribute_points)
+	combat_points = initial(combat_points)
 	skill_points = initial(skill_points)
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_MASTER,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_PILOT = SKILL_MASTER,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_MASTER,
 		SKILL_VIGOR = SKILL_EXPERIENCED
 	)
@@ -140,7 +147,7 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 		SKILL_ELECTRICAL = SKILL_MASTER,
 		SKILL_PILOT = SKILL_MAX,
 		SKILL_COMBAT = SKILL_MASTER,
-		SKILL_GUNS = SKILL_MASTER,
+		SKILL_GUNS = SKILL_LEGEND,
 		SKILL_VIGOR = SKILL_DEMIGOD
 	)
 
@@ -175,6 +182,7 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	QDEL_IN(intro, intro.duration)
 
 /datum/job/submap/tauscoutship_scoutvet
+	attribute_floor = SKILL_TRAINED
 	spawn_chance = 60
 	required_language = LANGUAGE_TAU
 	title = "Scout Veteran"
@@ -184,10 +192,13 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	whitelisted_species = list(SPECIES_TAU)
 	outfit_type = /singleton/hierarchy/outfit/job/firewarriorscout
 	info = "The ship is on a survey of the Ghoul Stars. The Kor'vattra requires a chart of the local shipping lanes and a record of vessels encountered."
-	skill_points = 3
+	attribute_points = 20
+	combat_points = 14
+	skill_points = 16
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_FORENSICS = SKILL_TRAINED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
 		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_PILOT = SKILL_EXPERIENCED,
@@ -199,7 +210,7 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 						SKILL_DEVICES = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
-						SKILL_GUNS = SKILL_MASTER,
+						SKILL_GUNS = SKILL_MASTER + 0.5,
 						SKILL_VIGOR = SKILL_DEMIGOD)
 
 /datum/job/submap/tauscoutship_scoutvet/equip(mob/living/carbon/human/H)
@@ -222,6 +233,7 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	return
 
 /datum/job/submap/tauscoutship_crew
+	attribute_floor = SKILL_TRAINED
 	required_language = LANGUAGE_TAU
 	title = "Fire Caste Warrior"
 	supervisors = "the ship's commander"
@@ -231,8 +243,11 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 	faction = "Tau"
 	outfit_type = /singleton/hierarchy/outfit/job/firewarrior
 	info = "The ship is on a survey of the Ghoul Stars. The Kor'vattra requires a chart of the local shipping lanes and a record of vessels encountered."
-	skill_points = 4
+	attribute_points = 20
+	combat_points = 14
+	skill_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_TRAINED,
@@ -245,10 +260,9 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
-						SKILL_GUNS = SKILL_MASTER,
+						SKILL_GUNS = SKILL_MASTER + 0.5,
 						SKILL_VIGOR = SKILL_DEMIGOD)
 
 /datum/job/submap/tauscoutship_crew/equip(mob/living/carbon/human/H)
@@ -297,7 +311,6 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -359,6 +372,7 @@ var/global/const/access_tauscoutship = "ACCESS_TAUSCOUT"
 
 /singleton/hierarchy/outfit/job/firewarriorleader
 	name = "Shas'ui"
+	r_pocket = /obj/item/device/personal_shield/mv4
 	uniform = /obj/item/clothing/under/tau
 	mask = /obj/item/clothing/mask/gas/swat
 	shoes = /obj/item/clothing/shoes/jackboots

@@ -63,17 +63,18 @@ SUBSYSTEM_DEF(ticker)
 		item?.sanitize_character()
 #ifndef UNIT_TEST
 	load_round_plan()
-	if(!round_sites_generated && !Master.current_runlevel)
-		var/datum/game_mode/planned
-		if(round_plan?["kind"] == "Manual")
-			planned = pick_mode(round_plan["mode"])
+	if(!round_sites_generated && !Master.current_runlevel && round_plan?["kind"] == "Manual")
+		var/datum/game_mode/planned = pick_mode(round_plan["mode"])
 		if(planned?.round_plan_enabled && !(planned.config_tag in config.disallowed_modes))
 			prepare_round_sites(planned, TRUE)
 		else
 			GLOB.using_map.prepare_planet_surfaces()
 #endif
 	to_world(SPAN_INFO("<B>Welcome aboard the Dauntless.</B>"))
-	to_world("Prepare your character and select Ready. The round begins in [round(pregame_timeleft/10)] seconds.")
+	if(round_progressing)
+		to_world("Prepare your character and select Ready. The round begins in [round(pregame_timeleft/10)] seconds.")
+	else
+		to_world("Prepare your character and select Ready. The lobby countdown is paused.")
 
 
 /datum/controller/subsystem/ticker/fire(resumed, no_mc_tick)
@@ -143,19 +144,33 @@ SUBSYSTEM_DEF(ticker)
 			return M
 
 
+/datum/controller/subsystem/ticker/proc/lobby_time_remaining()
+	if(round_progressing && last_fire)
+		return pregame_timeleft - (world.time - last_fire)
+	return pregame_timeleft
+
+
 /datum/controller/subsystem/ticker/proc/pregame_tick()
 	if(start_ASAP)
 		start_now()
 		return
-	if(round_progressing && last_fire)
-		pregame_timeleft -= world.time - last_fire
-	if(pregame_timeleft <= 0)
-		Master.SetRunLevel(RUNLEVEL_SETUP)
+	// Generating an empty server's map must not spend its lobby countdown.
+	if((loading_lobby_planet || loading_lobby_sites) && !length(GLOB.clients))
+		return
+	pregame_timeleft = lobby_time_remaining()
+	if(round_progressing && pregame_timeleft <= 0)
+		begin_setup()
 		return
 #ifndef UNIT_TEST
 	if(can_prepare_lobby_sites() && length(lobby_players()))
 		prepare_lobby_sites()
 #endif
+
+
+/datum/controller/subsystem/ticker/proc/begin_setup()
+	Master.SetRunLevel(RUNLEVEL_SETUP)
+	for(var/mob/new_player/player in GLOB.player_list)
+		player.new_player_panel()
 
 
 /datum/controller/subsystem/ticker/proc/return_to_lobby(delay)
@@ -171,7 +186,7 @@ SUBSYSTEM_DEF(ticker)
 		round_progressing = FALSE
 		return_to_lobby(30 SECONDS)
 		return
-	if(loading_lobby_sites)
+	if(loading_lobby_planet || loading_lobby_sites)
 		return
 #ifndef UNIT_TEST
 	if (!start_ASAP)
@@ -211,6 +226,7 @@ SUBSYSTEM_DEF(ticker)
 	Master.SetRunLevel(RUNLEVEL_GAME)
 
 	create_characters() //Create player characters and transfer them
+	adventurers?.schedule()
 	collect_minds()
 	equip_characters()
 	for(var/mob/living/carbon/human/H in GLOB.player_list)
@@ -317,7 +333,7 @@ SUBSYSTEM_DEF(ticker)
 		return ..()
 	switch (GAME_STATE)
 		if (RUNLEVEL_LOBBY)
-			..("[round_progressing ? "START: [round(pregame_timeleft / 10)]s" : "(PAUSED)"]")
+			..("[round_progressing ? "START: [ceil(pregame_timeleft / 10)]s" : "(PAUSED)"]")
 		if (RUNLEVEL_SETUP)
 			..("SETUP")
 		if (RUNLEVEL_GAME)
@@ -360,8 +376,11 @@ SUBSYSTEM_DEF(ticker)
 	minds = SSticker.minds
 	round_plan = SSticker.round_plan
 	playable_submaps = SSticker.playable_submaps
+	adventurers = SSticker.adventurers
+	adventurer_sites = SSticker.adventurer_sites
 	preferred_site_templates = SSticker.preferred_site_templates
 	round_sites_generated = SSticker.round_sites_generated
+	loading_lobby_planet = SSticker.loading_lobby_planet
 	loading_lobby_sites = SSticker.loading_lobby_sites
 	lobby_sites_failed = SSticker.lobby_sites_failed
 	lobby_estimate = SSticker.lobby_estimate
@@ -447,7 +466,7 @@ Helpers
 		if(lobby_mode_tag)
 			if(candidate?.config_tag == lobby_mode_tag)
 				planned_sites = preferred_site_templates
-			log_world("Round setup: Auto closed with [length(lobby)] connections and [round_playable_budget] playable points.")
+			log_world("Round setup: [auto_plan ? "Auto" : plan_kind] closed with [length(lobby)] connections and [round_playable_budget] playable points.")
 			lobby_mode_choices = null
 			lobby_mode_tag = null
 	if(!candidate)
@@ -464,6 +483,10 @@ Helpers
 		if(!failure)
 			failure = draft_round_sites(candidate, lobby)
 		if(!failure)
+			if(!adventurers)
+				adventurers = new
+				adventurers.automatic(length(ready_players(lobby)))
+			adventurers.draft(lobby, candidate)
 			SSjobs.divide_occupations(candidate)
 		if(!failure && !skip_requirement_checks)
 			var/ignore_population = auto_plan || (round_test_population && plan_kind == "Manual")
@@ -500,7 +523,6 @@ Helpers
 /datum/controller/subsystem/ticker/proc/create_characters()
 	var/lobby_population = length(lobby_players())
 	mode.spawn_special_characters()
-	// Demeter Infestation reserves the Kasrkin slot for its Purestrain first.
 	for(var/datum/submap/site as anything in playable_submaps)
 		site.roll_job_slots(lobby_population)
 	// Confirm the Trader spawned before creating dependent crew.
@@ -520,9 +542,13 @@ Helpers
 				player.mind.assigned_role = null
 				player.mind.role_alt_title = null
 				continue
+			if(istype(job, /datum/job/submap/adventurer))
+				if(!adventurers.spawn_member(player, job))
+					player.mind.assigned_job = null
+					player.mind.assigned_role = null
+				continue
 			if(istype(job) && job.drafted_only)
-				var/turf/spawn_turf = get_turf(pick_n_take(job.spawnpoints))
-				if(!spawn_turf || !job.owner.spawn_crew_member(player, job, spawn_turf))
+				if(!length(job.spawnpoints) || !job.spawn_drafted_player(player, pick(job.spawnpoints)))
 					message_admins("Failed to spawn [player] as [job.title].")
 					player.mind.assigned_job = null
 					player.mind.assigned_role = null
@@ -732,7 +758,7 @@ Helpers
 	if(istype(SSvote.active_vote, /datum/vote/gamemode))
 		SSvote.cancel_vote(user)
 		bypass_gamemode_vote = 1
-	Master.SetRunLevel(RUNLEVEL_SETUP)
+	begin_setup()
 	return 1
 
 

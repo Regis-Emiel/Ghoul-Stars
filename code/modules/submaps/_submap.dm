@@ -143,7 +143,7 @@
 	name = cell.name
 
 /datum/submap/proc/available()
-	if(!archetype?.roles_open(SSticker.mode, round_duration_in_ticks))
+	if(!archetype?.roles_open(round_duration_in_ticks))
 		return FALSE
 	for(var/title in jobs)
 		var/datum/job/submap/job = jobs[title]

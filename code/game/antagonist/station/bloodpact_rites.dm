@@ -356,6 +356,10 @@
 	if(ishuman(member) && member.mind?.chaos_oath == src)
 		show_cult_mark(member)
 		member.verbs |= list(/mob/living/carbon/human/proc/pick_cult_radio_name, /mob/living/carbon/human/proc/cult_radio)
+		if(starting_cultist && (patron == GLOB.bloodpact || patron == GLOB.tzeentch_cult))
+			var/mob/living/carbon/human/H = member
+			if(!(/mob/living/carbon/human/proc/rename_cultist in H.verbs))
+				H.update_cult_rename()
 	update_favour_attribute(member)
 	member.set_warp_favour(favour_stage(), favour_grade, power_multiplier)
 
@@ -430,6 +434,8 @@
 		H.end_elemental_weapon()
 		H.end_led_sacrifice()
 	current.verbs -= list(/mob/living/carbon/human/proc/pick_cult_radio_name, /mob/living/carbon/human/proc/cult_radio)
+	current.verbs -= /mob/living/carbon/human/proc/rename_cultist
+	current.verbs -= /mob/living/carbon/human/proc/vote_for_sorcerer
 	current.verbs -= /mob/living/carbon/human/proc/chaos_rites
 	current.verbs -= list(/mob/living/carbon/human/proc/make_step_rune, /mob/living/carbon/human/proc/far_step)
 	current.verbs -= /mob/living/carbon/human/proc/bloodpact_rites
@@ -989,6 +995,20 @@
 	var/client/consenting_player
 	var/inducting = FALSE
 	var/interruption
+	var/summon_damage
+	var/summon_action
+
+/datum/chaos_invocation/proc/check_summoning()
+	if(!isnull(summon_damage) && leader.next_move != summon_action)
+		return FALSE
+	var/damage = 0
+	for(var/obj/item/organ/external/limb in leader.organs)
+		damage += limb.get_damage()
+	if(!isnull(summon_damage) && damage > summon_damage)
+		return FALSE
+	summon_damage = damage
+	summon_action = leader.next_move
+	return TRUE
 
 /datum/chaos_invocation/proc/watch(mob/living/carbon/human/H)
 	LAZYSET(participants, H, H.mind)
@@ -1025,6 +1045,9 @@
 	if(!leader.can_lead_rite(oath) || !leader.Adjacent(target))
 		interruption = "You can no longer lead this rite."
 		return FALSE
+	if(!isnull(summon_damage) && !check_summoning())
+		interruption = "Your concentration breaks."
+		return FALSE
 	if(amount && !leader.holds_rite_blood(vessel, amount))
 		interruption = "You must keep holding enough human blood."
 		return FALSE
@@ -1051,7 +1074,7 @@
 		return FALSE
 	return TRUE
 
-/mob/living/carbon/human/proc/chant_rite(atom/target, duration, datum/chaos_oath/oath, obj/item/vessel, amount, list/group, mob/living/carbon/human/outsider, client/consenting_player, finish_time = 3 SECONDS, mob/living/carbon/human/flesh_patient)
+/mob/living/carbon/human/proc/chant_rite(atom/target, duration, datum/chaos_oath/oath, obj/item/vessel, amount, list/group, mob/living/carbon/human/outsider, client/consenting_player, finish_time = 3 SECONDS, mob/living/carbon/human/flesh_patient, summoning = FALSE)
 	if(QDELETED(target))
 		return FALSE
 	var/obj/decal/cleanable/chaos_circle/C = target
@@ -1062,6 +1085,8 @@
 	rite.leader = src
 	rite.oath = oath
 	rite.watch(src)
+	if(summoning)
+		rite.check_summoning()
 	if(istype(C))
 		C.active_rite = rite
 		rite.circle = C
@@ -1132,7 +1157,7 @@
 		else if(costs[action])
 			lines += "[action] ([costs[action]] blood, [chaos_rite_power(action)] Power)"
 	if("Summon Monster VII" in actions)
-		lines += "Place the diamonds in one stack on the circle. VII calls one warrior, IX calls three. Failure consumes the offering. Success replaces only the warriors of that rite."
+		lines += "Place the diamonds in one stack on the circle. Both summons take 30 seconds. Moving, fighting or taking a wound breaks the chant. VII calls one warrior, IX calls three. Failure consumes the offering. Success replaces only the warriors of that rite."
 	if("Speech" in actions)
 		lines += "Speech reaches your faith within Vox range. At [mind.chaos_oath.far_speech_favour] favour, Far Speech replaces it and reaches any distance."
 	if("Far Speech" in actions)
@@ -1179,6 +1204,48 @@
 
 /mob/living/carbon/human/proc/can_use_cult_radio(datum/chaos_oath/oath)
 	return client && !(client.prefs.muted & MUTE_IC) && !incapacitated() && !isSynthetic() && mind?.current == src && oath?.patron && mind.chaos_oath == oath && (mind in oath.patron.current_antagonists)
+
+/mob/living/carbon/human/proc/can_rename_cultist(datum/chaos_oath/oath)
+	if(!oath?.starting_cultist || !oath.owns_oath(src) || round_duration_in_ticks >= 9 MINUTES)
+		return FALSE
+	if(oath.patron == GLOB.tzeentch_cult)
+		return istype(mind.assigned_job, /datum/job/submap/tzeentch)
+	if(oath.patron == GLOB.bloodpact)
+		return istype(mind.assigned_job, /datum/job/submap/bloodpactmagir) || istype(mind.assigned_job, /datum/job/submap/bloodpactsoldier)
+	return FALSE
+
+/mob/living/carbon/human/proc/update_cult_rename()
+	if(!can_rename_cultist(mind?.chaos_oath))
+		verbs -= /mob/living/carbon/human/proc/rename_cultist
+		return
+	if(!(/mob/living/carbon/human/proc/rename_cultist in verbs))
+		verbs |= /mob/living/carbon/human/proc/rename_cultist
+		to_chat(src, SPAN_NOTICE("You may use Rename Character under Chaos during the first nine minutes of the round."))
+	// Roundstart characters are equipped before the round clock starts.
+	addtimer(new Callback(src, PROC_REF(update_cult_rename)), 9 MINUTES - round_duration_in_ticks)
+
+/mob/living/carbon/human/proc/rename_cultist()
+	set name = "Rename Character"
+	set category = "Chaos"
+	var/datum/chaos_oath/oath = mind?.chaos_oath
+	if(stat == DEAD || !can_rename_cultist(oath))
+		return
+	var/new_name = input(src, "Choose your character's name for this round.", "Rename Character", real_name) as null|text
+	if(!isnull(new_name) && !QDELETED(src))
+		apply_cult_name(oath, new_name)
+
+/mob/living/carbon/human/proc/apply_cult_name(datum/chaos_oath/oath, new_name)
+	if(stat == DEAD || !can_rename_cultist(oath))
+		return
+	new_name = sanitizeName(new_name)
+	if(!new_name)
+		to_chat(src, SPAN_WARNING("Invalid name."))
+		return
+	var/old_name = real_name
+	if(fully_replace_character_name(new_name, FALSE))
+		SetName(get_visible_name())
+		log_game("[key_name(src)] renamed their character from [old_name] to [new_name].")
+		to_chat(src, SPAN_NOTICE("Your name is now [real_name]."))
 
 /mob/living/carbon/human/proc/pick_cult_radio_name()
 	set name = "Pick Cult Radio Name"
@@ -1499,11 +1566,26 @@
 		/obj/item/material/twohanded/ritual_staff = list(/obj/item/stack/material/wood = 2)
 	)
 
+/datum/blood_oath/item_recipes()
+	. = favour >= create_item_favour ? ..() : list()
+	.[/obj/item/book/manual/khorne] = list(/obj/item/stack/material/cloth = 1)
+
 /datum/chaos_oath/tzeentch/item_recipes()
 	. = ..()
 	.[/obj/item/book/manual/tzeentch] = list(/obj/item/stack/material/cloth = 1)
 	.[/obj/item/material/twohanded/ritual_staff/crescent] = list(/obj/item/stack/material/steel = 2, /obj/item/stack/material/gold = 1)
 	.[/obj/item/material/twohanded/ritual_staff/lunar] = list(/obj/item/stack/material/wood = 2, /obj/item/stack/material/silver = 1)
+
+/obj/decal/cleanable/chaos_circle/proc/craft_materials(list/materials, tome)
+	var/list/offerings = ritual_sheets(materials)
+	if(offerings || !tome)
+		return offerings
+	for(var/obj/item/reagent_containers/glass/rag/R in loc)
+		if(!QDELETED(R) && !R.holographic && !R.anchored)
+			return list(R)
+	for(var/obj/item/paper/P in loc)
+		if(!QDELETED(P) && !P.holographic && !P.anchored)
+			return list(P)
 
 /obj/decal/cleanable/chaos_circle/proc/create_item(mob/living/carbon/human/user)
 	var/datum/chaos_oath/oath = user.mind.chaos_oath
@@ -1531,7 +1613,9 @@
 					break
 		if(!can_forge_plague_item(user, product_type, site))
 			return
-	var/price = "Place [rite_material_names(materials)] on the circle. Hold [(special ? special["blood"] : 5) + fill] units of human blood. The rite costs [special ? special["power"] : chaos_rite_power("Create Item")] Power."
+	var/tome = ispath(product_type, /obj/item/book/manual)
+	var/offering = tome ? "one rag, sheet of paper or cloth sheet" : rite_material_names(materials)
+	var/price = "Place [offering] on the circle. Hold [(special ? special["blood"] : 5) + fill] units of human blood. The rite costs [special ? special["power"] : chaos_rite_power("Create Item")] Power."
 	if(special)
 		price += " The chant takes [special["duration"] / 10] seconds. A successful forging puts all plague forging on hold for ten minutes."
 	if(ispath(product_type, /obj/item/melee/rot))
@@ -1540,7 +1624,8 @@
 		price += " Hold an open glass bottle in your other hand. All its contents go into the grenade."
 	if(fill)
 		price += " [fill] units go into the flask."
-	price += istype(oath, /datum/chaos_oath/nurgle) ? " Failure costs only blood and Power." : " Failure consumes the offering."
+	if(!tome)
+		price += istype(oath, /datum/chaos_oath/nurgle) ? " Failure costs only blood and Power." : " Failure consumes the offering."
 	if(alert(user, price, "Create [choice]", "Create", "Cancel") != "Create")
 		return
 	if(!can_join_favour(user) || user.mind.chaos_oath != oath || !("Create Item" in rite_actions(user.mind)))
@@ -1573,7 +1658,9 @@
 	else if(rite == "Create Item")
 		blood = 5 + flask_fill
 		duration = 5 SECONDS
-	if(!materials || !ritual_sheets(materials))
+	var/tome = rite == "Create Item" && ispath(product, /obj/item/book/manual)
+	var/list/offerings = materials ? craft_materials(materials, tome) : null
+	if(!offerings)
 		to_chat(user, SPAN_WARNING("The offering is incomplete."))
 		return
 	var/obj/item/vessel = user.rite_blood(blood)
@@ -1587,6 +1674,8 @@
 		return
 	if(QDELETED(src) || !can_join_favour(user) || user.mind.chaos_oath != oath || !(rite in rite_actions(user.mind)))
 		return
+	if(rite == "Create Item" && istype(oath, /datum/blood_oath) && !(product in oath.item_recipes()))
+		return
 	if(product == /obj/item/plague_grenade && (!bottled["payload"] || user.grenade_offering(vessel) != bottled["payload"]))
 		return
 	if(special && !can_forge_plague_item(user, product, site))
@@ -1598,8 +1687,9 @@
 	if(key && (QDELETED(piece) || sole_armour() != piece || !piece.can_bind_armour(key)))
 		to_chat(user, SPAN_WARNING("The armour on the circle has changed."))
 		return
-	var/list/offerings = ritual_sheets(materials)
-	if(!offerings)
+	var/obj/item/original = tome ? offerings[1] : null
+	offerings = craft_materials(materials, tome)
+	if(!offerings || (tome && offerings[1] != original))
 		to_chat(user, SPAN_WARNING("The offering is incomplete."))
 		return
 	if(flask_fill)
@@ -1610,6 +1700,12 @@
 		bottled["rite_fraction"] = 1
 	if(!user.pay_rite_blood(vessel, blood, null, rite, price))
 		return
+	if(tome)
+		if(istype(original, /obj/item/stack/material))
+			var/obj/item/stack/material/cloth = original
+			return cloth.use(1)
+		qdel(original)
+		return TRUE
 	var/nurgle_item = rite == "Create Item" && istype(oath, /datum/chaos_oath/nurgle)
 	if(nurgle_item && (user.blank_blocks_power(src, TRUE) || !oath.rite_check(src, user, powerful)))
 		return FALSE
@@ -1661,7 +1757,8 @@
 		return
 	var/blood = summon_blood(choice)
 	var/obj/item/vessel = user.rite_blood(blood)
-	if(!vessel || !user.chant_rite(src, count == 3 ? 20 SECONDS : 12 SECONDS, oath, vessel, blood))
+	var/finish_time = 3 SECONDS
+	if(!vessel || !user.chant_rite(src, 30 SECONDS - finish_time, oath, vessel, blood, finish_time = finish_time, summoning = TRUE))
 		return
 	if(!can_join_favour(user) || user.mind.chaos_oath != oath || oath.summon_count(choice) != count)
 		return
@@ -1744,7 +1841,7 @@
 	if(!is_follower(M))
 		return actions
 	actions += M.chaos_oath.personal_rites()
-	if(M.chaos_oath.favour >= M.chaos_oath.create_item_favour)
+	if(M.is_bloodpact() || M.chaos_oath.favour >= M.chaos_oath.create_item_favour)
 		actions += "Create Item"
 	if(M.is_bloodpact())
 		actions += list("Offer skull", "Sacrifice")

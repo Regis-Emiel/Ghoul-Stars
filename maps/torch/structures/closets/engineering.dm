@@ -103,3 +103,64 @@
 		/obj/item/scrubpack/standard = 2,
 		/obj/item/tank/scrubber = 4
 	)
+
+/obj/structure/closet/secure_closet/atmos_torch/main/WillContain()
+	return list(
+		/obj/item/device/scanner/gas,
+		/obj/item/scrubpack/standard,
+		/obj/item/tank/scrubber = 2
+	)
+
+/obj/structure/closet/secure_closet/engineering_electrical/auxiliary/WillContain()
+	return list(
+		/obj/item/clothing/gloves/insulated,
+		/obj/item/storage/toolbox/electrical,
+		/obj/item/device/multitool,
+		/obj/item/module/power_control = 2
+	)
+
+/obj/structure/closet/warhammer/emcloset/engine_control/WillContain()
+	return list(
+		/obj/item/tank/oxygen_emergency,
+		/obj/item/clothing/mask/breath,
+		/obj/item/storage/toolbox/emergency,
+		/obj/item/inflatable/wall,
+		/obj/item/clothing/suit/space/emergency,
+		/obj/item/clothing/head/helmet/space/emergency
+	)
+
+/obj/structure/table/rack/dauntless
+	icon = 'icons/map_project/port/delta_hab.dmi'
+
+/obj/structure/table/rack/dauntless/forge/auto_align(obj/item/W, click_params)
+	// Keep the mapped stacks in place until someone puts an item down.
+	if(W)
+		return ..()
+
+/obj/structure/closet/secure_closet/forge_grenades
+	name = "Forge Deck grenade locker"
+	req_access = list(access_mechanicus)
+	closet_appearance = /singleton/closet_appearance/secure_closet/torch/engineering
+
+/obj/structure/closet/forge_tanks
+	name = "breathing equipment locker"
+	closet_appearance = /singleton/closet_appearance/secure_closet/torch/engineering/atmos
+
+/obj/item/storage/box/large/forge_radios
+	name = "box of shortwave radios"
+	startswith = list(/obj/item/device/radio/off = 4)
+
+/obj/item/storage/box/large/forge_airlocks
+	name = "box of airlock electronics"
+	startswith = list(/obj/item/airlock_electronics = 5)
+
+/obj/item/storage/box/large/forge_controls
+	name = "box of power and air alarm electronics"
+	startswith = list(
+		/obj/item/module/power_control = 2,
+		/obj/item/airalarm_electronics = 2
+	)
+
+/obj/item/storage/box/hardstorage_foam
+	name = "box of metal foam grenades"
+	startswith = list(/obj/item/grenade/chem_grenade/metalfoam = 4)

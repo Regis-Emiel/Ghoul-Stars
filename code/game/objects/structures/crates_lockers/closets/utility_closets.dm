@@ -67,9 +67,12 @@
 	name = "tool closet"
 	desc = "It's a storage unit for tools."
 	closet_appearance = /singleton/closet_appearance/secure_closet/engineering/tools
+	var/random_tools = TRUE
 
 /obj/structure/closet/toolcloset/New()
 	..()
+	if(!random_tools)
+		return
 	if(prob(70))
 		new /obj/item/device/flashlight(src)
 	if(prob(70))

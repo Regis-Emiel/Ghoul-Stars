@@ -62,7 +62,7 @@
 	icon_state = initial(icon_state)
 
 	if(initial(icon_state) == "computer")
-		var/integral_keys = icon == 'icons/map_project/port/is12_cogitators.dmi'
+		var/integral_keys = icon == 'icons/map_project/port/is12_cogitators.dmi' || icon == 'icons/map_project/port/tau_console.dmi'
 		if(reason_broken & MACHINE_BROKEN_NO_PARTS)
 			icon_state = "wired"
 			var/screen = get_component_of_type(/obj/item/stock_parts/console_screen)
@@ -73,7 +73,7 @@
 				AddOverlays(integral_keys || !icon_keyboard ? "keyboard" : "[icon_keyboard]_off")
 			return
 
-		// The IS12 keyboard is part of the housing. Only the screen lights up.
+		// The keyboard is part of the housing. Only the screen lights up.
 		if(integral_keys)
 			if(MACHINE_IS_BROKEN(src))
 				AddOverlays(image(icon, "computer_broken", overlay_layer))

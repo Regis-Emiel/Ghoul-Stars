@@ -20,7 +20,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/cargo/lower)
 "ad" = (
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "cargo_out"
 	},
 /obj/machinery/shield_diffuser,
@@ -34,7 +34,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/cargo/lower)
 "ae" = (
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "cargo_out"
 	},
 /obj/machinery/access_button/airlock_exterior{
@@ -101,19 +101,6 @@
 /obj/paint/sfv_arbiter,
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/cargo/lower)
-"am" = (
-/obj/machinery/door/blast/regular{
-	density = 0;
-	icon_state = "pdoor0";
-	id_tag = "scraplock";
-	name = "External Blast Doors";
-	opacity = 0
-	},
-/obj/machinery/door/firedoor,
-/obj/wallframe_spawn/reinforced,
-/obj/paint/sfv_arbiter,
-/turf/simulated/floor/warhammer/plating,
-/area/ship/scrap/cargo/lower)
 "an" = (
 /obj/floor_decal/industrial/warning{
 	dir = 1
@@ -121,7 +108,7 @@
 /obj/floor_decal/industrial/loading{
 	dir = 1
 	},
-/obj/machinery/power/apc/derelict,
+/obj/machinery/power/apc/derelict/demeter,
 /obj/structure/cable/green{
 	d2 = 8;
 	icon_state = "0-8"
@@ -164,11 +151,6 @@
 "au" = (
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/warhammer/plating,
-/area/ship/scrap/cargo/lower)
-"av" = (
-/obj/structure/ladder/up,
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
 "aw" = (
 /obj/structure/table/steel,
@@ -221,14 +203,14 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/escape_port)
 "aD" = (
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "cargo_in"
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden,
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/cargo/lower)
 "aE" = (
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "cargo_in"
 	},
 /obj/machinery/access_button/airlock_interior{
@@ -249,11 +231,6 @@
 /obj/machinery/light/small/red,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/escape_port)
-"aG" = (
-/obj/decal/cleanable/dirt,
-/obj/structure/bed/chair/warhammer/stoolw/wood,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/cargo/lower)
 "aH" = (
 /obj/floor_decal/industrial/warning{
 	dir = 1
@@ -277,14 +254,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/escape_star)
-"aK" = (
-/obj/decal/cleanable/dirt,
-/obj/machinery/light/small{
-	dir = 8;
-	icon_state = "bulb1"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/cargo/lower)
 "aM" = (
 /obj/machinery/door/airlock/autoname/demeter,
 /obj/structure/cable/green{
@@ -322,15 +291,6 @@
 "aQ" = (
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
-"aR" = (
-/obj/floor_decal/industrial/outline/yellow,
-/obj/floor_decal/industrial/outline/yellow,
-/obj/structure/closet/crate/plastic,
-/obj/random/accessory,
-/obj/random/accessory,
-/obj/item/reagent_containers/glass/paint/random,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/cargo/lower)
 "aS" = (
 /obj/machinery/door/airlock/autoname/demeter,
 /obj/structure/cable/green{
@@ -365,7 +325,7 @@
 /obj/machinery/light_switch{
 	pixel_x = 24
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /turf/simulated/floor/warhammer/plating,
@@ -392,7 +352,7 @@
 	d2 = 2;
 	icon_state = "0-2"
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 8
 	},
 /turf/simulated/floor/warhammer/metal/alt,
@@ -413,14 +373,6 @@
 /obj/random/action_figure,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
-"bd" = (
-/obj/floor_decal/industrial/outline/yellow,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/obj/random/closet,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/cargo/lower)
 "be" = (
 /obj/machinery/light/small{
 	dir = 4;
@@ -436,7 +388,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/lower)
 "bf" = (
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /obj/structure/cable/green{
@@ -447,6 +399,7 @@
 /obj/random/gloves,
 /obj/random/clothing,
 /obj/random/clothing,
+/obj/item/device/cassette/ambient,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms1)
 "bg" = (
@@ -465,7 +418,6 @@
 /obj/structure/curtain/open/bed,
 /obj/structure/bed/padded,
 /obj/item/bedsheet/green,
-/obj/decal/cleanable/cobweb2,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms1)
 "bi" = (
@@ -591,25 +543,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
-"bu" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/structure/cable/green{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/obj/structure/cable/green{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/cargo/lower)
 "bv" = (
 /obj/structure/cable/green{
 	d1 = 4;
@@ -674,6 +607,14 @@
 /area/ship/scrap/crew/dorms1)
 "bz" = (
 /obj/structure/table/steel,
+/obj/item/board{
+	pixel_x = -4;
+	pixel_y = 1
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = 6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms1)
 "bA" = (
@@ -722,7 +663,6 @@
 /obj/structure/closet/crate,
 /obj/random/soap,
 /obj/random/soap,
-/obj/item/bodybag,
 /obj/item/stack/tile/carpet/fifty,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
@@ -746,7 +686,7 @@
 /obj/structure/closet/coffin,
 /obj/random/drinkbottle,
 /obj/item/contraband/poster,
-/obj/item/stack/material/phoron/ten,
+/obj/item/bodybag,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
 "bJ" = (
@@ -874,7 +814,7 @@
 /obj/machinery/light_switch{
 	pixel_x = 24
 	},
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /obj/gibspawner/human,
@@ -936,32 +876,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/lower)
-"ci" = (
-/obj/structure/cable/green{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/machinery/light_switch{
-	pixel_x = -24
-	},
-/obj/structure/closet,
-/obj/random/clothing,
-/obj/random/clothing,
-/obj/decal/cleanable/cobweb,
-/obj/machinery/power/apc/derelict{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
-"cj" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on,
-/obj/structure/bed/chair/warhammer/stoolw/wood,
-/obj/machinery/light/small{
-	dir = 1;
-	icon_state = "bulb1"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
 "ck" = (
 /obj/structure/curtain/open/bed,
 /obj/structure/bed/padded,
@@ -1071,62 +985,9 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/lower)
-"cy" = (
-/obj/machinery/door/airlock/autoname/demeter,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
-"cz" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
-"cA" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
 "cB" = (
-/obj/structure/table/steel,
-/obj/item/newspaper,
+/obj/structure/bed/chair/warhammer/stoolw/wood,
 /turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
-"cC" = (
-/obj/machinery/door/blast/regular{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id_tag = "scraplock";
-	name = "External Blast Doors";
-	opacity = 0
-	},
-/obj/machinery/door/firedoor,
-/obj/wallframe_spawn/reinforced,
-/obj/paint/sfv_arbiter,
-/turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/crew/dorms2)
 "cD" = (
 /obj/structure/railing/mapped{
@@ -1160,17 +1021,7 @@
 /obj/random/clothing,
 /obj/random/clothing,
 /obj/random/clothing,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/ship/scrap/crew/dorms2)
-"cI" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1;
-	level = 2
-	},
-/obj/item/storage/briefcase,
-/obj/machinery/light_switch{
-	pixel_y = -25
-	},
+/obj/item/device/cassette/ambient3,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms2)
 "cK" = (
@@ -1346,7 +1197,7 @@
 /obj/random/gloves,
 /obj/random/clothing,
 /obj/random/clothing,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /turf/simulated/floor/warhammer/metal/alt,
@@ -1361,10 +1212,15 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms3)
 "dj" = (
-/obj/structure/curtain/open/bed,
-/obj/structure/bed/padded,
-/obj/item/bedsheet/green,
-/obj/decal/cleanable/cobweb2,
+/obj/structure/table/steel,
+/obj/item/reagent_containers/food/drinks/glass2/coffeecup/one{
+	pixel_x = 7;
+	pixel_y = 5
+	},
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = -3
+	},
 /obj/structure/sign/poster{
 	pixel_y = 32
 	},
@@ -1488,8 +1344,13 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms3)
 "dv" = (
-/obj/structure/table/steel,
-/obj/random/plushie,
+/obj/structure/curtain/open/bed,
+/obj/structure/bed/padded,
+/obj/item/bedsheet/green,
+/obj/random/plushie{
+	pixel_x = 4;
+	pixel_y = 6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms3)
 "dw" = (
@@ -1567,6 +1428,7 @@
 /obj/structure/closet,
 /obj/random/clothing,
 /obj/random/clothing,
+/obj/item/device/cassette/ambient2,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/crew/dorms3)
 "dF" = (
@@ -1592,7 +1454,7 @@
 /area/ship/scrap/broken1)
 "dI" = (
 /obj/structure/bed/chair/warhammer/stoolw/wood,
-/obj/machinery/power/apc/derelict,
+/obj/machinery/power/apc/derelict/demeter,
 /obj/structure/cable/green,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/broken1)
@@ -1658,7 +1520,7 @@
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/obj/machinery/power/apc/derelict,
+/obj/machinery/power/apc/derelict/demeter,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 4
 	},
@@ -1795,19 +1657,41 @@
 /turf/simulated/wall/r_titanium,
 /area/ship/scrap/maintenance/eva)
 "eb" = (
-/obj/item/stock_parts/circuitboard/pacman,
-/obj/item/stock_parts/circuitboard/recharge_station,
-/obj/item/stock_parts/circuitboard/shield_generator,
+/obj/item/stock_parts/circuitboard/pacman{
+	pixel_x = -9;
+	pixel_y = 7
+	},
+/obj/item/stock_parts/circuitboard/recharge_station{
+	pixel_x = -4;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/circuitboard/shield_generator{
+	pixel_x = 1;
+	pixel_y = 5
+	},
 /obj/structure/table/rack,
 /obj/floor_decal/corner/yellow{
 	dir = 5
 	},
-/obj/item/device/integrated_circuit_printer,
+/obj/item/device/integrated_circuit_printer{
+	pixel_x = 6;
+	pixel_y = -6
+	},
+/obj/item/stock_parts/circuitboard/pacman/super/potato{
+	pixel_x = -8;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/techstorage)
 "ec" = (
-/obj/item/stock_parts/circuitboard/helm,
-/obj/item/stock_parts/circuitboard/unary_atmos/cooler,
+/obj/item/stock_parts/circuitboard/helm{
+	pixel_x = -8;
+	pixel_y = 7
+	},
+/obj/item/stock_parts/circuitboard/unary_atmos/cooler{
+	pixel_x = 0;
+	pixel_y = 6
+	},
 /obj/structure/table/rack,
 /obj/floor_decal/corner/yellow{
 	dir = 5
@@ -1818,39 +1702,78 @@
 	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/random/loot/randomsupply/engineering,
+/obj/item/stock_parts/scanning_module{
+	pixel_x = 4;
+	pixel_y = -6
+	},
+/obj/item/stock_parts/scanning_module{
+	pixel_x = 9;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/techstorage)
 "ed" = (
-/obj/item/stock_parts/circuitboard/autolathe,
-/obj/item/stock_parts/circuitboard/unary_atmos/heater,
+/obj/item/stock_parts/circuitboard/autolathe{
+	pixel_x = -8;
+	pixel_y = 7
+	},
+/obj/item/stock_parts/circuitboard/unary_atmos/heater{
+	pixel_x = 0;
+	pixel_y = 7
+	},
 /obj/structure/table/rack,
 /obj/floor_decal/corner/yellow{
 	dir = 5
 	},
+/obj/item/stock_parts/micro_laser{
+	pixel_x = 4;
+	pixel_y = -6
+	},
+/obj/item/stock_parts/micro_laser{
+	pixel_x = 9;
+	pixel_y = -6
+	},
+/obj/item/stock_parts/circuitboard/engine/ion/hull{
+	pixel_x = 8;
+	pixel_y = 7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/techstorage)
 "ee" = (
-/obj/item/storage/toolbox/electrical,
+/obj/item/storage/toolbox/electrical{
+	pixel_x = -7;
+	pixel_y = 6
+	},
 /obj/item/storage/toolbox/electrical{
 	pixel_x = 7;
-	pixel_y = 4
+	pixel_y = 6
 	},
-/obj/item/device/t_scanner,
-/obj/item/cell/high,
 /obj/machinery/alarm{
 	pixel_y = 32;
 	req_access = newlist()
 	},
-/obj/item/tape_roll,
+/obj/item/tape_roll{
+	pixel_x = -9;
+	pixel_y = -7
+	},
 /obj/machinery/light_switch{
 	pixel_x = -24
 	},
 /obj/floor_decal/corner/yellow{
 	dir = 9
 	},
-/obj/item/airalarm_electronics,
-/obj/item/airlock_electronics,
-/obj/item/airlock_electronics,
+/obj/item/airalarm_electronics{
+	pixel_x = -3;
+	pixel_y = -7
+	},
+/obj/item/airlock_electronics{
+	pixel_x = 3;
+	pixel_y = -7
+	},
+/obj/item/airlock_electronics{
+	pixel_x = 9;
+	pixel_y = -7
+	},
 /obj/structure/table/rack,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
@@ -1909,7 +1832,7 @@
 /area/ship/scrap/maintenance/eva)
 "ek" = (
 /obj/decal/cleanable/dirt,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	dir = 1
 	},
 /obj/structure/table/rack,
@@ -2135,7 +2058,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden{
 	dir = 4
 	},
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "eva_in"
 	},
 /obj/machinery/access_button/airlock_interior{
@@ -2193,7 +2116,7 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/eva)
 "eD" = (
-/obj/machinery/door/airlock/external/bolted/cycling{
+/obj/machinery/door/airlock/external/glass/bolted/cycling{
 	id_tag = "eva_out"
 	},
 /obj/machinery/access_button/airlock_exterior{
@@ -2213,13 +2136,26 @@
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/eva)
 "eE" = (
-/obj/item/stock_parts/capacitor,
-/obj/item/stock_parts/capacitor,
-/obj/item/stock_parts/capacitor/adv,
-/obj/item/stock_parts/scanning_module,
-/obj/item/stock_parts/scanning_module,
-/obj/item/stock_parts/scanning_module,
-/obj/item/stock_parts/scanning_module/adv,
+/obj/item/stock_parts/capacitor{
+	pixel_x = -9;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/capacitor{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/capacitor/adv{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/scanning_module{
+	pixel_x = -7;
+	pixel_y = -6
+	},
+/obj/item/stock_parts/scanning_module/adv{
+	pixel_x = 5;
+	pixel_y = -6
+	},
 /obj/structure/table/rack,
 /obj/floor_decal/corner/yellow{
 	dir = 10
@@ -2227,15 +2163,28 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/techstorage)
 "eF" = (
-/obj/item/stock_parts/console_screen,
-/obj/item/stock_parts/console_screen,
-/obj/item/stock_parts/console_screen,
-/obj/item/stock_parts/micro_laser,
-/obj/item/stock_parts/micro_laser,
-/obj/item/stock_parts/micro_laser,
-/obj/item/stock_parts/micro_laser/ultra,
+/obj/item/stock_parts/console_screen{
+	pixel_x = -9;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/console_screen{
+	pixel_x = -2;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/console_screen{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/micro_laser{
+	pixel_x = -7;
+	pixel_y = -7
+	},
+/obj/item/stock_parts/micro_laser/ultra{
+	pixel_x = 6;
+	pixel_y = -7
+	},
 /obj/structure/table/rack,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	name = "south bump";
 	pixel_y = -24
 	},
@@ -2249,22 +2198,37 @@
 /area/ship/scrap/maintenance/techstorage)
 "eG" = (
 /obj/structure/table/rack,
-/obj/item/stock_parts/circuitboard/pacman/super/potato,
-/obj/item/stack/material/glass/boron_reinforced/ten,
-/obj/item/stack/material/ocp/ten,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
-/obj/item/stock_parts/circuitboard/unary_atmos/engine,
+/obj/item/stack/material/glass/boron_reinforced/ten{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/stack/material/ocp/ten{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/item/stock_parts/circuitboard/engine/ion/hull{
+	pixel_x = -8;
+	pixel_y = -7
+	},
+/obj/item/stock_parts/circuitboard/engine/ion/hull{
+	pixel_x = -2;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/techstorage)
 "eH" = (
 /obj/item/storage/toolbox/mechanical{
-	pixel_x = 5;
+	pixel_x = 6;
 	pixel_y = -7
 	},
-/obj/item/storage/toolbox/mechanical,
-/obj/item/clothing/head/welding,
-/obj/item/device/scanner/gas,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/clothing/head/welding{
+	pixel_x = 7;
+	pixel_y = 7
+	},
 /obj/floor_decal/corner/yellow{
 	dir = 9
 	},
@@ -2274,8 +2238,6 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/item/rcd_ammo,
-/obj/item/rcd_ammo,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
 "eI" = (
@@ -2283,7 +2245,6 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
 "eJ" = (
-/obj/submap_landmark/spawnpoint/kasrkin,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
 "eK" = (
@@ -2317,7 +2278,8 @@
 	dir = 6
 	},
 /obj/structure/sign/warning/vacuum{
-	pixel_x = 35
+	name = "EVA - HARD VACUUM. Cycling the outer door can eject you into space";
+	pixel_x = 32
 	},
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 8;
@@ -2327,29 +2289,57 @@
 /area/ship/scrap/maintenance/eva)
 "eQ" = (
 /obj/structure/table/steel,
-/obj/item/device/flashlight,
-/obj/item/device/flashlight,
-/obj/item/storage/box/lights/bulbs,
-/obj/item/storage/box/lights/mixed,
+/obj/item/device/flashlight{
+	pixel_x = -8;
+	pixel_y = -6
+	},
+/obj/item/device/flashlight{
+	pixel_x = -2;
+	pixel_y = -6
+	},
+/obj/item/storage/box/lights/bulbs{
+	pixel_x = -7;
+	pixel_y = 7
+	},
+/obj/item/storage/box/lights/mixed{
+	pixel_x = 7;
+	pixel_y = 7
+	},
 /obj/structure/cable/green,
-/obj/machinery/power/apc/derelict{
+/obj/machinery/power/apc/derelict/demeter{
 	name = "Tools Storage APC"
 	},
 /obj/floor_decal/corner/yellow{
 	dir = 9
 	},
-/obj/item/taperoll/engineering,
+/obj/item/taperoll/engineering{
+	pixel_x = 8;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
 "eR" = (
 /obj/structure/table/steel,
-/obj/item/inflatable_dispenser,
-/obj/item/device/radio/map_preset/demeter,
-/obj/item/device/radio/map_preset/demeter,
+/obj/item/inflatable_dispenser{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/device/radio/map_preset/demeter{
+	pixel_x = 3;
+	pixel_y = 7
+	},
+/obj/item/device/radio/map_preset/demeter{
+	pixel_x = 9;
+	pixel_y = 7
+	},
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 1
 	},
 /obj/machinery/light/small,
+/obj/item/cell/high{
+	pixel_x = 6;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
 "eS" = (
@@ -2363,15 +2353,34 @@
 /obj/item/stack/material/glass/fifty,
 /obj/item/stack/material/glass/fifty,
 /obj/item/stack/material/glass/reinforced/fifty,
+/obj/item/rcd_ammo,
+/obj/item/rcd_ammo,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/maintenance/storage)
 "eT" = (
-/obj/item/clothing/head/welding,
-/obj/item/device/radio/map_preset/demeter,
-/obj/item/tape_roll,
+/obj/item/clothing/head/welding{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/device/radio/map_preset/demeter{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/item/tape_roll{
+	pixel_x = 8;
+	pixel_y = -6
+	},
 /obj/structure/table/steel,
 /obj/item/device/radio/intercom/map_preset/demeter{
 	pixel_y = -32
+	},
+/obj/item/device/t_scanner{
+	pixel_x = -8;
+	pixel_y = -7
+	},
+/obj/item/device/scanner/gas{
+	pixel_x = 0;
+	pixel_y = -7
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/maintenance/storage)
@@ -2417,6 +2426,7 @@
 /obj/random/tech_supply,
 /obj/random/tech_supply,
 /obj/random/advdevice,
+/obj/item/stack/material/phoron/ten,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
 "gV" = (
@@ -2456,7 +2466,7 @@
 /obj/floor_decal/industrial/loading{
 	dir = 1
 	},
-/obj/machinery/power/apc/derelict,
+/obj/machinery/power/apc/derelict/demeter,
 /obj/structure/cable/green{
 	d2 = 4;
 	icon_state = "0-4"
@@ -2509,11 +2519,6 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/ship/scrap/cargo/lower)
-"Gr" = (
-/turf/simulated/floor/reinforced{
-	map_airless = 1
-	},
-/area/ship/scrap/crew/dorms2)
 "LF" = (
 /obj/paint/sfv_arbiter,
 /turf/simulated/wall/r_titanium,
@@ -2569,13 +2574,454 @@
 /obj/paint/sfv_arbiter,
 /turf/simulated/wall/r_titanium,
 /area/ship/scrap/gambling)
-
 "ZZ" = (
 /obj/machinery/field_refiner{
 	anchored = 1
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/ship/scrap/cargo/lower)
+"af" = (
+/obj/structure/sign/greencross,
+/obj/paint/sfv_arbiter,
+/turf/simulated/wall/r_titanium,
+/area/ship/scrap/cargo/lower)
+"ah" = (
+/obj/paint/sfv_arbiter,
+/turf/simulated/wall/r_titanium,
+/area/ship/scrap/crew/medbay)
+"aq" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/decal/cleanable/dirt,
+/obj/machinery/light/small{
+	dir = 8;
+	icon_state = "bulb1"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
+"as" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 2
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 2
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/ladder/up,
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
+"ba" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/green{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/structure/cable/green{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
+"bq" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 2
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 2
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/industrial/outline/yellow,
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/random/closet,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
+"bK" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 2
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 2
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/floor_decal/industrial/outline/yellow,
+/obj/floor_decal/industrial/outline/yellow,
+/obj/structure/closet/crate/plastic,
+/obj/random/accessory,
+/obj/random/accessory,
+/obj/item/reagent_containers/glass/paint/random,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
+"bN" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/structure/cable/green{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/decal/cleanable/dirt,
+/obj/structure/bed/chair/warhammer/stoolw/wood,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/cargo/lower)
+"bV" = (
+/obj/structure/table/steel,
+/obj/item/device/scanner/health{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/clothing/accessory/stethoscope{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"cw" = (
+/obj/item/device/radio/intercom/map_preset/demeter{
+	pixel_y = 32
+	},
+/obj/item/bedsheet/medical,
+/obj/structure/curtain/open/privacy,
+/obj/structure/bed/padded,
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"cJ" = (
+/obj/structure/table/steel,
+/obj/item/storage/firstaid/adv{
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"cQ" = (
+/obj/structure/table/steel,
+/obj/item/retractor{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/scalpel/basic{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"cR" = (
+/obj/structure/iv_stand,
+/obj/structure/closet/medical_wall{
+	name = "pill cabinet";
+	pixel_x = 26
+	},
+/obj/item/storage/pill_bottle/antidexafen,
+/obj/item/storage/pill_bottle/tramadol,
+/obj/item/storage/pill_bottle/antitox,
+/obj/item/storage/pill_bottle/kelotane,
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"av" = (
+/obj/machinery/door/airlock/autoname/demeter,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 2
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 2
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"az" = (
+/obj/machinery/light_switch{
+	pixel_x = -25
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 2
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 2
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"aG" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 6
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"aK" = (
+/obj/machinery/power/apc/derelict/demeter{
+	dir = 8
+	},
+/obj/structure/cable/green{
+	d1 = 0;
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"aR" = (
+/obj/structure/closet,
+/obj/random/clothing,
+/obj/random/clothing,
+/obj/decal/cleanable/cobweb,
+/obj/item/device/cassette/western1,
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"bd" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"bu" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 2;
+	level = 2
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"cS" = (
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"cU" = (
+/obj/structure/table/steel,
+/obj/item/newspaper{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = -5
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"cY" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 2;
+	level = 2
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"do" = (
+/obj/item/storage/briefcase{
+	pixel_x = 3;
+	pixel_y = 2
+	},
+/obj/machinery/light/small{
+	dir = 1;
+	icon_state = "bulb1"
+	},
+/turf/simulated/floor/warhammer/metal/alt,
+/area/ship/scrap/crew/dorms2)
+"dD" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/sign/redcross{
+	pixel_y = 32
+	},
+/obj/structure/sign/directions/medical{
+	dir = 4;
+	pixel_y = -32
+	},
+/obj/machinery/door/airlock/hatch{
+	name = "Medical Bay";
+	normalspeed = 0
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"dV" = (
+/obj/machinery/light_switch{
+	pixel_x = -22;
+	pixel_y = -13
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"dW" = (
+/obj/machinery/sleeper,
+/obj/machinery/light/small{
+	dir = 8;
+	icon_state = "bulb1"
+	},
+/obj/machinery/power/apc/derelict/demeter{
+	cell_type = /obj/item/cell/standard;
+	dir = 1;
+	name = "Medical Bay APC"
+	},
+/obj/structure/cable/green{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"dY" = (
+/obj/machinery/light,
+/obj/machinery/optable,
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1;
+	level = 2
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"ea" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"eP" = (
+/obj/item/roller_bed,
+/obj/structure/bed/chair/office/light,
+/obj/machinery/atmospherics/unary/vent_scrubber/on,
+/obj/structure/closet/medical_wall/filled{
+	pixel_y = 32
+	},
+/obj/item/tape_roll{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/ivbag/blood/human/oneg{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/ivbag/blood/human/oneg{
+	pixel_x = -6;
+	pixel_y = -6
+	},
+/obj/item/storage/box/syringes{
+	pixel_x = 7;
+	pixel_y = -6
+	},
+/obj/random/medical,
+/obj/item/stack/medical/advanced/bruise_pack{
+	pixel_x = 7;
+	pixel_y = 6
+	},
+/obj/item/reagent_containers/syringe/antiviral{
+	pixel_x = 5;
+	pixel_y = -7
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"eZ" = (
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"fa" = (
+/obj/structure/hygiene/sink{
+	dir = 4;
+	pixel_x = 13
+	},
+/obj/machinery/light/small{
+	dir = 4;
+	icon_state = "bulb1"
+	},
+/turf/simulated/floor/warhammer/surgerynew,
+/area/ship/scrap/crew/medbay)
+"fc" = (
+/obj/machinery/door/blast/regular{
+	density = 0;
+	dir = 4;
+	icon_state = "pdoor0";
+	id_tag = "scraplock";
+	name = "External Blast Doors";
+	opacity = 0
+	},
+/obj/machinery/door/firedoor,
+/obj/wallframe_spawn/reinforced,
+/obj/paint/sfv_arbiter,
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/crew/medbay)
+
+"Aa" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/ship/scrap/maintenance/lower)
 (1,1,1) = {"
 aa
 aa
@@ -9707,12 +10153,12 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-ao
+LF
+LF
+LF
+LF
 ac
-ao
+af
 al
 ao
 lQ
@@ -9829,14 +10275,14 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-am
-av
+LF
+aR
 aK
+aG
+az
+av
+as
+aq
 tp
 bc
 bt
@@ -9951,17 +10397,17 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-aa
-am
-aw
-aG
-aR
-bd
+LF
+ck
 bu
+bd
+cH
+LF
+aw
+bN
+bK
+bq
+ba
 bJ
 bT
 cf
@@ -10073,11 +10519,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-ao
+LF
+do
+cY
+cU
+cS
 ao
 ao
 ao
@@ -10195,11 +10641,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-kH
+LF
+fb
+cS
+cB
+LF
 ap
 ax
 aH
@@ -10210,7 +10656,7 @@ va
 bU
 cg
 cx
-dC
+Aa
 cO
 df
 NN
@@ -10317,11 +10763,11 @@ aa
 aa
 aa
 aa
-aa
-aa
-aa
-aa
-kH
+LF
+LF
+LF
+LF
+LF
 ap
 ax
 an
@@ -10330,10 +10776,10 @@ gV
 bw
 gV
 gV
-LF
-cy
-LF
-LF
+ah
+dD
+ah
+ah
 xc
 ds
 xc
@@ -10452,10 +10898,10 @@ bf
 bx
 bL
 gV
-ci
-cz
-cH
-LF
+dW
+dV
+bV
+ah
 dh
 dt
 dE
@@ -10574,10 +11020,10 @@ bg
 by
 bM
 gV
-cj
-cA
-cI
-LF
+eP
+ea
+dY
+ah
 di
 du
 dF
@@ -10696,10 +11142,10 @@ bh
 bz
 vU
 gV
-ck
-cB
-fb
-LF
+cw
+eZ
+cQ
+ah
 dj
 dv
 dG
@@ -10818,10 +11264,10 @@ gV
 bA
 gV
 gV
-LF
-cC
-LF
-LF
+cR
+fa
+cJ
+ah
 xc
 dw
 xc
@@ -10940,10 +11386,10 @@ gV
 tc
 gV
 gV
-LF
-Gr
-LF
-LF
+ah
+fc
+ah
+ah
 xc
 En
 xc

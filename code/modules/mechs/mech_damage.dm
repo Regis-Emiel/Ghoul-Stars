@@ -27,7 +27,7 @@
 			effect = max((1-(get_armors_by_zone(null, DAMAGE_RADIATION)/100))*effect/(blocked+1),0)
 		var/mob/living/pilot = pick(pilots)
 		return pilot.apply_effect(effect, effecttype, blocked)
-	if (!(effecttype in list(EFFECT_PAIN, EFFECT_STUTTER, EFFECT_EYE_BLUR, EFFECT_DROWSY, EFFECT_STUN, EFFECT_WEAKEN)))
+	if (!(effecttype in list(EFFECT_PAIN, EFFECT_STUTTER, EFFECT_EYE_BLUR, EFFECT_SHOCK_BLUR, EFFECT_DROWSY, EFFECT_STUN, EFFECT_WEAKEN)))
 		. = ..()
 
 /mob/living/exosuit/resolve_item_attack(obj/item/I, mob/living/user, def_zone)
@@ -56,7 +56,7 @@
 			var/message = "\The [AM] lands in \the [src]'s cockpit with a crash. Get in the damn exosuit!"
 			if (TT.thrower == TT.thrownthing)
 				//This is someone jumping
-				chance = M.skill_check_multiple(list(SKILL_MECH = HAS_PERK, SKILL_VIGOR = SKILL_TRAINED)) ? 100 : chance
+				chance = M.skill_check(SKILL_VIGOR, SKILL_TRAINED) ? 100 : chance
 				message = "\The [AM] gets in \the [src]'s cockpit in one fluid motion."
 			if (prob(chance))
 				if (enter(AM, silent = TRUE, check_incap = FALSE, instant = TRUE))

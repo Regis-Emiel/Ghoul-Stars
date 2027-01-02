@@ -82,8 +82,11 @@
 	if(shuttle.current_location == src)
 		return FALSE
 	var/obj/overmap/visitable/ship/torch/home = map_sectors["[z]"]
-	if(istype(home) && home.exterior_berth(src) && istype(shuttle, /datum/shuttle/autodock/overmap))
-		return home.berths_open() && clear_exterior(shuttle)
+	if(istype(home))
+		if(!home.accepts_arrival(shuttle, src))
+			return FALSE
+		if(istype(shuttle, /datum/shuttle/autodock/overmap) && home.exterior_berth(src))
+			return home.berths_open() && clear_exterior(shuttle)
 	var/obj/overmap/visitable/sector/site = map_sectors["[z]"]
 	if(istype(site) && site.away_level && (site.sector_flags & OVERMAP_SECTOR_IN_SPACE) && site.public_space_point(src) && istype(shuttle, /datum/shuttle/autodock/overmap))
 		return clear_exterior(shuttle)

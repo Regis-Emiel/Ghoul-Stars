@@ -96,6 +96,8 @@
 /area/template_noop)
 "al" = (
 /obj/structure/sign/medical1{
+	icon = 'icons/map_project/port/zygote.dmi';
+	icon_state = "hab_medical";
 	name = "medical sign";
 	pixel_y = 32
 	},
@@ -103,6 +105,8 @@
 /area/template_noop)
 "am" = (
 /obj/structure/sign/chemistry{
+	icon = 'icons/map_project/port/zygote.dmi';
+	icon_state = "hab_chemistry";
 	pixel_y = 32
 	},
 /turf/simulated/floor/zygote,
@@ -678,7 +682,7 @@
 /area/template_noop)
 "bv" = (
 /obj/structure/roller_bed{
-	pixel_x = 4;
+	pixel_x = -3;
 	pixel_y = 2
 	},
 /turf/simulated/floor/zygote,

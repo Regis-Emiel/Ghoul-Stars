@@ -167,17 +167,6 @@
 /obj/structure/sign/mechanicus,
 /turf/simulated/wall/warhammer/delta/techno,
 /area/city_laboratory)
-"ao" = (
-/obj/decal/cleanable/dirt,
-/obj/structure/table/steel{
-	color = "grey"
-	},
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "surgery2";
-	name = "grey ceramic flooring"
-	},
-/area/city_laboratory)
 "ap" = (
 /obj/structure/table/steel,
 /obj/floor_decal/delta{
@@ -374,23 +363,6 @@
 	icon = 'icons/map_project/port/delta_city.dmi';
 	icon_state = "medical1";
 	name = "Mechanicus medical equipment closet"
-	},
-/obj/floor_decal/delta{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "delta_tealsolid"
-	},
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "surgery2";
-	name = "grey ceramic flooring"
-	},
-/area/city_laboratory)
-"aF" = (
-/obj/structure/table/rack/delta{
-	icon = 'icons/obj/objects.dmi';
-	icon_state = "rack";
-	name = "rack"
 	},
 /obj/floor_decal/delta{
 	icon = 'icons/map_project/port/delta_city.dmi';
@@ -765,19 +737,6 @@
 	icon_state = "table2-idle";
 	name = "Operating Table"
 	},
-/obj/floor_decal/delta{
-	icon = 'icons/map_project/port/delta_city.dmi';
-	icon_state = "delta_tealsolid"
-	},
-/obj/decal/cleanable/dirt,
-/turf/simulated/floor/warhammer/delta{
-	icon = 'icons/turf/flooring/plating.dmi';
-	icon_state = "surgery2";
-	name = "grey ceramic flooring"
-	},
-/area/city_laboratory)
-"bc" = (
-/obj/structure/table/steel,
 /obj/floor_decal/delta{
 	icon = 'icons/map_project/port/delta_city.dmi';
 	icon_state = "delta_tealsolid"
@@ -1342,6 +1301,55 @@
 	name = "steel dark floor"
 	},
 /area/city_laboratory)
+"bP" = (
+/obj/structure/table/steel,
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_tealsolid"
+	},
+/obj/decal/cleanable/dirt,
+/obj/random/loot/seolite/equipment{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_laboratory)
+"aF" = (
+/obj/structure/table/rack/delta{
+	icon = 'icons/obj/objects.dmi';
+	icon_state = "rack";
+	name = "rack"
+	},
+/obj/floor_decal/delta{
+	icon = 'icons/map_project/port/delta_city.dmi';
+	icon_state = "delta_tealsolid"
+	},
+/obj/decal/cleanable/dirt,
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_laboratory)
+"bc" = (
+/obj/decal/cleanable/dirt,
+/obj/structure/table/steel{
+	color = "grey"
+	},
+/obj/random/medical{
+	pixel_x = 3;
+	pixel_y = 1
+	},
+/turf/simulated/floor/warhammer/delta{
+	icon = 'icons/turf/flooring/plating.dmi';
+	icon_state = "surgery2";
+	name = "grey ceramic flooring"
+	},
+/area/city_laboratory)
 
 (1,1,1) = {"
 aa
@@ -1366,7 +1374,6 @@ aa
 ab
 aa
 "}
-
 (2,1,1) = {"
 ab
 ab
@@ -1390,7 +1397,6 @@ ab
 ab
 ab
 "}
-
 (3,1,1) = {"
 aa
 ab
@@ -1414,7 +1420,6 @@ ae
 ab
 aa
 "}
-
 (4,1,1) = {"
 ab
 ab
@@ -1438,7 +1443,6 @@ ae
 ab
 ab
 "}
-
 (5,1,1) = {"
 aa
 ab
@@ -1462,7 +1466,6 @@ af
 an
 aa
 "}
-
 (6,1,1) = {"
 ab
 ab
@@ -1471,7 +1474,7 @@ ab
 ab
 ab
 ab
-ao
+bc
 aj
 aj
 ap
@@ -1486,7 +1489,6 @@ ab
 ab
 ab
 "}
-
 (7,1,1) = {"
 aa
 ab
@@ -1510,7 +1512,6 @@ av
 ab
 aa
 "}
-
 (8,1,1) = {"
 ab
 ab
@@ -1534,7 +1535,6 @@ av
 an
 ab
 "}
-
 (9,1,1) = {"
 aa
 ab
@@ -1558,7 +1558,6 @@ ab
 ab
 aa
 "}
-
 (10,1,1) = {"
 ab
 ab
@@ -1582,7 +1581,6 @@ ab
 ab
 ab
 "}
-
 (11,1,1) = {"
 aa
 ab
@@ -1606,7 +1604,6 @@ aM
 ab
 aa
 "}
-
 (12,1,1) = {"
 ab
 ab
@@ -1630,7 +1627,6 @@ aN
 ab
 ab
 "}
-
 (13,1,1) = {"
 aa
 ab
@@ -1654,7 +1650,6 @@ aQ
 aR
 aa
 "}
-
 (14,1,1) = {"
 ab
 ab
@@ -1678,7 +1673,6 @@ ab
 ab
 ab
 "}
-
 (15,1,1) = {"
 aa
 ab
@@ -1702,7 +1696,6 @@ ab
 aa
 ab
 "}
-
 (16,1,1) = {"
 ab
 ab
@@ -1726,7 +1719,6 @@ ab
 ab
 ab
 "}
-
 (17,1,1) = {"
 aa
 ab
@@ -1750,7 +1742,6 @@ ab
 aa
 ab
 "}
-
 (18,1,1) = {"
 ab
 ab
@@ -1774,7 +1765,6 @@ ab
 ab
 ab
 "}
-
 (19,1,1) = {"
 aa
 ab
@@ -1787,7 +1777,7 @@ ab
 ab
 ac
 ab
-bc
+bP
 bd
 be
 bf
@@ -1798,7 +1788,6 @@ ab
 aa
 ab
 "}
-
 (20,1,1) = {"
 ab
 ab
@@ -1822,7 +1811,6 @@ ab
 ab
 ab
 "}
-
 (21,1,1) = {"
 aa
 ab
@@ -1846,7 +1834,6 @@ aa
 ab
 aa
 "}
-
 (22,1,1) = {"
 ab
 ab
@@ -1870,7 +1857,6 @@ ab
 ab
 ab
 "}
-
 (23,1,1) = {"
 aa
 ab
@@ -1894,7 +1880,6 @@ aa
 ab
 aa
 "}
-
 (24,1,1) = {"
 ab
 ab
@@ -1918,7 +1903,6 @@ ab
 ab
 ab
 "}
-
 (25,1,1) = {"
 aa
 ab
@@ -1942,7 +1926,6 @@ aa
 ab
 aa
 "}
-
 (26,1,1) = {"
 ab
 ab
@@ -1966,7 +1949,6 @@ ab
 ab
 ab
 "}
-
 (27,1,1) = {"
 aa
 ab
@@ -1990,7 +1972,6 @@ aa
 ab
 aa
 "}
-
 (28,1,1) = {"
 ab
 ab
@@ -2014,7 +1995,6 @@ ab
 ab
 ab
 "}
-
 (29,1,1) = {"
 aa
 ab
@@ -2038,7 +2018,6 @@ aa
 ab
 aa
 "}
-
 (30,1,1) = {"
 ab
 ab
@@ -2062,7 +2041,6 @@ ab
 ab
 ab
 "}
-
 (31,1,1) = {"
 aa
 ab
@@ -2086,7 +2064,6 @@ ab
 aa
 ab
 "}
-
 (32,1,1) = {"
 ab
 ab

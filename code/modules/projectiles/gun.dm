@@ -100,6 +100,7 @@
 	var/list/burst_accuracy = list(0)
 	var/list/dispersion = list(0)
 	var/human_pistol_grip = FALSE
+	var/dual_wield_pistol = FALSE
 	var/oversized_grip = FALSE
 	var/requires_power_armour = FALSE
 	var/one_hand_penalty
@@ -201,6 +202,28 @@
 /obj/item/gun/energy/stunrevolver/human_pistol_grip = TRUE
 /obj/item/gun/energy/stunrevolver/rifle/human_pistol_grip = FALSE
 
+/obj/item/gun/projectile/pistol/dual_wield_pistol = TRUE
+/obj/item/gun/projectile/revolver/dual_wield_pistol = TRUE
+/obj/item/gun/projectile/revolver/capgun/dual_wield_pistol = FALSE
+/obj/item/gun/projectile/slugga/dual_wield_pistol = TRUE
+/obj/item/gun/projectile/automatic/machine_pistol/dual_wield_pistol = TRUE
+/obj/item/gun/projectile/automatic/machine_pistol/boscelot/dual_wield_pistol = FALSE
+/obj/item/gun/projectile/automatic/shuriken/pistol/dual_wield_pistol = TRUE
+/obj/item/gun/projectile/automatic/radcarbine/radpistol/dual_wield_pistol = TRUE
+/obj/item/gun/energy/lasgun/laspistol/dual_wield_pistol = TRUE
+/obj/item/gun/energy/lasgun/laspistol/digital/dual_wield_pistol = FALSE
+/obj/item/gun/energy/lasgun/laspistol/striker/dual_wield_pistol = FALSE
+/obj/item/gun/energy/plasma/pistol/dual_wield_pistol = TRUE
+/obj/item/gun/energy/pulse_rifle/pistol/dual_wield_pistol = TRUE
+/obj/item/gun/energy/xray/pistol/dual_wield_pistol = TRUE
+/obj/item/gun/energy/revolver/dual_wield_pistol = TRUE
+/obj/item/gun/energy/stunrevolver/dual_wield_pistol = TRUE
+/obj/item/gun/energy/stunrevolver/rifle/dual_wield_pistol = FALSE
+/obj/item/gun/energy/tau/pulsepistol/dual_wield_pistol = TRUE
+/obj/item/gun/energy/ionrifle/small/dual_wield_pistol = TRUE
+/obj/item/gun/energy/toxgun/dual_wield_pistol = TRUE
+/obj/item/gun/energy/phosphor/dual_wield_pistol = TRUE
+
 /obj/item/gun/proc/has_armour_support(mob/living/carbon/human/user)
 	if(!requires_power_armour || (istype(user) && user.power_armour))
 		return TRUE
@@ -265,7 +288,7 @@
 		PreFire(A,user,params) //They're using the new gun system, locate what they're aiming at.
 		return
 
-	Fire(A,user,params) //Otherwise, fire normally.
+	fire_on_click(A, user, params)
 
 
 /obj/item/gun/use_before(atom/target, mob/living/user, click_parameters)
@@ -291,18 +314,50 @@
 			if (suicide && user.zone_sel.selecting == BP_MOUTH && istype(user, /mob/living/carbon/human))
 				handle_suicide(user)
 			else
-				Fire(target, user, pointblank = TRUE)
+				fire_on_click(target, user, pointblank = TRUE)
 		return TRUE
 
 	// Point blank shooting
 	if (user.a_intent == I_HURT && !user.isEquipped(target))
 		if (safety()) // Pistol whip instead of unsafety+fire
 			return ..()
-		Fire(target, user, pointblank = TRUE)
+		fire_on_click(target, user, pointblank = TRUE)
 		return TRUE
 
 	return ..()
 
+
+/mob/living/carbon/human/var/dual_wielding = FALSE
+
+/mob/living/carbon/human/verb/toggle_dual_wielding()
+	set name = "Toggle Dual Wielding"
+	set category = "Equipment"
+	set desc = "Fire both pistols at once. Accuracy suffers heavily below Master Gun Lore and beyond seven tiles."
+	dual_wielding = !dual_wielding
+	to_chat(src, SPAN_NOTICE("Dual wielding [dual_wielding ? "enabled" : "disabled"]."))
+
+/mob/living/carbon/human/proc/dual_wield_miss_chance()
+	return gun_accuracy_skill() >= SKILL_MASTER ? 30 : 65
+
+/obj/item/gun/proc/fire_on_click(atom/target, mob/living/user, params, pointblank = FALSE)
+	var/mob/living/carbon/human/H = user
+	if(dual_wield_pistol && istype(H) && H.dual_wielding && H.get_active_hand() == src && target != H && !H.isEquipped(target))
+		var/obj/item/gun/other = H.get_inactive_hand()
+		if(istype(other) && other.dual_wield_pistol && other != src)
+			var/miss = H.dual_wield_miss_chance()
+			other.fire_offhand(target, H, params, pointblank, miss)
+			if(QDELETED(H) || QDELETED(src) || QDELETED(target) || H.get_active_hand() != src)
+				return
+			return Fire(target, H, params, pointblank, dual_miss = miss)
+	return Fire(target, user, params, pointblank)
+
+// Start both bursts on the same tick.
+/obj/item/gun/proc/fire_offhand(atom/target, mob/living/user, params, pointblank, miss)
+	set waitfor = FALSE
+	Fire(target, user, params, pointblank, dual_miss = miss)
+	var/obj/item/gun/projectile/ballistic = src
+	if(!pointblank && istype(ballistic) && !QDELETED(src) && !QDELETED(user))
+		ballistic.check_auto_eject(user)
 
 /obj/item/gun/dropped(mob/living/user)
 	if(weapon_light && light_range)
@@ -311,7 +366,7 @@
 	update_icon()
 	return ..()
 
-/obj/item/gun/proc/Fire(atom/target, mob/living/user, clickparams, pointblank=0, reflex=0)
+/obj/item/gun/proc/Fire(atom/target, mob/living/user, clickparams, pointblank=0, reflex=0, dual_miss = 0)
 	if(!user || !target || firing_burst || user.poise_interrupted()) return
 	if(user.daemon_restricts_weapons())
 		to_chat(user, SPAN_WARNING("You cannot fire guns in this form."))
@@ -369,6 +424,9 @@
 			break
 
 		process_accuracy(projectile, user, target, i, user.can_wield_item(src) && is_held_twohanded(user))
+		if(dual_miss && istype(projectile, /obj/item/projectile))
+			var/obj/item/projectile/shot = projectile
+			shot.dual_wield_miss = dual_miss
 
 		if(pointblank)
 			process_point_blank(projectile, user, target)

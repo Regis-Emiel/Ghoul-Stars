@@ -13,8 +13,9 @@
 	var/obj/machinery/artifact_scanpad/owned_scanner = null
 	var/last_process = 0
 	var/list/data = list("screen" = 1)
-/obj/machinery/artifact_harvester/New()
-	..()
+
+/obj/machinery/artifact_harvester/Initialize()
+	. = ..()
 	sync_with_pad()
 
 /obj/machinery/artifact_harvester/use_tool(obj/item/I, mob/living/user, list/click_params)

@@ -356,6 +356,44 @@
 			I.color = material.icon_colour
 		AddOverlays(I)
 
+/obj/structure/bed/chair/shuttle/charon
+	icon = 'icons/map_project/port/charon.dmi'
+	icon_state = "charon_seat"
+
+/obj/structure/bed/chair/shuttle/charon/on_update_icon()
+	ClearOverlays()
+	if(buckled_mob)
+		var/image/restraint = image(icon, "charon_restraint")
+		restraint.layer = ABOVE_HUMAN_LAYER
+		AddOverlays(restraint)
+
+/obj/structure/bed/chair/shuttle/charon/folding
+	name = "folding jump seat"
+	desc = "A harness seat hinged to the bulkhead."
+	obj_flags = 0
+	can_buckle = FALSE
+	icon = 'icons/map_project/port/guppy_seat.dmi'
+	icon_state = "folded"
+
+/obj/structure/bed/chair/shuttle/charon/folding/on_update_icon()
+	icon_state = can_buckle ? "charon_seat" : "folded"
+	..()
+
+/obj/structure/bed/chair/shuttle/charon/folding/rotate(mob/user)
+	return
+
+/obj/structure/bed/chair/shuttle/charon/folding/AltClick(mob/user)
+	if(buckled_mob || !CanPhysicallyInteract(user))
+		return FALSE
+	can_buckle = !can_buckle
+	update_icon()
+	return TRUE
+
+/obj/structure/bed/chair/shuttle/charon/folding/examine(mob/user, distance)
+	. = ..()
+	if(distance <= 1)
+		to_chat(user, SPAN_NOTICE("Alt-click to fold the seat [can_buckle ? "up" : "down"]."))
+
 /obj/structure/bed/chair/shuttle/blue/New(newloc, newmaterial = DEFAULT_FURNITURE_MATERIAL)
 	..(newloc,MATERIAL_STEEL,"blue")
 

@@ -3,7 +3,7 @@
 	ambience = list('sound/ambience/ambigen3.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambigen5.ogg','sound/ambience/ambigen6.ogg','sound/ambience/ambigen7.ogg','sound/ambience/ambigen8.ogg','sound/ambience/ambigen9.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen11.ogg','sound/ambience/ambigen12.ogg')
 
 /area/ship/scrap/crew
-	name = "Crew Compartements"
+	name = "Crew Compartments"
 	icon_state = "crew_quarters"
 
 /area/ship/scrap/crew/hallway/port
@@ -62,7 +62,7 @@
 	icon_state = "entry_1"
 
 /area/ship/scrap/fire
-	name = "Firefighting Equipment Comparment"
+	name = "Firefighting Equipment Compartment"
 	icon_state = "green"
 
 /area/ship/scrap/tcomms
@@ -125,7 +125,7 @@
 	icon_state = "engineering_supply"
 
 /area/ship/scrap/maintenance/atmos
-	name = "Atmospherics Comparment"
+	name = "Atmospherics Compartment"
 	icon_state = "atmos"
 	ambience = list('sound/ambience/ambigen3.ogg','sound/ambience/ambigen4.ogg','sound/ambience/ambigen5.ogg','sound/ambience/ambigen6.ogg','sound/ambience/ambigen7.ogg','sound/ambience/ambigen8.ogg','sound/ambience/ambigen9.ogg','sound/ambience/ambigen10.ogg','sound/ambience/ambigen11.ogg','sound/ambience/ambiatm1.ogg')
 	turfs_airless = TRUE

@@ -5,6 +5,7 @@
 	var/warmup_time = 0
 	var/moving_status = SHUTTLE_IDLE
 	var/jump_sequence = 0
+	var/requires_ion_drive = FALSE
 
 	var/list/shuttle_area //can be both single area type or a list of areas
 	var/obj/shuttle_landmark/current_location //This variable is type-abused initially: specify the landmark_tag, not the actual landmark.
@@ -89,7 +90,7 @@
 		if(sequence != jump_sequence || moving_status != SHUTTLE_WARMUP || QDELETED(destination))
 			return //someone cancelled the launch
 
-		var/ready = fuel_check()
+		var/ready = departure_check()
 		if(sequence != jump_sequence || moving_status != SHUTTLE_WARMUP)
 			return
 		if(!ready)
@@ -122,7 +123,7 @@
 		if(sequence != jump_sequence || moving_status != SHUTTLE_WARMUP || QDELETED(destination))
 			return	//someone cancelled the launch
 
-		var/ready = fuel_check()
+		var/ready = departure_check()
 		if(sequence != jump_sequence || moving_status != SHUTTLE_WARMUP)
 			return
 		if(!ready)
@@ -155,8 +156,20 @@
 /datum/shuttle/proc/recover_from_transit(obj/shuttle_landmark/start_location)
 	return attempt_move(start_location)
 
-/datum/shuttle/proc/fuel_check()
-	return 1 //fuel check should always pass in non-overmap shuttles (they have magic engines)
+/datum/shuttle/proc/ion_burn(preview = FALSE, list/drives = ship_engines)
+	var/fired = FALSE
+	for(var/datum/ship_engine/ion/engine in drives)
+		var/obj/machinery/ion_engine/drive = engine.thruster
+		if(QDELETED(drive) || !(get_area(drive) in shuttle_area) || drive.get_thrust() <= 0)
+			continue
+		if(preview)
+			return TRUE
+		if(drive.burn())
+			fired = TRUE
+	return fired
+
+/datum/shuttle/proc/departure_check()
+	return !requires_ion_drive || ion_burn()
 
 /*****************
 * Shuttle Moved Handling * (Observer Pattern Implementation: Shuttle Moved)

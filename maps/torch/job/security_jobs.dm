@@ -54,10 +54,19 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 10
+	title_training = list(
+		"Krieg Captain" = list("Attributes" = 16, "Combat" = 14, "Skills" = 20, SKILL_WILLPOWER = 16, SKILL_GUNS = 16, SKILL_COMBAT = 16),
+		"Valhallan Captain" = list("Attributes" = 20, "Combat" = 16, "Skills" = 22, SKILL_WILLPOWER = 14, SKILL_GUNS = 17),
+		"Catachan Sergeant" = list("Attributes" = 12, "Combat" = 10, "Skills" = 20, SKILL_WILLPOWER = 10, SKILL_GUNS = 16, SKILL_COMBAT = 16),
+		"Maccabian Sergeant" = list("Attributes" = 26, "Combat" = 20, "Skills" = 24, SKILL_STRENGTH = 12, SKILL_VIGOR = 12, SKILL_WILLPOWER = 16, SKILL_GUNS = 14)
+	)
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 20
 	min_skill = list(SKILL_STRENGTH = SKILL_EXPERIENCED,
+					SKILL_DEXTERITY = SKILL_EXPERIENCED,
 					SKILL_WILLPOWER = SKILL_EXPERIENCED,
-					SKILL_VIGOR = SKILL_MASTER,
+					SKILL_VIGOR = SKILL_EXPERIENCED,
 					SKILL_COMBAT = SKILL_EXPERIENCED,
 					SKILL_GUNS = SKILL_MASTER,
 				)
@@ -124,10 +133,13 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 9
+	attribute_points = 20
+	combat_points = 16
+	skill_points = 20
 	min_skill = list(SKILL_STRENGTH = SKILL_EXPERIENCED,
-					SKILL_WILLPOWER = SKILL_TRAINED,
-					SKILL_VIGOR = SKILL_EXPERIENCED,
+					SKILL_DEXTERITY = SKILL_EXPERIENCED,
+					SKILL_WILLPOWER = SKILL_EXPERIENCED,
+					SKILL_VIGOR = SKILL_TRAINED + 0.5,
 					SKILL_COMBAT = SKILL_EXPERIENCED,
 					SKILL_GUNS = SKILL_EXPERIENCED,
 					SKILL_FORENSICS = SKILL_MASTER,
@@ -196,9 +208,13 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 7
+	attribute_points = 24
+	combat_points = 16
+	skill_points = 18
+	training_specialties = list(SKILL_FORENSICS)
 	min_skill = list(SKILL_STRENGTH = SKILL_EXPERIENCED,
-					SKILL_VIGOR = SKILL_EXPERIENCED,
+					SKILL_DEXTERITY = SKILL_EXPERIENCED,
+					SKILL_VIGOR = SKILL_TRAINED + 0.5,
 					SKILL_COMBAT = SKILL_EXPERIENCED,
 					SKILL_GUNS = SKILL_EXPERIENCED,
 					SKILL_FORENSICS = SKILL_EXPERIENCED,
@@ -276,10 +292,19 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 7
+	title_training = list(
+		"Krieg Guardsman" = list("Attributes" = 16, "Combat" = 14, "Skills" = 16, SKILL_WILLPOWER = 14, SKILL_GUNS = 16, SKILL_COMBAT = 16),
+		"Valhallan Guardsman" = list("Attributes" = 20, "Combat" = 16, "Skills" = 18, SKILL_WILLPOWER = 12, SKILL_GUNS = 17),
+		"Catachan Guardsman" = list("Attributes" = 12, "Combat" = 10, "Skills" = 16, SKILL_WILLPOWER = 10, SKILL_GUNS = 16, SKILL_COMBAT = 16),
+		"Maccabian Guardsman" = list("Attributes" = 26, "Combat" = 20, "Skills" = 20, SKILL_STRENGTH = 12, SKILL_VIGOR = 12, SKILL_WILLPOWER = 14, SKILL_GUNS = 14)
+	)
+	attribute_points = 24
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(SKILL_STRENGTH = SKILL_EXPERIENCED,
+					SKILL_DEXTERITY = SKILL_EXPERIENCED,
 					SKILL_WILLPOWER = SKILL_TRAINED,
-					SKILL_VIGOR = SKILL_MASTER,
+					SKILL_VIGOR = SKILL_EXPERIENCED,
 					SKILL_COMBAT = SKILL_EXPERIENCED,
 					SKILL_GUNS = SKILL_MASTER,
 				)
@@ -328,9 +353,9 @@
 /datum/job/guardsman/proc/specialities(regiment_title)
 	switch(regiment_title)
 		if("Cadian Guardsman")
-			return list("Assault Trooper", "Sniper", "Heavy Trooper")
+			return list("Assault Trooper", "Sniper", "Heavy Trooper", "Missile Specialist")
 		if("Valhallan Guardsman")
-			return list("Winter Soldier", "Scout Trooper", "Sniper")
+			return list("Winter Soldier", "Scout Trooper", "Sniper", "Missile Specialist")
 		if("Maccabian Guardsman")
 			return list("Jannisary", "Shock Assault")
 		if("Catachan Guardsman")
@@ -378,9 +403,11 @@
 		regiment = "Valhallan Ice Warriors"
 		suit = /obj/item/clothing/suit/armor/grim/valhallan
 		helmet = /obj/item/clothing/head/helmet/guardcap/valushanka
-		belt_item = /obj/item/storage/belt/holster/security
+		belt_item = /obj/item/storage/belt/holster/security/guard/leather
 		secondary = /obj/item/gun/energy/lasgun/laspistol/militarum
 		switch(choice)
+			if("Missile Specialist")
+				primary = /obj/item/gun/launcher/rocket/krak
 			if("Winter Soldier")
 				primary = /obj/item/gun/projectile/automatic/autogun/valhalla
 				belt_item = /obj/item/material/twohanded/ravenor/chainsword/guard
@@ -453,6 +480,8 @@
 		helmet = /obj/item/clothing/head/helmet/flak
 		secondary = /obj/item/gun/energy/lasgun/laspistol/militarum
 		switch(choice)
+			if("Missile Specialist")
+				primary = /obj/item/gun/launcher/rocket/krak
 			if("Assault Trooper")
 				primary = /obj/item/gun/energy/lasgun/kantrael
 				secondary = /obj/item/gun/energy/lasgun/laspistol/hellpistol
@@ -470,6 +499,8 @@
 	else
 		return FALSE
 
+	if(choice == "Missile Specialist")
+		supplies = list(/obj/item/ammo_casing/rocket/krak = 3, /obj/item/cell/device/high/laspack = 1)
 	if(choice == "Sniper" && (valhallan || regiment_title == title))
 		if(!(cloak_colour in cloak_colours))
 			return FALSE
@@ -519,6 +550,8 @@
 	var/pain_level = TRAIT_LEVEL_MODERATE
 	switch(current_title)
 		if("Catachan Guardsman", "Catachan Sergeant")
+			if(current_title == "Catachan Sergeant")
+				H.GrantTrait(/singleton/trait/general/jungle_veteran, TRAIT_LEVEL_EXISTS, type)
 			return apply_catachan_training(H)
 		if("Cadian Guardsman", "Cadian Captain")
 			H.GrantTrait(/singleton/trait/general/steady, TRAIT_LEVEL_MODERATE, type)

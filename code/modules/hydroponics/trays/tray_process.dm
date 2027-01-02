@@ -1,3 +1,6 @@
+/obj/machinery/portable_atmospherics/hydroponics/proc/is_cultivated_crop()
+	return seed && !seed.product_type && !istype(src, /obj/machinery/portable_atmospherics/hydroponics/soil/invisible)
+
 /obj/machinery/portable_atmospherics/hydroponics/Process()
 
 	// Handle nearby smoke if any.
@@ -39,9 +42,19 @@
 			update_icon() //Harvesting would fail to set alert icons properly.
 		return
 
+	if(istype(src, /obj/machinery/portable_atmospherics/hydroponics/soil) && !closed_system && waterlevel < 100 && isturf(loc))
+		var/turf/plot = loc
+		if(plot.weather_exposed())
+			var/obj/overmap/visitable/sector/exoplanet/planet = planet_for_level(z)
+			var/datum/surface_weather/rain = planet?.weather
+			if(rain?.rainfall && rain.strength)
+				waterlevel = min(100, waterlevel + 3 * rain.strength)
+
 	// Advance plant age.
 	var/cur_stage = get_overlay_stage()
-	if(prob(30))
+	var/crop = is_cultivated_crop()
+	var/can_grow = !crop || ((!seed.get_trait(TRAIT_REQUIRES_WATER) || waterlevel >= 10) && (!seed.get_trait(TRAIT_REQUIRES_NUTRIENTS) || nutrilevel >= 2))
+	if(can_grow && prob(30))
 		age += 1 * HYDRO_SPEED_MULTIPLIER
 		if(get_overlay_stage() != cur_stage)
 			needs_icon_update |= 1
@@ -122,8 +135,11 @@
 	check_health(0)
 
 	// If enough time (in cycles, not ticks) has passed since the plant was harvested, we're ready to harvest again.
-	if((age > seed.get_trait(TRAIT_MATURATION)) && \
-	 ((age - lastproduce) > seed.get_trait(TRAIT_PRODUCTION)) && \
+	var/interval = seed.get_trait(TRAIT_PRODUCTION)
+	if(crop && lastproduce)
+		interval = max(interval, 3)
+	if(can_grow && (age > seed.get_trait(TRAIT_MATURATION)) && \
+	 ((age - lastproduce) > interval) && \
 	 (!harvest && !dead))
 		harvest = 1
 		lastproduce = age

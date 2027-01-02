@@ -5,7 +5,6 @@
 	current_location = "nav_icgnv_hound_start"
 	dock_target = "icgnv_hound_shuttle"
 	range = 2
-	fuel_consumption = 0
 	ceiling_type = /turf/simulated/floor/shuttle_ceiling
 	flags = SHUTTLE_FLAGS_PROCESS
 	defer_initialisation = TRUE

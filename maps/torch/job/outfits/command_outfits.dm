@@ -41,7 +41,7 @@
 	glasses = /obj/item/clothing/glasses/eyepatch/hud/medical
 	uniform = /obj/item/clothing/under/voidofficer
 	gloves = /obj/item/clothing/gloves/thick/duty
-	l_ear = /obj/item/device/radio/headset/headset_com
+	l_ear = /obj/item/device/radio/headset/bridgeofficer
 	head = /obj/item/clothing/head/helmet/pilgrimcap/officer
 	shoes = /obj/item/clothing/shoes/jackboots/noble
 	id_types = list(/obj/item/card/id/torch/silver/bridge)
@@ -66,7 +66,7 @@
 	backpack_contents = list(/obj/item/pen/fancy/quill = 1, /obj/item/material/twohanded/ravenor/knife/trench = 1, /obj/item/gun/projectile/pistol/slug/old = 1, /obj/item/ammo_magazine/kroot = 4)
 
 /singleton/hierarchy/outfit/job/torch/crew/ogryn
-	name = OUTFIT_JOB_NAME("Ogryn Bodyguard")
+	name = OUTFIT_JOB_NAME("Ogryn Guard")
 	flags = OUTFIT_FLAGS_JOB_DEFAULT & ~OUTFIT_HAS_BACKPACK
 	uniform = /obj/item/clothing/under/ogryn/jumpsuit
 	suit = /obj/item/clothing/suit/armor/ogryn/bouncer
@@ -124,7 +124,7 @@
 	head = /obj/item/clothing/head/helmet/flak/carapace
 	mask = /obj/item/clothing/mask/gas/half/cadianrespirator
 	glasses = /obj/item/clothing/glasses/cadiangoggles/elite
-	belt = /obj/item/storage/belt/holster/security
+	belt = /obj/item/storage/belt/holster/security/guard
 	suit = /obj/item/clothing/suit/armor/grim/cadian/officer
 	shoes = /obj/item/clothing/shoes/jackboots/cadian
 	uniform = /obj/item/clothing/under/cadian_uniform
@@ -144,7 +144,7 @@
 	head = /obj/item/clothing/head/helmet/guardcap/valushanka
 	mask = /obj/item/clothing/mask/gas/explorer
 	glasses = /obj/item/clothing/glasses/cadiangoggles/elite
-	belt = /obj/item/storage/belt/holster/security
+	belt = /obj/item/storage/belt/holster/security/guard/leather
 	suit = /obj/item/clothing/suit/armor/grim/valhallan/officer
 	shoes = /obj/item/clothing/shoes/jackboots/cadian
 	uniform = /obj/item/clothing/under/rank/valhallan_uniform
@@ -164,7 +164,7 @@
 	head = /obj/item/clothing/head/helmet/flak/krieg/officer
 	mask = /obj/item/clothing/mask/gas/krieg
 	glasses = /obj/item/clothing/glasses/night
-	belt = /obj/item/storage/belt/holster/security
+	belt = /obj/item/storage/belt/holster/security/guard/leather
 	suit = /obj/item/clothing/suit/armor/grim/krieger/officer
 	shoes = /obj/item/clothing/shoes/jackboots/cadian
 	uniform = /obj/item/clothing/under/rank/krieg_uniform

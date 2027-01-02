@@ -347,12 +347,8 @@
 /turf/simulated/floor/plating,
 /area/miningstation/hangar)
 "aX" = (
-/obj/machinery/atmospherics/unary/engine,
+/obj/machinery/ion_engine/hull,
 /turf/simulated/floor/plating,
-/area/miningstation/fix)
-"aY" = (
-/obj/structure/fuel_port,
-/turf/simulated/wall/titanium,
 /area/miningstation/fix)
 "bb" = (
 /obj/floor_decal/industrial/warning{
@@ -13828,7 +13824,7 @@ aa
 aa
 aa
 cr
-aY
+fD
 aS
 da
 fD

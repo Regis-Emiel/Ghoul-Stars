@@ -3,3 +3,21 @@
 #SPECIFYING AN INVALID MAP WILL RESULT IN RUNTIMES ON GAME START
 
 #maps/random_ruins/away_sites/example.dmm
+
+maps/away/errant_pisces/errant_pisces.dmm
+maps/away/abandoned_hotel/abandoned_hotel-1.dmm
+maps/away/abandoned_hotel/abandoned_hotel-2.dmm
+maps/away/derelict/derelict-station.dmm
+maps/away/casino/casino.dmm
+maps/away/scavver/scavver_gantry-1.dmm
+maps/away/scavver/scavver_gantry-2.dmm
+maps/away/lost_supply_base/lost_supply_base.dmm
+maps/away/smugglers/smugglers.dmm
+maps/away/magshield/magshield.dmm
+maps/away/mobius_rift/mobius_rift.dmm
+maps/away/lar_maria/lar_maria-1.dmm
+maps/away/lar_maria/lar_maria-2.dmm
+maps/away/miningstation/miningstation.dmm
+maps/away/mining/mining-asteroid.dmm
+maps/away/mining/mining-orb.dmm
+maps/away/mininghome/mininghome.dmm

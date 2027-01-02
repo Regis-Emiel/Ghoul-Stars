@@ -21,7 +21,6 @@
 	var/turf/infestation_start
 	var/datum/submap/infested_site
 	var/spawn_area
-	var/excluded_job
 	var/site_hybrid_chance = 50
 
 /datum/game_mode/genestealer/demeter
@@ -33,7 +32,6 @@
 	required_playable_sites = list(/singleton/submap_archetype/derelict/demeter)
 	playable_budget_cost = 5
 	spawn_area = /area/ship/scrap
-	excluded_job = "Kasrkin"
 	site_hybrid_chance = 100
 
 /datum/game_mode/genestealer/New()
@@ -59,13 +57,7 @@
 			break
 	if(!infested_site)
 		return "Missing the infestation site."
-	var/slots = infested_site.playable_slot_count()
-	if(excluded_job)
-		var/datum/job/submap/job = infested_site.jobs[excluded_job]
-		if(!job)
-			return "Missing the excluded infestation job."
-		slots -= job.total_positions
-	if(slots + 1 != playable_budget_cost)
+	if(infested_site.playable_slot_count() + 1 != playable_budget_cost)
 		return "The infestation roster does not match its budget."
 	for(var/obj/landmark/genestealer/marker in landmarks_list)
 		if(marker.z == infested_site.associated_z && istype(get_area(marker), spawn_area))
@@ -101,9 +93,6 @@
 	antag_templates = null
 
 /datum/game_mode/genestealer/spawn_special_characters()
-	// Only change the loaded roster once the mode is committed.
-	if(excluded_job)
-		infested_site.jobs -= excluded_job
 	var/mob/new_player/lobby = purestrain?.current
 	if(!istype(lobby) || !lobby.client)
 		if(istype(lobby))

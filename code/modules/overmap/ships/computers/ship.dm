@@ -9,6 +9,11 @@ somewhere on that shuttle. Subtypes of these can be then used to perform ship ov
 	var/list/viewers // Weakrefs to mobs in direct-view mode.
 	var/extra_view = 0 // how much the view is increased by when the mob is in overmap mode.
 
+/obj/machinery/computer/ship/damage_health(damage, damage_type, damage_flags, severity, skip_can_damage_check)
+	if(damage_flags & (DAMAGE_FLAG_BULLET | DAMAGE_FLAG_LASER))
+		damage *= 0.25
+	return ..()
+
 // A late init operation called in SSshuttle, used to attach the thing to the right ship.
 /obj/machinery/computer/ship/proc/attempt_hook_up(obj/overmap/visitable/ship/sector)
 	if(!istype(sector))

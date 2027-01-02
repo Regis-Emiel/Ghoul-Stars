@@ -229,6 +229,7 @@
 		result.nutriment_desc[hint] = source.nutriment_desc[hint]
 	result.combined_names = source.combined_names?.Copy()
 	result.cooked_with = source.cooked_with?.Copy()
+	result.meal_duration = source.meal_duration
 	LAZYADD(result.cooked_with, cook_mode)
 	result.set_cooked_nutrition(cooking_nutrition(cooking_score))
 	modify_result_appearance(result, source, flags)
@@ -432,10 +433,10 @@
 			"color" = null,
 			"flags" = COOKER_STRIP_RAW
 		),
-		"Turnover" = list(
+		"Hand pie" = list(
 			"type" = /obj/item/reagent_containers/food/snacks/variable/pocket,
-			"suffix" = "turnover",
-			"desc" = "made into a turnover",
+			"suffix" = "hand pie",
+			"desc" = "made into a hand pie",
 			"color" = null,
 			"flags" = COOKER_STRIP_RAW
 		),
@@ -446,10 +447,10 @@
 			"color" = null,
 			"flags" = COOKER_STRIP_RAW
 		),
-		"Waffles" = list(
+		"Griddle cakes" = list(
 			"type" = /obj/item/reagent_containers/food/snacks/variable/waffles,
-			"suffix" = "waffles",
-			"desc" = "made into waffles",
+			"suffix" = "griddle cakes",
+			"desc" = "made into griddle cakes",
 			"color" = null,
 			"flags" = COOKER_STRIP_RAW
 		),
@@ -467,10 +468,10 @@
 			"color" = null,
 			"flags" = COOKER_STRIP_RAW
 		),
-		"Donut" = list(
-			"type" = /obj/item/reagent_containers/food/snacks/donut/variable,
-			"suffix" = "donut",
-			"desc" = "made into a donut",
+		"Filled bun" = list(
+			"type" = /obj/item/reagent_containers/food/snacks/variable/filled_bun,
+			"suffix" = "bun",
+			"desc" = "made into a filled bun",
 			"color" = null,
 			"flags" = COOKER_STRIP_RAW
 		)
@@ -537,9 +538,10 @@
 
 
 /obj/item/reagent_containers/food/snacks/sliceable/variable/pizza
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pizza"
 	name = "pizza"
 	desc = "A tasty oven pizza meant to be shared."
-	icon_state = "pizza"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/variable/pizza
 	slices_num = 6
 	nutriment_amt = 15
@@ -547,58 +549,65 @@
 
 
 /obj/item/reagent_containers/food/snacks/slice/variable/pizza
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "pizza_slice"
 	name = "pizza slice"
 	desc = "A tasty slice of pizza."
-	icon_state = "pizza_slice"
 	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/variable/pizza
 
 
 /obj/item/reagent_containers/food/snacks/sliceable/variable/bread
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "loaf"
 	name = "bread"
 	desc = "Tasty bread."
-	icon_state = "breadcustom"
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/variable/bread
 	nutriment_amt = 6
 	nutriment_desc = list("bread" = 6)
 
 /obj/item/reagent_containers/food/snacks/slice/variable/bread
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "loaf_slice"
 	name = "bread slice"
 	desc = "A tasty slice of bread."
-	icon_state = "breadcustom_slice"
 	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/variable/bread
 
 
 /obj/item/reagent_containers/food/snacks/variable/pie
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "meatpie"
 	name = "pie"
 	desc = "Tasty pie."
-	icon_state = "piecustom"
 	nutriment_amt = 4
 	nutriment_desc = list("pie" = 4)
 
 
 /obj/item/reagent_containers/food/snacks/sliceable/variable/cake
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cheesecake"
 	name = "cake"
-	desc = "A popular band."
-	icon_state = "cakecustom"
+	desc = "A round cake with icing."
 	slice_path = /obj/item/reagent_containers/food/snacks/slice/variable/cake
 	nutriment_amt = 15
 	nutriment_desc = list("cake" = 8, "sweetness" = 7)
 
 
 /obj/item/reagent_containers/food/snacks/slice/variable/cake
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cheesecake_slice"
 	name = "cake slice"
 	desc = "A tasty slice of cake."
-	icon_state = "cakecustom_slice"
 	whole_path = /obj/item/reagent_containers/food/snacks/sliceable/variable/cake
 	trash = /obj/item/trash/plate
 
 
 /obj/item/reagent_containers/food/snacks/variable/pocket
-	name = "hot pocket"
-	desc = "You wanna put a bangin- oh, nevermind."
-	icon_state = "donk"
+	name = "hand pie"
+	desc = "A folded pastry."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "handpie"
 	nutriment_amt = 2
-	nutriment_desc = list("heartiness" = 1,"dough" = 2)
+	nutriment_desc = list("dough" = 2)
 
 
 /obj/item/reagent_containers/food/snacks/variable/kebab
@@ -610,19 +619,21 @@
 
 
 /obj/item/reagent_containers/food/snacks/variable/waffles
-	name = "waffles"
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "griddlecakeapple"
+	name = "griddle cakes"
 	desc = "Made with love."
-	icon_state = "waffles"
 	gender = PLURAL
 	nutriment_amt = 4
-	nutriment_desc = list("waffle" = 4)
-	trash = /obj/item/trash/waffles
+	nutriment_desc = list("griddle cake" = 4)
+	trash = /obj/item/trash/plate
 
 
 /obj/item/reagent_containers/food/snacks/variable/pancakes
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "griddlecake"
 	name = "pancakes"
-	desc = "How does an oven make pancakes?"
-	icon_state = "pancakescustom"
+	desc = "A stack of pancakes."
 	gender = PLURAL
 	nutriment_amt = 4
 	nutriment_desc = list("pancake" = 4)
@@ -630,20 +641,21 @@
 
 
 /obj/item/reagent_containers/food/snacks/variable/cookie
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "cookie"
 	name = "cookie"
 	desc = "Sugar snap!"
-	icon_state = "cookie"
 	nutriment_amt = 3
 	nutriment_desc = list("sweetness" = 1, "cookie" = 2)
 
 
-/obj/item/reagent_containers/food/snacks/donut/variable
-	name = "donut"
-	desc = "Donut eat this!"
-	icon = 'icons/obj/food/food_custom.dmi'
-	icon_state = "donut"
+/obj/item/reagent_containers/food/snacks/variable/filled_bun
+	name = "filled bun"
+	desc = "A small bun with a filling."
+	icon = 'icons/map_project/port/vanderlin_food.dmi'
+	icon_state = "bun"
 	nutriment_amt = 2
-	nutriment_desc = list("donut" = 2)
+	nutriment_desc = list("dough" = 2)
 
 
 /obj/item/reagent_containers/food/snacks/variable/jawbreaker
@@ -731,6 +743,7 @@
 			result.nutriment_desc[hint] = source.nutriment_desc[hint]
 		result.combined_names = source.combined_names?.Copy()
 		result.cooked_with = source.cooked_with?.Copy()
+		result.meal_duration = source.meal_duration
 		result.icon = source.icon
 		result.icon_state = source.icon_state
 		result.color = source.color
@@ -786,6 +799,7 @@
 		if (reagents.maximum_volume < volume)
 			reagents.maximum_volume = volume
 		other.reagents.trans_to(src, volume)
+	meal_duration = max(meal_duration, other.meal_duration)
 	for (var/hint in other.nutriment_desc)
 		if (!nutriment_desc[hint])
 			nutriment_desc[hint] = 0

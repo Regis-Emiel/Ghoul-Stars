@@ -1,3 +1,7 @@
+/obj/item/stock_parts/circuitboard/planetary_traffic
+	name = "circuit board (planetary traffic console)"
+	build_path = /obj/machinery/computer/planetary_traffic
+
 /obj/machinery/computer/planetary_traffic
 	name = "planetary traffic console"
 	desc = "A passive display of vessels approaching the planet."

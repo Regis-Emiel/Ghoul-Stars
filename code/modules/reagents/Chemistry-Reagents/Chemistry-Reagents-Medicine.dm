@@ -138,7 +138,7 @@
 	if (GAS_OXYGEN in M.species.poison_types)
 		M.adjustToxLoss(removed * 6)
 	else if (!IS_METABOLICALLY_INERT(M))
-		M.add_chemical_effect(CE_OXYGENATED, 1)
+		M.add_up_to_chemical_effect(CE_DEXALIN, 0.15)
 	holder.remove_reagent(/datum/reagent/lexorin, 2 * removed)
 
 /datum/reagent/dexalinp
@@ -157,7 +157,7 @@
 	if (GAS_OXYGEN in M.species.poison_types)
 		M.adjustToxLoss(removed * 9)
 	else if (!IS_METABOLICALLY_INERT(M))
-		M.add_chemical_effect(CE_OXYGENATED, 2)
+		M.add_up_to_chemical_effect(CE_DEXALIN, 0.25)
 	holder.remove_reagent(/datum/reagent/lexorin, 3 * removed)
 
 /datum/reagent/tricordrazine
@@ -359,7 +359,7 @@
 	ingest_met = 0.02
 	flags = IGNORE_MOB_SIZE
 	value = 3.1
-	var/pain_power = 80 //magnitide of painkilling effect
+	var/pain_power = 50
 	var/effective_dose = 0.5 //how many units it need to process to reach max power
 
 /datum/reagent/tramadol/affect_blood(mob/living/carbon/M, removed)
@@ -417,7 +417,7 @@
 	color = "#800080"
 	scannable = 1
 	overdose = 20
-	pain_power = 200
+	pain_power = 110
 	effective_dose = 2
 
 /datum/reagent/deletrathol
@@ -433,7 +433,7 @@
 	flags = IGNORE_MOB_SIZE
 
 /datum/reagent/deletrathol/affect_blood(mob/living/carbon/human/H, removed)
-	H.add_chemical_effect(CE_PAINKILLER, 80)
+	H.add_chemical_effect(CE_PAINKILLER, 65)
 	H.add_chemical_effect(CE_SLOWDOWN, 1)
 	H.make_dizzy(2)
 	if(prob(75))
@@ -490,7 +490,7 @@
 /datum/reagent/alkysine
 	is_medicine = TRUE
 	name = "Alkysine"
-	description = "Alkysine is a drug used to lessen the damage to neurological tissue after a injury. Can aid in healing brain tissue."
+	description = "Alkysine aids recovery from minor brain injuries."
 	taste_description = "bitterness"
 	reagent_state = LIQUID
 	color = "#ffff66"
@@ -523,7 +523,7 @@
 	value = 4.2
 
 /datum/reagent/imidazoline/affect_blood(mob/living/carbon/M, removed)
-	M.eye_blurry = max(M.eye_blurry - 5, 0)
+	M.recover_blur(5)
 	M.eye_blind = max(M.eye_blind - 5, 0)
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
@@ -1040,7 +1040,7 @@
 		return
 
 	if(M.chem_doses[type] < 0.2)	//not that effective after initial rush
-		M.add_chemical_effect(CE_PAINKILLER, min(30*volume, 80))
+		M.add_chemical_effect(CE_PAINKILLER, min(30*volume, 40))
 		M.add_chemical_effect(CE_PULSE, 1)
 	else if(M.chem_doses[type] < 1)
 		M.add_chemical_effect(CE_PAINKILLER, min(10*volume, 20))

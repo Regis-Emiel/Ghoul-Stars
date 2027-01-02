@@ -39,6 +39,7 @@
 	amplification_limit = PSI_RANK_ALPHA
 
 /obj/item/clothing/head/helmet/space/psi_amp/lesser
+	min_pressure_protection = null
 	name = "psionic amplifier"
 	default_quality = QUALITY_AVERAGE
 	desc = "A crown constructed from highly Psy-reactive materials, this is used by low-ranking Psykers to boost their abilities, at minor cost to their sanity."

@@ -18,20 +18,23 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 12
+	attribute_points = 20
+	combat_points = 8
+	skill_points = 28
 	min_skill = list(
-		SKILL_STRENGTH = SKILL_EXPERIENCED,
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_COOKING = SKILL_BASIC,
+		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_TRAINED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
 		SKILL_FORENSICS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_MASTER,
 		SKILL_DEVICES = SKILL_MASTER,
 		SKILL_PILOT = SKILL_EXPERIENCED,
 		SKILL_COMPUTER = SKILL_MASTER,
 		SKILL_CONSTRUCTION = SKILL_MASTER,
 		SKILL_ELECTRICAL = SKILL_MASTER,
-		SKILL_ATMOS = SKILL_MASTER,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
@@ -40,22 +43,20 @@
 
 	max_skill = list(	SKILL_MEDICAL = SKILL_EXPERIENCED,
 						SKILL_DEVICES = SKILL_MAX,
-						SKILL_SCIENCE = SKILL_MAX,
 						SKILL_COMPUTER = SKILL_MAX,
 						SKILL_ELECTRICAL = SKILL_MAX,
 						SKILL_CONSTRUCTION = SKILL_MAX,
-						SKILL_VIGOR = SKILL_EXPERIENCED,
+						SKILL_STRENGTH = SKILL_MASTER,
 						SKILL_ANATOMY = SKILL_EXPERIENCED,
-						SKILL_GUNS = SKILL_PRIMARIS,
+						SKILL_GUNS = SKILL_MASTER,
 						SKILL_FORENSICS = SKILL_EXPERIENCED,
 						SKILL_COMBAT = SKILL_LEGEND,
 						SKILL_ENGINES = SKILL_MAX,
-						SKILL_ATMOS = SKILL_MAX,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_CHEMISTRY = SKILL_MASTER)
 
 	access = list(
-		access_dauntless, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
+		access_dauntless, access_guppy, access_guppy_helm, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
 		access_medical_command, access_magos, access_bridge)
 
 	software_on_spawn = list(/datum/computer_file/program/comm,
@@ -113,16 +114,25 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 10
+	title_training = list(
+		"Lexmechanic" = list("Attributes" = 16, SKILL_WILLPOWER = 16),
+		"Genetor" = list("Attributes" = 14, SKILL_DEXTERITY = 16),
+		"Chymist" = list("Attributes" = 14, SKILL_DEXTERITY = 16)
+	)
+	attribute_points = 20
+	combat_points = 8
+	skill_points = 26
+	training_specialties = list(SKILL_DEVICES, SKILL_CONSTRUCTION, SKILL_ELECTRICAL, SKILL_ENGINES)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_COOKING = SKILL_BASIC,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_MASTER,
 		SKILL_COMPUTER = SKILL_MASTER,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_EXPERIENCED,
 		SKILL_CHEMISTRY = SKILL_EXPERIENCED,
 		SKILL_ANATOMY = SKILL_EXPERIENCED,
@@ -131,22 +141,19 @@
 
 	max_skill = list(	SKILL_MEDICAL = SKILL_EXPERIENCED,
 						SKILL_DEVICES = SKILL_MAX,
-						SKILL_SCIENCE = SKILL_MAX,
 						SKILL_COMPUTER = SKILL_MAX,
 						SKILL_ELECTRICAL = SKILL_MAX,
 						SKILL_CONSTRUCTION = SKILL_MAX,
-						SKILL_VIGOR = SKILL_EXPERIENCED,
 						SKILL_ANATOMY = SKILL_EXPERIENCED,
 						SKILL_GUNS = SKILL_MASTER,
 						SKILL_FORENSICS = SKILL_EXPERIENCED,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MAX,
-						SKILL_ATMOS = SKILL_MAX,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_CHEMISTRY = SKILL_MASTER)
 
 	access = list(
-		access_dauntless, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
+		access_dauntless, access_guppy, access_guppy_helm, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
 		access_medical_command, access_bridge)
 
 	software_on_spawn = list(/datum/computer_file/program/power_monitor,
@@ -199,17 +206,25 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 9
+	title_training = list(
+		"Fabricator" = list("Attributes" = 16, SKILL_STRENGTH = 12),
+		"Artificer" = list("Attributes" = 14, SKILL_DEXTERITY = 16)
+	)
+	attribute_points = 20
+	combat_points = 8
+	skill_points = 28
+	training_specialties = list(SKILL_COMPUTER, SKILL_CONSTRUCTION, SKILL_ENGINES, SKILL_DEVICES)
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
+		SKILL_WILLPOWER = SKILL_EXPERIENCED,
+		SKILL_COOKING = SKILL_BASIC,
 		SKILL_STRENGTH = SKILL_TRAINED,
 		SKILL_EVA = SKILL_TRAINED,
 		SKILL_GUNS = SKILL_EXPERIENCED,
-		SKILL_SCIENCE = SKILL_EXPERIENCED,
 		SKILL_DEVICES = SKILL_EXPERIENCED,
 		SKILL_COMPUTER = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_MASTER,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_MEDICAL = SKILL_TRAINED,
 		SKILL_CHEMISTRY = SKILL_TRAINED,
 		SKILL_ANATOMY = SKILL_TRAINED,
@@ -223,11 +238,10 @@
 						SKILL_GUNS = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MAX,
-						SKILL_ATMOS = SKILL_MAX,
 						SKILL_PILOT = SKILL_MASTER)
 
 	access = list(
-		access_dauntless, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
+		access_dauntless, access_guppy, access_guppy_helm, access_restricted, access_restricted_command, access_mechanicus, access_mechanicus_command, access_medical,
 		access_medical_command)
 
 	software_on_spawn = list(/datum/computer_file/program/power_monitor,
@@ -275,15 +289,16 @@
 		/datum/mil_rank/civ/civ
 	)
 
-	skill_points = 9
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_EVA = SKILL_TRAINED,
-		SKILL_COMBAT = SKILL_EXPERIENCED,
+		SKILL_COMBAT = SKILL_TRAINED,
 		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_EXPERIENCED,
 		SKILL_ELECTRICAL = SKILL_EXPERIENCED,
-		SKILL_ATMOS = SKILL_EXPERIENCED,
 		SKILL_ENGINES = SKILL_EXPERIENCED
 	)
 
@@ -291,7 +306,7 @@
 						SKILL_VIGOR = SKILL_DEMIGOD)
 
 	access = list(
-		access_dauntless, access_restricted, access_mechanicus, access_medical)
+		access_dauntless, access_guppy, access_guppy_helm, access_restricted, access_mechanicus, access_medical)
 
 	software_on_spawn = list(/datum/computer_file/program/power_monitor,
 							 /datum/computer_file/program/alarm_monitor,
@@ -338,20 +353,20 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 26
-	min_skill = list( // 22 points
+	attribute_points = 32
+	combat_points = 12
+	skill_points = 60
+	min_skill = list( // 20 points
 		SKILL_COMPUTER = SKILL_TRAINED, // 2 points
 		SKILL_DEVICES = SKILL_EXPERIENCED, // 4 points
 		SKILL_EVA = SKILL_TRAINED, // 2 points
 		SKILL_ANATOMY = SKILL_TRAINED, // 8 points
 		SKILL_CONSTRUCTION = SKILL_BASIC, // 2 points
 		SKILL_ELECTRICAL = SKILL_BASIC, // 2 points
-		SKILL_MECH = HAS_PERK // 2 points
 	)
 
 	max_skill = list(   SKILL_CONSTRUCTION = SKILL_MAX,
 	                    SKILL_ELECTRICAL   = SKILL_MAX,
-	                    SKILL_ATMOS        = SKILL_EXPERIENCED,
 	                    SKILL_ENGINES      = SKILL_EXPERIENCED,
 	                    SKILL_DEVICES      = SKILL_MAX,
 	                    SKILL_MEDICAL      = SKILL_EXPERIENCED,

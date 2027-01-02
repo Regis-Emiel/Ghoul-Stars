@@ -15,7 +15,6 @@
 	equip_delay = 2 SECONDS
 	slowdown_general = 0.09
 	w_class = ITEM_SIZE_HUGE
-	min_pressure_protection = 0
 
 /obj/item/clothing/suit/armor/get_equip_delay(slot)
 	if(power_armour_grade && slot == slot_wear_suit)

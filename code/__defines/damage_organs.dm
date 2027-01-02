@@ -12,6 +12,7 @@
 #define EFFECT_PARALYZE "paralize"
 #define EFFECT_STUTTER  "stutter"
 #define EFFECT_EYE_BLUR "eye_blur"
+#define EFFECT_SHOCK_BLUR "shock_blur"
 #define EFFECT_DROWSY   "drowsy"
 #define EFFECT_PAIN     "pain"
 
@@ -86,3 +87,7 @@
 #define BLOOD_VOLUME_OKAY    70
 #define BLOOD_VOLUME_BAD     60
 #define BLOOD_VOLUME_SURVIVE 30
+#define BLOOD_VOLUME_CRITICAL 40
+#define TRAUMA_CRITICAL 200
+#define TRAUMA_FATAL 300
+#define MAX_ANALGESIA 120

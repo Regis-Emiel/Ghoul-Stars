@@ -87,7 +87,7 @@ GLOBAL_LIST_EMPTY(signal_stones)
 	shake_camera(H, 4, 1)
 	H.visible_message(SPAN_NOTICE("[H] shudders."), SPAN_DANGER("A shudder runs through you."))
 	if(!(weakref(H) in understood))
-		if(!H.attribute_check(SKILL_SCIENCE, 12))
+		if(!H.attribute_check(SKILL_DEVICES, 12))
 			return
 		understood += weakref(H)
 	to_chat(H, SPAN_NOTICE("The pressure eases when you break sight of the stone. A shut locker makes the voice easier to resist. A closed crate blocks it entirely. Fit five metal sheets around it and weld the seams to carry it safely."))

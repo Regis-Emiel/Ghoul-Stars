@@ -4,9 +4,11 @@ Used In File(s): \code\modules\reagents\Chemistry-Machinery.dm
  -->
 {{if data.synthesis}}
 <div class="item">
-	<b>Biofuel</b> {{:data.biofuel}} &nbsp; <b>Imperial Soylent</b> {{:data.soylent}}<br>
+	<b>Biofuel</b> {{:data.biofuel}} {{if data.acceptsSoylent}}&nbsp; <b>Imperial Soylent</b> {{:data.soylent}}{{/if}}<br>
 	{{:helper.link('Refill', 'plus', {'refill':1}, data.isBeakerLoaded ? null : 'disabled')}}
+	{{if data.acceptsSoylent}}
 	{{:helper.link('Corpse starch (18 Soylent, 2 fuel)', 'print', {'starch':1}, data.soylent >= 18 && data.biofuel >= 2 ? null : 'disabled')}}
+	{{/if}}
 </div>
 {{/if}}
 <div class="item">

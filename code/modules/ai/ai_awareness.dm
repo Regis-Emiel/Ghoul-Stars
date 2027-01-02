@@ -13,8 +13,9 @@
 	var/aggression_range
 	var/pursue_warning = FALSE
 	var/investigate_from_home = FALSE
-	var/run_hearing = 9
-	var/shot_hearing = 14
+	var/run_hearing = 5
+	var/shot_hearing = 10
+	var/datum/ai_hordes/hordes
 	var/search_until = 0
 	var/idle_reactions = TRUE
 
@@ -24,6 +25,7 @@
 	var/list/observers = list()
 	var/idle_phase = 0
 	var/next_phase = 0
+	var/awareness_pass = 0
 
 // One report per source and level. A footstep can't drown out a shot.
 /datum/controller/subsystem/ai/proc/record_noise(turf/site, mob/living/source, loud = FALSE)
@@ -50,6 +52,7 @@
 
 // Keep both snapshots intact across MC yields. Presence can lag the first step onto a level.
 /datum/controller/subsystem/ai/proc/snapshot_awareness()
+	awareness_pass++
 	idle_phase = (idle_phase + 1) % 4
 	observers.Cut()
 	for(var/mob/living/L as anything in GLOB.living_players)
@@ -79,13 +82,23 @@
 			heard_noise[level] = reports
 		pending_noise -= level
 
+/datum/ai_holder/proc/free_to_investigate()
+	return idle_reactions && !target && !leader && !destination && !lose_target_time && !holder.key && isturf(holder.loc) && !should_go_home()
+
+/datum/ai_holder/proc/can_follow_noise()
+	return hostile && !stand_ground && (!returns_home || investigate_from_home) && !holder.anchored
+
 /datum/controller/subsystem/ai/proc/process_idle(datum/ai_holder/ai)
 	var/mob/living/L = ai.holder
-	if(!ai.idle_reactions || ai.target || ai.leader || ai.destination || ai.lose_target_time || L.key || !isturf(L.loc) || ai.should_go_home())
+	if(!ai.free_to_investigate())
 		return TRUE
 	var/level = "[L.z]"
 	var/list/reports = heard_noise[level]
-	if(length(reports) && ai.hostile && !ai.stand_ground && (!ai.returns_home || ai.investigate_from_home) && !L.anchored)
+	if(length(reports) && ai.hordes)
+		ai.hordes.respond(reports, awareness_pass)
+		if(ai.destination)
+			return TRUE
+	else if(length(reports) && ai.can_follow_noise())
 		var/datum/ai_noise/report = ai.heard_noise(reports)
 		if(report && !ai.is_disabled())
 			ai.investigate(report.site, report)
@@ -128,3 +141,92 @@
 			remove_target()
 			return FALSE
 	return config.run_empty_levels || SSpresence.population(level)
+
+// One set per dungeon load. Resolve the reports once, regardless of queue order.
+/datum/ai_hordes
+	var/list/members = list()
+	var/list/firefights = list()
+	var/last_pass
+
+/datum/ai_hordes/proc/join(datum/ai_holder/A, group)
+	if(A.hordes)
+		A.hordes.members -= A
+	A.hordes = src
+	members[A] = group
+
+/datum/ai_hordes/proc/respond(list/reports, pass_id)
+	if(last_pass == pass_id)
+		return
+	last_pass = pass_id
+	for(var/turf/T in firefights)
+		if(firefights[T] <= world.time)
+			firefights -= T
+
+	var/list/idle = list()
+	for(var/datum/ai_holder/A as anything in members)
+		if(!A.holder || A.busy || A.stance != STANCE_IDLE || !A.free_to_investigate())
+			continue
+		if(A.can_follow_noise() && !A.is_disabled())
+			idle += A
+	if(!length(idle))
+		return
+
+	var/list/shots = list()
+	var/list/steps = list()
+	for(var/datum/ai_noise/N as anything in reports)
+		if(!N.site || N.expires <= world.time)
+			continue
+		if(N.loud)
+			shots += N
+		else
+			steps += N
+	// Resolve gunfire first so nearby footfalls cannot pull a second group.
+	while(length(shots) || length(steps))
+		var/list/events = length(shots) ? shots : steps
+		var/datum/ai_noise/first = events[1]
+		var/list/nearby = list()
+		var/radius = first.loud ? 14 : 5
+		for(var/datum/ai_noise/N as anything in events)
+			if(get_dist(first.site, N.site) <= radius)
+				nearby += N
+		events -= nearby
+		var/turf/origin
+		for(var/turf/T in firefights)
+			if(T.z == first.site.z && get_dist(T, first.site) <= 14)
+				origin = T
+				break
+		if(origin)
+			if(first.loud)
+				firefights[origin] = world.time + 15 SECONDS
+			continue
+		if(dispatch(nearby, idle) && first.loud)
+			firefights[first.site] = world.time + 15 SECONDS
+
+/datum/ai_hordes/proc/dispatch(list/reports, list/idle)
+	var/datum/ai_noise/goal
+	var/nearest = INFINITY
+	var/group
+	for(var/datum/ai_holder/A as anything in idle)
+		var/datum/ai_noise/N = A.heard_noise(reports)
+		if(!N)
+			continue
+		var/distance = get_dist(A.holder, N.site)
+		if(distance < nearest)
+			nearest = distance
+			group = members[A]
+			goal = N
+	if(!goal)
+		return FALSE
+	for(var/datum/ai_holder/A as anything in idle)
+		if(members[A] == group && A.holder.z == goal.site.z)
+			A.investigate(goal.site, goal)
+			idle -= A
+	return TRUE
+
+/proc/horde_spawn_count(base, population)
+	if(isnull(population))
+		population = 0
+		for(var/mob/living/L as anything in GLOB.living_players)
+			if(!QDELETED(L) && L.client && L.stat != DEAD)
+				population++
+	return base + round(clamp(population - 30, 0, 20) / 2)

@@ -15,13 +15,16 @@
 		/datum/mil_branch/civilian)
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ)
-	skill_points = 8
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
+		SKILL_DEXTERITY = SKILL_EXPERIENCED,
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_MASTER,
 		SKILL_BUREAUCRACY = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_EXPERIENCED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
+		SKILL_VIGOR = SKILL_TRAINED,
 	)
 
 	max_skill = list(	SKILL_VIGOR = SKILL_DEMIGOD,
@@ -82,7 +85,9 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 10
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 26
 	min_skill = list(SKILL_COOKING = SKILL_TRAINED, SKILL_CONSTRUCTION = SKILL_TRAINED)
 
 	max_skill = list(	SKILL_DEVICES = SKILL_MASTER,
@@ -125,11 +130,13 @@
 	allowed_ranks = list(
 		/datum/mil_rank/civ/civ
 	)
-	skill_points = 10
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 28
 	min_skill = list(
 		SKILL_COOKING = SKILL_MASTER,
+		SKILL_FINANCE = SKILL_EXPERIENCED,
 		SKILL_COMBAT = SKILL_TRAINED,
-		SKILL_VIGOR = SKILL_EXPERIENCED,
 	)
 
 	max_skill = list(	SKILL_DEVICES = SKILL_MASTER,
@@ -175,7 +182,9 @@
 		/datum/mil_rank/fleet/e7,
 		/datum/mil_rank/fleet/e8
 	)
-	skill_points = 10
+	attribute_points = 12
+	combat_points = 4
+	skill_points = 24
 	min_skill = list(
 		SKILL_FINANCE = SKILL_EXPERIENCED,
 		SKILL_BUREAUCRACY = SKILL_EXPERIENCED,
@@ -205,7 +214,9 @@
 	outfit_type = /singleton/hierarchy/outfit/job/torch/crew/service/crewman/ordinate
 	access = list(access_dauntless, access_bridge, access_change_ids)
 	software_on_spawn = list(/datum/computer_file/program/card_mod, /datum/computer_file/program/records)
-	skill_points = 10
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 28
 	min_skill = list(SKILL_BUREAUCRACY = SKILL_MASTER, SKILL_COMPUTER = SKILL_EXPERIENCED, SKILL_FINANCE = SKILL_TRAINED)
 	max_skill = list(SKILL_BUREAUCRACY = SKILL_MASTER, SKILL_COMPUTER = SKILL_MAX, SKILL_FINANCE = SKILL_MAX)
 
@@ -250,9 +261,16 @@
 	access = list(
 		access_dauntless, access_medical, access_mechanicus)
 
-	skill_points = 10
+	title_training = list(
+		"Penitent" = list("Attributes" = 16, SKILL_WILLPOWER = 12),
+		"Pathfinder" = list("Attributes" = 16, "Combat" = 12, SKILL_DEXTERITY = 12, SKILL_GUNS = 10),
+		"Miner" = list("Attributes" = 16, SKILL_STRENGTH = 12),
+		"Ganger" = list("Combat" = 12, SKILL_GUNS = 10, SKILL_COMBAT = 10)
+	)
+	attribute_points = 20
+	combat_points = 20
+	skill_points = 28
 	min_skill = list(
-		SKILL_VIGOR = SKILL_EXPERIENCED,
 		SKILL_CONSTRUCTION = SKILL_TRAINED,
 		SKILL_ELECTRICAL = SKILL_TRAINED,
 	)
@@ -262,7 +280,6 @@
 						SKILL_COMPUTER = SKILL_MASTER,
 						SKILL_ELECTRICAL = SKILL_MASTER,
 						SKILL_ENGINES = SKILL_MASTER,
-						SKILL_ATMOS = SKILL_MASTER,
 						SKILL_PILOT = SKILL_MASTER,
 						SKILL_COMBAT = SKILL_MASTER,
 						SKILL_GUNS = SKILL_MASTER,
@@ -465,7 +482,9 @@
 	allowed_branches = list(/datum/mil_branch/civilian)
 	allowed_ranks = list(/datum/mil_rank/civ/civ)
 	access = list(access_dauntless, access_restricted)
-	skill_points = 8
+	attribute_points = 20
+	combat_points = 12
+	skill_points = 16
 	min_skill = list(
 		SKILL_STRENGTH = SKILL_EXPERIENCED,
 		SKILL_WILLPOWER = SKILL_MASTER,

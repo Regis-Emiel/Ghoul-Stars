@@ -65,10 +65,15 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/obj/structure/table/rack/dark,
-/obj/random/loot/rarearmorbundle,
-/obj/item/clothing/suit/armor/grim/noble/rtcloak,
-/obj/item/clothing/suit/armor/grim/noble/rtarmor,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/clothing/suit/armor/grim/noble/rtcloak{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/clothing/suit/armor/grim/noble/rtarmor{
+	pixel_x = 6;
+	pixel_y = -5
+	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "ak" = (
@@ -119,7 +124,7 @@
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/cobed)
 "at" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge/storage)
 "au" = (
 /obj/structure/cable/yellow{
@@ -179,7 +184,7 @@
 	dir = 4;
 	icon_state = "pipe-c"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "az" = (
 /obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
@@ -222,7 +227,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "aD" = (
 /obj/structure/cable/green{
@@ -241,7 +246,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "aE" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
@@ -269,7 +274,7 @@
 	d2 = 8;
 	icon_state = "2-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "aG" = (
 /obj/random_multi/single_item/poppy,
@@ -311,13 +316,8 @@
 /area/crew_quarters/heads/cobed)
 "aK" = (
 /obj/structure/sign/rpainting2,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge/storage)
-"aM" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "aN" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -332,11 +332,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "aO" = (
 /obj/structure/sign/banner_count/flag,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "aP" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -346,7 +346,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "aQ" = (
 /obj/machinery/portable_atmospherics/powered/scrubber,
@@ -415,7 +415,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "bb" = (
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
 "bc" = (
@@ -490,12 +490,12 @@
 /turf/simulated/floor/tiled/steel_ridged,
 /area/crew_quarters/heads/cobed)
 "bm" = (
-/obj/random/closet,
+/obj/random/torchcloset,
 /obj/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/maintenance/bridge/aftstarboard)
 "bq" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/safe_room/bridge)
 "bs" = (
 /obj/structure/cable/green{
@@ -510,7 +510,7 @@
 /obj/machinery/rotating_alarm/security_alarm{
 	dir = 8
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "bv" = (
 /obj/structure/cable/green{
@@ -526,7 +526,7 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/disposalpipe/segment,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "bw" = (
 /obj/structure/cable/green{
@@ -581,7 +581,7 @@
 /turf/simulated/wall/prepainted,
 /area/maintenance/substation/bridge)
 "bD" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/substation/bridge)
 "bE" = (
 /obj/structure/cable/yellow{
@@ -611,7 +611,7 @@
 	dir = 1;
 	door_dir = 5
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "bG" = (
 /obj/structure/flora/pottedplant{
@@ -628,12 +628,12 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/disposalpipe/segment,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "bL" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "bP" = (
 /obj/structure/catwalk,
@@ -650,7 +650,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/bridge)
 "bR" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/crew_quarters/heads/cobed)
 "bS" = (
 /obj/machinery/light{
@@ -792,7 +792,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "cq" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "cr" = (
 /obj/structure/disposalpipe/segment{
@@ -1394,9 +1394,6 @@
 	dir = 1;
 	icon_state = "pipe-c"
 	},
-/obj/machinery/vending/cola{
-	dir = 4
-	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
 "dK" = (
@@ -1410,7 +1407,7 @@
 /area/bridge/disciplinary_board_room)
 "dN" = (
 /obj/structure/sign/portrait_large2,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "dO" = (
 /obj/structure/disposalpipe/segment,
@@ -1451,16 +1448,10 @@
 	icon_state = "1-2"
 	},
 /obj/structure/table/steel_reinforced,
-/obj/item/paper_bin{
-	icon = 'icons/map_project/fluff_items.dmi';
-	icon_state = "paperwork";
-	pixel_y = 4;
-	layer = 3
-	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "dV" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/auxsolarbridge)
 "dW" = (
 /obj/structure/sign/banner_count/flag/dais/stair,
@@ -1469,7 +1460,7 @@
 	},
 /area/bridge)
 "dY" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/shield/bridge)
 "dZ" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/universal,
@@ -1482,10 +1473,6 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/space)
-"ec" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/cockpit)
 "ed" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
@@ -1501,12 +1488,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/table/steel_reinforced,
-/obj/item/paper_bin{
-	icon = 'icons/map_project/fluff_items.dmi';
-	icon_state = "paperwork";
-	pixel_y = 4;
-	layer = 3
-	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "eg" = (
@@ -1570,7 +1551,10 @@
 	},
 /obj/structure/cable/green,
 /obj/structure/table/steel_reinforced,
-/obj/item/device/binoculars,
+/obj/item/device/binoculars{
+	pixel_x = 5;
+	pixel_y = 3
+	},
 /obj/structure/cable/green{
 	d1 = 1;
 	d2 = 8;
@@ -1672,10 +1656,6 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/meeting_room)
-"eI" = (
-/obj/machinery/computer/shuttle_control/explore/aquila,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
 "eK" = (
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/meeting_room)
@@ -1898,7 +1878,7 @@
 	icon_state = "1-2"
 	},
 /obj/structure/disposalpipe/segment,
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /obj/floor_decal/industrial/outline/grey,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge/hallway/port)
@@ -1913,7 +1893,7 @@
 /obj/structure/sign/warning/high_voltage{
 	dir = 8
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge)
 "fv" = (
 /obj/floor_decal/spline/fancy/wood{
@@ -2136,14 +2116,8 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/crew_quarters/heads/office/co)
-"fX" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
-	dir = 1
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/storage)
 "fY" = (
-/obj/machinery/vending/coffee{
+/obj/machinery/vending/coffee/dauntless{
 	dir = 4
 	},
 /turf/simulated/floor/warhammer/metal/alt,
@@ -2165,7 +2139,7 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/obj/machinery/computer/modular/preset/cardslot/command{
+/obj/machinery/computer/modular/preset/cardslot/command/registry{
 	dir = 4;
 	icon_state = "console"
 	},
@@ -2240,60 +2214,8 @@
 	},
 /turf/simulated/floor/reinforced,
 /area/space)
-"go" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/structure/closet/warhammer/emcloset,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"gp" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 1
-	},
-/obj/machinery/camera/network/aquila{
-	c_tag = "Aquila - Cockpit";
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"gq" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"gr" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"gw" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/storage)
 "gz" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/bridge/aftstarboard)
 "gA" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
@@ -2360,7 +2282,7 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/maintenance/bridge/foreport)
 "gR" = (
 /obj/structure/disposalpipe/segment{
@@ -2389,7 +2311,7 @@
 /area/hallway/primary/bridge/aft)
 "gX" = (
 /obj/structure/sign/warning/airlock,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/hallway/primary/bridge/aft)
 "gY" = (
 /obj/floor_decal/industrial/warning,
@@ -2408,17 +2330,6 @@
 	},
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/aquila/medical)
-"hc" = (
-/obj/machinery/porta_turret{
-	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
-	},
-/turf/simulated/floor{
-	map_airless = 1
-	},
-/area/aquila/cockpit)
 "hj" = (
 /obj/floor_decal/spline/fancy/wood{
 	dir = 8
@@ -2495,65 +2406,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/hallway/primary/bridge/aft)
-"hL" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 4
-	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
-"hM" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/floor_decal/techfloor{
-	dir = 8
-	},
-/obj/machinery/alarm{
-	pixel_y = 23;
-	req_access = list("ACCESS_MECHANICUS_COMMAND")
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
-"hN" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
-"hO" = (
-/obj/machinery/power/apc/shuttle/aquila{
-	dir = 1;
-	name = "north bump";
-	pixel_y = 24
-	},
-/obj/structure/cable/cyan{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 8
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
 "hV" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -2617,7 +2469,18 @@
 	icon = 'icons/map_project/furniture_and_decor.dmi';
 	icon_state = "smelter1"
 	},
-/obj/item/modular_computer/tablet/lease/preset/command,
+/obj/item/modular_computer/tablet/lease/preset/command{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/folder/nt/bridge_permits{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/obj/item/pen/blue{
+	pixel_x = -7;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
 	dir = 1
 	},
@@ -2671,71 +2534,11 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/hallway/primary/bridge/aft)
-"iu" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/structure/cable/cyan{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/machinery/power/apc/shuttle/aquila{
-	dir = 1;
-	name = "north bump";
-	pixel_y = 24
-	},
-/obj/floor_decal/techfloor/corner,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/suits)
-"iv" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 4
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
-"iw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
-"iy" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 8
-	},
-/obj/machinery/light{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
-"iz" = (
-/obj/machinery/door/blast/regular/open{
-	density = 0;
-	icon_state = "pdoor0";
-	id_tag = "aquila_shutters";
-	name = "Protective Shutters";
-	opacity = 0
-	},
-/obj/wallframe_spawn/reinforced/titanium,
-/obj/paint/meatstation,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
-"iA" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/cyan,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "iF" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/sgr)
 "iI" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/space)
 "iJ" = (
 /turf/simulated/floor/reinforced,
@@ -2835,37 +2638,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/hallway/primary/bridge/aft)
-"je" = (
-/obj/machinery/suit_storage_unit/standard_unit,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/suits)
-"jg" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 5
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/obj/machinery/light/small,
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/suits)
-"jk" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 8
-	},
-/obj/machinery/computer/ship/navigation/telescreen{
-	pixel_x = 32
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
 "jo" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet/blue{
 	dir = 5
@@ -2890,30 +2662,10 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"jF" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/floor_decal/techfloor/corner{
-	dir = 8
-	},
-/obj/floor_decal/techfloor/corner{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "jH" = (
 /obj/structure/bookcase,
 /obj/structure/hivedecor/bookcase/huge,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "jO" = (
 /obj/machinery/door/firedoor,
@@ -3000,56 +2752,16 @@
 	},
 /turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
 /area/bridge/meeting_room)
-"ke" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 4
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/machinery/computer/cryopod{
-	pixel_x = -32
-	},
-/obj/random_multi/single_item/boombox,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
-"kf" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/floor_decal/techfloor{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
-"kg" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
-	},
-/obj/floor_decal/corner/lime{
-	dir = 10
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
-"kh" = (
-/obj/machinery/cryopod/dauntless,
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/crew)
 "ko" = (
 /obj/machinery/merchant_pad,
-/obj/item/spacecash/bundle/thrones/hundred,
-/obj/item/spacecash/bundle/thrones/hundred,
+/obj/item/spacecash/bundle/thrones/hundred{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/spacecash/bundle/thrones/hundred{
+	pixel_x = 6;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "kv" = (
@@ -3181,18 +2893,9 @@
 /obj/machinery/alarm{
 	pixel_y = 24
 	},
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/aft)
-"kW" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/cyan{
-	dir = 5
-	},
-/obj/machinery/light{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "kX" = (
 /obj/machinery/light_switch{
 	pixel_x = -23;
@@ -3245,7 +2948,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge)
 "lA" = (
 /obj/structure/sign/warning/high_voltage{
@@ -3454,62 +3157,15 @@
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/foreport)
-"lX" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 8;
-	icon_state = "warning"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"lZ" = (
-/obj/machinery/door/airlock/hatch{
-	name = "Passenger Seating";
-	req_access = list("ACCESS_RESTRICTED_COMMAND")
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/firedoor,
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"mb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "mc" = (
 /obj/structure/table/steel_reinforced,
-/obj/machinery/turretid/lethal{
-	enabled = 0
-	},
+/obj/machinery/button/sentry,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "mp" = (
 /obj/machinery/door/blast/gates,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/crew_quarters/heads/office/sgr)
-"mx" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 5
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/storage)
 "mz" = (
 /obj/floor_decal/techfloor,
 /obj/structure/table/steel,
@@ -3531,19 +3187,6 @@
 /obj/structure/barricade/spike,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/security/bridgecheck)
-"mC" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/machinery/power/smes/buildable/preset/torch/shuttle{
-	RCon_tag = "Shuttle - Aquila Primary"
-	},
-/obj/structure/cable/cyan{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "mE" = (
 /turf/simulated/wall/prepainted,
 /area/crew_quarters/heads/office/cos)
@@ -3568,16 +3211,24 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/bridge)
 "mI" = (
-/obj/structure/table/rack/dark,
-/obj/random/loot/basicarmorbundle,
-/obj/item/clothing/suit/armor/grim/noble/ladycoat,
-/obj/item/clothing/suit/armor/grim/noble/ladycoat/grey,
-/obj/item/clothing/suit/armor/grim/noble/ladycoat/red,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/clothing/suit/armor/grim/noble/ladycoat{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/item/clothing/suit/armor/grim/noble/ladycoat/grey{
+	pixel_x = 7;
+	pixel_y = 5
+	},
+/obj/item/clothing/suit/armor/grim/noble/ladycoat/red{
+	pixel_x = 0;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "mJ" = (
 /obj/structure/sign/rpainting1,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge/storage)
 "mN" = (
 /obj/structure/cable/green{
@@ -3670,7 +3321,7 @@
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
 	},
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/aft)
 "nd" = (
@@ -3702,26 +3353,8 @@
 	pixel_y = 20
 	},
 /obj/structure/table/steel_reinforced,
-/obj/item/paper_bin{
-	icon = 'icons/map_project/fluff_items.dmi';
-	icon_state = "paperwork";
-	pixel_y = 4;
-	layer = 3
-	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"ni" = (
-/obj/structure/handrail{
-	dir = 1
-	},
-/obj/floor_decal/techfloor,
-/obj/item/device/radio/intercom/hailing{
-	dir = 1;
-	pixel_y = -28
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
 "nj" = (
 /obj/landmark/start{
 	name = "Administratum Ordinate"
@@ -3732,70 +3365,6 @@
 	},
 /turf/simulated/floor/warhammer/brick,
 /area/bridge/disciplinary_board_room)
-"nk" = (
-/obj/machinery/access_button{
-	command = "cycle_interior";
-	frequency = 1331;
-	master_tag = "aquila_shuttle";
-	name = "interior access button";
-	pixel_x = -24;
-	pixel_y = -21;
-	req_access = newlist()
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/floor_decal/industrial/warning/corner{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"nl" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"nm" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/overmap/visitable/ship/landable/aquila,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"nn" = (
-/obj/machinery/light{
-	dir = 4
-	},
-/obj/structure/handrail{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"np" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/air)
-"nq" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/structure/table/rack/dark,
-/obj/random/toolbox,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/air)
 "nr" = (
 /obj/floor_decal/industrial/warning{
 	dir = 10;
@@ -3892,12 +3461,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/structure/table/steel_reinforced,
-/obj/item/paper_bin{
-	icon = 'icons/map_project/fluff_items.dmi';
-	icon_state = "paperwork";
-	pixel_y = 4;
-	layer = 3
-	},
 /obj/machinery/light{
 	dir = 4;
 	icon_state = "tube1"
@@ -4012,11 +3575,11 @@
 /turf/simulated/floor/warhammer/coralg,
 /area/crew_quarters/heads/office/co)
 "ox" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge)
 "oy" = (
 /obj/structure/sign/warning/lethal_turrets,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge/storage)
 "oB" = (
 /turf/simulated/floor/tiled/techfloor,
@@ -4055,7 +3618,7 @@
 /area/security/bridgecheck)
 "oM" = (
 /obj/structure/sign/rpainting3,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "oO" = (
 /obj/structure/cable/green{
@@ -4070,8 +3633,7 @@
 /area/bridge)
 "oP" = (
 /obj/structure/closet/crate/warhammer,
-/obj/random/loot/valuableloot,
-/obj/random/loot/raresidearmbundle,
+/obj/random/loot/dynasty/sidearm,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "oS" = (
@@ -4091,200 +3653,11 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/aftport)
-"oU" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/floor_decal/corner/brown/half{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"oY" = (
-/obj/wallframe_spawn/reinforced/titanium,
-/obj/machinery/door/blast/regular/open{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id_tag = "aquila_shutters";
-	name = "Protective Shutters";
-	opacity = 0
-	},
-/obj/paint/meatstation,
-/obj/machinery/atmospherics/pipe/simple/hidden/universal{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
-"oZ" = (
-/obj/machinery/recharge_station,
-/obj/floor_decal/industrial/outline/red,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
-"pa" = (
-/obj/machinery/alarm{
-	pixel_y = 24
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
-"pb" = (
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 6
-	},
-/obj/structure/handrail,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
-"pc" = (
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/airlock/hatch{
-	name = "Engineering";
-	req_access = list("ACCESS_RESTRICTED_COMMAND")
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
-"pd" = (
-/obj/machinery/power/apc/shuttle/aquila{
-	dir = 8;
-	name = "west bump";
-	pixel_x = -24
-	},
-/obj/structure/cable/cyan{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "pe" = (
 /obj/structure/lattice,
 /obj/machinery/nav_light,
 /turf/space,
 /area/space)
-"pf" = (
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 8;
-	icon_state = "1-8"
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"ph" = (
-/obj/machinery/door/airlock/hatch{
-	req_access = list("ACCESS_RESTRICTED_COMMAND")
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"pi" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/light_switch{
-	pixel_x = -10;
-	pixel_y = 22
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"pj" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 10
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"pk" = (
-/obj/structure/table/steel,
-/obj/random/single/cola,
-/obj/machinery/power/apc/hyper/shuttle/aquila{
-	dir = 1;
-	pixel_y = 19
-	},
-/obj/structure/cable/cyan{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"pl" = (
-/obj/structure/table/steel,
-/obj/machinery/microwave{
-	pixel_x = -2;
-	pixel_y = 5
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "py" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
 /area/bridge/meeting_room)
@@ -4345,9 +3718,11 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "pJ" = (
-/obj/structure/table/rack/dark,
-/obj/random/loot/rarearmorbundle,
-/obj/item/clothing/suit/armor/grim/noble/rtmantle,
+/obj/structure/table/rack/dauntless/forge,
+/obj/item/clothing/suit/armor/grim/noble/rtmantle{
+	pixel_x = 0;
+	pixel_y = 0
+	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "pL" = (
@@ -4370,33 +3745,6 @@
 	},
 /turf/simulated/floor/warhammer/carpetn00,
 /area/crew_quarters/heads/office/xo)
-"pS" = (
-/obj/machinery/mech_recharger,
-/obj/floor_decal/industrial/outline/red,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
-"pT" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
-"pU" = (
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
 "pX" = (
 /obj/machinery/light{
 	dir = 4
@@ -4406,59 +3754,9 @@
 	},
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/aquila/medical)
-"pY" = (
-/obj/machinery/door/airlock/hatch{
-	name = "Engineering"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/aquila/medical)
-"qb" = (
-/obj/machinery/recharger/wallcharger{
-	dir = 4;
-	pixel_x = -23
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"qc" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"qd" = (
-/obj/machinery/recharger/wallcharger{
-	dir = 4;
-	pixel_x = -23
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"qe" = (
-/obj/structure/table/steel,
-/obj/random/snack,
-/obj/machinery/light/small{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "qf" = (
 /obj/structure/closet/crate/warhammer/xenos/chest3,
-/obj/random/loot/tech2,
-/obj/random/loot/lootartifacts,
-/obj/random/loot/lootcontraband,
+/obj/random/loot/dynasty/heirloom,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "qg" = (
@@ -4560,36 +3858,6 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/security/bridgecheck)
-"qD" = (
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/machinery/radio_beacon,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
-"qE" = (
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
-"qF" = (
-/obj/floor_decal/industrial/warning/corner,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "qH" = (
 /obj/floor_decal/techfloor{
 	dir = 10
@@ -4599,11 +3867,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/crew_quarters/safe_room/bridge)
-"qI" = (
-/obj/structure/table/steel,
-/obj/machinery/recharger,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "qJ" = (
 /obj/structure/bed/chair/warhammer/wood/fancy/carved{
 	color = "#666666";
@@ -4619,7 +3882,7 @@
 /turf/space,
 /area/space)
 "qO" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge/storage)
 "qP" = (
 /obj/floor_decal/spline/fancy/wood{
@@ -4636,28 +3899,6 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/crew_quarters/heads/office/xo)
-"qT" = (
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/obj/floor_decal/corner/orange/half{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "qU" = (
 /obj/structure/table/woodentable_reinforced/walnut,
 /obj/item/paper_bin{
@@ -4801,30 +4042,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"rr" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/door/airlock/hatch{
-	name = "Storage"
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/tiled/steel_ridged,
-/area/aquila/suits)
-"rs" = (
-/obj/structure/handrail{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "rt" = (
 /obj/structure/cable/green{
 	d1 = 4;
@@ -4839,25 +4056,6 @@
 	},
 /turf/simulated/wall/prepainted,
 /area/bridge/meeting_room)
-"rw" = (
-/obj/machinery/atmospherics/pipe/simple/visible/fuel{
-	dir = 10
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 4;
-	icon_state = "warning"
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
-"rx" = (
-/obj/machinery/atmospherics/binary/pump,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "ry" = (
 /obj/machinery/light{
 	dir = 8
@@ -5003,20 +4201,6 @@
 /obj/random/powercell,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/foreport)
-"rU" = (
-/obj/machinery/power/terminal{
-	dir = 1
-	},
-/obj/structure/cable/yellow{
-	d2 = 2;
-	icon_state = "0-2"
-	},
-/obj/structure/cable/green{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "rV" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 1
@@ -5090,32 +4274,6 @@
 	map_airless = 1
 	},
 /area/bridge)
-"so" = (
-/obj/structure/table/steel,
-/obj/item/reagent_containers/syringe/antiviral,
-/obj/item/reagent_containers/syringe/antiviral,
-/obj/item/stack/medical/advanced/bruise_pack,
-/obj/item/reagent_containers/spray/cleaner,
-/obj/machinery/power/apc/hyper/shuttle/aquila{
-	dir = 8;
-	pixel_x = -26
-	},
-/obj/structure/cable/cyan{
-	d2 = 4;
-	icon_state = "0-4"
-	},
-/turf/simulated/floor/warhammer/ceramic/surgery2,
-/area/aquila/medical)
-"st" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 9
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 5
-	},
-/obj/floor_decal/industrial/warning,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "sy" = (
 /turf/simulated/wall/prepainted,
 /area/crew_quarters/safe_room/bridge)
@@ -5125,7 +4283,7 @@
 	d2 = 4;
 	icon_state = "2-4"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "sJ" = (
 /obj/machinery/door/airlock/warhammer/command{
@@ -5165,33 +4323,6 @@
 "sT" = (
 /turf/simulated/wall/prepainted,
 /area/crew_quarters/heads/office/rd)
-"sV" = (
-/obj/machinery/atmospherics/portables_connector{
-	dir = 4
-	},
-/obj/machinery/portable_atmospherics/canister/carbon_dioxide/engine_setup,
-/obj/floor_decal/industrial/outline/orange,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/power)
-"sW" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/fuel{
-	dir = 4
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
-"sY" = (
-/obj/structure/closet/medical_wall{
-	pixel_x = -32
-	},
-/obj/structure/table/steel,
-/obj/item/storage/firstaid/surgery,
-/obj/item/clothing/mask/surgical,
-/obj/item/clothing/gloves/latex,
-/turf/simulated/floor/warhammer/ceramic/surgery2,
-/area/aquila/medical)
 "ta" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5225,11 +4356,8 @@
 	},
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/aquila/medical)
-"tf" = (
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "tg" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/bridge/foreport)
 "th" = (
 /obj/machinery/light{
@@ -5251,24 +4379,6 @@
 /obj/structure/table/steel_reinforced,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"tl" = (
-/obj/floor_decal/industrial/warning/corner{
-	dir = 4
-	},
-/obj/machinery/power/apc/shuttle/aquila{
-	dir = 8;
-	name = "west bump";
-	pixel_x = -24
-	},
-/obj/structure/cable/cyan,
-/obj/structure/handrail{
-	dir = 1
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/air)
 "tm" = (
 /obj/floor_decal/techfloor{
 	dir = 1
@@ -5331,55 +4441,6 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/aftport)
-"tI" = (
-/obj/structure/table/rack/dark,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/random/tech_supply,
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/power)
-"tJ" = (
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/power)
-"tK" = (
-/obj/machinery/atmospherics/pipe/simple/visible/fuel,
-/obj/structure/table/rack/dark,
-/obj/random/toolbox,
-/obj/random/toolbox,
-/obj/random/powercell,
-/obj/random/powercell,
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/power)
-"tM" = (
-/obj/floor_decal/techfloor{
-	dir = 10
-	},
-/obj/machinery/light,
-/obj/structure/closet/secure_closet/crew,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/storage)
-"tN" = (
-/obj/floor_decal/techfloor,
-/obj/structure/closet/secure_closet/crew,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/storage)
-"tO" = (
-/obj/floor_decal/techfloor{
-	dir = 6
-	},
-/obj/structure/closet/secure_closet/crew,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/storage)
 "tR" = (
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
@@ -5388,7 +4449,7 @@
 /turf/simulated/wall/prepainted,
 /area/bridge/meeting_room)
 "tV" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge/disciplinary_board_room)
 "tW" = (
 /obj/floor_decal/techfloor{
@@ -5401,12 +4462,11 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/structure/torchwall,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "ua" = (
 /obj/structure/closet/crate/warhammer,
-/obj/random/loot/valuableloot,
-/obj/random/loot/tech1,
+/obj/random/loot/dynasty,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "ub" = (
@@ -5428,13 +4488,6 @@
 /obj/structure/closet/secure_closet/bridgeofficer,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/bridge)
-"uf" = (
-/obj/floor_decal/industrial/warning,
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "ui" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
 	dir = 6
@@ -5532,7 +4585,7 @@
 /turf/simulated/floor/reinforced,
 /area/space)
 "uw" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -5540,7 +4593,7 @@
 	},
 /area/aquila/medical)
 "uy" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/xo)
 "uB" = (
 /obj/structure/cable/green{
@@ -5682,7 +4735,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "vm" = (
 /obj/floor_decal/techfloor{
@@ -5694,23 +4747,10 @@
 /obj/structure/bed/warhammer,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/bridge)
-"vn" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 9
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 1
-	},
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/air)
 "vp" = (
 /obj/floor_decal/techfloor{
 	dir = 6
 	},
-/obj/structure/closet/secure_closet/bridgeofficer,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/bridge)
 "vs" = (
@@ -5723,7 +4763,7 @@
 /area/maintenance/bridge/foreport)
 "vv" = (
 /obj/structure/hivedecor/bookcase/huge,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "vx" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
@@ -6077,13 +5117,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/maintenance/auxsolarbridge)
-"wr" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/universal,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "ws" = (
 /obj/structure/cable/yellow{
 	d1 = 4;
@@ -6152,7 +5185,6 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/crew_quarters/safe_room/bridge)
 "wz" = (
-/obj/random/maintenance/solgov,
 /obj/structure/closet/crate/warhammer/freezer/rations,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/crew_quarters/safe_room/bridge)
@@ -6279,7 +5311,7 @@
 /obj/structure/sign/warning/airlock{
 	dir = 8
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/auxsolarbridge)
 "wY" = (
 /obj/structure/railing/mapped,
@@ -6427,7 +5459,7 @@
 /area/maintenance/bridge/aftport)
 "xo" = (
 /obj/random/maintenance/solgov,
-/obj/random/closet,
+/obj/random/torchcloset,
 /obj/random/maintenance/solgov/clean,
 /obj/random/maintenance/solgov,
 /obj/floor_decal/industrial/warning/corner{
@@ -6436,11 +5468,6 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/aftport)
-"xq" = (
-/obj/machinery/power/ship_reactor/plasma,
-/obj/structure/cable/yellow,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/power)
 "xr" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -6562,25 +5589,6 @@
 	},
 /turf/space,
 /area/space)
-"xQ" = (
-/obj/machinery/embedded_controller/radio/airlock/docking_port{
-	cycle_to_external_air = 1;
-	frequency = 1331;
-	id_tag = "aquila_shuttle";
-	pixel_y = 24;
-	req_access = list("ACCESS_DAUNTLESS");
-	tag_exterior_sensor = "aquila_shuttle_sensor_external"
-	},
-/obj/structure/handrail,
-/obj/floor_decal/techfloor{
-	dir = 1
-	},
-/obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	dir = 8;
-	id_tag = "aquila_shuttle_pump_out_internal"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
 "xR" = (
 /obj/structure/cable/yellow{
 	d1 = 1;
@@ -6656,7 +5664,7 @@
 /area/hallway/primary/bridge/fore)
 "yc" = (
 /obj/structure/closet/crate/warhammer,
-/obj/random/loot/valuableloot,
+/obj/random/loot/dynasty,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "yd" = (
@@ -6673,11 +5681,6 @@
 "yk" = (
 /turf/simulated/wall/titanium,
 /area/aquila/medical)
-"yl" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "yy" = (
 /obj/structure/railing/mapped{
 	dir = 1;
@@ -6707,14 +5710,14 @@
 /turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
 /area/crew_quarters/heads/cobed)
 "yL" = (
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire,
 /obj/machinery/light,
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/crew_quarters/safe_room/bridge)
 "yM" = (
 /obj/structure/bookcase,
 /obj/structure/hivedecor/bookcase/huge,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/crew_quarters/heads/cobed)
 "yR" = (
 /obj/machinery/door/firedoor,
@@ -6762,7 +5765,7 @@
 	},
 /area/crew_quarters/heads/cobed)
 "yV" = (
-/obj/random/closet,
+/obj/random/torchcloset,
 /obj/floor_decal/industrial/outline/grey,
 /obj/random/maintenance/solgov/clean,
 /obj/random/maintenance/solgov/clean,
@@ -6825,15 +5828,9 @@
 /area/hallway/primary/bridge/fore)
 "zq" = (
 /obj/structure/closet/crate/warhammer,
-/obj/random/loot/tech1,
+/obj/random/loot/dynasty/armour,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
-"zw" = (
-/obj/floor_decal/techfloor{
-	dir = 9
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/storage)
 "zx" = (
 /obj/structure/catwalk,
 /obj/structure/cable/green{
@@ -6841,7 +5838,7 @@
 	d2 = 8;
 	icon_state = "4-8"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "zC" = (
 /obj/floor_decal/industrial/outline/grey,
@@ -6929,26 +5926,6 @@
 /obj/machinery/optable,
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/aquila/medical)
-"Ae" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/floor_decal/industrial/warning/corner,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"Ag" = (
-/obj/paint/meatstation,
-/obj/wallframe_spawn/reinforced/titanium,
-/obj/machinery/door/blast/regular/open{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id_tag = "aquila_shutters";
-	name = "Protective Shutters";
-	opacity = 0
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "Ah" = (
 /obj/structure/bed/chair/warhammer/wood/fancy/carved{
 	color = "#666666"
@@ -7015,7 +5992,7 @@
 /obj/structure/sign/warning/high_voltage{
 	dir = 8
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "Ay" = (
 /turf/simulated/floor/warhammer/metal/alt,
@@ -7032,20 +6009,6 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/security/bridgecheck)
-"AD" = (
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "AF" = (
 /turf/simulated/floor/warhammer/plating,
 /area/maintenance/bridge/aftport)
@@ -7055,7 +6018,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge/storage)
 "AI" = (
 /obj/structure/disposalpipe/segment,
@@ -7068,12 +6031,6 @@
 "AK" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet/blue/middle,
 /area/crew_quarters/heads/office/co)
-"AN" = (
-/obj/floor_decal/techfloor{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "AR" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
@@ -7094,37 +6051,6 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/hallway/primary/bridge/fore)
-"Bc" = (
-/obj/item/reagent_containers/glass/bottle/stoxin,
-/obj/item/reagent_containers/glass/bottle/stoxin,
-/obj/item/reagent_containers/syringe,
-/obj/item/clothing/mask/surgical,
-/obj/item/clothing/gloves/latex,
-/obj/item/tank/anesthetic,
-/obj/item/clothing/mask/breath/medical,
-/obj/structure/iv_stand,
-/obj/random/medical,
-/obj/random/medical,
-/obj/random/firstaid,
-/turf/simulated/floor/warhammer/ceramic/surgery2,
-/area/aquila/medical)
-"Bf" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/floor_decal/corner/brown/half{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "Bi" = (
 /obj/structure/closet/warhammer,
 /obj/item/reagent_containers/food/drinks/bottle/goldschlager,
@@ -7141,7 +6067,7 @@
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/meeting_room)
 "Bl" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/maintenance/bridge/foreport)
 "Bo" = (
 /obj/machinery/door/blast/gates/middle{
@@ -7209,16 +6135,8 @@
 	dir = 4
 	},
 /obj/structure/lattice,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/maintenance/bridge/foreport)
-"BO" = (
-/obj/machinery/atmospherics/unary/tank/carbon_dioxide{
-	dir = 4;
-	start_pressure = 5000
-	},
-/obj/floor_decal/industrial/outline/red,
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/power)
 "BW" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable/green{
@@ -7244,7 +6162,7 @@
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/obj/structure/closet/warhammer/emcloset,
+/obj/structure/closet/warhammer/emcloset/air/department,
 /obj/structure/disposalpipe/segment,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
@@ -7263,18 +6181,6 @@
 	},
 /turf/space,
 /area/space)
-"Cc" = (
-/obj/structure/closet/medical_wall{
-	name = "blood storage";
-	pixel_y = -32
-	},
-/obj/item/reagent_containers/ivbag/nanoblood,
-/obj/item/reagent_containers/ivbag/blood/human/oneg,
-/obj/item/reagent_containers/ivbag/blood/human/oneg,
-/obj/item/reagent_containers/ivbag/blood/tau/oneg,
-/obj/item/reagent_containers/ivbag/blood/unathi/oneg,
-/turf/simulated/floor/warhammer/ceramic/surgery2,
-/area/aquila/medical)
 "Cd" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /obj/structure/cable/green{
@@ -7287,25 +6193,6 @@
 	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/cobed)
-"Cg" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "Ch" = (
 /obj/structure/hygiene/sink{
 	dir = 4;
@@ -7357,19 +6244,6 @@
 	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
-"CD" = (
-/obj/wallframe_spawn/reinforced/titanium,
-/obj/machinery/door/blast/regular/open{
-	density = 0;
-	dir = 4;
-	icon_state = "pdoor0";
-	id_tag = "aquila_shutters";
-	name = "Protective Shutters";
-	opacity = 0
-	},
-/obj/paint/meatstation,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/airlock)
 "CE" = (
 /obj/structure/cable/green{
 	d1 = 2;
@@ -7408,12 +6282,11 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "CN" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/bridge/aftport)
 "CO" = (
 /obj/structure/closet/crate/warhammer,
-/obj/random/loot/valuableloot,
-/obj/random/loot/raregunsenergy,
+/obj/random/loot/dynasty/longarm,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "CU" = (
@@ -7482,7 +6355,7 @@
 /area/crew_quarters/heads/cobed)
 "Dj" = (
 /obj/structure/sign/rpainting2,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "Dr" = (
 /obj/structure/disposalpipe/segment{
@@ -7491,7 +6364,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
 "Du" = (
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/pinpointer,
 /obj/item/storage/toolbox/mechanical,
 /obj/item/device/multitool,
@@ -7499,11 +6372,8 @@
 /obj/item/stack/package_wrap/cargo_wrap,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"Dw" = (
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "Dx" = (
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "DA" = (
 /obj/structure/disposalpipe/segment{
@@ -7559,7 +6429,7 @@
 	},
 /area/bridge/meeting_room)
 "DN" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/hallway/primary/bridge/aft)
 "DQ" = (
 /obj/machinery/creditorium/dynasty{
@@ -7649,7 +6519,7 @@
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/obj/structure/table/rack/dark,
+/obj/structure/table/rack/dauntless,
 /obj/item/device/binoculars,
 /obj/machinery/light,
 /turf/simulated/floor/warhammer/coralg,
@@ -7661,7 +6531,7 @@
 	d2 = 2;
 	icon_state = "1-2"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "Ey" = (
 /obj/machinery/light,
@@ -7671,15 +6541,9 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/aft)
-"Ez" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 6
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/power)
 "EJ" = (
 /obj/structure/sign/rpainting3,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge/storage)
 "EM" = (
 /obj/machinery/door/blast/gates/right{
@@ -7720,22 +6584,6 @@
 	dir = 1
 	},
 /area/bridge)
-"EW" = (
-/obj/machinery/atmospherics/pipe/manifold/visible/fuel{
-	dir = 4
-	},
-/obj/machinery/meter,
-/obj/floor_decal/industrial/warning{
-	dir = 4;
-	icon_state = "warning"
-	},
-/obj/structure/cable/green{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "Fb" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -7820,17 +6668,13 @@
 /area/bridge/disciplinary_board_room)
 "Fp" = (
 /obj/structure/sign/warning/lethal_turrets,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/bridge/foreport)
 "Fz" = (
 /obj/structure/lattice,
 /obj/structure/catwalk,
 /turf/simulated/open,
 /area/maintenance/bridge/foreport)
-"FK" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/airlock)
 "FL" = (
 /obj/structure/bed/chair/warhammer/throne/two/carved,
 /turf/simulated/floor/warhammer/darkwood,
@@ -7879,13 +6723,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
-"Gc" = (
-/obj/paint/meatstation,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 4
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/suits)
 "Gf" = (
 /obj/structure/bed/chair/warhammer/wood/fancy/carved{
 	color = "#666666";
@@ -7896,7 +6733,7 @@
 	},
 /area/bridge/meeting_room)
 "Gi" = (
-/obj/random/closet,
+/obj/random/torchcloset,
 /obj/random/maintenance/solgov,
 /obj/random/maintenance/solgov/clean,
 /turf/simulated/floor/warhammer/ceramic/blackstone,
@@ -7978,8 +6815,22 @@
 	pixel_y = 4;
 	layer = 3
 	},
-/obj/item/documents/scg/brains,
-/obj/item/documents/scg/blue,
+/obj/item/documents/scg/brains{
+	pixel_x = -6;
+	pixel_y = 4
+	},
+/obj/item/documents/scg/blue{
+	pixel_x = 6;
+	pixel_y = 6
+	},
+/obj/item/stamp/nt{
+	pixel_x = -6;
+	pixel_y = -7
+	},
+/obj/item/pen/green{
+	pixel_x = 7;
+	pixel_y = -6
+	},
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
 	dir = 1
 	},
@@ -8011,12 +6862,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
-"GG" = (
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "GM" = (
 /obj/machinery/power/apc/super{
 	dir = 1;
@@ -8054,9 +6899,8 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "GX" = (
-/obj/machinery/vending/wallmed1{
-	pixel_y = 32;
-	products = list(/obj/item/stack/medical/bruise_pack=6,/obj/item/stack/medical/ointment=6,/obj/item/reagent_containers/pill/paracetamol=8,/obj/item/storage/med_pouch/trauma=4,/obj/item/storage/med_pouch/burn=2,/obj/item/storage/med_pouch/oxyloss=2,/obj/item/storage/med_pouch/toxin=2)
+/obj/machinery/vending/wallmed1/dauntless/basic{
+	pixel_y = 32
 	},
 /obj/machinery/pointdefense_control{
 	initial_id_tag = "torch_primary_pd";
@@ -8111,17 +6955,6 @@
 /obj/random/obstruction,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/aftport)
-"Hj" = (
-/obj/machinery/atmospherics/pipe/simple/visible/fuel{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 4;
-	icon_state = "1-4"
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "Ho" = (
 /obj/machinery/door/blast/gates{
 	id_tag = "roguegates";
@@ -8214,7 +7047,7 @@
 	id_tag = "roguegates";
 	req_access = list("ACCESS_BRIDGE")
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "HI" = (
 /obj/structure/closet/secure_closet/CO,
@@ -8260,26 +7093,8 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"HY" = (
-/obj/structure/handrail{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"Ib" = (
-/obj/machinery/door/blast/regular/open{
-	density = 0;
-	icon_state = "pdoor0";
-	id_tag = "aquila_shutters";
-	name = "Protective Shutters";
-	opacity = 0
-	},
-/obj/wallframe_spawn/reinforced/titanium,
-/obj/paint/meatstation,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/cockpit)
 "Ie" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "Ig" = (
 /obj/item/paper_bin{
@@ -8434,12 +7249,6 @@
 /obj/structure/bookcase,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
-"ID" = (
-/obj/machinery/atmospherics/binary/pump/high_power{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
 "IE" = (
 /obj/floor_decal/techfloor,
 /obj/structure/table/steel,
@@ -8478,12 +7287,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
-"IJ" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 9
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/power)
 "IK" = (
 /obj/machinery/door/firedoor,
 /obj/machinery/door/airlock/hatch/maintenance,
@@ -8497,10 +7300,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/tiled/steel_ridged,
 /area/hallway/primary/bridge/fore)
-"IL" = (
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/fuel,
-/turf/simulated/wall/titanium,
-/area/aquila/power)
 "IM" = (
 /obj/machinery/door/airlock/warhammer/command{
 	servo_guarded = 1;
@@ -8586,30 +7385,19 @@
 /area/hallway/primary/bridge/fore)
 "Ju" = (
 /obj/structure/table/steel_reinforced,
-/obj/item/device/cassette/sombre,
-/obj/item/device/cassette/combat1,
+/obj/item/device/cassette/sombre{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/device/cassette/combat1{
+	pixel_x = 6;
+	pixel_y = -5
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"JA" = (
-/obj/machinery/atmospherics/pipe/simple/visible/fuel{
-	dir = 4
-	},
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/power)
-"JE" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "JL" = (
 /obj/structure/torchwall,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "JT" = (
 /obj/structure/cable/green{
@@ -8620,39 +7408,12 @@
 /obj/machinery/atmospherics/unary/vent_scrubber/on,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"JV" = (
-/obj/machinery/atmospherics/portables_connector,
-/obj/floor_decal/industrial/outline,
-/obj/machinery/portable_atmospherics/canister/air/airlock{
-	start_pressure = 1900
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "Kb" = (
 /obj/structure/sign/warning/high_voltage{
 	pixel_y = -6
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
-"Kc" = (
-/obj/machinery/oxygen_pump{
-	pixel_y = 32
-	},
-/obj/structure/handrail,
-/obj/floor_decal/techfloor{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden{
-	dir = 8
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
-"Kd" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 10
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "Ke" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/metal/alt,
@@ -8732,9 +7493,8 @@
 /obj/structure/noticeboard{
 	pixel_y = 30
 	},
-/obj/item/aiModule/freeform,
 /obj/item/clothing/accessory/armor_plate/bodyglove2,
-/obj/random/loot/raresidearmbundle,
+/obj/spawner/simple/boltpistol,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
 "Ks" = (
@@ -8770,7 +7530,7 @@
 	},
 /area/crew_quarters/heads/cobed)
 "KB" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/crew_quarters/heads/office/xo)
 "KC" = (
 /obj/structure/flora/pottedplant/bamboo,
@@ -8806,11 +7566,6 @@
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/aftstarboard)
-"KN" = (
-/obj/structure/table/steel,
-/obj/item/defibrillator/loaded,
-/turf/simulated/floor/warhammer/ceramic/surgery2,
-/area/aquila/medical)
 "KZ" = (
 /obj/random/plushie/large,
 /turf/simulated/floor/warhammer/tunnelchess,
@@ -8818,11 +7573,11 @@
 "Lb" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Le" = (
 /obj/structure/sign/warning/high_voltage,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Lf" = (
 /obj/structure/cable/green{
@@ -8833,49 +7588,12 @@
 /obj/machinery/atmospherics/unary/vent_pump/on,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
-"Lg" = (
-/obj/machinery/light/small,
-/obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
-	dir = 4;
-	id_tag = "aquila_shuttle_pump"
-	},
-/obj/machinery/airlock_sensor{
-	frequency = 1331;
-	id_tag = "aquila_shuttle_sensor";
-	pixel_y = -24
-	},
-/obj/structure/handrail{
-	dir = 1
-	},
-/obj/floor_decal/techfloor,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
 "Lh" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
 	},
 /turf/simulated/floor/warhammer/brick,
 /area/bridge/disciplinary_board_room)
-"Li" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
-/obj/floor_decal/corner/lime{
-	dir = 5
-	},
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "Lj" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply{
 	dir = 5
@@ -8909,9 +7627,7 @@
 /turf/simulated/floor/warhammer/fancyfloor/carpet/blue/middle,
 /area/bridge)
 "LJ" = (
-/obj/structure/table/rack/xenos{
-	color = "grey"
-	},
+/obj/structure/table/rack/dauntless,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "LM" = (
@@ -8935,27 +7651,23 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"LQ" = (
-/obj/machinery/atmospherics/pipe/manifold/hidden/fuel{
-	dir = 1
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/medical)
 "LR" = (
 /obj/structure/table/woodentable/walnut,
+/obj/item/stamp/co{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/item/stamp/sea{
+	pixel_x = 6;
+	pixel_y = 6
+	},
 /obj/item/stamp/denied{
-	pixel_x = 4;
-	pixel_y = -2
+	pixel_x = -6;
+	pixel_y = -7
 	},
-/obj/item/stamp/nt,
-/obj/item/pen/blue{
-	pixel_x = -5;
-	pixel_y = -1
-	},
-/obj/item/pen/green,
 /obj/item/pen/red{
-	pixel_x = -1;
-	pixel_y = 3
+	pixel_x = 7;
+	pixel_y = -6
 	},
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
 	dir = 1
@@ -9007,26 +7719,8 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
-"Mw" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/floor_decal/techfloor{
-	dir = 1
-	},
-/obj/floor_decal/techfloor,
-/turf/simulated/floor/tiled/dark,
-/area/aquila/crew)
 "Mz" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/crew_quarters/heads/office/co)
 "MA" = (
 /obj/fluid_mapped,
@@ -9036,26 +7730,12 @@
 /obj/structure/catwalk,
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/aftstarboard)
-"MK" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/air)
 "MQ" = (
 /obj/floor_decal/spline/fancy/wood{
 	dir = 8
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/crew_quarters/heads/office/co)
-"MU" = (
-/obj/machinery/oxygen_pump{
-	pixel_y = 32
-	},
-/obj/structure/handrail,
-/obj/floor_decal/techfloor{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
 "MV" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4;
@@ -9087,18 +7767,6 @@
 	},
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/cobed)
-"Nc" = (
-/obj/structure/handrail{
-	dir = 1
-	},
-/obj/floor_decal/techfloor,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
 "Nd" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet/blue{
 	dir = 8
@@ -9216,7 +7884,6 @@
 /area/crew_quarters/heads/cobed)
 "ND" = (
 /obj/structure/table/woodentable/walnut,
-/obj/item/storage/secure/briefcase/nukedisk,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
 "NE" = (
@@ -9264,20 +7931,6 @@
 	},
 /turf/simulated/floor/warhammer/ceramic/blackstone,
 /area/maintenance/bridge/foreport)
-"Ob" = (
-/obj/machinery/door/airlock/hatch{
-	name = "Crew Area"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/airlock)
 "Oc" = (
 /obj/structure/sign/solgov{
 	pixel_x = 32;
@@ -9335,17 +7988,16 @@
 /turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
 /area/crew_quarters/heads/cobed)
 "Oj" = (
-/obj/machinery/porta_turret{
+/obj/machinery/field_turret/emplacement{
 	dir = 8;
-	enabled = 0;
-	lethal = 1;
-	name = "Mechanicus Turret"
+	name = "Mechanicus Turret";
+	start_armed = 0
 	},
 /obj/structure/cable/green{
 	d2 = 4;
 	icon_state = "0-4"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "Ok" = (
 /obj/machinery/bodyscanner{
@@ -9360,12 +8012,6 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /turf/simulated/floor/warhammer/coralg,
 /area/security/bridgecheck)
-"Oq" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 4
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/medical)
 "Ov" = (
 /obj/structure/table/woodentable/walnut,
 /obj/item/device/camera{
@@ -9415,7 +8061,7 @@
 /area/crew_quarters/heads/cobed)
 "OS" = (
 /obj/structure/closet/crate/warhammer/secure,
-/obj/random/loot/tech1,
+/obj/random/loot/dynasty/heirloom,
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
 "OX" = (
@@ -9430,23 +8076,6 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/meeting_room)
-"Pb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 1
-	},
-/obj/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 8;
-	icon_state = "2-8"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/air)
 "Pc" = (
 /obj/structure/cable{
 	d2 = 2;
@@ -9474,16 +8103,12 @@
 /obj/structure/bed/chair/warhammer/wood{
 	dir = 4
 	},
-/obj/structure/closet/medical_wall/filled{
+/obj/structure/closet/medical_wall/dressing{
 	pixel_x = -32
 	},
-/obj/random/medical,
-/obj/random/drinkbottle,
 /obj/floor_decal/techfloor{
 	dir = 10
 	},
-/obj/random/loot/randomsupply,
-/obj/random/loot/sidearmbundle,
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/bridge)
 "Pg" = (
@@ -9502,7 +8127,7 @@
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/crew_quarters/safe_room/bridge)
 "Pl" = (
-/obj/structure/closet/secure_closet/liaison,
+/obj/structure/closet/secure_closet/household,
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
 	dir = 4
 	},
@@ -9523,12 +8148,6 @@
 "Pt" = (
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
-"PA" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 4
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/storage)
 "PB" = (
 /obj/floor_decal/techfloor{
 	dir = 1
@@ -9541,61 +8160,11 @@
 	},
 /turf/simulated/floor/warhammer/plating,
 /area/crew_quarters/safe_room/bridge)
-"PC" = (
-/obj/machinery/atmospherics/pipe/manifold4w/hidden/cyan,
-/obj/machinery/meter,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
-"PP" = (
-/obj/floor_decal/techfloor{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/storage)
-"PU" = (
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 2;
-	d2 = 4;
-	icon_state = "2-4"
-	},
-/obj/floor_decal/corner/orange/half{
-	dir = 4
-	},
-/obj/machinery/light_switch{
-	pixel_x = 10;
-	pixel_y = 22
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
 "PW" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/cobed)
-"Qb" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
-	dir = 8
-	},
-/obj/shuttle_landmark/torch/hangar/aquila,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "Qf" = (
 /obj/floor_decal/techfloor,
 /turf/simulated/floor/warhammer/plating,
@@ -9646,24 +8215,6 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/meeting_room)
-"Qz" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"QF" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/suits)
 "QK" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -9672,17 +8223,8 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
-"QL" = (
-/obj/paint/meatstation,
-/obj/structure/cable/green{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/power)
 "QN" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -9712,13 +8254,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"Rb" = (
-/obj/machinery/door/airlock/hatch{
-	name = "Infirmary"
-	},
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "Rd" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/warhammer/darkwood,
@@ -9737,7 +8272,7 @@
 	},
 /obj/structure/bookcase,
 /obj/structure/hivedecor/bookcase/huge,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Rg" = (
 /obj/structure/cable/yellow{
@@ -9782,7 +8317,7 @@
 	invisibility = 60;
 	id_tag = "waters"
 	},
-/turf/simulated/wall/ocp_wall{
+/turf/simulated/wall/ocp_wall/dauntless{
 	density = 0
 	},
 /area/crew_quarters/heads/office/co)
@@ -9822,14 +8357,26 @@
 	icon_state = "tube1"
 	},
 /obj/structure/table/steel,
-/obj/item/device/flash,
-/obj/item/device/flash,
-/obj/item/device/megaphone,
-/obj/item/storage/secure/briefcase{
-	pixel_x = 4;
-	pixel_y = 4
+/obj/item/device/flash{
+	pixel_x = -7;
+	pixel_y = 8
 	},
-/obj/item/storage/secure/briefcase,
+/obj/item/device/flash{
+	pixel_x = 6;
+	pixel_y = 8
+	},
+/obj/item/device/megaphone{
+	pixel_x = 0;
+	pixel_y = -1
+	},
+/obj/item/storage/secure/briefcase{
+	pixel_x = -8;
+	pixel_y = -7
+	},
+/obj/item/storage/secure/briefcase{
+	pixel_x = 8;
+	pixel_y = -7
+	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "Rv" = (
@@ -9842,7 +8389,7 @@
 	d2 = 8;
 	icon_state = "1-8"
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/bridge)
 "RD" = (
 /obj/structure/reagent_dispensers/water_cooler{
@@ -9877,20 +8424,12 @@
 /area/hallway/primary/bridge/fore)
 "RV" = (
 /obj/machinery/status_display,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/bridge)
 "RX" = (
 /obj/structure/sign/warning/fall,
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/maintenance/bridge/foreport)
-"Sb" = (
-/obj/machinery/power/apc/hyper/shuttle/aquila{
-	dir = 4;
-	pixel_x = 28
-	},
-/obj/structure/cable/cyan,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/power)
 "Se" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -9940,16 +8479,6 @@
 	},
 /turf/simulated/floor/warhammer/carpetn00,
 /area/crew_quarters/heads/cobed)
-"So" = (
-/obj/machinery/atmospherics/unary/tank/air,
-/obj/floor_decal/industrial/outline/blue,
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
-"SA" = (
-/obj/paint/meatstation,
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/cockpit)
 "SB" = (
 /obj/item/device/tape/random,
 /obj/item/device/tape/random,
@@ -9977,7 +8506,7 @@
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
 "SQ" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -9986,7 +8515,7 @@
 /area/aquila/storage)
 "SW" = (
 /obj/structure/sign/portrait_large,
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/office/co)
 "SX" = (
 /obj/structure/handrail,
@@ -10077,15 +8606,6 @@
 	},
 /turf/simulated/floor/tiled/techfloor/grid,
 /area/hallway/primary/bridge/aft)
-"Tj" = (
-/obj/floor_decal/industrial/warning{
-	dir = 4
-	},
-/obj/structure/table/rack/dark,
-/obj/random/solgov,
-/obj/random/solgov,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
 "To" = (
 /obj/machinery/disposal,
 /obj/structure/disposalpipe/trunk{
@@ -10242,15 +8762,6 @@
 "Uu" = (
 /turf/simulated/floor/warhammer/coralg,
 /area/security/bridgecheck)
-"Ux" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "UA" = (
 /turf/simulated/floor/warhammer/coralg,
 /area/security/bridgecheck)
@@ -10267,10 +8778,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/foreport)
 "UL" = (
-/obj/item/storage/secure/briefcase/nukedisk,
-/obj/item/gun/projectile/revolver/imperial/heavy/autogun,
 /obj/structure/table/warhammer/reinf_table,
-/obj/item/reagent_containers/pill/cyanide,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/cobed)
 "UU" = (
@@ -10279,12 +8787,6 @@
 	},
 /turf/space,
 /area/space)
-"UW" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 10
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/storage)
 "UX" = (
 /obj/structure/undies_wardrobe,
 /turf/simulated/floor/warhammer/darkwood,
@@ -10356,7 +8858,7 @@
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
 "Vs" = (
-/obj/machinery/atmospherics/unary/engine{
+/obj/machinery/ion_engine/hull{
 	dir = 1
 	},
 /turf/simulated/floor{
@@ -10375,14 +8877,8 @@
 	},
 /turf/simulated/floor/warhammer/coralg,
 /area/bridge/storage)
-"VC" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/cyan{
-	dir = 9
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/air)
 "VN" = (
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/solar/bridge)
 "VW" = (
 /obj/structure/bed/padded,
@@ -10420,21 +8916,6 @@
 	},
 /turf/simulated/floor/warhammer/ceramic/surgery2,
 /area/aquila/medical)
-"Wd" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/floor_decal/industrial/warning,
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/storage)
-"Wg" = (
-/obj/wallframe_spawn/reinforced/titanium,
-/obj/paint/meatstation,
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/turf/simulated/floor/warhammer/tunnelchess,
-/area/aquila/airlock)
 "Wh" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -10448,15 +8929,6 @@
 "Ws" = (
 /turf/simulated/wall/titanium,
 /area/aquila/power)
-"Wt" = (
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 8
-	},
-/obj/structure/handrail{
-	dir = 8
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
 "Wv" = (
 /obj/structure/cable/green{
 	d1 = 1;
@@ -10477,10 +8949,6 @@
 	dir = 8
 	},
 /area/bridge)
-"Ww" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/power)
 "Wy" = (
 /obj/machinery/atmospherics/unary/vent_pump/on{
 	dir = 4
@@ -10531,7 +8999,7 @@
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/foreport)
 "Xa" = (
-/obj/structure/closet/firecloset,
+/obj/structure/closet/warhammer/fire/equipped,
 /obj/machinery/power/apc/high{
 	dir = 8;
 	name = "west bump";
@@ -10591,11 +9059,6 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/hallway/primary/bridge/fore)
-"Xp" = (
-/obj/structure/sign/solgov,
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/airlock)
 "Xx" = (
 /obj/machinery/door/unpowered/inn/bookcase,
 /turf/simulated/floor/warhammer/darkwood,
@@ -10632,7 +9095,7 @@
 /obj/structure/torchwall{
 	dir = 1
 	},
-/turf/simulated/wall/r_wall/hull,
+/turf/simulated/wall/r_wall/hull/dauntless,
 /area/crew_quarters/heads/cobed)
 "XQ" = (
 /obj/machinery/door/blast/regular/open{
@@ -10666,10 +9129,6 @@
 	},
 /turf/simulated/floor/warhammer/tunnelchess,
 /area/maintenance/bridge/foreport)
-"Yb" = (
-/obj/paint/meatstation,
-/turf/simulated/wall/titanium,
-/area/aquila/medical)
 "Yf" = (
 /obj/structure/cable/green{
 	d1 = 2;
@@ -10787,23 +9246,6 @@
 /obj/item/paper/dclassreport1,
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"YY" = (
-/obj/structure/cable/cyan{
-	d1 = 4;
-	d2 = 8;
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply{
-	dir = 4
-	},
-/obj/floor_decal/techfloor{
-	dir = 4
-	},
-/obj/machinery/camera/network/aquila{
-	c_tag = "Aquila - Crew Compartment"
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "Zb" = (
 /obj/machinery/atmospherics/unary/vent_scrubber/on{
 	dir = 4
@@ -10829,34 +9271,12 @@
 	},
 /turf/simulated/floor/warhammer/metal/alt,
 /area/bridge)
-"Zj" = (
-/obj/paint/meatstation,
-/obj/machinery/atmospherics/pipe/simple/hidden{
-	dir = 10
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/suits)
 "Zt" = (
 /obj/structure/torchwall{
 	dir = 8
 	},
 /turf/simulated/floor/warhammer/ceramic,
 /area/bridge/meeting_room)
-"ZA" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
-	dir = 4
-	},
-/obj/machinery/alarm{
-	pixel_y = 24
-	},
-/turf/simulated/floor/warhammer/metal/alt,
-/area/aquila/airlock)
-"ZB" = (
-/obj/machinery/atmospherics/pipe/simple/hidden/fuel{
-	dir = 4
-	},
-/turf/simulated/wall/titanium,
-/area/aquila/power)
 "ZC" = (
 /turf/simulated/floor/warhammer/fancyfloor/carpet{
 	dir = 6
@@ -10900,7 +9320,7 @@
 	dir = 4;
 	door_dir = 2
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Zc" = (
 /obj/machinery/atmospherics/pipe/simple/hidden/supply,
@@ -10909,74 +9329,33 @@
 	dir = 2;
 	door_dir = 8
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Zd" = (
 /obj/machinery/servo_turret{
 	dir = 1;
 	door_dir = 4
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Zf" = (
 /obj/machinery/servo_turret{
 	dir = 2;
 	door_dir = 6
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Zh" = (
 /obj/machinery/servo_turret{
 	dir = 1;
 	door_dir = 9
 	},
-/turf/simulated/wall/ocp_wall,
+/turf/simulated/wall/ocp_wall/dauntless,
 /area/crew_quarters/heads/cobed)
 "Zq" = (
 /obj/structure/bed/chair/warhammer/throne/two,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/office/xo)
-"am" = (
-/obj/structure/bed/chair/shuttle/blue{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"aq" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 8
-	},
-/obj/structure/table/steel_reinforced,
-/obj/machinery/power/apc/shuttle/aquila{
-	dir = 4;
-	cell_type = null;
-	coverlocked = 0;
-	opened = 1;
-	pixel_x = 24
-	},
-/obj/structure/cable/cyan{
-	d2 = 8;
-	icon_state = "0-8"
-	},
-/obj/item/device/radio,
-/obj/machinery/recharger,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"ar" = (
-/obj/machinery/door/airlock/hatch{
-	name = "Cockpit";
-	req_access = list("ACCESS_RESTRICTED_COMMAND")
-	},
-/obj/machinery/atmospherics/pipe/simple/hidden/supply,
-/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
-/obj/structure/cable/cyan{
-	d1 = 1;
-	d2 = 2;
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/crew)
 "ay" = (
 /turf/simulated/floor/plating{
 	map_airless = 1
@@ -10987,75 +9366,6 @@
 	map_airless = 1
 	},
 /area/aquila/storage)
-"aB" = (
-/obj/machinery/atmospherics/unary/vent_scrubber/on{
-	dir = 4
-	},
-/obj/structure/handrail,
-/turf/simulated/floor/warhammer/lfloorscorched1,
-/area/aquila/suits)
-"aL" = (
-/turf/simulated/floor/warhammer/lfloorscorched1,
-/area/aquila/storage)
-"aU" = (
-/obj/machinery/alarm{
-	pixel_y = -24
-	},
-/obj/machinery/atmospherics/unary/vent_pump/on{
-	dir = 4
-	},
-/obj/structure/handrail{
-	dir = 1
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/suits)
-"aX" = (
-/obj/machinery/alarm{
-	pixel_x = 24
-	},
-/obj/floor_decal/techfloor{
-	dir = 5
-	},
-/turf/simulated/floor/tiled/techfloor,
-/area/aquila/storage)
-"aY" = (
-/obj/machinery/light{
-	dir = 8;
-	icon_state = "tube1"
-	},
-/obj/machinery/computer/ship/engines,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"ba" = (
-/obj/machinery/button/blast_door{
-	id_tag = "aquila_shutters";
-	name = "Protective Shutters Control";
-	pixel_x = -24
-	},
-/obj/machinery/computer/ship/helm{
-	req_access = list("ACCESS_RESTRICTED_COMMAND")
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"bd" = (
-/obj/machinery/computer/modular/preset/cardslot/command,
-/obj/item/device/radio/intercom/hailing{
-	dir = 8;
-	pixel_x = 24
-	},
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
-"be" = (
-/obj/machinery/turretid/stun{
-	enabled = 0;
-	name = "Aquila point defense control";
-	pixel_x = 24;
-	req_access = list("ACCESS_RESTRICTED_COMMAND");
-	lethal = 1
-	},
-/obj/machinery/computer/ship/sensors,
-/turf/simulated/floor/tiled/techfloor/grid,
-/area/aquila/cockpit)
 
 "Kz" = (
 /obj/landmark/start{
@@ -11071,6 +9381,1594 @@
 /obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
 /turf/simulated/floor/warhammer/darkwood,
 /area/crew_quarters/heads/cobed)
+"an" = (
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/power)
+"ao" = (
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/suits)
+"bj" = (
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 4
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/suits)
+"bk" = (
+/obj/structure/sign/solgov,
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/airlock)
+"bl" = (
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/machinery/door/blast/regular/open{
+	density = 0;
+	dir = 4;
+	icon_state = "pdoor0";
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters";
+	opacity = 0
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/floor/warhammer/tunnelchess,
+/area/aquila/airlock)
+"bn" = (
+/obj/machinery/recharge_station,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"bo" = (
+/obj/machinery/mech_recharger,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"bp" = (
+/obj/machinery/radio_beacon,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"br" = (
+/obj/structure/table/steel,
+/obj/item/storage/toolbox/mechanical{
+	pixel_x = -2;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"bt" = (
+/obj/structure/table/steel,
+/obj/machinery/recharger{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"bu" = (
+/obj/item/device/radio{
+	pixel_x = 6;
+	pixel_y = 2
+	},
+/obj/structure/table/steel,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"bz" = (
+/obj/structure/table/rack/dauntless,
+/obj/item/clothing/gloves/thick,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"bA" = (
+/obj/machinery/suit_storage_unit/standard_unit,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/suits)
+"bH" = (
+/obj/machinery/atmospherics/pipe/simple/hidden{
+	dir = 10
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/suits)
+"bI" = (
+/obj/machinery/oxygen_pump{
+	pixel_y = 32
+	},
+/obj/structure/handrail,
+/obj/machinery/atmospherics/pipe/manifold/hidden{
+	dir = 8
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/aquila/airlock)
+"bJ" = (
+/obj/structure/handrail{
+	dir = 1
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/aquila/airlock)
+"bM" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/power)
+"bN" = (
+/obj/machinery/alarm{
+	pixel_y = 24
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"bO" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"bQ" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"bU" = (
+/obj/structure/cable/green{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"bY" = (
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"bZ" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/obj/structure/handrail,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/suits)
+"ca" = (
+/obj/machinery/alarm{
+	pixel_y = -24
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/handrail{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/suits)
+"ci" = (
+/obj/machinery/embedded_controller/radio/airlock/docking_port{
+	cycle_to_external_air = 1;
+	frequency = 1331;
+	id_tag = "aquila_shuttle";
+	pixel_y = 24;
+	req_access = list("ACCESS_DAUNTLESS");
+	tag_exterior_sensor = "aquila_shuttle_sensor_external"
+	},
+/obj/structure/handrail,
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
+	dir = 8;
+	id_tag = "aquila_shuttle_pump_out_internal"
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/aquila/airlock)
+"cj" = (
+/obj/machinery/light/small,
+/obj/machinery/atmospherics/unary/vent_pump/high_volume/shuttle{
+	dir = 4;
+	id_tag = "aquila_shuttle_pump"
+	},
+/obj/machinery/airlock_sensor{
+	frequency = 1331;
+	id_tag = "aquila_shuttle_sensor";
+	pixel_y = -24
+	},
+/obj/structure/handrail{
+	dir = 1
+	},
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/aquila/airlock)
+"ck" = (
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/handrail,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"co" = (
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"cp" = (
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"cy" = (
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"cD" = (
+/obj/structure/cable/green{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"cR" = (
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"cU" = (
+/obj/structure/table/rack/dauntless,
+/obj/item/device/flashlight{
+	pixel_x = -4;
+	pixel_y = 2
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"cX" = (
+/obj/structure/ship_gun/las{
+	dir = 1;
+	id_tag = "aquila_gunnery"
+	},
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/cockpit)
+"dd" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/machinery/power/apc/shuttle/aquila{
+	dir = 1;
+	name = "north bump";
+	pixel_y = 24
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/suits)
+"df" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 5
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/obj/machinery/light/small,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/suits)
+"dg" = (
+/obj/machinery/oxygen_pump{
+	pixel_y = 32
+	},
+/obj/structure/handrail,
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/aquila/airlock)
+"dh" = (
+/obj/structure/handrail{
+	dir = 1
+	},
+/obj/item/device/radio/intercom/hailing{
+	dir = 1;
+	pixel_y = -28
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply,
+/turf/simulated/floor/tiled/techfloor/grid,
+/area/aquila/airlock)
+"di" = (
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/obj/machinery/light_switch{
+	pixel_x = 10;
+	pixel_y = 22
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"dj" = (
+/obj/machinery/power/apc/hyper/shuttle/aquila{
+	dir = 4;
+	pixel_x = 28
+	},
+/obj/structure/cable/cyan,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"dk" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/machinery/power/smes/buildable/preset/torch/shuttle{
+	RCon_tag = "Shuttle - Aquila Primary"
+	},
+/obj/structure/cable/cyan{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"dm" = (
+/obj/machinery/power/terminal{
+	dir = 1
+	},
+/obj/structure/cable/yellow{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/obj/structure/cable/green{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"dn" = (
+/obj/machinery/power/ship_reactor/plasma,
+/obj/structure/cable/yellow,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/power)
+"dp" = (
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/cockpit)
+"dx" = (
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/suits)
+"dy" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/door/airlock/hatch{
+	name = "Suit storage"
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/suits)
+"dz" = (
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/airlock)
+"dA" = (
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/floor/warhammer/tunnelchess,
+/area/aquila/airlock)
+"dB" = (
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/airlock/hatch{
+	name = "Engineering";
+	req_access = list("ACCESS_RESTRICTED_COMMAND")
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/power)
+"dC" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/obj/structure/closet/warhammer/emcloset,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/cockpit)
+"dD" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"dF" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 4
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"dI" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"dJ" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 4
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"dL" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"dR" = (
+/obj/machinery/access_button{
+	command = "cycle_interior";
+	frequency = 1331;
+	master_tag = "aquila_shuttle";
+	name = "interior access button";
+	pixel_x = -24;
+	pixel_y = -21;
+	req_access = newlist()
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"dX" = (
+/obj/machinery/power/apc/shuttle/aquila{
+	dir = 8;
+	name = "west bump";
+	pixel_x = -24
+	},
+/obj/structure/cable/cyan{
+	d2 = 2;
+	icon_state = "0-2"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"ea" = (
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"ee" = (
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/medical)
+"eh" = (
+/obj/structure/table/steel,
+/obj/item/reagent_containers/syringe/antiviral{
+	pixel_x = -4;
+	pixel_y = -6
+	},
+/obj/item/stack/medical/advanced/bruise_pack{
+	pixel_x = 6;
+	pixel_y = 7
+	},
+/obj/machinery/power/apc/hyper/shuttle/aquila{
+	dir = 8;
+	pixel_x = -26
+	},
+/obj/structure/cable/cyan{
+	d2 = 4;
+	icon_state = "0-4"
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2,
+/area/aquila/medical)
+"ei" = (
+/obj/structure/closet/medical_wall{
+	pixel_x = -32
+	},
+/obj/structure/table/steel,
+/obj/item/storage/firstaid/surgery{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/obj/item/clothing/mask/surgical{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/obj/item/clothing/gloves/latex{
+	pixel_x = 8;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2,
+/area/aquila/medical)
+"ej" = (
+/obj/machinery/door/blast/regular/open{
+	density = 0;
+	icon_state = "pdoor0";
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters";
+	opacity = 0
+	},
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"ek" = (
+/obj/machinery/button/blast_door{
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters Control";
+	pixel_x = -24
+	},
+/obj/machinery/computer/ship/helm{
+	req_access = list("ACCESS_TORCH_AQUILA_HELM")
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"em" = (
+/obj/machinery/light{
+	dir = 8;
+	icon_state = "tube1"
+	},
+/obj/machinery/computer/ship/engines{
+	req_access = list("ACCESS_TORCH_AQUILA_HELM")
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"en" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/obj/machinery/camera/network/aquila{
+	c_tag = "Aquila - Cockpit";
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/cockpit)
+"er" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/alarm{
+	pixel_y = 23;
+	req_access = list("ACCESS_MECHANICUS_COMMAND")
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"et" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"eu" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"eA" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"eB" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/alarm{
+	pixel_y = 24
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"eH" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"eJ" = (
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"eP" = (
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"eQ" = (
+/obj/machinery/computer/shuttle_control/explore/aquila,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"eS" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"eT" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 6
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/cockpit)
+"eZ" = (
+/obj/machinery/door/airlock/hatch{
+	name = "Cockpit";
+	req_access = list("ACCESS_TORCH_AQUILA_HELM")
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fb" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fi" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/item/paper{
+	pixel_x = -5;
+	pixel_y = 2
+	},
+/obj/item/pen{
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fm" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/item/flame/candle/scented{
+	pixel_x = 4;
+	pixel_y = 5
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fn" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fq" = (
+/obj/machinery/door/airlock/hatch{
+	name = "Briefing room"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"fr" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 4;
+	icon_state = "2-4"
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"fs" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/overmap/visitable/ship/landable/aquila,
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"ft" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 8
+	},
+/obj/shuttle_landmark/torch/hangar/aquila,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"fx" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/supply,
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/scrubbers,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 8;
+	icon_state = "1-8"
+	},
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 4;
+	icon_state = "1-4"
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/airlock)
+"fz" = (
+/obj/machinery/door/airlock/hatch{
+	name = "Surgery"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/structure/cable/cyan{
+	d1 = 1;
+	d2 = 2;
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/tiled/steel_ridged,
+/area/aquila/medical)
+"fD" = (
+/obj/structure/iv_stand,
+/turf/simulated/floor/warhammer/ceramic/surgery2,
+/area/aquila/medical)
+"fH" = (
+/obj/machinery/computer/ship/sensors{
+	req_access = list("ACCESS_TORCH_AQUILA_HELM")
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"fJ" = (
+/obj/machinery/computer/ship/gunnery{
+	id_tag = "aquila_gunnery";
+	req_access = list("ACCESS_TORCH_AQUILA_HELM")
+	},
+/obj/item/device/radio/intercom/hailing{
+	dir = 8;
+	pixel_x = 24
+	},
+/turf/simulated/floor/warhammer/ceramic/blackstone,
+/area/aquila/cockpit)
+"fK" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/cockpit)
+"fL" = (
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/camera/network/aquila{
+	c_tag = "Aquila - Crew Compartment"
+	},
+/obj/machinery/computer/ship/navigation/telescreen{
+	pixel_y = 24
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fP" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/computer/cryopod{
+	pixel_y = -18
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/crew)
+"fZ" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"gb" = (
+/obj/machinery/light{
+	dir = 4
+	},
+/obj/structure/handrail{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"ge" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/obj/structure/handrail{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"gf" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"gj" = (
+/obj/structure/closet/medical_wall{
+	name = "blood storage";
+	pixel_y = -32
+	},
+/obj/item/reagent_containers/ivbag/nanoblood,
+/obj/item/reagent_containers/ivbag/blood/human/oneg,
+/obj/item/reagent_containers/ivbag/blood/human/oneg,
+/obj/item/reagent_containers/ivbag/blood/tau/oneg,
+/obj/item/reagent_containers/ivbag/blood/unathi/oneg,
+/obj/item/tank/anesthetic{
+	pixel_x = -3;
+	pixel_y = 3
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2,
+/area/aquila/medical)
+"gs" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/obj/structure/table/steel_reinforced,
+/obj/machinery/power/apc/shuttle/aquila{
+	dir = 4;
+	cell_type = null;
+	coverlocked = 0;
+	opened = 1;
+	pixel_x = 24
+	},
+/obj/structure/cable/cyan{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/obj/item/device/radio{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/machinery/recharger,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/cockpit)
+"gt" = (
+/obj/machinery/power/apc/shuttle/aquila{
+	dir = 1;
+	name = "north bump";
+	pixel_y = 24
+	},
+/obj/structure/cable/cyan{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 8
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"gu" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 8
+	},
+/obj/machinery/light{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"gv" = (
+/obj/structure/bed/chair/shuttle/charon{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"gx" = (
+/obj/machinery/cryopod/dauntless,
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/crew)
+"gy" = (
+/obj/machinery/door/airlock/hatch{
+	name = "Life support";
+	req_access = list("ACCESS_RESTRICTED_COMMAND")
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"gB" = (
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/airlock)
+"gC" = (
+/obj/machinery/door/airlock/hatch{
+	name = "Private quarters";
+	req_access = list("ACCESS_RESTRICTED_COMMAND")
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/airlock)
+"gD" = (
+/obj/structure/table/steel,
+/obj/item/defibrillator/loaded,
+/obj/item/clothing/mask/breath/medical{
+	pixel_x = -9;
+	pixel_y = 7
+	},
+/obj/item/reagent_containers/syringe{
+	pixel_x = 8;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/ceramic/surgery2,
+/area/aquila/medical)
+"gE" = (
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/air)
+"gF" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 1
+	},
+/obj/floor_decal/industrial/warning{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 2;
+	d2 = 8;
+	icon_state = "2-8"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"gG" = (
+/obj/floor_decal/industrial/warning/corner{
+	dir = 4
+	},
+/obj/machinery/power/apc/shuttle/aquila{
+	dir = 8;
+	name = "west bump";
+	pixel_x = -24
+	},
+/obj/structure/cable/cyan,
+/obj/structure/handrail{
+	dir = 1
+	},
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"gH" = (
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/storage)
+"gI" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"gK" = (
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/wall/titanium,
+/area/aquila/air)
+"gQ" = (
+/obj/machinery/atmospherics/unary/tank/air,
+/obj/floor_decal/industrial/outline/blue,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"gS" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"gU" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan{
+	dir = 5
+	},
+/obj/machinery/light{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"gW" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"hb" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/obj/floor_decal/industrial/warning{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"hd" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 4
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/obj/machinery/light_switch{
+	pixel_x = -10;
+	pixel_y = 22
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"he" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hf" = (
+/obj/structure/flora/pottedplant/bamboo,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hg" = (
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hh" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hi" = (
+/obj/structure/bed/warhammer/royal{
+	icon_state = "bedl";
+	pixel_x = -3
+	},
+/obj/structure/bed/warhammer/royal/bottom{
+	icon_state = "bedr";
+	pixel_y = 20;
+	pixel_x = -3
+	},
+/obj/item/bedsheet/brown{
+	pixel_x = 0;
+	pixel_y = 12
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hk" = (
+/obj/machinery/door/blast/regular/open{
+	density = 0;
+	icon_state = "pdoor0";
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters";
+	opacity = 0
+	},
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"hl" = (
+/obj/machinery/atmospherics/portables_connector,
+/obj/floor_decal/industrial/outline,
+/obj/machinery/portable_atmospherics/canister/air/airlock{
+	start_pressure = 1900
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"hm" = (
+/obj/machinery/atmospherics/binary/pump,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"ho" = (
+/obj/machinery/atmospherics/pipe/manifold4w/hidden/cyan,
+/obj/machinery/meter,
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"hp" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/universal,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"ht" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 9
+	},
+/obj/floor_decal/industrial/warning{
+	dir = 1
+	},
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 4
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"hu" = (
+/obj/machinery/door/airlock/hatch{
+	name = "Private quarters"
+	},
+/obj/machinery/door/firedoor,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hv" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 10
+	},
+/obj/structure/cable/cyan{
+	d1 = 4;
+	d2 = 8;
+	icon_state = "4-8"
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hw" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/supply{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hx" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hy" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/supply,
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers,
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hz" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 9
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/supply{
+	dir = 5
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hB" = (
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hD" = (
+/obj/machinery/light,
+/obj/structure/table/woodentable/walnut,
+/obj/item/device/flashlight/candelabra{
+	pixel_x = -4;
+	pixel_y = 3
+	},
+/obj/item/book/manual/ministorum/prayers{
+	pixel_x = 8;
+	pixel_y = 3
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hG" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/cyan{
+	dir = 9
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"hH" = (
+/obj/machinery/atmospherics/pipe/simple/hidden/scrubbers{
+	dir = 10
+	},
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"hP" = (
+/obj/machinery/atmospherics/pipe/manifold/hidden/scrubbers,
+/obj/floor_decal/industrial/warning{
+	dir = 1
+	},
+/obj/structure/table/rack/dauntless,
+/obj/item/storage/firstaid/regular,
+/turf/simulated/floor/warhammer/plating,
+/area/aquila/air)
+"hQ" = (
+/obj/machinery/power/apc/hyper/shuttle/aquila{
+	dir = 1;
+	pixel_y = 19
+	},
+/obj/structure/cable/cyan{
+	d2 = 8;
+	icon_state = "0-8"
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hR" = (
+/obj/machinery/atmospherics/unary/vent_scrubber/on{
+	dir = 8
+	},
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/item/paper{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/obj/item/flame/candle/scented{
+	pixel_x = 8;
+	pixel_y = 8
+	},
+/obj/item/pen{
+	pixel_x = 3;
+	pixel_y = -6
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hS" = (
+/obj/structure/bed/chair/warhammer/wood/fancy/carved{
+	dir = 1
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hT" = (
+/obj/machinery/atmospherics/unary/vent_pump/on{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/fancyfloor/carpet/middle,
+/area/aquila/storage)
+"hU" = (
+/obj/structure/bookcase,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"hX" = (
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/machinery/door/blast/regular/open{
+	density = 0;
+	dir = 4;
+	icon_state = "pdoor0";
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters";
+	opacity = 0
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"hY" = (
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/machinery/door/blast/regular/open{
+	density = 0;
+	dir = 4;
+	icon_state = "pdoor0";
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters";
+	opacity = 0
+	},
+/obj/paint{
+	color = "#51484a"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"hZ" = (
+/obj/wallframe_spawn/reinforced/titanium,
+/obj/machinery/door/blast/regular/open{
+	density = 0;
+	dir = 4;
+	icon_state = "pdoor0";
+	id_tag = "aquila_shutters";
+	name = "Protective Shutters";
+	opacity = 0
+	},
+/obj/machinery/atmospherics/pipe/simple/hidden/universal{
+	dir = 4
+	},
+/obj/paint{
+	color = "#41454b"
+	},
+/turf/simulated/floor/warhammer/splate,
+/area/aquila/air)
+"ia" = (
+/obj/machinery/light/small{
+	dir = 4
+	},
+/obj/structure/table/woodentable_reinforced/walnut,
+/obj/machinery/computer/modular/preset/cardslot/command,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"ib" = (
+/obj/structure/bed/chair/warhammer/wood/fancy/comfy1{
+	dir = 8
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"if" = (
+/obj/machinery/alarm{
+	pixel_x = 24
+	},
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
+"ig" = (
+/obj/structure/closet/secure_closet/crew,
+/turf/simulated/floor/warhammer/darkwood,
+/area/aquila/storage)
 (1,1,1) = {"
 aa
 aa
@@ -28341,13 +28239,13 @@ Fc
 DN
 Ug
 DN
-Ww
-Ww
-Ww
-Ww
-Ww
-Ww
-Ww
+an
+an
+an
+an
+an
+an
+an
 Ws
 Ws
 Ws
@@ -28536,22 +28434,22 @@ ad
 ad
 ad
 gY
-QF
-QF
-QF
-Gc
-Xp
+ao
+ao
+ao
+bj
+bk
 Vg
-CD
-Ww
-oZ
-pS
-qD
-BO
-BO
-sV
-tI
-Ez
+bl
+an
+bn
+bo
+bp
+br
+bt
+bu
+bz
+Ws
 Vs
 vL
 cP
@@ -28738,22 +28636,22 @@ ad
 ad
 ad
 gY
-QF
-je
-je
-Zj
-Kc
+ao
+bA
+bA
+bH
+bI
 Hg
-Nc
-QL
-pa
-pT
-qE
-JA
-Hj
-ID
-tJ
-ZB
+bJ
+bM
+bN
+bO
+bQ
+bQ
+bU
+bY
+bY
+Ws
 Ws
 vL
 cP
@@ -28941,21 +28839,21 @@ ad
 fj
 fk
 ay
-aB
-aU
-QF
-xQ
+bZ
+ca
+ao
+ci
 Mc
-Lg
-Ww
-pb
-pU
-qF
-rw
-EW
-sW
-tK
-IL
+cj
+an
+ck
+co
+cp
+cy
+cD
+cR
+cU
+Ws
 Vs
 vL
 cP
@@ -29141,23 +29039,23 @@ ad
 fj
 eb
 fk
-hc
-QF
-iu
-jg
-QF
-MU
+cX
+ao
+dd
+df
+ao
+dg
 Jg
-ni
-Ww
-PU
-Sb
-uf
-mC
-rU
-xq
-Ez
-IJ
+dh
+an
+di
+dj
+bY
+dk
+dm
+dn
+Ws
+Ws
 Ws
 vL
 cP
@@ -29341,24 +29239,24 @@ fj
 eb
 eb
 fk
-ec
-ec
-ec
-QF
-QF
-rr
-QF
-FK
+dp
+dp
+dp
+dx
+dx
+dy
+dx
+dz
 Ko
-Wg
-Ww
-pc
-Ww
-Ww
-Ww
-Ww
-Ww
-ZB
+dA
+an
+dB
+an
+an
+an
+an
+an
+Ws
 uv
 uZ
 nE
@@ -29541,26 +29439,26 @@ aI
 cP
 gY
 ad
-ec
-ec
-ec
-go
-ec
-hL
-iv
-Mw
-ke
-FK
-lX
-nk
-pd
-qT
-Yb
+dp
+dp
+dp
+dC
+dp
+dD
+dF
+dI
+dJ
+dz
+dL
+dR
+dX
+ea
+ee
 Ok
 ry
-so
-sY
-Oq
+eh
+ei
+yk
 yk
 vL
 ad
@@ -29743,26 +29641,26 @@ aI
 cP
 gY
 ad
-Ib
-ba
-aY
-gp
-ec
-hM
-AN
-jF
-kf
-FK
-ZA
-nl
-Dw
-AD
-Yb
+ej
+ek
+em
+en
+dp
+er
+et
+eu
+eA
+dz
+eB
+eH
+eJ
+eP
+ee
 SX
 Vb
 Zb
 Ac
-LQ
+yk
 uw
 vL
 ad
@@ -29945,26 +29843,26 @@ aI
 cP
 gY
 ad
-Ib
-eI
-am
-gq
-ar
-hN
-iw
-Cg
-kg
-Ob
-Li
-nm
-Qb
-pf
-pY
+ej
+eQ
+eS
+eT
+eZ
+fb
+fi
+fm
+fn
+fq
+fr
+fs
+ft
+fx
+fz
 Wb
 Wb
 ac
-Bc
-Oq
+fD
+yk
 yk
 vL
 ad
@@ -30147,26 +30045,26 @@ aI
 cP
 gY
 ad
-Ib
-be
-bd
-gr
-ec
-YY
-GG
-GG
-Ux
-FK
-Qz
-nn
-Wt
-Bf
-Yb
+ej
+fH
+fJ
+fK
+dp
+fL
+et
+et
+fP
+dz
+fZ
+gb
+ge
+gf
+ee
 SX
 Vb
 tc
-Cc
-LQ
+gj
+yk
 uw
 vL
 ad
@@ -30349,26 +30247,26 @@ aI
 cP
 gY
 ad
-ec
-SA
-ec
-aq
-ec
-hO
-iy
-jk
-kh
-FK
-lZ
-FK
-FK
-ph
-Yb
+dp
+dp
+dp
+gs
+dp
+gt
+gu
+gv
+gx
+dz
+gy
+gB
+gB
+gC
+ee
 ha
 pX
 td
-KN
-Oq
+gD
+yk
 yk
 vL
 ad
@@ -30553,24 +30451,24 @@ fp
 eg
 eg
 nr
-ec
-ec
-ec
-MK
-MK
-MK
-MK
-MK
-Pb
-tl
-gw
-oU
-gw
-gw
-gw
-gw
-gw
-PA
+dp
+dp
+dp
+gE
+gE
+gE
+gE
+gE
+gF
+gG
+gH
+gI
+gH
+gH
+gH
+gH
+gH
+RH
 uv
 vb
 vK
@@ -30757,23 +30655,23 @@ ad
 fp
 eg
 nr
-hc
-MK
-MK
-So
-iA
-kW
-mb
-np
-gw
-pi
-qb
-qd
-rs
-Ae
-Tj
-UW
-mx
+cX
+gK
+gK
+gQ
+gS
+gU
+gW
+hb
+gH
+hd
+he
+hf
+hg
+hh
+hi
+RH
+RH
 RH
 vL
 cP
@@ -30961,21 +30859,21 @@ ad
 fp
 nr
 OX
-iz
-JV
-rx
-PC
-wr
-vn
-Rb
-pj
-qc
-aM
-yl
-st
-zw
-tM
-fX
+hk
+hl
+hm
+ho
+hp
+ht
+hu
+hv
+hw
+hx
+hy
+hz
+hB
+hD
+RH
 SQ
 vL
 cP
@@ -31162,22 +31060,22 @@ ad
 ad
 ad
 gY
-MK
-MK
-So
-iA
-VC
-Kd
-nq
-gw
-pk
-JE
-tf
-tf
-Wd
-PP
-tN
-PA
+gK
+gK
+gQ
+gS
+hG
+hH
+hP
+gH
+hQ
+hR
+hS
+hB
+hT
+hB
+hU
+RH
 RH
 vL
 cP
@@ -31364,22 +31262,22 @@ ad
 ad
 ad
 gY
-MK
-MK
-Ag
-Ag
-Ag
-Ag
-oY
-gw
-pl
-qe
-qI
-HY
-aL
-aX
-tO
-UW
+gK
+gK
+hX
+hX
+hY
+hX
+hZ
+gH
+hU
+ia
+hg
+hg
+ib
+if
+ig
+RH
 SQ
 vL
 cP
@@ -31573,13 +31471,13 @@ eg
 eg
 nr
 kH
-gw
-gw
-gw
-gw
-gw
+gH
+gH
+gH
+gH
+gH
 aA
-gw
+gH
 RH
 RH
 RH

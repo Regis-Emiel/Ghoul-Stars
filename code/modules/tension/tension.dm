@@ -216,7 +216,7 @@
 	for(var/thing in view(src))
 		if(isliving(thing))
 			potential_threats += thing
-		if(istype(thing, /obj/machinery/porta_turret))
+		if(istype(thing, /obj/machinery/field_turret/emplacement))
 			potential_threats += thing
 
 	var/danger = FALSE

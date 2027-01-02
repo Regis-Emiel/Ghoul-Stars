@@ -76,16 +76,10 @@
 	"}
 
 /obj/item/paper/newrust
-	name = "note - RUST Wiring Updates (Mandatory Reading)"
+	name = "Genetorium wiring instructions"
 	info = {"
-	<div style="text-align: center;">
-<h1>RUST Wiring Updates</h1>
-</div>
-<h2></h2>
-<p>The attendants of the observatory have altered the wiring in the fusion engine room. The following amendments apply to the standing instructions.</p>
-<ul>
-<li>You do NOT need to bypass the SMES in this antechamber. It is no longer irrelevant, it is the only thing separating RUST output from the main power grid.</li>
-<li>If you are running a standard setup, you SHOULD NOT run the gyrotron after the Hydrogen to Helium reaction starts. This was always a bad idea, as it isn't necessary and the gyrotron will eat 1.25 MW of power at the highest settings, but now it is on a subgrid that will struggle if that much power is being drained constantly.</li>
-</ul>
-<p><i>Chief Petty Officer Meng Jiao</i></p>
+<h2>Genetorium</h2>
+<p><i>Adeptus Mechanicus</i></p>
+<p>Leave the SMES in the antechamber connected between the fusion plant and the ship's main grid. Do not bypass it.</p>
+<p>For a standard hydrogen burn, shut down the gyrotron once the reaction is producing helium. At full power it draws 1.25 MW from the local supply.</p>
 "}
